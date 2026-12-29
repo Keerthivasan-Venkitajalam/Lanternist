@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { once } from 'node:events';
-import { existsSync, mkdirSync, readFileSync, renameSync, statSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { Theatre } from './browser.ts';
 import { PIXELS, type Film } from './film.ts';
 import { ffmpeg, listen, type Sound } from './gauge.ts';
@@ -59,7 +59,7 @@ export async function filmScenes(film: Film, q: Quality, tell: (share: number, w
   const long = (s: { start: number; seconds: number }) => Math.round((s.start + s.seconds) * q.fps) - Math.round(s.start * q.fps),
     jobs = scenes.map((s, i) => {
       const p = i ? scenes[i - 1]!.id : null;
-      return { s, i, file: `${dir}/${s.id}-${digest(film, s.id, p, q, long(s))}.mp4` };
+      return { s, i, file: `${dir}/${s.id}-${width}-${digest(film, s.id, p, q, long(s))}.mp4` };
     }),
     todo = jobs.filter((j) => !existsSync(j.file)),
     frames = (j: (typeof jobs)[0]) => long(j.s),
@@ -140,6 +140,10 @@ export async function filmScenes(film: Film, q: Quality, tell: (share: number, w
       await ended;
       if (err || !existsSync(tmp)) throw new Error(`ffmpeg: ${err.slice(0, 300)}`);
       renameSync(tmp, j.file);
+      // The last version of this scene in this size is not needed any more.
+      for (const n of readdirSync(dir))
+        if (n.startsWith(`${j.s.id}-${width}-`) && !j.file.endsWith(n) && /^\d+-[0-9a-f]{16}\.mp4$/.test(n.slice(j.s.id.length + 1)))
+          rmSync(`${dir}/${n}`, { force: true });
     }
   } finally {
     await th.close();
@@ -260,6 +264,9 @@ export async function finish(film: Film, scenes: string[], q: Quality, name: str
     best = s.find((x) => x.job === 'turn') ?? s.find((x) => x.job === 'break') ?? s[0]!,
     poster = film.path('out', `${name}.jpg`);
   await ffmpeg(['-ss', String(best.start + best.seconds * 0.6), '-i', master, '-frames:v', '1', '-q:v', '2', '-update', '1', poster]);
+  // It is the scenes once more, and large. They are still there.
+  rmSync(master, { force: true });
+  for (const n of readdirSync(film.path('build'))) if (n.startsWith('pass-')) rmSync(film.path('build', n), { force: true });
   files.push(poster);
   for (const e of ['vtt', 'srt'])
     if (film.has(`film.${e}`)) {

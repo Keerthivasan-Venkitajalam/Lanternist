@@ -1,6 +1,6 @@
 // The way from a project to a film. Every step has a card, a check, and one next step. A step that fails its check does not let go.
 import { spawn } from 'node:child_process';
-import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, statfsSync, writeFileSync } from 'node:fs';
 import { basename, isAbsolute, join, resolve } from 'node:path';
 import { z } from 'zod';
 import { home, Theatre, type Info, type Picture } from './browser.ts';
@@ -1087,6 +1087,10 @@ export async function ready(project: string, quality: 'draft' | 'final'): Promis
         ? 'Something changed since the review. Make a draft and look at it once more: submit { "back": "sound" } takes you there.'
         : `The film is at the step "${s.step}". The final film comes after the review.\n\n${card(film, s)}`,
     );
+  const disk = statfsSync(film.dir),
+    free = (disk.bavail * disk.bsize) / 1e9;
+  if (quality === 'final' && free < 1.5)
+    return refuse(`There are only ${free.toFixed(1)} GB free on this disk. The final film needs about 1.5 GB while it is made. Ask the person to make room.`);
   const lost = film.script.scenes.filter((x) => !film.has(`shots/${x.id}.mjs`));
   if (lost.length || !film.has('score.json'))
     return refuse(`Still missing: ${[...lost.map((x) => `shots/${x.id}.mjs`), ...(film.has('score.json') ? [] : ['score.json'])].join(', ')}`);
