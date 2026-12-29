@@ -245,6 +245,7 @@ export function screen(w: number, h: number, show: THREE.Texture | Draw, how: { 
     g = group(box(w + e * 2, h + e * 2, 0.03, how.frame ?? surface('iron', '#15171a'), 0.012));
   const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color().setScalar(how.power ?? 1.1) }));
   f.position.z = 0.0165;
+  if (show instanceof THREE.Texture) f.userData.real = true;
   g.add(f);
   return g;
 }
@@ -284,7 +285,11 @@ export function listing(
       });
     };
   const o = how.as === 'screen' ? screen(w, h, draw, { px }) : sheet(w, h, draw, { colour: ground, px });
-  o.userData.print = { text: (lines.find((l) => l.trim().length > 3) ?? '').trim().slice(0, 40), high: (size * w) / px };
+  o.userData.print = {
+    text: (lines.find((l) => l.trim().length > 3) ?? '').trim().slice(0, 40),
+    high: (size * w) / px,
+    w: (w * (px * 0.06 + Math.max(...lines.map((l) => l.length)) * size * 0.6)) / px,
+  };
   return o;
 }
 /** Letters as solid things that stand in the light. `size` is the height of a capital. */

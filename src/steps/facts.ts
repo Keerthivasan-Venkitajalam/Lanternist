@@ -2,7 +2,8 @@
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { z } from 'zod';
-import { fault, tone, wordsOf, type Fault } from '../words.ts';
+import { scout } from '../scout.ts';
+import { alike, fault, tone, wordsOf, type Fault } from '../words.ts';
 
 const Source = {
   file: z.string().describe('Path from the project folder, or from film/research for output you saved'),
@@ -31,11 +32,17 @@ export const FactsSchema = z.object({
   }),
   whole: z
     .object({
+      now: z.string().min(12).describe('Why somebody needs it today: what costs them time, money or trust without it'),
       does: z.string().describe('One plain sentence for a stranger: what goes in, what comes out, for whom. Here the category may be named'),
       can: z.array(z.string()).min(3).max(8).describe('Ids of the facts that together show everything it is good for, not only the rule above'),
     })
     .describe('What a visitor has to know when the film is over'),
   facts: z.array(Fact).min(6),
+  pictures: z
+    .array(z.object({ file: z.string(), shows: z.string().min(8).describe('What a stranger sees on it, after you have looked at it') }))
+    .max(8)
+    .optional()
+    .describe('Pictures of the project at work: a page, a window, a result. The proof of the film'),
   limits: z.array(Fact).min(2).describe('What it misses, where it is slow, where the old way wins'),
   scene: z.string().describe('One real case from the project, with real names and numbers, that a stranger can follow in ten seconds'),
 });
@@ -53,6 +60,8 @@ export function inProject(project: string, file: string): string | null {
   if (!q.startsWith(root + sep) || !existsSync(q) || !statSync(q).isFile() || statSync(q).size > 4e6) return null;
   return readFileSync(q, 'utf8');
 }
+/** The numbers of a text, as numbers: "1,000" and "98.0 %" are 1000 and 98. Names like PDF/UA-1 have none. */
+const numbers = (s: string) => (s.match(/(?<![\w./-])\d[\d,]*(?:\.\d+)?(?![\w/-]|\.\d)/g) ?? []).map((x) => Number(x.replaceAll(',', '')));
 const CATEGORY = /\b(tool|platform|framework|library|app|application|service|engine|system|solution|software|server|proxy|plugin|extension|sdk|api|cli)\b/i;
 export function checkFacts(project: string, f: Facts): Fault[] {
   const out: Fault[] = [],
@@ -68,6 +77,31 @@ export function checkFacts(project: string, f: Facts): Fault[] {
     if (!flat(text).includes(flat(x.quote))) out.push(fault(x.id, `The quotation is not in ${x.file}`, 'Copy it word for word, or drop the fact'));
     else if (x.number && !flat(x.quote).includes(flat(x.number)))
       out.push(fault(x.id, `"${x.number}" is not in the quotation`, 'Quote the words around the number'));
+    // Notes an agent wrote for itself are not evidence. The output of a command is, when it says which command.
+    const mine = !existsSync(resolve(project, x.file)) || resolve(project, x.file).startsWith(resolve(project, 'film') + sep);
+    if (mine && !/^\s*[$>] \S/m.test(text.slice(0, 400)))
+      out.push(
+        fault(
+          x.id,
+          `${x.file} is a file you wrote`,
+          'Quote the file of the project it came from. For the output of a command, let the first line be the command: "$ npm test"',
+        ),
+      );
+    const there = numbers(x.quote),
+      made = numbers(x.says).filter((n) => !there.includes(n));
+    if (made.length)
+      out.push(
+        fault(x.id, `It says ${made.join(', ')}, and the quotation does not`, 'Say only what the quotation says, or quote the place where the number stands'),
+      );
+    else if (alike(x.says, x.quote) < 0.2)
+      out.push(
+        fault(
+          x.id,
+          `"${x.says}" shares no word with "${x.quote.slice(0, 70)}"`,
+          'Would somebody who reads only the quotation agree? If not, find a better one or say less',
+          false,
+        ),
+      );
     if (wordsOf(x.quote).length < 3) out.push(fault(x.id, 'The quotation is too short to prove anything', 'Quote the entire sentence or line'));
     out.push(...tone(x.id, x.says, f.product).filter((q) => q.says.includes('advertising')));
   }
@@ -84,6 +118,23 @@ export function checkFacts(project: string, f: Facts): Fault[] {
   const n = wordsOf(f.whole.does).length;
   if (n < 6 || n > 24)
     out.push(fault('whole.does', `${n} words`, '6 to 24. "Turns one invoice into the six national formats, and checks the ones you receive"'));
+  for (const p of f.pictures ?? []) {
+    const q = resolve(project, p.file);
+    if (!q.startsWith(resolve(project) + sep) || !existsSync(q) || !/\.(png|jpe?g|webp)$/i.test(q))
+      out.push(fault('pictures', `${p.file} is not a picture in the project`, 'png, jpg or webp, with its path from the project folder'));
+  }
+  const seen = scout(project).views;
+  if (seen.length && !f.pictures?.length)
+    out.push(
+      fault(
+        'pictures',
+        'The project has pictures of itself at work, and none is named',
+        `Open these and name the ones that show what it does best: ${seen
+          .slice(0, 8)
+          .map((v) => v.file)
+          .join(', ')}`,
+      ),
+    );
   if (wordsOf(m.verb).length > 2) out.push(fault('mechanism.verb', 'That is more than one verb', 'One verb you could film'));
   if (f.facts.filter((x) => /\d/.test(x.number ?? x.quote)).length < 3)
     out.push(fault('facts', 'Fewer than 3 facts have a number', 'Run the project or its tests, save the output under film/research, and quote it'));

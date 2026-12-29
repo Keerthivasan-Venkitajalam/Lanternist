@@ -154,6 +154,8 @@ export interface Film {
   span: number;
   hues: number;
   still: number;
+  /** When the longest standstill begins. */
+  stillAt: number;
   empty: number[];
   luma: number;
 }
@@ -172,11 +174,15 @@ export function whole(f: Frames, fps: number): Film {
     });
   const all = hist.reduce((a, b) => a + b, 0) || 1;
   let run = 0,
-    best = 0;
-  for (const c of change) {
+    best = 0,
+    from = 0;
+  change.forEach((c, i) => {
     run = c < 0.0008 ? run + 1 : 0;
-    best = Math.max(best, run);
-  }
+    if (run > best) {
+      best = run;
+      from = i - run + 1;
+    }
+  });
   const empty: number[] = [];
   let e = 0;
   one.forEach((x, i) => {
@@ -190,6 +196,7 @@ export function whole(f: Frames, fps: number): Film {
     span: Math.max(...one.map((x) => x.luma)) - Math.min(...one.map((x) => x.luma)),
     hues: hist.filter((v) => v / all > 0.08).length,
     still: best / fps,
+    stillAt: +(from / fps).toFixed(1),
     empty,
     luma: q('luma'),
   };
@@ -204,7 +211,7 @@ export function judgeFilm(m: Film): Fault[] {
     f.push(fault('film', 'The picture changes too fast: the camera whips', 'Longer moves, shorter ways. Let it arrive before the next one starts'));
   if (m.span < 0.12) f.push(fault('film', 'The light is the same from beginning to end', 'Let one scene be darker or lighter, for a reason', false));
   if (m.hues > 4) f.push(fault('film', `${m.hues} families of colour`, 'At most 3, and one of them points'));
-  if (m.still > 3.2) f.push(fault('film', `Nothing moves for ${m.still.toFixed(1)} s`, 'Let the camera breathe'));
+  if (m.still > 3.2) f.push(fault('film', `Nothing moves for ${m.still.toFixed(1)} s, from ${m.stillAt} s on`, 'Let the camera breathe'));
   if (m.empty.length)
     f.push(fault('film', `There is nothing to see at ${m.empty.map((s) => `${s} s`).join(', ')}`, 'Something has to be there when the scene arrives'));
   return f;

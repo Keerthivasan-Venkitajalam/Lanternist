@@ -1,6 +1,7 @@
 // Where a film is. Written next to the film, so another agent, or a person, can go on tomorrow.
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
+import type { Info } from './browser.ts';
 import type { Film } from './film.ts';
 import type { Dealt } from './way.ts';
 import type { Result } from './steps/concepts.ts';
@@ -30,6 +31,10 @@ export interface State {
   /** The habits this film has to leave behind, and what it does instead. */
   dealt?: Dealt[];
   weakest?: Record<string, string>;
+  /** Scenes without the hero, besides the proof. */
+  away?: string[];
+  /** Where the camera stands in the middle of each scene. */
+  views?: Record<string, NonNullable<Info['view']>>;
   /** What the last review found weak and nobody changed. It goes into WHY.md. */
   known?: string[];
 }

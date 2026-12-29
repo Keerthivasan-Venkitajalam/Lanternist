@@ -31,10 +31,14 @@ export interface SceneFile {
   cues: Cue[];
   proof?: boolean;
   hold?: boolean;
+  /** Why this scene has to follow the one before. */
+  link?: string;
 }
 export interface Script {
   title: string;
   bpm: number;
+  /** What somebody without sound knows at the end. */
+  silent?: string;
   scenes: SceneFile[];
 }
 export interface LookFile {

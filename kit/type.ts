@@ -79,7 +79,20 @@ export class Type {
       css: `${role === 'code' ? 500 : head ? (l.weights?.head ?? 600) : (l.weights?.body ?? 450)} ${size}px "${role === 'code' ? l.fonts.code : head ? l.fonts.head : l.fonts.body}"`,
     };
   }
+  /** Lines of nearly the same length: no single word is left alone on the last one. */
   private wrap(text: string, wide: number) {
+    const least = this.rows(text, wide);
+    if (least.length < 2 || least.length > 4) return least;
+    let lo = wide * 0.35,
+      hi = wide;
+    for (let i = 0; i < 9; i++) {
+      const mid = (lo + hi) / 2;
+      if (this.rows(text, mid).length > least.length) lo = mid;
+      else hi = mid;
+    }
+    return this.rows(text, hi);
+  }
+  private rows(text: string, wide: number) {
     const rows: string[] = [];
     for (const part of text.split('\n')) {
       let row = '';

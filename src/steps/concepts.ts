@@ -16,6 +16,10 @@ const Card = z.object({
     .array(z.object({ fact: z.string(), sets: z.string() }))
     .min(1)
     .describe('Which real number sets which size, count, order or place'),
+  carries: z
+    .array(z.object({ fact: z.string(), shown: z.string().min(12) }))
+    .min(3)
+    .describe('For EVERY id in whole.can: what happens to these same things when the project does that'),
   turn: z.string().describe('What looks true first and then breaks, and what the viewer sees at that moment'),
   rule: z.string().describe('One visual rule that carries meaning without words, for example solid = it ran, dots = only imagined'),
   breaks: z.string().describe('Where the comparison stops being true'),
@@ -242,6 +246,25 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
       t = TIRED.find((x) => new RegExp(`\\b${x}s?\\b`).test(all));
     if (t && c.source !== 'artefact') f.push(fault(c.id, `"${t}" has been in a thousand films about software`, 'Replace this concept', false));
     for (const d of c.data) if (!ids.has(d.fact)) f.push(fault(c.id, `There is no fact "${d.fact}"`, `Known: ${[...ids].join(', ')}`));
+    const left = facts.whole.can.filter((i) => !c.carries.some((x) => x.fact === i));
+    if (left.length)
+      f.push(
+        fault(
+          c.id,
+          `It does not say how ${left.join(', ')} would look in this world`,
+          'A comparison that carries one ability and drops the others becomes a list of props. Find how, or replace the concept',
+        ),
+      );
+    const world = `${c.sentence.split(/because/i)[0]} ${c.first} ${c.maps.map((m) => m.picture).join(' ')} ${c.materials.join(' ')}`,
+      strange = c.carries.filter((x) => alike(x.shown, world) === 0);
+    if (strange.length > c.carries.length / 3)
+      f.push(
+        fault(
+          c.id,
+          `${strange.map((x) => x.fact).join(', ')}: shown with things that are not in this world`,
+          'Use the things of "maps". A new prop for every ability is not an idea',
+        ),
+      );
     if (!/\bbecause\b/i.test(c.sentence)) f.push(fault(c.id, 'The sentence has no "because"', 'X is a Y, because both Z'));
     if (wordsOf(c.turn).length < 8) f.push(fault(c.id, 'The turn is not described', 'What does the viewer believe, and what do they see when it breaks?'));
     if (

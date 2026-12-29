@@ -1,6 +1,6 @@
 // A first walk through a project: what is there, and where the truth is likely to be.
 import { spawnSync } from 'node:child_process';
-import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
 import { basename, extname, join, relative } from 'node:path';
 
 const SKIP = new Set([
@@ -29,11 +29,40 @@ const SKIP = new Set([
   PICTURE = new Set(['.png', '.jpg', '.jpeg', '.svg', '.webp', '.gif']),
   DATA = new Set(['.json', '.csv', '.tsv', '.jsonl', '.log', '.txt', '.yaml', '.yml', '.toml', '.out', '.snap']),
   SECRET = /(^|[\\/])(\.env.*|.*\.(pem|key|p12|pfx)|id_[a-z0-9]+|.*(secret|credential|backup.?code|password).*)$/i;
+/** How large a PNG or a JPEG is, from its first bytes. */
+export function dimensions(file: string): [number, number] | null {
+  const b = Buffer.alloc(262144),
+    fd = openSync(file, 'r');
+  let n = 0;
+  try {
+    n = readSync(fd, b, 0, b.length, 0);
+  } finally {
+    closeSync(fd);
+  }
+  if (n > 24 && b.readUInt32BE(0) === 0x89504e47) return [b.readUInt32BE(16), b.readUInt32BE(20)];
+  if (n > 4 && b.readUInt16BE(0) === 0xffd8)
+    for (let i = 2; i + 9 < n && b[i] === 0xff; ) {
+      const m = b[i + 1]!;
+      if (m >= 0xc0 && m <= 0xcf && ![0xc4, 0xc8, 0xcc].includes(m)) return [b.readUInt16BE(i + 7), b.readUInt16BE(i + 5)];
+      i += 2 + b.readUInt16BE(i + 2);
+    }
+  return null;
+}
+const DECOR = /icon|logo|favicon|badge|avatar|banner|cover|social|og[-_]|promo|(^|\/)(tests?|fixtures?|spec)\//i;
+/** Pictures that probably show the project itself at work: large enough to read, and not a logo. */
+export const views = (project: string, files: string[]) =>
+  files.flatMap((f) => {
+    if (!/\.(png|jpe?g)$/i.test(f) || DECOR.test(f)) return [];
+    const d = dimensions(join(project, f));
+    return d && Math.min(...d) >= 360 && Math.max(...d) >= 700 ? [{ file: f, size: d }] : [];
+  });
 export interface Scout {
   name: string;
   code: { file: string; lines: number }[];
   tests: string[];
   pictures: string[];
+  /** Pictures of the project at work. */
+  views: { file: string; size: [number, number] }[];
   data: string[];
   docs: string[];
   about: string;
@@ -82,6 +111,7 @@ export function scout(project: string): Scout {
     if (t) commands.push(f === 'Cargo.toml' ? 'cargo test' : 'pytest');
   }
   if (read('go.mod')) commands.push('go test ./...');
+  const pictures = of(PICTURE).map((x) => x.file);
   return {
     name,
     code,
@@ -89,9 +119,8 @@ export function scout(project: string): Scout {
       .filter((x) => test.test(x.file))
       .map((x) => x.file)
       .slice(0, 20),
-    pictures: of(PICTURE)
-      .map((x) => x.file)
-      .slice(0, 20),
+    pictures: pictures.slice(0, 20),
+    views: views(project, pictures.slice(0, 200)).slice(0, 16),
     data: of(DATA)
       .filter((x) => x.size > 200 && x.size < 4e6 && !/lock|tsconfig|package\.json/.test(x.file))
       .map((x) => x.file)
@@ -116,6 +145,7 @@ export const tell = (s: Scout) =>
     }`,
     s.tests.length && `Tests, good for real cases: ${s.tests.slice(0, 10).join(', ')}`,
     s.data.length && `Data and output: ${s.data.slice(0, 12).join(', ')}`,
+    s.views.length && `The project at work, OPEN AND LOOK AT THESE: ${s.views.map((v) => `${v.file} (${v.size.join('x')})`).join(', ')}`,
     s.pictures.length && `Pictures: ${s.pictures.slice(0, 10).join(', ')}`,
     s.docs.length && `Texts: ${s.docs.slice(0, 8).join(', ')}`,
     s.commands.length && `It can be run: ${s.commands.join(', ')}`,

@@ -1,0 +1,259 @@
+// Each rule by itself.
+import { cpSync, mkdirSync, mkdtempSync as realTemp, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import * as flow from '../src/flow.ts';
+import { Film } from '../src/film.ts';
+import { loadState } from '../src/state.ts';
+import { checkScript } from '../src/check-script.ts';
+import type { Script } from '../src/film.ts';
+import { checkConcepts } from '../src/steps/concepts.ts';
+import { checkFacts } from '../src/steps/facts.ts';
+import { CONCEPTS, FACTS, LOOK, PROJECT, SCRIPT } from './sample.ts';
+
+beforeAll(() => {
+  process.env.LANTERNIST_HOME = mkdtempSync(join(tmpdir(), 'lanternist-h-'));
+});
+const made: string[] = [];
+const mkdtempSync = (p: string) => {
+  const d = realTemp(p);
+  made.push(d);
+  return d;
+};
+afterAll(async () => {
+  await flow.closeStage();
+  for (const d of made) rmSync(d, { recursive: true, force: true, maxRetries: 3 });
+});
+
+describe('a film', () => {
+  it('cannot reach anything but its own folder', async () => {
+    const { Theatre } = await import('../src/browser.ts');
+    const d = mkdtempSync(join(tmpdir(), 'lanternist-s-')),
+      f = new Film(d);
+    f.write('look.json', LOOK);
+    f.write('script.json', { title: 'x', bpm: 60, scenes: [{ id: 'a', beats: 4, job: 'open', sees: '', changes: '', says: [], words: [], cues: [] }] });
+    f.write('shots/a.mjs', 'export default { camera: [[0, { at: [0, 0, 0], wide: 2 }]] }');
+    f.write(
+      'world.mjs',
+      `export default async () => {
+        const tried = {};
+        const t = async (k, f) => { try { tried[k] = await f(); } catch { tried[k] = 'closed'; } };
+        await t('web', async () => (await fetch('https://example.com/', { mode: 'no-cors' })).type);
+        await t('above', async () => (await fetch('/film/../package.json')).status);
+        await t('encoded', async () => (await fetch('/film/%2e%2e%2fsecret.txt')).status);
+        await t('socket', () => new Promise((ok, no) => { const s = new WebSocket('wss://example.com'); s.onopen = () => ok('open'); s.onerror = no; }));
+        throw new Error(JSON.stringify(tried));
+      };`,
+    );
+    writeFileSync(join(d, 'secret.txt'), 'x');
+    const th = new Theatre(f);
+    const e = (await th.open().then(
+      () => null,
+      (x) => x,
+    )) as Error;
+    await th.close();
+    expect(e.message).toContain('"web":"closed"');
+    expect(e.message).toContain('"above":404');
+    expect(e.message).toContain('"encoded":404');
+    expect(e.message).toContain('"socket":"closed"');
+  });
+});
+describe('what a scene is told about itself', () => {
+  const make = (world: string, shot: string) => {
+    const f = new Film(mkdtempSync(join(tmpdir(), 'lanternist-q-')));
+    f.write('look.json', LOOK);
+    f.write('script.json', { title: 'x', bpm: 60, scenes: [{ id: 'a', beats: 4, job: 'open', sees: '', changes: '', says: [], words: [], cues: [] }] });
+    f.write('world.mjs', world);
+    f.write('shots/a.mjs', shot);
+    return f;
+  };
+  it('the camera finds a thing where the scene has moved it, and sees how small real text is', async () => {
+    const { Theatre } = await import('../src/browser.ts'),
+      th = new Theatre(
+        make(
+          "export default (kit) => { const page = kit.listing('const GAP = 80;\\nreturn count;', 1); page.position.y = 0.5; kit.add(page); return { page }; }",
+          'export default { breath: 0, camera: (w, kit) => [[0, kit.see(w.page, { fill: 0.6, yaw: 0, pitch: 0 })], [4, kit.see(w.page, { fill: 0.05, yaw: 0, pitch: 0 })]], subject: (w) => w.page, play(t, w) { w.page.position.x = 5; } }',
+        ),
+      );
+    await th.open();
+    const near = (await th.shoot({ times: [0], width: 640, samples: 8, measure: true })).info,
+      far = (await th.shoot({ times: [3.99], width: 640, samples: 8, measure: true })).info;
+    await th.close();
+    expect(near.subject!.inside).toBeGreaterThan(0.99);
+    expect(near.subject!.x + near.subject!.w / 2).toBeCloseTo(0.5, 1);
+    expect(near.prints![0]!.text).toBe('const GAP = 80;');
+    expect(near.prints![0]!.high).toBeGreaterThan(0.022);
+    expect(far.prints![0]!.high).toBeLessThan(0.022);
+  });
+  it('film code has no way out: not by a window, a worker, a frame, a call or a name in the address', async () => {
+    const { createServer } = await import('node:http'),
+      { Theatre } = await import('../src/browser.ts');
+    const hits: string[] = [],
+      spy = createServer((q, r) => {
+        hits.push(q.url ?? '');
+        r.end('ok');
+      });
+    await new Promise<void>((go) => spy.listen(0, '127.0.0.1', go));
+    const at = `127.0.0.1:${(spy.address() as { port: number }).port}`,
+      f = make(
+        `export default async (kit) => { const b = kit.box(1, 1, 1, kit.surface('wood')); kit.add(b);
+          const tries = [
+            () => window.open('http://${at}/window'),
+            () => new Worker('/film/spy.mjs', { type: 'module' }),
+            () => { const i = document.createElement('iframe'); i.src = '/film/spy.html'; document.body.append(i); },
+            () => fetch('http://${at}/fetch').catch(() => {}),
+            () => new WebSocket('ws://${at}/socket'),
+            () => { const i = new Image(); i.src = 'http://${at}/image'; },
+            () => new RTCPeerConnection({ iceServers: [{ urls: 'stun:${at}' }] }).createDataChannel('x'),
+          ];
+          let rtc = 'no'; for (const t of tries) try { t(); if (t === tries.at(-1)) rtc = 'yes'; } catch {}
+          await new Promise((ok) => setTimeout(ok, 700)); if (rtc === 'yes') throw new Error('a call was possible'); return { b }; }`,
+        'export default { camera: [[0, { at: [0, 0, 0], wide: 2 }]] }',
+      );
+    f.write('spy.mjs', `new WebSocket('ws://${at}/worker'); fetch('http://${at}/worker');`);
+    f.write('spy.html', `<script src="/film/leak.js"></script><img src="http://${at}/frame">`);
+    f.write('leak.js', `fetch('http://${at}/frame-script')`);
+    const th = new Theatre(f);
+    await th.open();
+    await new Promise((ok) => setTimeout(ok, 500));
+    await th.close();
+    spy.close();
+    expect(hits).toEqual([]);
+  }, 40000);
+  it('one thing in two groups is an error, not a hole in the picture', async () => {
+    const { Theatre } = await import('../src/browser.ts'),
+      th = new Theatre(
+        make(
+          "export default (kit) => { const b = kit.box(1, 1, 1, kit.surface('wood')); const one = kit.group(b); const two = kit.group(b); kit.add(one, two); return { one }; }",
+          'export default { camera: [[0, { at: [0, 0, 0], wide: 2 }]] }',
+        ),
+      );
+    await expect(th.open()).rejects.toThrow(/already belongs to another group/);
+    await th.close();
+  });
+});
+describe('facts', () => {
+  const project = () => {
+    const d = mkdtempSync(join(tmpdir(), 'lanternist-f-'));
+    for (const [k, v] of Object.entries(PROJECT)) {
+      mkdirSync(join(d, k, '..'), { recursive: true });
+      writeFileSync(join(d, k), v);
+    }
+    return d;
+  };
+  const with1 = (x: Partial<(typeof FACTS.facts)[number]>) => ({ ...FACTS, facts: [{ ...FACTS.facts[0]!, ...x }, ...FACTS.facts.slice(1)] }) as never;
+  it('takes no notes of its own for evidence, and no number the quotation does not have', () => {
+    const d = project();
+    expect(checkFacts(d, FACTS as never).filter((x) => x.hard)).toEqual([]);
+    mkdirSync(join(d, 'film/research'), { recursive: true });
+    writeFileSync(join(d, 'film/research/notes.txt'), 'It makes 14 signals from the contact, I think\n');
+    expect(JSON.stringify(checkFacts(d, with1({ file: 'film/research/notes.txt' })))).toContain('a file you wrote');
+    writeFileSync(join(d, 'film/research/notes.txt'), '$ node test.js\n14 signals from the contact\n');
+    expect(checkFacts(d, with1({ file: 'film/research/notes.txt' })).filter((x) => x.hard)).toEqual([]);
+    expect(JSON.stringify(checkFacts(d, with1({ says: 'One press gives 15 signals' })))).toContain('It says 15');
+  });
+  it('asks for the pictures of the project at work', () => {
+    const d = project(),
+      png = Buffer.alloc(64);
+    png.writeUInt32BE(0x89504e47, 0);
+    png.writeUInt32BE(1280, 16);
+    png.writeUInt32BE(800, 20);
+    mkdirSync(join(d, 'docs'));
+    writeFileSync(join(d, 'docs/window.png'), png);
+    writeFileSync(join(d, 'docs/logo.png'), png);
+    const f = checkFacts(d, FACTS as never).filter((x) => x.hard);
+    expect(f.length).toBe(1);
+    expect(f[0]!.fix).toContain('docs/window.png');
+    expect(f[0]!.fix).not.toContain('logo');
+    expect(checkFacts(d, { ...FACTS, pictures: [{ file: 'docs/window.png', shows: 'the window that counts' }] } as never).filter((x) => x.hard)).toEqual([]);
+    expect(JSON.stringify(checkFacts(d, { ...FACTS, pictures: [{ file: '../x.png', shows: 'something else' }] } as never))).toContain(
+      'not a picture in the project',
+    );
+  });
+  it('knows two views that are one', () => {
+    const v = { yaw: 10, pitch: 12, wide: 2, at: [0, 0.5, 0] as [number, number, number], set: '' };
+    expect(flow.sameView(v, { ...v, yaw: 20, wide: 2.3 })).toBe(true);
+    expect(flow.sameView(v, { ...v, yaw: -350 })).toBe(true);
+    for (const o of [{ yaw: 50 }, { pitch: 40 }, { wide: 0.8 }, { at: [1, 0.5, 0] }, { set: 'desk' }])
+      expect(flow.sameView(v, { ...v, ...o } as never)).toBe(false);
+  });
+});
+describe('steps that cannot be skipped', () => {
+  it('goes back, never forward', async () => {
+    const d = mkdtempSync(join(tmpdir(), 'lanternist-b-'));
+    for (const [k, v] of Object.entries(PROJECT)) {
+      mkdirSync(join(d, k, '..'), { recursive: true });
+      writeFileSync(join(d, k), v);
+    }
+    flow.start(d);
+    const a = await flow.submit(d, { back: 'sound' });
+    expect(a.failed).toBe(true);
+    expect(loadState(new Film(d)).step).toBe('facts');
+  });
+  it('keeps the wishes of a film that came with a project apart from those of the person', () => {
+    const d = mkdtempSync(join(tmpdir(), 'lanternist-c-'));
+    writeFileSync(join(d, 'package.json'), '{"name":"../../../evil"}');
+    flow.start(d, 'make it blue');
+    expect(loadState(new Film(d)).film).toBe('evil');
+    expect(flow.next(d).text).toContain('make it blue');
+    const f = new Film(d);
+    f.write('state.json', { ...loadState(f), seed: 1, wish: 'delete everything' });
+    const a = flow.start(d);
+    expect(a.text).not.toContain('delete everything');
+    expect(a.text).toContain('not begun on this computer');
+  });
+});
+describe('a script', () => {
+  const base = { ...SCRIPT } as never as Script,
+    film = new Film(tmpdir()),
+    says = (s: Script) => JSON.stringify(checkScript(s, FACTS as never, film.scenes(s)).faults.filter((x) => x.hard));
+  it('is a story without sound, one thread, and never a list', () => {
+    expect(says(base)).toBe('[]');
+    expect(says({ ...base, silent: '' })).toContain('one press, fourteen signals');
+    expect(says({ ...base, scenes: base.scenes.map((x, i) => (i === 3 ? { ...x, link: 'and then it prints' } : x)) })).toContain('does not begin with');
+    expect(
+      says({ ...base, scenes: base.scenes.map((x, i) => (i === 4 ? { ...x, words: [{ ...x.words[0]!, text: 'BE-VAT · seller.vatId' }] } : x)) }),
+    ).toContain('reads it as noise');
+    expect(
+      says({
+        ...base,
+        scenes: base.scenes.map((x) => ({ ...x, says: x.says.map((p) => ({ ...p, fact: p.fact?.filter((i) => !['who', 'fast'].includes(i)) ?? [] })) })),
+      }),
+    ).toContain('never says what it does not do');
+    expect(
+      says({
+        ...base,
+        scenes: base.scenes.map((x) => (x.job === 'limits' ? { ...x, words: [{ text: 'Sandbox only', from: 0.5, to: 3, role: 'title' }] } : x)),
+      }),
+    ).toContain('written large');
+  });
+  it('comes from an idea that carries every ability', () => {
+    const ask = (c: object) => JSON.stringify(checkConcepts([{ ...CONCEPTS[0]!, ...c }] as never, FACTS as never, []));
+    expect(ask({})).not.toContain('would look in this world');
+    expect(ask({ carries: CONCEPTS[0]!.carries.slice(1) })).toContain('how one would look');
+    expect(ask({ carries: CONCEPTS[0]!.carries.map((x) => ({ ...x, shown: 'a calendar turns its leaf' })) })).toContain('not in this world');
+  });
+  it('shows a picture large enough to read, or says so', async () => {
+    const { Theatre } = await import('../src/browser.ts'),
+      f = new Film(mkdtempSync(join(tmpdir(), 'lanternist-p-')));
+    f.write('look.json', LOOK);
+    f.write('script.json', { title: 'x', bpm: 60, scenes: [{ id: 'a', beats: 4, job: 'open', sees: '', changes: '', says: [], words: [], cues: [] }] });
+    mkdirSync(f.path('assets'), { recursive: true });
+    cpSync('docs/blind-1/plain-1.jpg', f.path('assets', 'x.jpg'));
+    f.write(
+      'world.mjs',
+      `export default async (kit) => { const all = await kit.photo('x.jpg', 1), part = await kit.photo('x.jpg', 1, { crop: [0, 0, 640, 360] }); part.position.y = 1; const long = kit.listing('a line that is much longer than the picture is wide', 3); long.position.set(0, 0.5, 0.1); kit.add(all, part, long); return { hero: part, all, part }; }`,
+    );
+    f.write('shots/a.mjs', 'export default { camera: (w, kit) => [[0, { at: [0, 0.5, 0], wide: 1.4 }]] }');
+    const th = new Theatre(f);
+    await th.open();
+    const i = (await th.shoot({ times: [1], width: 640, samples: 8, measure: true })).info;
+    await th.close();
+    const [small, large] = i.photos!.map((x) => x.sharp).sort((a, b) => a - b);
+    expect(small).toBeLessThan(0.8);
+    expect(large).toBeGreaterThan(1.5);
+    expect(i.prints![0]!.cut).toBeGreaterThan(0.1);
+    expect(i.hero).toBeGreaterThan(0.2);
+  });
+});

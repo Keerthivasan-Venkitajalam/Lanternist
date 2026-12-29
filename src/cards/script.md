@@ -8,8 +8,8 @@ Order of jobs:
 - "name": the name, once, with a verb. (to 30 %)
 - "whole": everything it is good for, on one picture, in the language of the concept. Name each thing, short. After this a stranger could tell a friend what the project does. (8 to 20 %)
 - "part": the rule at work, one part and one number per scene. (to 65 %)
-- "limits": what it does not do. One or two plain sentences, then on. Never the last thing before the end. (4 to 10 %, in the voice)
-- "proof": the real thing. Real output, real code, real page, real data, large enough to read. (20 % or more; also set "proof": true on other scenes that show it)
+- What it does not do: one plain sentence of the voice, where it fits, with the id of the limit as its fact. A scene of its own ("limits") only if the limit is a good picture; 8 % at most, nothing large on screen, never the last thing before the end.
+- "proof": the real thing. If there are pictures of it, show those: its page, its window, its result. Otherwise real output or data, large enough to read. A line of code proves nothing to a stranger. (20 % or more; also set "proof": true on other scenes that show it)
 - "return": the first picture again, changed by what happened. The name, one line that says what it is, the address. Nothing else.
 "turn" is a second surprise, if there is one.
 
@@ -17,9 +17,13 @@ How it sounds: said across a table to a stranger. Five to seven words, fourteen 
 
 Leave room. Two thirds of the film at most is spoken. After something surprising: a second or two of nothing but the picture. Some sentences follow at once, others wait.
 
-The words on screen never repeat the voice. They are a label, a unit, a quotation, an address. Eleven words at most. Most people watch without sound: read only the words on screen, in order. They have to say what is wrong today, what this is, and what it does.
+The words on screen never repeat the voice. They are a label, a unit, a quotation, an address. Eleven words at most. Most people watch without sound: read only the words on screen, in order. They have to say what is wrong today, what this is, and what it does, in plain words of three to seven a scene. Labels and code do not count.
 
-{ "title": "…", "bpm": 96, "scenes": [ { "id": "ticket", "beats": 16, "job": "open",
+One thread. Every scene after the first has "link", and it begins with "but" or "so": "but the slip says another number", "so it adds up every line itself". A scene that could stand anywhere goes out. The hero of the concept plays in every scene except the proof, and one more. New abilities are shown by what the SAME things do, not by a new prop: films that began with a strong picture and then turned into a list of props lost every comparison.
+
+Last, read your words on screen in order, as somebody without sound, and write down what that person now knows: "silent".
+
+{ "title": "…", "bpm": 96, "silent": "…", "scenes": [ { "id": "ticket", "beats": 16, "job": "open", "link": "but …" or "so …",
   "sees": "What is in the picture, so that somebody else could draw it", "changes": "The one thing that changes",
   "says": [ { "at": 0.6, "text": "…", "fact": ["fact-id"], "say": "only if a name has to be spelled for the voice" } ],
   "words": [ { "text": "…", "from": 1, "to": 4, "at": "left", "role": "title", "wash": true } ],

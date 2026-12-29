@@ -6,13 +6,14 @@ export const PRESSES: Record<string, number> = { film: 0, engraving: 1, pen: 2, 
 
 /** Which way every surface faces, and how far it is. Lines are found where one of them jumps. */
 export const shapes = new THREE.ShaderMaterial({
-  uniforms: { far: { value: 10 } },
+  uniforms: { far: { value: 10 }, real: { value: 0 } },
   vertexShader: `varying vec3 n;varying float z;void main(){vec4 p=vec4(position,1.);vec3 m=normal;
 #ifdef USE_INSTANCING
 p=instanceMatrix*p;m=mat3(instanceMatrix)*m;
 #endif
 p=modelViewMatrix*p;n=normalMatrix*m;z=-p.z;gl_Position=projectionMatrix*p;}`,
-  fragmentShader: 'uniform float far;varying vec3 n;varying float z;void main(){vec3 m=normalize(n);if(!gl_FrontFacing)m=-m;gl_FragColor=vec4(m,z/far);}',
+  fragmentShader:
+    'uniform float far,real;varying vec3 n;varying float z;void main(){vec3 m=normalize(n);if(!gl_FrontFacing)m=-m;gl_FragColor=vec4(m*(1.+real),z/far);}',
   side: THREE.DoubleSide,
 });
 
@@ -79,6 +80,8 @@ export const press = new THREE.ShaderMaterial({
       vec3 f=soft(u,9.);float l=dot(f,L),sat=length(f-l);vec3 flat_=mix(paper,near(f,.99),smoothstep(.06,.16,sat));
       float k=dots(p,.262,8.5,clamp((mix(1.-l,l,dark)-.08)*1.08,0.,1.));q=mix(flat_,ink,k*.96);q=mix(q,ink,max(o*.8,mark));
     }
+    // A picture of the real thing is pasted in as it is. Nobody can check what was drawn over.
+    q=mix(q,c,smoothstep(1.6,1.9,length(texture2D(g,u).xyz)));
     q+=(h(p+seed)-.5)*.022+fib*.03;
     gl_FragColor=vec4(clamp(q,0.,1.)*(1.-black),1.);}`,
 });

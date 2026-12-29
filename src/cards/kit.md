@@ -20,7 +20,7 @@ screen(w, h, drawing or texture, { frame, edge, power })   a lit screen
 listing(text, w, { mark: [3], rows, as: 'sheet'|'screen', ink, ground })   real code or output as an object
 letters('word', height, m, { weight, thick })   solid letters in the headline font
 logo(svgText, height, thick, m?)   an SVG as a solid thing. `await kit.text('logo.svg')` reads film/assets
-await kit.photo('page.png', w)   a picture from film/assets as a printed sheet.   await kit.asset('page.png')   the same as a texture for screen()
+await kit.photo('page.png', w, { crop: [x, y, width, height] })   a picture from film/assets as a sheet, or the part of it that matters, in its own pixels.   await kit.asset('page.png')   the same as a texture for screen()
 many(thing, count)    .set(i, [x, y, z], [turns], size, colour)   hundreds of the same, cheap. The thing must be a single box, rod, ball, cutout …
 group(a, b, …)   place(thing, [x, y, z], [turnX, turnY, turnZ] in degrees)
 

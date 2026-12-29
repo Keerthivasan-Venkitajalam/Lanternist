@@ -375,12 +375,17 @@ export class Studio {
     cam.up.copy(above);
     cam.lookAt(s.look);
     cam.updateProjectionMatrix();
-    const hidden: THREE.Object3D[] = [];
+    const hidden: THREE.Object3D[] = [],
+      real: THREE.Object3D[] = [];
     this.scene.traverseVisible((o) => {
+      if (o.userData.real) {
+        real.push(o);
+        return;
+      }
       const m = [(o as THREE.Mesh).material ?? []].flat()[0] as THREE.Material | undefined;
       if (m && (m.transparent || (m as THREE.ShaderMaterial).isShaderMaterial)) hidden.push(o);
     });
-    for (const o of hidden) o.visible = false;
+    for (const o of [...hidden, ...real]) o.visible = false;
     shapes.uniforms.far!.value = s.dist * 2;
     const R = this.renderer,
       shadows = R.shadowMap.enabled;
@@ -390,6 +395,28 @@ export class Studio {
     R.setClearColor('#000', 1);
     R.autoClear = true;
     R.render(this.scene, cam);
+    if (real.length) {
+      // Pictures of the real thing are marked, so that the press leaves them alone.
+      const rest: THREE.Object3D[] = [],
+        up = new Set(real);
+      for (const o of real) {
+        o.visible = true;
+        o.traverseAncestors((x) => up.add(x));
+      }
+      this.scene.traverseVisible((o) => {
+        if ((o as THREE.Mesh).isMesh && !up.has(o)) rest.push(o);
+      });
+      const layer = rest.map((o) => o.layers.mask);
+      for (const o of rest) o.layers.mask = 0;
+      shapes.uniforms.real!.value = 1;
+      R.autoClear = false;
+      R.render(this.scene, cam);
+      R.autoClear = true;
+      shapes.uniforms.real!.value = 0;
+      rest.forEach((o, i) => {
+        o.layers.mask = layer[i]!;
+      });
+    }
     this.scene.overrideMaterial = null;
     R.shadowMap.enabled = shadows;
     for (const o of hidden) o.visible = true;

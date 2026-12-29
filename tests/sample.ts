@@ -18,7 +18,11 @@ export const FACTS = {
     surprise: 'One press makes fourteen signals',
     verb: 'press',
   },
-  whole: { does: 'Counts how often somebody rings a desk bell, one stroke for each press', can: ['one', 'gap', 'forty'] },
+  whole: {
+    now: 'Every signal counts, so one guest becomes a crowd in the books',
+    does: 'Counts how often somebody rings a desk bell, one stroke for each press',
+    can: ['one', 'gap', 'forty'],
+  },
   facts: [
     { id: 'signals', says: 'One press gives 14 signals', number: '14', file: 'test/run.log', quote: '14 signals from the contact' },
     { id: 'one', says: 'It counts 1 ring', number: '1', file: 'test/run.log', quote: '1 ring counted' },
@@ -67,6 +71,7 @@ export const CONCEPTS = THINGS.map((t, i) => ({
   source: [KINDS[0], KINDS[0], KINDS[1], KINDS[1], KINDS[2], KINDS[2], KINDS[3], KINDS[3], KINDS[4], KINDS[4], KINDS[0], KINDS[2]][i]!,
   sentence: `Counting is ${t.toLowerCase()}, because both treat signals that come close together as one ring while the metal still shakes`,
   maps: ['bell', 'button', 'stroke', 'paper'].map((picture) => ({ picture, means: `the ${picture} of the count` })),
+  carries: ['one', 'gap', 'forty'].map((fact) => ({ fact, shown: `the button goes down and a stroke of ${fact} lands on the paper` })),
   data: [{ fact: 'signals', sets: 'how often it shakes' }],
   turn: 'One press looks like one signal, then the needle jumps fourteen times and the paper fills',
   rule: 'red is counted, grey is not',
@@ -111,6 +116,7 @@ const scene = (
   changes: 'The button goes down and a red stroke appears',
   says: says.map(([at, text, fact]) => ({ at, text, ...(fact ? { fact } : {}) })),
   words: words.map(([text, from, to]) => ({ text, from, to, at: 'left', role: 'line', wash: true })),
+  link: 'but the bell is still moving',
   cues: [{ at: 1, sound: 'clack' }],
   ...more,
 });
@@ -118,6 +124,7 @@ const scene = (
 export const SCRIPT = {
   title: 'One ring',
   bpm: 120,
+  silent: 'One press sends fourteen signals, so guests are counted many times. This counts every press of the bell once, by waiting, and loses none.',
   scenes: [
     scene('desk', 14, 'open', 'A brass bell on a green table in the evening, close', [
       [0.4, 'Somebody rings a bell.'],
@@ -133,12 +140,19 @@ export const SCRIPT = {
         [4.6, 'Brass keeps shaking.', ['shakes']],
         [6.2, 'So one guest becomes a crowd.'],
       ],
-      [['14 signals', 1.5, 5]],
+      [['one press, fourteen signals', 1.5, 5]],
     ),
-    scene('name', 9, 'name', 'Red strokes in a row on white paper beside the bell', [
-      [0.4, 'Dingdong waits until it is still.'],
-      [2.8, 'Then it counts.'],
-    ]),
+    scene(
+      'name',
+      9,
+      'name',
+      'Red strokes in a row on white paper beside the bell',
+      [
+        [0.4, 'Dingdong waits until it is still.'],
+        [2.8, 'Then it counts.'],
+      ],
+      [['counts somebody once', 1, 4]],
+    ),
     scene(
       'all',
       16,
@@ -149,7 +163,7 @@ export const SCRIPT = {
         [2.6, 'It waits eighty milliseconds.', ['gap']],
         [5, 'And it loses nobody.', ['forty']],
       ],
-      [['waits, counts, writes it down', 1, 6]],
+      [['one stroke for each press', 1, 6]],
     ),
     scene(
       'count',
@@ -160,7 +174,7 @@ export const SCRIPT = {
         [0.8, 'Now slowly.'],
         [5, 'Eighty milliseconds decide.', ['gap']],
       ],
-      [['80 ms', 5, 7.6]],
+      [['the metal has to be still', 5, 7.6]],
     ),
     scene('nobody', 11, 'limits', 'The bell alone and the dark behind it, nobody there', [
       [0.4, 'It cannot tell you who rang.', ['who']],
@@ -176,7 +190,7 @@ export const SCRIPT = {
         [4.2, 'Forty strokes.', ['forty']],
         [8, 'Not a single one went missing.', ['lost']],
       ],
-      [['0 rings lost', 8.6, 11.6]],
+      [['no ring of forty was lost', 8.6, 11.6]],
       { proof: true },
     ),
     scene(
@@ -205,9 +219,9 @@ export const SCORE = {
     again: { play: ['felt', 'bells'], energy: 1 },
   },
 };
-export const shotFor = (id: string, take: number) => `export default {
+export const shotFor = (id: string, take: number, turn = SCRIPT.scenes.findIndex((x) => x.id === id) * 24 - 80) => `export default {
   subject: (w) => w.bell,
-  camera: (w, kit) => [[0, kit.see(w.bell, { fill: ${0.6 + 0.05 * take}, yaw: ${id.length * 9 - 45}, pitch: ${10 + id.length * 2}, side: 0.2 })], [3, kit.see(w.bell, { fill: 0.45, yaw: ${id.length * 9 - 25}, pitch: 20, side: 0.2 })]],
+  camera: (w, kit) => [[0, kit.see(w.bell, { fill: ${0.6 + 0.05 * take}, yaw: ${turn}, pitch: ${10 + id.length * 2}, side: 0.2 })], [9, kit.see(w.bell, { fill: 0.45, yaw: ${turn + 20}, pitch: 20, side: 0.2 })]],
   play(t, w, kit) { w.button.position.y = 0.215 - 0.018 * kit.pulse(t, 0.9, 1.3); for (let i = Math.floor(t * 4); i < 40; i++) w.strokes.set(i, [0, -999, 0]); },
 };
 `;

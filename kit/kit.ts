@@ -88,16 +88,33 @@ export function makeKit(studio: Studio, look: { inks: Inks; colours: Record<stri
       if (!r.ok) throw new Error(`film/assets/${file} is not there`);
       return r.text();
     },
-    /** A flat picture from film/assets, `w` wide, lit like paper. */
-    async photo(file: string, w: number, thick = 0.006) {
-      const t = await kit.asset(file),
-        i = t.image as HTMLImageElement,
-        h = (w * i.height) / i.width,
+    /** A picture from film/assets, `w` wide, or a part of it: crop is [x, y, width, height] in its own pixels. */
+    async photo(file: string, w: number, how: number | { thick?: number; crop?: [number, number, number, number]; lit?: number } = {}) {
+      const o = typeof how === 'number' ? { thick: how } : how,
+        thick = o.thick ?? 0.006,
+        all = await kit.asset(file),
+        i = all.image as HTMLImageElement,
+        [cx, cy, cw, ch] = o.crop ?? [0, 0, i.width, i.height];
+      if (cx < 0 || cy < 0 || cw < 8 || ch < 8 || cx + cw > i.width || cy + ch > i.height)
+        throw new Error(`photo('${file}'): the crop is outside the picture, which is ${i.width} x ${i.height}`);
+      const t = o.crop ? all.clone() : all;
+      if (o.crop) {
+        t.repeat.set(cw / i.width, ch / i.height);
+        t.offset.set(cx / i.width, 1 - (cy + ch) / i.height);
+        t.needsUpdate = true;
+      }
+      const h = (w * ch) / cw,
         g = props.sheet(w, h, null, { thick }),
         m = materials.surface('paper', '#fff', { bump: 0.15 });
       m.map = t;
+      // A picture is there to be read: it gives a little light of its own, so that its white stays white.
+      m.emissiveMap = t;
+      m.emissive.set('#fff');
+      m.emissiveIntensity = o.lit ?? 0.42;
       const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
+      f.userData.photo = { file, px: cw, w };
       f.receiveShadow = true;
+      f.userData.real = true;
       f.position.z = thick / 2 + 0.0006;
       g.add(f);
       return g;

@@ -63,8 +63,14 @@ export interface Info {
   scene: string;
   boxes: { text: string; role: string; x: number; y: number; w: number; h: number; size: number; ink: string; k: number; contrast?: number; over?: number }[];
   subject?: { x: number; y: number; w: number; h: number; inside: number };
+  /** Where the camera stands, in a solid scene. */
+  view?: { yaw: number; pitch: number; wide: number; at: [number, number, number]; set: string };
   /** Real text on things in the picture, and how high its letters are, as a share of the picture. */
-  prints?: { text: string; high: number }[];
+  prints?: { text: string; high: number; cut?: number }[];
+  /** Pictures of the real thing: how many pixels of the film one of theirs gets, along a line. */
+  photos?: { file: string; sharp: number }[];
+  /** How large the hero stands in the picture. */
+  hero?: number;
   triangles: number;
 }
 export interface Shoot {
@@ -146,6 +152,8 @@ export class Theatre {
     this.page = await context.newPage();
     this.page.on('pageerror', (e) => this.problems.push(e.message));
     this.page.on('console', (m) => {
+      // The shader compiler of Windows talks about its own rounding on every start.
+      if (/warning X\d{4}/.test(m.text())) return;
       if (m.type() === 'error' || m.type() === 'warning') this.problems.push(m.text().slice(0, 500));
     });
     await this.page.goto(at);
@@ -191,17 +199,22 @@ export class Theatre {
   }
   async shoot(ask: Shoot): Promise<Picture> {
     for (let tries = 0; ; tries++) {
+      let wait: NodeJS.Timeout | undefined;
       const r = await Promise.race([
         this.page!.evaluate(async (a) => {
           const s = (window as unknown as { stage: { render(a: unknown): Promise<{ url: string; info: Info }>; lost(): boolean } }).stage;
           const x = await s.render(a);
           return s.lost() ? null : x;
         }, ask),
-        new Promise<null>((ok) => setTimeout(ok, 45000, null)),
-      ]).catch((e: Error) => {
-        if (/crash|closed|Target/.test(e.message)) return null;
-        throw new Error(this.clean(e));
-      });
+        new Promise<null>((ok) => {
+          wait = setTimeout(ok, 45000, null);
+        }),
+      ])
+        .catch((e: Error) => {
+          if (/crash|closed|Target/.test(e.message)) return null;
+          throw new Error(this.clean(e));
+        })
+        .finally(() => clearTimeout(wait));
       if (r) return { jpeg: Buffer.from(r.url.slice(r.url.indexOf(',') + 1), 'base64'), info: r.info };
       if (tries > 3) throw new Error(`The graphics card gave no picture at second ${ask.times[0]}. Fewer samples or fewer things may help.`);
       await this.close();

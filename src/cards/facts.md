@@ -1,10 +1,12 @@
 # Step 1 of 10. What does it really do?
 
-Read the CODE, not only the README. Then run the project, or its tests, and save real output under `film/research/`. You can quote those files too.
+Read the CODE, not only the README. Then run the project, or its tests, and save real output under `film/research/`. You can quote those files too, if their first line is the command: `$ npm test`.
 
 Find the one rule that decides. Say it without the name of a category. "A reverse proxy" is wrong. "When the server runs out of time, visitors take a number" is right.
 
 Look for a gift: one real case in the data, the tests or the output that is already a picture and that a stranger can follow in ten seconds. A network that guesses the results of programs was filmed as a cook who imagines a pie, because one of its real test programs shared apples among pies.
+
+Open the pictures of the project at work: its page, its window, its result. Name the best ones in `pictures`, with what a stranger sees on them. They are the proof of the film. If there are none and you can run the project and take one, save it under `film/assets`.
 
 Then step back. `whole` is what a visitor has to know when the film is over: what goes in, what comes out, for whom, and everything it is good for. The rule makes a film memorable; the whole makes somebody use the project. A film that showed only its clever rule was remembered by every judge, and not one would have published it.
 
@@ -12,4 +14,4 @@ Write down what it does NOT do. At least two limits, with evidence. One or two w
 
 Every fact carries a quotation, copied word for word from a file. The engine opens the file and looks. Facts that cannot be found are refused.
 
-Submit: { product, address, mechanism: { input, decision, at: "file:line", output, usual, surprise, verb }, whole: { does: "one sentence", can: ["fact-id", … 3 to 8] }, facts: [{ id, says, number?, file, quote }] (6 or more, 3 with numbers), limits: [{ id, says, file, quote }] (2 or more), scene }
+Submit: { product, address, mechanism: { input, decision, at: "file:line", output, usual, surprise, verb }, whole: { now: "why somebody needs it today", does: "one sentence", can: ["fact-id", … 3 to 8] }, facts: [{ id, says, number?, file, quote }] (6 or more, 3 with numbers), pictures: [{ file, shows }], limits: [{ id, says, file, quote }] (2 or more), scene }

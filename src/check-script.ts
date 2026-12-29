@@ -10,14 +10,21 @@ export interface Timed {
   seconds: number;
 }
 export const JOBS = ['open', 'break', 'name', 'whole', 'part', 'proof', 'turn', 'limits', 'return'] as const;
+/** What somebody without sound reads. Code, labels and small print do not count. */
+export const headlines = (s: Script) =>
+  s.scenes.flatMap((x) =>
+    [...x.words]
+      .sort((a, b) => a.from - b.from)
+      .filter((w) => !['code', 'small', 'label', 'number'].includes(w.role ?? 'line') && wordsOf(w.text).length > 1)
+      .map((w) => ({ id: x.id, text: w.text })),
+  );
 export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults: Fault[]; numbers: Record<string, number | string> } {
   const f: Fault[] = [],
     total = scenes.reduce((a, x) => a + x.seconds, 0),
     name = facts.product,
     ids = new Set([...facts.facts, ...facts.limits].map((x) => x.id));
   const said: { at: number; end: number; text: string; scene: string }[] = [];
-  if (total < 25 || total > 200)
-    f.push(fault('script', `The film is ${total.toFixed(0)} s long`, '45 to 90 s for most projects, up to 180 s if there is that much to see'));
+  if (total < 25 || total > 95) f.push(fault('script', `The film is ${total.toFixed(0)} s long`, '45 to 90 s. Take away the scene nobody would miss'));
   const seen = new Set<string>();
   s.scenes.forEach((x, i) => {
     const t = scenes[i]!;
@@ -123,7 +130,6 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
     ['break', 'the moment something believed turns out wrong'],
     ['whole', 'everything it is good for, on one picture, soon after the name'],
     ['proof', 'the real thing: real output, real pixels, real data'],
-    ['limits', 'what it does not do, said aloud'],
     ['return', 'the first picture again, changed'],
   ] as const)
     if (!jobs.has(j) && !(j === 'break' && jobs.has('turn'))) f.push(fault('script', `No scene has the job "${j}"`, `It is ${why}`));
@@ -136,9 +142,21 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
         'At least 20 %: mark scenes that show it with "proof": true',
       ),
     );
-  if (part('limits') < 0.03) f.push(fault('script', `Limits get ${Math.round(part('limits') * 100)} % of the film`, 'At least 4 %, in the voice'));
-  if (part('limits') > 0.11)
-    f.push(fault('script', `Limits get ${Math.round(part('limits') * 100)} % of the film`, 'At most 10 %. One or two sentences, said plainly, and on'));
+  const own = new Set(facts.limits.map((x) => x.id)),
+    admits = s.scenes.flatMap((x) => x.says.filter((p) => p.fact?.some((i) => own.has(i))));
+  if (!admits.length)
+    f.push(fault('script', 'The voice never says what it does not do', 'One plain sentence with the id of a limit as its fact. It needs no scene of its own'));
+  for (const x of s.scenes)
+    if (x.job === 'limits' && x.words.some((w) => ['display', 'title', 'number'].includes(w.role ?? 'line')))
+      f.push(
+        fault(
+          x.id,
+          'What it cannot do is written large',
+          'The voice says it. On screen a small line at most: people who watch without sound would remember only this',
+        ),
+      );
+  if (part('limits') > 0.09)
+    f.push(fault('script', `Limits get ${Math.round(part('limits') * 100)} % of the film`, 'At most 8 %. One or two sentences, said plainly, and on'));
   // A film that ends on what does not work is remembered as something unfinished.
   const at = (j: string) => s.scenes.findIndex((x) => x.job === j),
     lastLimit = s.scenes.findLastIndex((x) => x.job === 'limits');
@@ -164,13 +182,47 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
     f.push(fault('script', 'The address is not on the last picture', `Show "${facts.address}" in the last scene`));
   if (!end.some((t) => wordsOf(t).length > 3 && !plain(t).includes(plain(facts.address))))
     f.push(fault('script', 'The last picture does not say what this is', `One short line under the name, from: ${facts.whole.does}`));
-  const mute = s.scenes.filter((x) => !x.words.length).length / s.scenes.length;
-  if (mute > 0.4)
+  // Most people watch without sound. What stands on the screen has to be a story by itself.
+  const lines = headlines(s),
+    mute = s.scenes.filter((x) => !lines.some((l) => l.id === x.id));
+  if (mute.length > s.scenes.length * 0.25)
     f.push(
       fault(
         'script',
-        `${Math.round(mute * 100)} % of the scenes have no words on screen`,
-        'Most people watch without sound. Read only the words on screen, in order: do they say what this is, what is wrong today and what it does?',
+        `${mute.map((x) => x.id).join(', ')}: no words on screen that say anything`,
+        'A quarter of the scenes at most. Three to seven plain words that carry the thought of the scene',
+      ),
+    );
+  for (const l of lines)
+    if (/[a-z][A-Z][a-z]|[·_{}<>=|]|\b[A-Z]{2,}-[A-Z]{2,}\b/.test(l.text) && !plain(l.text).includes(plain(name)))
+      f.push(
+        fault(
+          `${l.id}, on screen: "${l.text}"`,
+          'This is code, and a stranger reads it as noise',
+          'Say what it means in plain words, or give it the role "code" and add a line in plain words',
+        ),
+      );
+  if (!s.silent || wordsOf(s.silent).length < 14)
+    f.push(
+      fault(
+        'silent',
+        'It is not there yet',
+        `Read only this, in order: ${lines.map((l) => `"${l.text}"`).join(' / ')}. Then write "silent": what a stranger without sound now knows about what goes wrong today, what this is and what it does. If you have to add something that does not stand there, change the words on screen`,
+      ),
+    );
+  else {
+    const read = lines.map((l) => l.text).join(' ');
+    if (alike(read, `${facts.whole.does} ${facts.whole.can.map((i) => facts.facts.find((x) => x.id === i)?.says ?? '').join(' ')}`) < 0.12)
+      f.push(fault('silent', 'The words on screen hardly touch what the project does', `It does: ${facts.whole.does}`));
+  }
+  // "And then" is a list. "But" and "so" are a story.
+  const loose = s.scenes.slice(1).filter((x) => !/^\s*(but|so|therefore|because)\b/i.test(x.link ?? ''));
+  if (loose.length)
+    f.push(
+      fault(
+        loose[0]!.id,
+        `${loose.map((x) => x.id).join(', ')}: "link" does not begin with "but" or "so"`,
+        '"link": why this scene has to follow the one before, for example "but the total on the slip is different" or "so it adds up every line itself". A scene that could stand anywhere goes out',
       ),
     );
   const lim = s.scenes

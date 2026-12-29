@@ -259,7 +259,10 @@ export interface Info {
   scene: string;
   boxes: (Box & { contrast?: number; over?: number })[];
   subject?: { x: number; y: number; w: number; h: number; inside: number };
-  prints?: { text: string; high: number }[];
+  view?: { yaw: number; pitch: number; wide: number; at: [number, number, number]; set: string };
+  prints?: { text: string; high: number; cut?: number }[];
+  photos?: { file: string; sharp: number }[];
+  hero?: number;
   triangles: number;
 }
 async function render(ask: Ask): Promise<{ url: string; info: Info }> {
@@ -344,27 +347,37 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
       b.over = crossed(behind, b, w, h, k);
     }
   }
-  const prints: { text: string; high: number }[] = [];
+  const prints: { text: string; high: number; cut: number }[] = [],
+    photos: { file: string; sharp: number }[] = [];
   if (!flat && ask.measure) {
     const p = new THREE.Vector3(),
       a = new THREE.Vector3(),
       b = new THREE.Vector3();
     studio.root.updateMatrixWorld(true);
     studio.root.traverseVisible((o) => {
-      const q = o.userData.print as { text: string; high: number } | undefined;
+      const f = o.userData.photo as { file: string; px: number; w: number } | undefined;
+      if (f) {
+        const l = project(o.localToWorld(a.set(-f.w / 2, 0, 0))),
+          r = project(o.localToWorld(b.set(f.w / 2, 0, 0))),
+          m = { x: (l.x + r.x) / 2, y: (l.y + r.y) / 2 };
+        if (m.x > -film.W && m.x < film.W * 2 && m.y > -1080 && m.y < 2160) photos.push({ file: f.file, sharp: Math.hypot(r.x - l.x, r.y - l.y) / f.px });
+      }
+      const q = o.userData.print as { text: string; high: number; w: number } | undefined;
       if (!q?.text) return;
       const mid = project(o.getWorldPosition(p));
       if (mid.x < 0 || mid.x > film.W || mid.y < 0 || mid.y > 1080) return;
       // How high the letters are on the picture: a step up on the thing, projected. This also sees tilt.
       const lo = project(o.localToWorld(a.set(0, 0, 0))),
         hi = project(o.localToWorld(b.set(0, q.high, 0)));
-      prints.push({ text: q.text, high: Math.hypot(hi.x - lo.x, hi.y - lo.y) / 1080 });
+      const high = Math.hypot(hi.x - lo.x, hi.y - lo.y) / 1080,
+        l = project(o.localToWorld(a.set(-q.w / 2, 0, 0))).x,
+        r = project(o.localToWorld(b.set(q.w / 2, 0, 0))).x;
+      prints.push({ text: q.text, high, cut: Math.max(0, Math.max(-Math.min(l, r), Math.max(l, r) - film.W) / Math.max(1, Math.abs(r - l))) });
     });
   }
-  let subject: Info['subject'];
-  if (!flat && shot.subject) {
-    const things = [shot.subject(world)].flat().filter(Boolean),
-      v = viewAt(s0, t0);
+  const v0 = flat ? null : viewAt(s0, t0);
+  const area = (things: THREE.Object3D[]) => {
+    const v = viewAt(s0, t0);
     let x0 = 9e9,
       y0 = 9e9,
       x1 = -9e9,
@@ -380,7 +393,24 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
     }
     const iw = Math.max(0, Math.min(film.W, x1) - Math.max(0, x0)),
       ih = Math.max(0, Math.min(1080, y1) - Math.max(0, y0));
-    subject = { x: x0 / film.W, y: y0 / 1080, w: (x1 - x0) / film.W, h: (y1 - y0) / 1080, inside: (iw * ih) / Math.max(1, (x1 - x0) * (y1 - y0)) };
+    return { x: x0 / film.W, y: y0 / 1080, w: (x1 - x0) / film.W, h: (y1 - y0) / 1080, inside: (iw * ih) / Math.max(1, (x1 - x0) * (y1 - y0)) };
+  };
+  const seenHere = (o: THREE.Object3D) => {
+    let up: THREE.Object3D | null = o;
+    while (up && up !== studio.root) {
+      if (!up.visible) return false;
+      up = up.parent;
+    }
+    return !!up;
+  };
+  const things = !flat && shot.subject ? [shot.subject(world)].flat().filter((o) => o && seenHere(o)) : [],
+    subject = things.length ? area(things) : undefined,
+    h0 = flat ? undefined : (world.hero as THREE.Object3D | undefined);
+  let hero: number | undefined;
+  if (h0?.isObject3D) {
+    const q = seenHere(h0) ? area([h0]) : null;
+    // What counts is how much of the picture it takes, and that a good part of it is there.
+    hero = q && q.inside > 0.15 ? +Math.min(1, Math.max(q.w, q.h) * Math.sqrt(q.inside)).toFixed(3) : 0;
   }
   return {
     url: paper.toDataURL('image/jpeg', ask.quality ?? 0.95),
@@ -390,7 +420,10 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
       boxes,
       triangles: studio.renderer.info.render.triangles,
       ...(prints.length ? { prints } : {}),
+      ...(photos.length ? { photos } : {}),
+      ...(hero !== undefined ? { hero } : {}),
       ...(subject ? { subject } : {}),
+      ...(v0 ? { view: { yaw: v0.yaw, pitch: v0.pitch, wide: v0.wide, at: v0.at.toArray() as [number, number, number], set: shot.set ?? '' } } : {}),
     },
   };
 }

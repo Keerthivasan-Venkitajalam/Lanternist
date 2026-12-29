@@ -1,6 +1,6 @@
 #!/usr/bin/env node
 // The command line. The same steps as the MCP server, for people, scripts, and agents without MCP.
-import { readFileSync } from 'node:fs';
+import { existsSync, readFileSync } from 'node:fs';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CLIENTS, connect, type Client } from './connect.ts';
@@ -18,7 +18,7 @@ const HELP = `lanternist: a film about your project, made by your coding agent
 The same steps by hand:
   lanternist start <project> ["what you want"]
   lanternist next <project>
-  lanternist submit <project> [answer.json] [--scene id]       - reads the answer from standard input
+  lanternist submit <project> [answer.json] [--scene id] [--seen "…"] [--because "…"]
   lanternist look <project> [--scene id] [--film] [seconds …]
   lanternist guide ${flow.TOPICS.join(' | ')}
   lanternist film <project> draft | final                      films it here, and waits
@@ -57,9 +57,10 @@ async function main() {
     case 'submit': {
       const scene = flag('scene'),
         seen = flag('seen'),
+        because = flag('because'),
         file = rest[1] ?? '',
-        text = /\.(mjs|js)$/.test(file) ? '{}' : file ? readFileSync(file === '-' ? 0 : file, 'utf8') : '{}';
-      return print(await flow.submit(folder(), { ...JSON.parse(text), ...(seen ? { seen } : {}) }, scene));
+        text = /\.(mjs|js)$/.test(file) ? '{}' : file ? readFileSync(file === '-' ? 0 : existsSync(file) ? file : resolve(folder(), file), 'utf8') : '{}';
+      return print(await flow.submit(folder(), { ...JSON.parse(text), ...(seen ? { seen } : {}), ...(because ? { because } : {}) }, scene));
     }
     case 'look': {
       const scene = flag('scene'),
@@ -72,10 +73,19 @@ async function main() {
       return print(flow.guide(rest[0] ?? 'kit'));
     case 'film': {
       const q = rest[1] === 'final' ? 'final' : 'draft';
-      let last = '';
+      const r = await flow.ready(folder(), q);
+      if (r.failed) return print(r);
+      if (r.text) console.log(r.text.trim());
+      let last = '',
+        tenth = 0;
       const files = await flow.filming(folder(), q, (p) => {
         const l = `${p.what} ${Math.round(p.share * 100)} %`;
         if (l !== last && process.stdout.isTTY) process.stdout.write(`\r${l.padEnd(50)}`);
+        // In a log file, a line for every tenth, so that somebody who waits can see it move.
+        else if (Math.floor(p.share * 10) > tenth) {
+          tenth = Math.floor(p.share * 10);
+          console.log(`${l}${p.left ? `, about ${Math.ceil(p.left / 60)} min left` : ''}`);
+        }
         last = l;
       });
       return console.log(`\n${files.join('\n')}`);
