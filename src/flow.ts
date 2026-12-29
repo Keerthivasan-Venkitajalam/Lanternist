@@ -162,6 +162,18 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean)
         once('cut', fault(at(s.info), `Only ${Math.round(q.inside * 100)} % of the subject is in the picture`, 'Look at it, or use a wider view', false));
     }
   });
+  // Real text on a thing is shown to be read. At some moment of the scene it has to be large enough for that.
+  const read = new Map<string, number>();
+  for (const x of shots) for (const p of x.info.prints ?? []) read.set(p.text, Math.max(read.get(p.text) ?? 0, p.high));
+  for (const [text, high] of read)
+    if (high < 0.022)
+      f.push(
+        fault(
+          `${where}, "${text}"`,
+          `This real text is never higher than ${(high * 100).toFixed(1)} % of the picture`,
+          'At least 2.2 %, better 4 %. Show fewer lines, break long ones, or bring the camera closer. Nobody believes what nobody can read',
+        ),
+      );
   const wide = shots.flatMap((x) => (x.info.subject && x.info.subject.inside > 0.3 ? [Math.max(x.info.subject.w, x.info.subject.h)] : []));
   if (shots.length > 3 && wide.length && Math.max(...wide) < 0.34)
     f.push(
@@ -193,7 +205,10 @@ const guides: Record<string, () => string> = {
     `# Lights\n${Object.keys(LIGHTS_SEED).join(', ')}\nEach has key { yaw, pitch, size, power, colour }, rim, sky { power, colour }, exposure. Values you give replace those of the one named in "from".`,
 };
 export const TOPICS = Object.keys(guides);
-export const guide = (topic: string): Answer => (guides[topic] ? ok(guides[topic]()) : refuse(`There is no guide "${topic}". There are: ${TOPICS.join(', ')}`));
+export const guide = (topic: string): Answer => {
+  const name = guides[topic] ? topic : (TOPICS.find((t) => t === `${topic}s` || `${t}s` === topic) ?? '');
+  return guides[name] ? ok(guides[name]()) : refuse(`There is no guide "${topic}". There are: ${TOPICS.join(', ')}`);
+};
 const beginning = (s: string) => readFileSync(join(home, 'example', s), 'utf8');
 
 function pairs(list: Match[], all: Concept[]) {
@@ -670,8 +685,15 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
   }
   if (!bad) s.tries[`seen-${me.id}`] = takes.length > 1 ? 1 : 0;
   saveState(film, s);
+  const not = !seen
+    ? ''
+    : bad
+      ? 'NOT KEPT: something measured is still wrong.\n'
+      : takes.length < 2
+        ? 'NOT KEPT YET: a scene is kept from its second take on. Change the weakest thing in the file first.\n'
+        : '';
   return (bad ? refuse : ok)(
-    `Take ${now.n} of "${me.id}", at ${measured}${worse}\n\nIt should show: ${me.sees}\nIt should change: ${me.changes}\n\nLook at the pictures as a stranger, sound off. 1. What is this, in five words? 2. Is the right thing the largest and the lightest? 3. Where does it look cheap: too empty, too small, floating, everything grey, everything in the middle? 4. Does the last picture differ from the first in what it MEANS?\n${
+    `${not}Take ${now.n} of "${me.id}", at ${measured}${worse}\n\nIt should show: ${me.sees}\nIt should change: ${me.changes}\n\nLook at the pictures as a stranger, sound off. 1. What is this, in five words? 2. Is the right thing the largest and the lightest? 3. Where does it look cheap: too empty, too small, floating, everything grey, everything in the middle? 4. Does the last picture differ from the first in what it MEANS?\n${
       bad
         ? 'Change what was measured, and the weakest thing you saw.'
         : takes.length < 2
@@ -683,6 +705,11 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
 }
 
 async function sound(film: Film, s: State, data: Data): Promise<Answer> {
+  // The script may have been changed by hand since it was accepted. It is held against the same limits once more.
+  const again = checkScript(film.script, facts(film), film.scenes()),
+    no = gate(film, s, 'script-again', again.faults, typeof data.because === 'string' ? data.because : undefined);
+  if (no) return refuse(`film/script.json was changed and does not hold any more.\n${no.text}`);
+  film.write('voice.txt', `${toRead(film)}\n`);
   if (data.score) film.write('score.json', data.score);
   if (!film.has('score.json')) return refuse('Give it as { "score": { "chords": [1, 6, 4, 5], "scenes": { … } }, "voice": "computer" }');
   const score = film.read<{ chords?: number[]; scenes?: Record<string, { play?: string[]; energy?: number }> }>('score.json'),
@@ -748,6 +775,7 @@ function review(film: Film, s: State, data: Data): Answer {
       untrue: z.string(),
       weakest: z.array(z.object({ scene: z.string(), why: z.string(), change: z.string().min(12) })).min(3),
       by: z.string(),
+      good_enough: z.string().optional(),
     })
     .safeParse(data);
   if (!p.success) return refuse(`${shape(p.error)}\n\n${reviewCard}`);
@@ -762,7 +790,8 @@ function review(film: Film, s: State, data: Data): Answer {
       `Something untrue must go before anything else: ${p.data.untrue}\nCorrect it in the script, the world or the shot, make a new draft, and review that one.`,
     );
   }
-  if (s.tries.review === 1) {
+  const enough = s.tries.review > 1 && wordsOf(p.data.good_enough ?? '').length > 4;
+  if (!enough && s.tries.review < 4) {
     s.weakest = Object.fromEntries(p.data.weakest.map((w) => [w.scene, `${w.why} → ${w.change}`]));
     for (const w of p.data.weakest) {
       delete s.kept[w.scene];
@@ -772,7 +801,8 @@ function review(film: Film, s: State, data: Data): Answer {
     return go(film, s, 'shots', 'Three scenes go back to the bench.');
   }
   s.reviewed = s.draft;
-  return go(film, s, 'done', 'Reviewed twice. This is the film.');
+  s.known = p.data.weakest.map((w) => `${w.scene}: ${w.why}`);
+  return go(film, s, 'done', 'This is the film. The weak places that are left will stand in film/WHY.md.');
 }
 
 /** Any moment, a scene, or the film on one sheet. */
@@ -840,7 +870,7 @@ export function render(project: string, quality: 'draft' | 'final'): Answer {
     JSON.stringify({ state: 'working', what: 'starting', share: 0, started: Date.now(), pid: c.pid ?? 0, quality, print: print(film) } satisfies Job),
   );
   return ok(
-    `Filming began, ${film.length().toFixed(0)} s of film. Ask status. ${quality === 'draft' ? 'A draft takes a minute or two on a computer with a graphics card.' : 'The final film takes some minutes. It goes on by itself, also when this conversation ends.'}`,
+    `Filming began, ${film.length().toFixed(0)} s of film. Ask status. ${quality === 'draft' ? 'A draft takes a minute or two on a computer with a graphics card.' : 'The final film can take from ten minutes to an hour, and status tells how long. It goes on by itself, also when this conversation ends.'}`,
   );
 }
 /** The work itself, in its own process. */
@@ -914,7 +944,7 @@ export async function status(project: string, wait = 40): Promise<Answer> {
   }
   const j = readJob(film),
     s = loadState(film);
-  if (!j) return ok(`Nothing was filmed yet. The step is "${s.step}".`);
+  if (!j) return ok(`Nothing was filmed yet.\n\n${card(film, s)}`);
   if (j.state === 'working' && !alivePid(j.pid)) return refuse('Filming stopped without a word. Call render again: finished scenes are kept.');
   if (j.state === 'failed') return refuse(`Filming stopped: ${j.error}`);
   if (j.state === 'working') return ok(`${j.what}, ${Math.round(j.share * 100)} %${j.left ? `, about ${j.left} s left` : ''}. Ask again.`);
@@ -1022,7 +1052,7 @@ ${
     .map((o) => `- ${concepts(film).find((x) => x.id === o.id)!.sentence}`)
     .join('\n') || 'None were compared.'
 }
-${s.let.length ? `\n## Let through\n${s.let.map((x) => `- ${x.where}: ${x.says}. Reason: ${x.why}`).join('\n')}\n` : ''}
+${s.known?.length ? `\n## Weak places that are left\n${s.known.map((x) => `- ${x}`).join('\n')}\n` : ''}${s.let.length ? `\n## Let through\n${s.let.map((x) => `- ${x.where}: ${x.says}. Reason: ${x.why}`).join('\n')}\n` : ''}
 Made with lanternist. \`film/\` holds everything it was made of: \`script.json\`, \`look.json\`, \`world.mjs\`, \`shots/\`, \`score.json\`, \`voice/\`.
 `;
 }

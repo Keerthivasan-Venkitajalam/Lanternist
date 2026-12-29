@@ -54,7 +54,8 @@ async function main() {
     case 'submit': {
       const scene = flag('scene'),
         seen = flag('seen'),
-        text = rest[1] ? readFileSync(rest[1] === '-' ? 0 : rest[1], 'utf8') : '{}';
+        file = rest[1] ?? '',
+        text = /\.(mjs|js)$/.test(file) ? '{}' : file ? readFileSync(file === '-' ? 0 : file, 'utf8') : '{}';
       return print(await flow.submit(folder(), { ...JSON.parse(text), ...(seen ? { seen } : {}) }, scene));
     }
     case 'look': {

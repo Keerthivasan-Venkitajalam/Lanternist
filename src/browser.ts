@@ -46,6 +46,8 @@ export interface Info {
   scene: string;
   boxes: { text: string; role: string; x: number; y: number; w: number; h: number; size: number; ink: string; k: number; contrast?: number }[];
   subject?: { x: number; y: number; w: number; h: number; inside: number };
+  /** Real text on things in the picture, and how high its letters are, as a share of the picture. */
+  prints?: { text: string; high: number }[];
   triangles: number;
 }
 export interface Shoot {

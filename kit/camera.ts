@@ -65,7 +65,7 @@ export function extent(o: THREE.Object3D, yaw: number, pitch: number) {
         }
       }
   });
-  if (!any) return { mid: o.getWorldPosition(mid), w: 1, h: 1 };
+  if (!any) return { mid: o.getWorldPosition(mid), w: 1, h: 1, any };
   mid.set((lo[0]! + hi[0]!) / 2, (lo[1]! + hi[1]!) / 2, (lo[2]! + hi[2]!) / 2);
   let w = 0,
     h = 0;
@@ -74,7 +74,7 @@ export function extent(o: THREE.Object3D, yaw: number, pitch: number) {
     w = Math.max(w, Math.abs(p.dot(right)) * 2);
     h = Math.max(h, Math.abs(p.dot(up)) * 2);
   }
-  return { mid, w, h };
+  return { mid, w, h, any };
 }
 export function full(v: View, aspect: number): Full {
   const yaw = v.yaw ?? 20,

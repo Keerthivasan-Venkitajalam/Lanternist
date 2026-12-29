@@ -27,6 +27,8 @@ export interface State {
   draft?: string;
   reviewed?: string;
   weakest?: Record<string, string>;
+  /** What the last review found weak and nobody changed. It goes into WHY.md. */
+  known?: string[];
 }
 export const loadState = (f: Film) => f.read<State>('state.json');
 export const saveState = (f: Film, s: State) => f.write('state.json', s);

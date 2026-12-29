@@ -182,7 +182,16 @@ async function load(f: Film) {
     if (!keys?.length) throw new Error(`shots/${s.id}.mjs has no camera. Give it a list of [second, view], for example [[0, kit.see(w.thing, { fill: 0.5 })]]`);
     views.set(
       s.id,
-      keys.map(([t, v]) => [t, full(v, f.W / 1080)] as [number, Full]).sort((a, b) => a[0] - b[0]),
+      keys
+        .map(([t, v]) => {
+          // Measured as the thing stands at that second. One that is not there yet is measured as it was built.
+          restore();
+          shot.play?.(Math.max(0, Math.min(s.seconds, t)), world, kit, { light: lit(f.look.light, shot.light), length: s.seconds });
+          const o = v.at as THREE.Object3D | undefined;
+          if (o?.isObject3D && !extent(o, 0, 0).any) restore();
+          return [t, full(v, f.W / 1080)] as [number, Full];
+        })
+        .sort((a, b) => a[0] - b[0]),
     );
   }
   return { gpu: studio.gpu, sets: studio.root.children.filter((o) => o.name.startsWith('set:')).map((o) => o.name.slice(4)), world: Object.keys(world) };
@@ -228,6 +237,7 @@ export interface Info {
   scene: string;
   boxes: (Box & { contrast?: number })[];
   subject?: { x: number; y: number; w: number; h: number; inside: number };
+  prints?: { text: string; high: number }[];
   triangles: number;
 }
 async function render(ask: Ask): Promise<{ url: string; info: Info }> {
@@ -296,6 +306,23 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
       k = w / film.W;
     for (const b of boxes) b.contrast = contrast(now, b, w, h, k);
   }
+  const prints: { text: string; high: number }[] = [];
+  if (!flat && ask.measure) {
+    const p = new THREE.Vector3(),
+      a = new THREE.Vector3(),
+      b = new THREE.Vector3();
+    studio.root.updateMatrixWorld(true);
+    studio.root.traverseVisible((o) => {
+      const q = o.userData.print as { text: string; high: number } | undefined;
+      if (!q?.text) return;
+      const mid = project(o.getWorldPosition(p));
+      if (mid.x < 0 || mid.x > film.W || mid.y < 0 || mid.y > 1080) return;
+      // How high the letters are on the picture: a step up on the thing, projected. This also sees tilt.
+      const lo = project(o.localToWorld(a.set(0, 0, 0))),
+        hi = project(o.localToWorld(b.set(0, q.high, 0)));
+      prints.push({ text: q.text, high: Math.hypot(hi.x - lo.x, hi.y - lo.y) / 1080 });
+    });
+  }
   let subject: Info['subject'];
   if (!flat && shot.subject) {
     const things = [shot.subject(world)].flat().filter(Boolean),
@@ -319,7 +346,14 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
   }
   return {
     url: paper.toDataURL('image/jpeg', ask.quality ?? 0.95),
-    info: { t: T0, scene: s0.id, boxes, triangles: studio.renderer.info.render.triangles, ...(subject ? { subject } : {}) },
+    info: {
+      t: T0,
+      scene: s0.id,
+      boxes,
+      triangles: studio.renderer.info.render.triangles,
+      ...(prints.length ? { prints } : {}),
+      ...(subject ? { subject } : {}),
+    },
   };
 }
 /** Every thing of the world by itself, for a first look at what was built. */

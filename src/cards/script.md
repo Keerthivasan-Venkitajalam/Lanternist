@@ -12,7 +12,7 @@ Order of jobs:
 - "return": the first picture again, changed by what happened. Name, address. Nothing else.
 "turn" is a second surprise, if there is one.
 
-How it sounds: said across a table to a stranger. Five to seven words, fourteen at most. Concrete noun, plain verb. "This is the line for a small website." Not "Introducing smart queueing." Dry humour once, at the product's own expense. A sentence with a number or a large word (all, never, every) names its fact.
+How it sounds: said across a table to a stranger. Five to seven words, fourteen at most. Concrete noun, plain verb. "This is the line for a small website." Not "Introducing smart queueing." Dry humour once, at the product's own expense. A sentence with a number or a large word (all, never, every, only, any, nothing, first, best, most) names its fact.
 
 Leave room. Two thirds of the film at most is spoken. After something surprising: a second or two of nothing but the picture. Some sentences follow at once, others wait.
 
@@ -24,6 +24,6 @@ The words on screen never repeat the voice. They are a label, a unit, a quotatio
   "words": [ { "text": "…", "from": 1, "to": 4, "at": "left", "role": "title", "wash": true } ],
   "cues": [ { "at": 1.2, "sound": "stamp", "loud": 1, "times": 3, "every": 0.4 } ] } ] }
 
-Times are seconds from the start of the scene. A beat is 60 / bpm seconds; use beats in fours.
+All times (at, from, to) are seconds from the start of the scene, not beats. A beat is 60 / bpm seconds; use beats in fours.
 "at" for words: left, right, top, bottom, centre, top-left, top-right, bottom-left, bottom-right. "role": display, title, line, small, number, code. "wash": true makes the picture soft behind the words; 1.4 is stronger, 0.6 is less.
 A noise belongs to something that happens in the picture at that moment.

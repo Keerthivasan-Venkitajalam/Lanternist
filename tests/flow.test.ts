@@ -53,6 +53,45 @@ describe('a film', () => {
     expect(e.message).toContain('"socket":"closed"');
   });
 });
+describe('what a scene is told about itself', () => {
+  const make = (world: string, shot: string) => {
+    const f = new Film(mkdtempSync(join(tmpdir(), 'lanternist-q-')));
+    f.write('look.json', LOOK);
+    f.write('script.json', { title: 'x', bpm: 60, scenes: [{ id: 'a', beats: 4, job: 'open', sees: '', changes: '', says: [], words: [], cues: [] }] });
+    f.write('world.mjs', world);
+    f.write('shots/a.mjs', shot);
+    return f;
+  };
+  it('the camera finds a thing where the scene has moved it, and sees how small real text is', async () => {
+    const { Theatre } = await import('../src/browser.ts'),
+      th = new Theatre(
+        make(
+          "export default (kit) => { const page = kit.listing('const GAP = 80;\\nreturn count;', 1); page.position.y = 0.5; kit.add(page); return { page }; }",
+          'export default { breath: 0, camera: (w, kit) => [[0, kit.see(w.page, { fill: 0.6, yaw: 0, pitch: 0 })], [4, kit.see(w.page, { fill: 0.05, yaw: 0, pitch: 0 })]], subject: (w) => w.page, play(t, w) { w.page.position.x = 5; } }',
+        ),
+      );
+    await th.open();
+    const near = (await th.shoot({ times: [0], width: 640, samples: 8, measure: true })).info,
+      far = (await th.shoot({ times: [3.99], width: 640, samples: 8, measure: true })).info;
+    await th.close();
+    expect(near.subject!.inside).toBeGreaterThan(0.99);
+    expect(near.subject!.x + near.subject!.w / 2).toBeCloseTo(0.5, 1);
+    expect(near.prints![0]!.text).toBe('const GAP = 80;');
+    expect(near.prints![0]!.high).toBeGreaterThan(0.022);
+    expect(far.prints![0]!.high).toBeLessThan(0.022);
+  });
+  it('one thing in two groups is an error, not a hole in the picture', async () => {
+    const { Theatre } = await import('../src/browser.ts'),
+      th = new Theatre(
+        make(
+          "export default (kit) => { const b = kit.box(1, 1, 1, kit.surface('wood')); const one = kit.group(b); const two = kit.group(b); kit.add(one, two); return { one }; }",
+          'export default { camera: [[0, { at: [0, 0, 0], wide: 2 }]] }',
+        ),
+      );
+    await expect(th.open()).rejects.toThrow(/already belongs to another group/);
+    await th.close();
+  });
+});
 describe('a film from beginning to end', () => {
   it('begins with a look at the project', () => {
     const a = flow.start(dir);
@@ -154,5 +193,23 @@ describe('a film from beginning to end', () => {
       });
     expect(r.text).toContain('go back to the bench');
     expect(step()).toBe('shots');
+    // A second review that finds weak places does not let go either, unless it says why the film can go out.
+    const f = new Film(dir),
+      now = loadState(f);
+    f.write('state.json', { ...now, step: 'review' });
+    const weak = {
+      does: 'It counts how often somebody rings',
+      does_not: 'It does not say who',
+      remember: 'the bell that shakes',
+      bored: { scene: ids[1], why: 'long' },
+      advert: 'none',
+      untrue: 'none',
+      by: 'myself',
+      weakest: ids.slice(0, 3).map((scene) => ({ scene, why: 'too far away', change: 'move the camera closer to the button' })),
+    };
+    expect((await flow.submit(dir, weak)).text).toContain('go back to the bench');
+    f.write('state.json', { ...loadState(f), step: 'review' });
+    expect((await flow.submit(dir, { ...weak, good_enough: 'the bell reads well at every size' })).text).toContain('Everything is approved');
+    expect(flow.why(f)).toContain('Weak places that are left');
   }, 180000);
 });

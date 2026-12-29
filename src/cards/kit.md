@@ -7,6 +7,8 @@ kit.add(thing, …)              put things in the room; returns the first
 kit.set('name', thing, …)      a place of its own: only shots with `set: 'name'` see it. Use one set per place, all at the middle
 kit.lamp([x, y, z], '#ffd9a0', power 0.2 to 3, size)   a small lamp, casts shadows. Its .intensity can be moved in play
 
+A thing can be in one group only. For a second one use .clone().
+
 ## Things (origin is the middle, except where noted)
 box(w, h, d, m, round)   rod(radius, height, m, topRadius)   ball(r, m)   ring(r, thick, m)   gear(r, teeth, thick, m)
 turned([[distance, height], …], m)    turned on a lathe, from bottom to top: bottles, bells, lamps, cups, handles
@@ -39,7 +41,7 @@ export default {
   play(t, w, kit, { light, length }) { w.ticket.position.y = 0.3 * (1 - kit.drop(t, 0.5)); light.key.power *= 1 - 0.5 * kit.ease(t, 3, 4); },
   words(type, t, w, kit) { type.pin(t, w.ticket, 'a real ticket', { from: 2, to: 5, dir: [2, 1.5] }); },   // optional: the texts of the script are drawn by themselves
 }
-kit.see(thing or [x, y, z], { fill 0.1 to 1 | wide in metres, yaw, pitch, side, lift, roll, blur 0 to 3 }). `fill` measures the thing as it stands in the world, before play moves it.
+kit.see(thing or [x, y, z], { fill 0.1 to 1 | wide in metres, yaw, pitch, side, lift, roll, blur 0 to 3 }). `fill` measures the thing as it stands at that second, after play has moved it.
 In play, everything starts as it was built, every time. Set positions, do not add to them: `x = start + …`, not `x += …`, unless it is from the built place.
 
 ## A shot, printed

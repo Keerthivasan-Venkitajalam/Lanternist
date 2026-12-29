@@ -4,4 +4,6 @@ The draft is ready. If you can start a fresh agent, give it ONLY the sheets of p
 
 { "does": "What does the product do?", "does_not": "What does it not do?", "remember": "The one picture you would remember", "bored": { "scene": "id", "why": "…" }, "advert": "The sentence that sounds most like advertising", "untrue": "Anything on screen that is not true, or \"none\"", "weakest": [ { "scene": "id", "why": "…", "change": "what to do" }, … three of them ], "by": "a fresh agent" or "myself" }
 
+From the second review on, add "good_enough": "why the film can go out as it is" if it can. What is still weak is then written into film/WHY.md. Without it the three scenes go back once more.
+
 Then change the three weakest scenes, look at them again, and ask for a new draft. The final film can only be made after that.

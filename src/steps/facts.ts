@@ -11,7 +11,10 @@ const Source = {
 const Fact = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
   says: z.string(),
-  number: z.string().optional().describe('As it stands in the quotation'),
+  number: z
+    .union([z.string(), z.number().transform(String)])
+    .optional()
+    .describe('As it stands in the quotation'),
   ...Source,
 });
 export const FactsSchema = z.object({

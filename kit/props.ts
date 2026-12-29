@@ -20,7 +20,10 @@ const mesh = (g: THREE.BufferGeometry, m: Mat) => {
 export const place = set;
 /** Several things that move as one. */
 export const group = (...parts: THREE.Object3D[]) => {
-  const g = new THREE.Group();
+  const g = new THREE.Group(),
+    taken = parts.findIndex((p) => p?.parent && !(p.parent as THREE.Scene).isScene);
+  if (taken >= 0)
+    throw new Error(`group: number ${taken + 1} already belongs to another group. A thing can be in one place only: use .clone() for a second one`);
   if (parts.length) g.add(...parts);
   return g;
 };
@@ -280,7 +283,9 @@ export function listing(
         c.fillText(l, px * 0.06, y);
       });
     };
-  return how.as === 'screen' ? screen(w, h, draw, { px }) : sheet(w, h, draw, { colour: ground, px });
+  const o = how.as === 'screen' ? screen(w, h, draw, { px }) : sheet(w, h, draw, { colour: ground, px });
+  o.userData.print = { text: (lines.find((l) => l.trim().length > 3) ?? '').trim().slice(0, 40), high: (size * w) / px };
+  return o;
 }
 /** Letters as solid things that stand in the light. `size` is the height of a capital. */
 export function letters(text: string, size: number, m: Mat, how: { font?: string; weight?: number; thick?: number } = {}) {

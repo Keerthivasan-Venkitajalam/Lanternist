@@ -246,7 +246,7 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
       alike(c.sentence.split(/because/i)[1] ?? '', `${facts.mechanism.decision} ${facts.mechanism.verb} ${facts.mechanism.input} ${facts.mechanism.output}`) <
       0.1
     )
-      f.push(fault(c.id, 'The reason has nothing to do with the decision', `The decision is: ${facts.mechanism.decision}`, false));
+      f.push(fault(c.id, 'What stands after "because" shares no word with the decision', `Use its words. The decision is: ${facts.mechanism.decision}`, false));
     for (const d of list.slice(0, i))
       if (alike(c.first, d.first) > 0.6 && alike(c.sentence.split(/because/i)[0]!, d.sentence.split(/because/i)[0]!) > 0.5)
         f.push(fault(c.id, `It is nearly the same as "${d.id}"`, 'Replace one of them'));
