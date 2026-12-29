@@ -1,6 +1,7 @@
 // What a film is written with. One of these goes to world.mjs and to every shot.
 import * as THREE from 'three';
 import * as time from './time.ts';
+import * as made from './made.ts';
 import * as props from './props.ts';
 import * as materials from './materials.ts';
 import type { Light, Room, Studio } from './studio.ts';
@@ -14,11 +15,14 @@ export function makeKit(studio: Studio, look: { inks: Inks; colours: Record<stri
       throw new Error(`${where}: number ${i + 1} is not a thing${things[i] instanceof Promise ? ', it is a promise. Write await in front of it' : ''}`);
   };
   const cache = new Map<string, Promise<THREE.Texture>>();
+  made.useFont(look.inks.fonts.head);
   const kit = {
     THREE,
     ...time,
     ...props,
     fonts: look.inks.fonts,
+    /** Things that are already built: kit.made.scales(), kit.made.stamp({ print: '5 c' }) … */
+    made,
     letters: (text: string, size: number, m: THREE.Material, how: Parameters<typeof props.letters>[3] = {}) =>
       props.letters(text, size, m, { font: `"${look.inks.fonts.head}"`, weight: look.inks.weights?.head ?? 700, ...how }),
     listing: (text: string, w: number, how: Parameters<typeof props.listing>[2] = {}) =>

@@ -113,6 +113,7 @@ export class Studio {
     this.renderer = r;
     r.toneMapping = THREE.NoToneMapping;
     r.shadowMap.enabled = true;
+    r.localClippingEnabled = true;
     r.shadowMap.type = THREE.PCFShadowMap;
     r.shadowMap.autoUpdate = true;
     this.gl = r.getContext() as WebGL2RenderingContext;

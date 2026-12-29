@@ -107,7 +107,7 @@ describe('a film from beginning to end', () => {
     const a = await flow.submit(dir, {});
     expect(a.failed, a.text).toBeUndefined();
     expect(a.pictures).toHaveLength(1);
-    expect(a.text).toContain('1. bell');
+    expect(a.text).toContain('1. hero');
     const b = await flow.submit(dir, { seen: 'a brass desk bell on a dark foot, I made the rim thicker' });
     expect(b.text).toContain('film/shots/');
   });

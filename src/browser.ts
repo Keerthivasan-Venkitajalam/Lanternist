@@ -174,14 +174,19 @@ export class Theatre {
     }
   }
   /** Every thing the world returned, by itself. */
-  async inventory(most = 12): Promise<{ name: string; parts: number; size: number; low: number; jpeg: Buffer }[]> {
-    const out: { name: string; parts: number; size: number; low: number; jpeg: Buffer }[] = [];
+  async inventory(most = 12): Promise<{ name: string; parts: number; stuffs: number; blank: boolean; size: number; low: number; jpeg: Buffer }[]> {
+    const out: { name: string; parts: number; stuffs: number; blank: boolean; size: number; low: number; jpeg: Buffer }[] = [];
     for (let i = 0; i < most; i++) {
       const r = await this.page!.evaluate(
         (k) =>
           (
             window as unknown as {
-              stage: { thing(i: number, w: number): Promise<{ name: string; parts: number; size: number; low: number; url: string } | null> };
+              stage: {
+                thing(
+                  i: number,
+                  w: number,
+                ): Promise<{ name: string; parts: number; stuffs: number; blank: boolean; size: number; low: number; url: string } | null>;
+              };
             }
           ).stage.thing(k, 640),
         i,

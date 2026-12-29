@@ -81,7 +81,8 @@ export function build(): McpServer {
     'guide',
     {
       title: 'Read about the kit',
-      description: 'kit: every function for worlds and shots. recipes: short pieces of code that run. fonts, sounds, lights: what is in the box.',
+      description:
+        'kit: every function for worlds and shots. made: things that are already built, such as scales, a cabinet, a clock. recipes: short pieces of code that run. fonts, sounds, lights: what is in the box.',
       inputSchema: { topic: z.enum(flow.TOPICS as [string, ...string[]]) },
       annotations: { readOnlyHint: true },
     },

@@ -9,6 +9,7 @@ import contestCard from './cards/contest.md';
 import factsCard from './cards/facts.md';
 import kitCard from './cards/kit.md';
 import lookCard from './cards/look.md';
+import madeCard from './cards/made.md';
 import recipesCard from './cards/recipes.md';
 import reviewCard from './cards/review.md';
 import scriptCard from './cards/script.md';
@@ -140,8 +141,7 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean)
             fault(
               `${at(s.info)}, "${b.text}"`,
               'It stands on the thing the scene is about',
-              'Move the subject with `side` or `lift`, or the words with "at"',
-              false,
+              'Move the subject with `side: 0.2` or `lift`, or the words with "at" in script.json. If the words belong on the thing, print them on it',
             ),
           );
       }
@@ -173,6 +173,7 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean)
 const FONTLIST = () => FONTS.map((f) => `${f.name}: ${(f as { voice: string }).voice}`).join('\n');
 const guides: Record<string, () => string> = {
   kit: () => kitCard,
+  made: () => madeCard,
   recipes: () => recipesCard,
   fonts: () => `# Fonts in the box\n${FONTLIST()}`,
   sounds: () =>
@@ -242,7 +243,7 @@ function card(film: Film, s: State): string {
         return `${scriptCard}\n## The concept\n${c.sentence}\nWhat means what: ${c.maps.map((m) => `${m.picture} = ${m.means}`).join('; ')}\nNumbers: ${c.data.map((d) => `${d.fact} sets ${d.sets}`).join('; ')}\nTurn: ${c.turn}\nFirst picture: ${c.first}\nLimit in the picture: ${c.limit}\nReal case: ${f.scene}\n\n## Facts you may use\n${[...f.facts, ...f.limits].map((x) => `${x.id}: ${x.says} ("${x.quote.slice(0, 140)}")`).join('\n')}\nAddress: ${f.address}\n\nNoises: ${Object.keys(NOISES).join(', ')}\n\nSubmit the whole of script.json as data.`;
       }
       case 'world':
-        return `${worldCard}\n## Needed by the script\n${film.script.scenes.map((x) => `${x.id}: ${x.sees}`).join('\n')}\nHero: ${film.look.hero}\nColours: ${JSON.stringify(film.look.colours)}\nMedium: ${film.look.medium}\n\n## A complete small example\n${beginning('world.mjs')}`;
+        return `${worldCard}\n## Needed by the script\n${film.script.scenes.map((x) => `${x.id}: ${x.sees}`).join('\n')}\nHero: ${film.look.hero}\nColours: ${JSON.stringify(film.look.colours)}\nMedium: ${film.look.medium}\n\n${madeCard}\n\n## A complete small example\n${beginning('world.mjs')}`;
       case 'shots': {
         const open = film.script.scenes.filter((x) => !kept(film, s, x.id)),
           n = open[0]!;
@@ -550,12 +551,35 @@ async function world(film: Film, s: State, data: Data): Promise<Answer> {
   const shots = await th.inventory(many);
   if (!shots.length) return refuse('The world returns no things. End it with `return { hero, table, … }`, with the names you want to use in the shots.');
   const f: Fault[] = [];
-  for (const x of shots) {
-    if (x.parts < 2 && x.name === shots[0]!.name)
-      f.push(fault(x.name, 'It is one single shape', 'A thing that looks real has an edge, a second material, and something that is not perfect', false));
-    if (x.low < -0.02) f.push(fault(x.name, `It goes ${Math.abs(x.low).toFixed(2)} m under the floor`, 'Its lowest point should be at y = 0', false));
-    if (x.size > 30) f.push(fault(x.name, `It is ${x.size.toFixed(0)} m large`, 'One unit is a metre', false));
+  const hero = shots.find((x) => x.name === 'hero');
+  if (!hero) f.push(fault('world', 'Nothing in it is called "hero"', `Return the main thing as "hero": ${film.look.hero}`));
+  else {
+    if (hero.parts < 5)
+      f.push(
+        fault(
+          'hero',
+          `It has ${hero.parts} part${hero.parts > 1 ? 's' : ''}`,
+          'At least 5: an edge, a joint, a fitting, what is printed on it. kit.made has things that are already built',
+        ),
+      );
+    if (hero.stuffs < 2) f.push(fault('hero', 'It is all of one material', 'A second one that takes the light in another way'));
   }
+  const bare = shots.filter((x) => x.blank && x !== hero);
+  if (bare.length > shots.length / 3)
+    f.push(
+      fault(
+        'world',
+        `${bare.map((x) => x.name).join(', ')}: single bare shapes`,
+        'A stranger sees boards and blocks, not things. Print on them, build them from parts, or take one from kit.made (guide "made")',
+      ),
+    );
+  shots.forEach((x, i) => {
+    const y = shots.slice(0, i).find((q) => q.parts === x.parts && q.stuffs === x.stuffs && Math.abs(q.size - x.size) < x.size * 0.002);
+    if (y) f.push(fault(x.name, `It seems to be a copy of "${y.name}"`, 'One thing can play in many scenes. Do not build it once for every scene', false));
+    if (x.low < -0.02)
+      f.push(fault(x.name, `It goes ${Math.abs(x.low).toFixed(2)} m under the floor`, 'Its lowest point should be at y = 0, unless something holds it', false));
+    if (x.size > 30) f.push(fault(x.name, `It is ${x.size.toFixed(0)} m large`, 'One unit is a metre', false));
+  });
   const p = keep(
       film,
       'world.jpg',
@@ -567,14 +591,16 @@ async function world(film: Film, s: State, data: Data): Promise<Answer> {
     ),
     list = shots.map((x, i) => `${i + 1}. ${x.name}: ${x.parts} parts, ${x.size.toFixed(2)} m`).join('\n');
   const text = `The things, from left to right, row by row:\n${list}${f.length ? `\n${show(f)}` : ''}${th.problems.length ? `\nThe browser said: ${th.problems.slice(0, 3).join(' | ')}` : ''}`;
-  if (typeof data.seen === 'string' && wordsOf(data.seen).length > 7 && (s.tries.world ?? 0) > 0) {
+  const bad = hard(f).length > 0;
+  if (typeof data.seen === 'string' && wordsOf(data.seen).length > 7 && (s.tries.world ?? 0) > 0 && (!bad || s.tries.world! > 4)) {
+    if (bad) s.let.push(...hard(f).map((x) => ({ where: x.where, says: x.says, why: String(data.seen) })));
     s.step = 'shots';
     saveState(film, s);
     return ok(`${text}\n\n${card(film, s)}`, [p]);
   }
   s.tries.world = (s.tries.world ?? 0) + 1;
   saveState(film, s);
-  return ok(
+  return (bad ? refuse : ok)(
     `${text}\n\nLook at the picture. For each thing: would a stranger name it at once? Which one looks most like a toy? Which part of the real object is missing? Improve the hero at least once, then submit { "seen": "what the hero looks like now, and what you changed" }.`,
     [p],
   );

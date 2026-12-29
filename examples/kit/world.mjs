@@ -63,5 +63,5 @@ export default async (kit) => {
   for (let i = 0; i < 40; i++) strokes.set(i, [0.36 + (i % 20) * 0.04, 0.024, 0.07 + Math.floor(i / 20) * 0.13], [0, (chance(i) - 0.5) * 14, 0]);
 
   kit.add(bell, card, pad, strokes);
-  return { bell, dome, button, card, pad, strokes };
+  return { hero: bell, bell, dome, button, card, pad, strokes };
 };

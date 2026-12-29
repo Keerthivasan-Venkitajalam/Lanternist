@@ -323,11 +323,23 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
   };
 }
 /** Every thing of the world by itself, for a first look at what was built. */
-async function thing(i: number, width: number): Promise<{ name: string; parts: number; size: number; low: number; url: string } | null> {
-  const list = Object.entries(world).flatMap(([k, v]) => {
+async function thing(
+  i: number,
+  width: number,
+): Promise<{ name: string; parts: number; stuffs: number; blank: boolean; size: number; low: number; url: string } | null> {
+  const all = Object.entries(world).flatMap(([k, v]) => {
       const one = Array.isArray(v) ? v[0] : v;
       return (one as THREE.Object3D)?.isObject3D ? [[Array.isArray(v) ? `${k}[0]` : k, one as THREE.Object3D] as const] : [];
     }),
+    within = (o: THREE.Object3D) => {
+      for (let p = o.parent; p; p = p.parent) if (all.some(([, x]) => x === p)) return true;
+      return false;
+    },
+    // The parts of a thing and second names for it are for the shots. Here every thing is shown once, the hero first.
+    list = all
+      .sort((x, y) => Number(y[0] === 'hero') - Number(x[0] === 'hero'))
+      .filter(([, o], n) => all.findIndex(([, x]) => x === o) === n)
+      .filter(([, o]) => !within(o)),
     hit = list[i];
   if (!hit) return null;
   const [name, o] = hit,
@@ -344,9 +356,17 @@ async function thing(i: number, width: number): Promise<{ name: string; parts: n
     if (!own.has(x)) x.visible = false;
   });
   o.visible = true;
-  let parts = 0;
+  let parts = 0,
+    printed = false;
+  const stuff = new Set<string>();
   o.traverse((x) => {
-    if ((x as THREE.Mesh).isMesh) parts++;
+    const m = x as THREE.Mesh;
+    if (!m.isMesh) return;
+    parts++;
+    for (const q of [m.material].flat() as THREE.MeshPhysicalMaterial[]) {
+      stuff.add(`${q.color?.getHexString()}${q.metalness}${q.transmission}${q.map ? 'map' : ''}`);
+      printed ||= !!q.map || !!(q as unknown as THREE.ShaderMaterial).uniforms;
+    }
   });
   const b = new THREE.Box3().setFromObject(o),
     e = extent(o, 28, 18),
@@ -369,10 +389,19 @@ async function thing(i: number, width: number): Promise<{ name: string; parts: n
   g.lineWidth = h * 0.02;
   g.strokeStyle = '#000';
   g.fillStyle = '#fff';
+  g.lineJoin = 'round';
   g.strokeText(name, h * 0.05, h * 0.1);
   g.fillText(name, h * 0.05, h * 0.1);
   restore();
-  return { name, parts, size, low: b.min.y, url: c.toDataURL('image/jpeg', 0.92) };
+  return {
+    name,
+    parts,
+    stuffs: stuff.size,
+    blank: !printed && parts <= 2 && !(o as THREE.InstancedMesh).isInstancedMesh,
+    size,
+    low: b.min.y,
+    url: c.toDataURL('image/jpeg', 0.92),
+  };
 }
 /** The texts of the script. Those that share a place and overlap in time stand under each other. */
 function written(type: Type, t: number, list: Text[]) {
