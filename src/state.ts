@@ -1,0 +1,49 @@
+// Where a film is. Written next to the film, so another agent, or a person, can go on tomorrow.
+import { createHash } from 'node:crypto';
+import { existsSync, readFileSync } from 'node:fs';
+import type { Film } from './film.ts';
+import type { Result } from './steps/concepts.ts';
+
+export const STEPS = ['facts', 'concepts', 'contest', 'final', 'look', 'script', 'world', 'shots', 'sound', 'review', 'done'] as const;
+export type Step = (typeof STEPS)[number];
+export interface Take {
+  n: number;
+  hash: string;
+  hard: number;
+  soft: number;
+}
+export interface State {
+  film: string;
+  seed: number;
+  step: Step;
+  tries: Record<string, number>;
+  takes: Record<string, Take[]>;
+  kept: Record<string, string>;
+  results: Result[];
+  concept?: string;
+  let: { where: string; says: string; why: string }[];
+  wish?: string;
+  /** What the pictures and the sound were made from when the last draft was filmed. */
+  draft?: string;
+  reviewed?: string;
+  weakest?: Record<string, string>;
+}
+export const loadState = (f: Film) => f.read<State>('state.json');
+export const saveState = (f: Film, s: State) => f.write('state.json', s);
+export const newState = (film: string, wish?: string): State => {
+  let seed = 7;
+  for (const c of `${film}${Date.now()}`) seed = (Math.imul(seed, 31) + c.charCodeAt(0)) >>> 0;
+  return { film, seed, step: 'facts', tries: {}, takes: {}, kept: {}, results: [], let: [], ...(wish ? { wish } : {}) };
+};
+export const hash = (...files: string[]) => {
+  const h = createHash('sha256');
+  for (const f of files) h.update(existsSync(f) ? readFileSync(f) : '-');
+  return h.digest('hex').slice(0, 12);
+};
+/** Everything a film is made of, as one short name. */
+export const print = (f: Film) =>
+  hash(
+    ...['look.json', 'script.json', 'score.json', 'world.mjs'].map((x) => f.path(x)),
+    ...f.script.scenes.map((s) => f.path('shots', `${s.id}.mjs`)),
+    f.path('build', 'voice.wav'),
+  );

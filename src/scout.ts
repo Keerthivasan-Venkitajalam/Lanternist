@@ -1,0 +1,129 @@
+// A first walk through a project: what is there, and where the truth is likely to be.
+import { spawnSync } from 'node:child_process';
+import { existsSync, readdirSync, readFileSync, statSync } from 'node:fs';
+import { basename, extname, join, relative } from 'node:path';
+
+const SKIP = new Set([
+    'node_modules',
+    '.git',
+    'dist',
+    'build',
+    'out',
+    'target',
+    'vendor',
+    'coverage',
+    '__pycache__',
+    '.venv',
+    'venv',
+    '.next',
+    'film',
+    '.idea',
+    '.vscode',
+    'site-packages',
+  ]),
+  CODE = new Set(
+    '.ts .tsx .js .jsx .mjs .cjs .py .rs .go .java .kt .swift .c .h .cc .cpp .hpp .cs .rb .php .ex .exs .scala .sol .zig .lua .dart .vue .svelte .sh .sql .ml .hs'.split(
+      ' ',
+    ),
+  ),
+  PICTURE = new Set(['.png', '.jpg', '.jpeg', '.svg', '.webp', '.gif']),
+  DATA = new Set(['.json', '.csv', '.tsv', '.jsonl', '.log', '.txt', '.yaml', '.yml', '.toml', '.out', '.snap']),
+  SECRET = /(^|[\\/])(\.env.*|.*\.(pem|key|p12|pfx)|id_[a-z0-9]+|.*(secret|credential|backup.?code|password).*)$/i;
+export interface Scout {
+  name: string;
+  code: { file: string; lines: number }[];
+  tests: string[];
+  pictures: string[];
+  data: string[];
+  docs: string[];
+  about: string;
+  commands: string[];
+  files: number;
+}
+export function scout(project: string): Scout {
+  const all: { file: string; size: number }[] = [],
+    walk = (d: string, deep: number) => {
+      if (deep > 7 || all.length > 6000) return;
+      for (const e of readdirSync(d, { withFileTypes: true })) {
+        const p = join(d, e.name);
+        if (e.isDirectory()) {
+          if (!SKIP.has(e.name) && !(e.name.startsWith('.') && e.name !== '.github')) walk(p, deep + 1);
+        } else if (e.isFile() && !SECRET.test(e.name))
+          try {
+            all.push({ file: relative(project, p).replaceAll('\\', '/'), size: statSync(p).size });
+          } catch {}
+      }
+    };
+  walk(project, 0);
+  const test = /(^|\/)(tests?|spec|__tests__|e2e)\/|[._-](test|spec)\.|(^|\/)test_/i,
+    of = (s: Set<string>) => all.filter((x) => s.has(extname(x.file).toLowerCase())),
+    lines = (f: string) => readFileSync(join(project, f), 'utf8').split('\n').length;
+  const code = of(CODE)
+    .filter((x) => !test.test(x.file) && x.size < 6e5)
+    .sort((a, b) => b.size - a.size)
+    .slice(0, 24)
+    .map((x) => ({ file: x.file, lines: lines(x.file) }));
+  const read = (f: string) => (existsSync(join(project, f)) ? readFileSync(join(project, f), 'utf8') : ''),
+    commands: string[] = [];
+  let about = '',
+    name = basename(project);
+  try {
+    const p = JSON.parse(read('package.json') || '{}') as { name?: string; description?: string; scripts?: Record<string, string> };
+    if (p.name) name = p.name.replace(/^@[^/]+\//, '');
+    about = p.description ?? '';
+    for (const k of Object.keys(p.scripts ?? {}).slice(0, 14)) commands.push(`npm run ${k}`);
+  } catch {}
+  for (const f of ['Cargo.toml', 'pyproject.toml']) {
+    const t = read(f),
+      n = /^name\s*=\s*"([^"]+)"/m.exec(t)?.[1],
+      d = /^description\s*=\s*"([^"]+)"/m.exec(t)?.[1];
+    if (n) name = n;
+    if (d) about ||= d;
+    if (t) commands.push(f === 'Cargo.toml' ? 'cargo test' : 'pytest');
+  }
+  if (read('go.mod')) commands.push('go test ./...');
+  return {
+    name,
+    code,
+    tests: all
+      .filter((x) => test.test(x.file))
+      .map((x) => x.file)
+      .slice(0, 20),
+    pictures: of(PICTURE)
+      .map((x) => x.file)
+      .slice(0, 20),
+    data: of(DATA)
+      .filter((x) => x.size > 200 && x.size < 4e6 && !/lock|tsconfig|package\.json/.test(x.file))
+      .map((x) => x.file)
+      .slice(0, 24),
+    docs: all
+      .filter((x) => /\.(md|rst|adoc)$/i.test(x.file))
+      .map((x) => x.file)
+      .slice(0, 16),
+    about,
+    commands,
+    files: all.length,
+  };
+}
+export const tell = (s: Scout) =>
+  [
+    `${s.name}${s.about ? `: ${s.about}` : ''} (${s.files} files)`,
+    `Largest code, the rule that decides is probably in one of these: ${
+      s.code
+        .slice(0, 14)
+        .map((c) => `${c.file} (${c.lines})`)
+        .join(', ') || 'none found'
+    }`,
+    s.tests.length && `Tests, good for real cases: ${s.tests.slice(0, 10).join(', ')}`,
+    s.data.length && `Data and output: ${s.data.slice(0, 12).join(', ')}`,
+    s.pictures.length && `Pictures: ${s.pictures.slice(0, 10).join(', ')}`,
+    s.docs.length && `Texts: ${s.docs.slice(0, 8).join(', ')}`,
+    s.commands.length && `It can be run: ${s.commands.join(', ')}`,
+  ]
+    .filter(Boolean)
+    .join('\n');
+/** The last real words of the project's history, only to see what it is proud of. */
+export const history = (project: string) => {
+  const r = spawnSync('git', ['log', '--format=%s', '-12'], { cwd: project, encoding: 'utf8', windowsHide: true });
+  return r.status === 0 ? r.stdout.trim().split('\n').join(' | ') : '';
+};

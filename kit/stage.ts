@@ -1,0 +1,424 @@
+// The page the pictures are made in. It loads one film, and gives back any moment of it.
+import * as THREE from 'three';
+import { along, between, extent, full, type Full, type Path } from './camera.ts';
+import { Ink, type C2 } from './ink.ts';
+import { makeKit, type Kit } from './kit.ts';
+import { LIGHTS, Studio, type Finish, type Light, type Room } from './studio.ts';
+import { clamp, ease } from './time.ts';
+import { Type, type Box, type Inks, type Role, type Slot } from './type.ts';
+
+type World = Record<string, unknown>;
+interface Shot {
+  set?: string;
+  light?: string | Partial<Light>;
+  camera?: Path | ((w: World, kit: Kit) => Path);
+  breath?: number;
+  /** How it begins: a cut, a dissolve, up from black, or the camera travels on from the shot before. */
+  enter?: 'cut' | 'dissolve' | 'black' | 'travel';
+  enterSeconds?: number;
+  play?: (t: number, w: World, kit: Kit, live: { light: Light; length: number }) => void;
+  draw?: (ink: Ink, t: number, w: World, kit: Kit, length: number) => void;
+  words?: (type: Type, t: number, w: World, kit: Kit, length: number) => void;
+  subject?: (w: World) => THREE.Object3D | THREE.Object3D[];
+}
+export interface Text {
+  text: string;
+  from: number;
+  to: number;
+  at?: Slot;
+  role?: Role;
+  ink?: string;
+  wash?: boolean | number;
+}
+export interface Scene {
+  id: string;
+  start: number;
+  seconds: number;
+  words?: Text[];
+}
+export interface Look {
+  inks: Inks;
+  colours: Record<string, string>;
+  light: Light;
+  room: Room;
+  finish: Finish;
+}
+interface Film {
+  base: string;
+  W: number;
+  scenes: Scene[];
+  look: Look;
+  stamp: number;
+}
+
+const HOLD = ['visible'] as const;
+type Kept = () => void;
+/** Remembers how everything stands after it was built. Before every picture it is put back, so a shot can never spoil another one. */
+function remember(root: THREE.Object3D): Kept {
+  const back: Kept[] = [],
+    seen = new Set<THREE.Material>();
+  root.traverse((o) => {
+    const p = o.position.clone(),
+      q = o.quaternion.clone(),
+      s = o.scale.clone(),
+      v = HOLD.map((k) => o[k]);
+    back.push(() => {
+      o.position.copy(p);
+      o.quaternion.copy(q);
+      o.scale.copy(s);
+      HOLD.forEach((k, i) => {
+        o[k] = v[i]!;
+      });
+    });
+    const l = o as THREE.PointLight;
+    if (l.isPointLight) {
+      const i = l.intensity,
+        c = l.color.clone();
+      back.push(() => {
+        l.intensity = i;
+        l.color.copy(c);
+      });
+    }
+    const n = o as THREE.InstancedMesh;
+    if (n.isInstancedMesh) {
+      const a = n.instanceMatrix.array.slice(),
+        c = n.instanceColor?.array.slice(),
+        k = n.count;
+      back.push(() => {
+        n.count = k;
+        n.instanceMatrix.array.set(a);
+        n.instanceMatrix.needsUpdate = true;
+        if (c) {
+          n.instanceColor!.array.set(c);
+          n.instanceColor!.needsUpdate = true;
+        }
+      });
+    }
+    const m = (o as THREE.Mesh).material;
+    for (const x of Array.isArray(m) ? m : m ? [m] : []) {
+      if (seen.has(x)) continue;
+      seen.add(x);
+      const e = x as THREE.MeshPhysicalMaterial,
+        c = e.color?.clone(),
+        g = e.emissive?.clone(),
+        i = e.emissiveIntensity,
+        a = x.opacity,
+        t = x.transparent,
+        map = e.map,
+        u = (x as THREE.ShaderMaterial).uniforms,
+        uv = u
+          ? Object.entries(u)
+              .filter(([, y]) => typeof y.value === 'number')
+              .map(([k, y]) => [k, y.value] as const)
+          : [];
+      back.push(() => {
+        if (c) e.color.copy(c);
+        if (g) {
+          e.emissive.copy(g);
+          e.emissiveIntensity = i;
+        }
+        x.opacity = a;
+        x.transparent = t;
+        if (e.map !== map) {
+          e.map = map;
+        }
+        for (const [k, y] of uv) u![k]!.value = y;
+      });
+    }
+  });
+  return () => {
+    for (const f of back) f();
+  };
+}
+const lit = (base: Light, more?: string | Partial<Light>): Light => {
+  const c = structuredClone(base);
+  if (!more) return c;
+  if (typeof more === 'string') {
+    const l = LIGHTS[more];
+    if (!l) throw new Error(`There is no light "${more}". Use one of: ${Object.keys(LIGHTS).join(', ')}`);
+    return structuredClone(l);
+  }
+  for (const [k, v] of Object.entries(more))
+    (c as unknown as Record<string, unknown>)[k] = typeof v === 'object' ? { ...(c as unknown as Record<string, object>)[k], ...v } : v;
+  return c;
+};
+
+let film: Film, studio: Studio, kit: Kit, world: World, shots: Map<string, Shot>, restore: Kept, views: Map<string, [number, Full][]>;
+const paper = document.createElement('canvas'),
+  page = document.createElement('canvas');
+
+async function load(f: Film) {
+  film = f;
+  studio?.renderer.dispose();
+  studio = new Studio();
+  document.body.replaceChildren(studio.renderer.domElement);
+  const { look } = f;
+  studio.build(look.room);
+  studio.reflections(look.light, look.room);
+  const fonts = [look.inks.fonts.head, look.inks.fonts.body, look.inks.fonts.code];
+  await Promise.all(fonts.flatMap((n) => ['400', '700'].map((w) => document.fonts.load(`${w} 64px "${n}"`))));
+  for (const n of new Set(fonts)) if (!document.fonts.check(`64px "${n}"`)) throw new Error(`The font "${n}" did not load`);
+  kit = makeKit(studio, look, f.W, f.base);
+  const at = (p: string) => `${f.base}${p}?${f.stamp}`;
+  world = ((await (await import(at('world.mjs'))).default(kit)) ?? {}) as World;
+  shots = new Map();
+  for (const s of f.scenes) {
+    const m = (await import(at(`shots/${s.id}.mjs`)).catch((e) => {
+      throw new Error(`shots/${s.id}.mjs: ${(e as Error).message}`);
+    })) as { default: Shot };
+    if (!m.default) throw new Error(`shots/${s.id}.mjs has no default export`);
+    shots.set(s.id, m.default);
+  }
+  studio.mirror(studio.root, look.light.shine);
+  studio.mirror(studio.room, look.light.shine);
+  restore = remember(studio.root);
+  views = new Map();
+  for (const s of f.scenes) {
+    const shot = shots.get(s.id)!;
+    if (shot.draw) continue;
+    restore();
+    only(shot.set);
+    const keys = typeof shot.camera === 'function' ? shot.camera(world, kit) : shot.camera;
+    if (!keys?.length) throw new Error(`shots/${s.id}.mjs has no camera. Give it a list of [second, view], for example [[0, kit.see(w.thing, { fill: 0.5 })]]`);
+    views.set(
+      s.id,
+      keys.map(([t, v]) => [t, full(v, f.W / 1080)] as [number, Full]).sort((a, b) => a[0] - b[0]),
+    );
+  }
+  return { gpu: studio.gpu, sets: studio.root.children.filter((o) => o.name.startsWith('set:')).map((o) => o.name.slice(4)), world: Object.keys(world) };
+}
+const only = (set?: string) => {
+  for (const o of studio.root.children) if (o.name.startsWith('set:')) o.visible = o.name === `set:${set}`;
+};
+const sceneAt = (T: number) => film.scenes.findLast((s) => T >= s.start - 1e-6) ?? film.scenes[0]!;
+const viewAt = (s: Scene, t: number): Full => {
+  const shot = shots.get(s.id)!,
+    own = along(views.get(s.id)!, t, shot.breath ?? 1),
+    i = film.scenes.indexOf(s),
+    long = shot.enterSeconds ?? 1.6;
+  if (shot.enter !== 'travel' || i === 0 || t >= long) return own;
+  const p = film.scenes[i - 1]!;
+  if (!views.has(p.id)) return own;
+  return between(along(views.get(p.id)!, p.seconds + t, shot.breath ?? 1), own, ease(t, 0, long));
+};
+const drawnFlat = (s: Scene, t: number) => {
+  const shot = shots.get(s.id)!,
+    c = page.getContext('2d', { alpha: false })!,
+    k = page.height / 1080;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalAlpha = 1;
+  c.globalCompositeOperation = 'source-over';
+  c.fillStyle = film.look.inks.ground;
+  c.fillRect(0, 0, page.width, page.height);
+  c.setTransform(k, 0, 0, k, 0, 0);
+  shot.draw!(new Ink(c, film.W, t), t, world, kit, s.seconds);
+  return page;
+};
+
+export interface Ask {
+  times: number[];
+  width: number;
+  samples: number;
+  frame?: number;
+  quality?: number;
+  measure?: boolean;
+}
+export interface Info {
+  t: number;
+  scene: string;
+  boxes: (Box & { contrast?: number })[];
+  subject?: { x: number; y: number; w: number; h: number; inside: number };
+  triangles: number;
+}
+async function render(ask: Ask): Promise<{ url: string; info: Info }> {
+  const w = ask.width,
+    h = Math.round((w * 1080) / film.W / 2) * 2,
+    f = film.look.finish;
+  if (page.width !== w || page.height !== h) Object.assign(page, { width: w, height: h });
+  studio.begin(w, h);
+  let light = film.look.light,
+    black = 0;
+  const T0 = ask.times[0]!,
+    s0 = sceneAt(T0),
+    one = (s: Scene, t: number, n: number) => {
+      const shot = shots.get(s.id)!;
+      if (shot.draw) {
+        for (let i = 0; i < n; i++) studio.flatten(drawnFlat(s, t));
+        return;
+      }
+      restore();
+      only(shot.set);
+      light = lit(film.look.light, shot.light);
+      shot.play?.(t, world, kit, { light, length: s.seconds });
+      studio.expose(viewAt(s, t), light, n, w, h);
+    };
+  const flat = !!shots.get(s0.id)!.draw,
+    each = Math.max(1, Math.round(ask.samples / ask.times.length));
+  for (const T of ask.times) {
+    const s = sceneAt(T),
+      shot = shots.get(s.id)!,
+      t = T - s.start,
+      i = film.scenes.indexOf(s),
+      long = shot.enterSeconds ?? 0.6;
+    const k = shot.enter === 'dissolve' && i > 0 && t < long ? ease(t, 0, long) : 1;
+    if (k < 1) {
+      const p = film.scenes[i - 1]!,
+        total = flat ? 12 : each,
+        a = Math.round(total * (1 - k));
+      if (a) one(p, p.seconds + t, a);
+      if (total - a) one(s, t, total - a);
+    } else one(s, t, flat ? 1 : each);
+  }
+  const shot = shots.get(s0.id)!,
+    t0 = T0 - s0.start;
+  if (shot.enter === 'black') black = 1 - ease(t0, 0, shot.enterSeconds ?? 0.8);
+  studio.develop(f, light, black, ask.frame ?? 0, w, h);
+  if (paper.width !== w || paper.height !== h) Object.assign(paper, { width: w, height: h });
+  const c = paper.getContext('2d', { alpha: false, willReadFrequently: true }) as C2;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalAlpha = 1;
+  c.drawImage(studio.renderer.domElement, 0, 0);
+  c.scale(w / film.W, h / 1080);
+  const project = flat ? (p: THREE.Vector3) => ({ x: p.x, y: p.y, z: 0 }) : studio.projector(viewAt(s0, t0), film.W),
+    type = new Type(c, film.look.inks, film.W, project);
+  const bare = ask.measure ? c.getImageData(0, 0, w, h) : null;
+  if (!flat) {
+    restore();
+    only(shot.set);
+    shot.play?.(t0, world, kit, { light: lit(film.look.light, shot.light), length: s0.seconds });
+  }
+  written(type, t0, s0.words ?? []);
+  shot.words?.(type, t0, world, kit, s0.seconds);
+  const boxes = type.boxes as Info['boxes'];
+  // The words again, on a black picture, tell which pixels are letters; what is behind those is what the eye has to tell them from.
+  if (bare) {
+    const now = c.getImageData(0, 0, w, h).data,
+      k = w / film.W;
+    for (const b of boxes) b.contrast = contrast(now, b, w, h, k);
+  }
+  let subject: Info['subject'];
+  if (!flat && shot.subject) {
+    const things = [shot.subject(world)].flat().filter(Boolean),
+      v = viewAt(s0, t0);
+    let x0 = 9e9,
+      y0 = 9e9,
+      x1 = -9e9,
+      y1 = -9e9;
+    for (const o of things) {
+      const e = extent(o, v.yaw, v.pitch),
+        q = project(e.mid),
+        s = film.W / v.wide;
+      x0 = Math.min(x0, q.x - (e.w * s) / 2);
+      x1 = Math.max(x1, q.x + (e.w * s) / 2);
+      y0 = Math.min(y0, q.y - (e.h * s) / 2);
+      y1 = Math.max(y1, q.y + (e.h * s) / 2);
+    }
+    const iw = Math.max(0, Math.min(film.W, x1) - Math.max(0, x0)),
+      ih = Math.max(0, Math.min(1080, y1) - Math.max(0, y0));
+    subject = { x: x0 / film.W, y: y0 / 1080, w: (x1 - x0) / film.W, h: (y1 - y0) / 1080, inside: (iw * ih) / Math.max(1, (x1 - x0) * (y1 - y0)) };
+  }
+  return {
+    url: paper.toDataURL('image/jpeg', ask.quality ?? 0.95),
+    info: { t: T0, scene: s0.id, boxes, triangles: studio.renderer.info.render.triangles, ...(subject ? { subject } : {}) },
+  };
+}
+/** Every thing of the world by itself, for a first look at what was built. */
+async function thing(i: number, width: number): Promise<{ name: string; parts: number; size: number; low: number; url: string } | null> {
+  const list = Object.entries(world).flatMap(([k, v]) => {
+      const one = Array.isArray(v) ? v[0] : v;
+      return (one as THREE.Object3D)?.isObject3D ? [[Array.isArray(v) ? `${k}[0]` : k, one as THREE.Object3D] as const] : [];
+    }),
+    hit = list[i];
+  if (!hit) return null;
+  const [name, o] = hit,
+    w = width,
+    h = Math.round((w * 0.75) / 2) * 2;
+  restore();
+  const own = new Set<THREE.Object3D>();
+  o.traverse((x) => own.add(x));
+  for (let p = o.parent; p; p = p.parent) {
+    own.add(p);
+    p.visible = true;
+  }
+  studio.root.traverse((x) => {
+    if (!own.has(x)) x.visible = false;
+  });
+  o.visible = true;
+  let parts = 0;
+  o.traverse((x) => {
+    if ((x as THREE.Mesh).isMesh) parts++;
+  });
+  const b = new THREE.Box3().setFromObject(o),
+    e = extent(o, 28, 18),
+    light = structuredClone(film.look.light),
+    size = Math.max(e.w, e.h);
+  studio.begin(w, h);
+  studio.expose(
+    full({ at: [e.mid.x, e.mid.y, e.mid.z], wide: Math.max(0.05, Math.max(e.w, e.h / 0.75) / 0.78), yaw: 28, pitch: 18, blur: 0.3 }, 4 / 3),
+    light,
+    32,
+    w,
+    h,
+  );
+  studio.develop(film.look.finish, light, 0, 0, w, h);
+  const c = document.createElement('canvas');
+  Object.assign(c, { width: w, height: h });
+  const g = c.getContext('2d')!;
+  g.drawImage(studio.renderer.domElement, 0, 0);
+  g.font = `600 ${h * 0.07}px "${film.look.inks.fonts.body}"`;
+  g.lineWidth = h * 0.02;
+  g.strokeStyle = '#000';
+  g.fillStyle = '#fff';
+  g.strokeText(name, h * 0.05, h * 0.1);
+  g.fillText(name, h * 0.05, h * 0.1);
+  restore();
+  return { name, parts, size, low: b.min.y, url: c.toDataURL('image/jpeg', 0.92) };
+}
+/** The texts of the script. Those that share a place and overlap in time stand under each other. */
+function written(type: Type, t: number, list: Text[]) {
+  const groups: Text[][] = [];
+  for (const w of [...list].sort((a, b) => a.from - b.from)) {
+    const g = groups.find((x) => (x[0]!.at ?? 'left') === (w.at ?? 'left') && x.some((y) => w.from < y.to - 0.05));
+    if (g) g.push(w);
+    else groups.push([w]);
+  }
+  for (const g of groups)
+    type.block(t, {
+      at: g[0]!.at ?? 'left',
+      from: g[0]!.from,
+      to: Math.max(...g.map((x) => x.to)),
+      wash: g.find((x) => x.wash)?.wash ?? false,
+      lines: g.map((x) => ({ text: x.text, role: x.role ?? 'line', from: x.from, to: x.to, ...(x.ink ? { ink: film.look.colours[x.ink] ?? x.ink } : {}) })),
+    });
+}
+const linear = (v: number) => (v <= 10 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4),
+  lum = (r: number, g: number, b: number) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b);
+/** WCAG contrast of the finished pixels: the ink against the tenth of the ground around it that is nearest to the ink. */
+function contrast(d: Uint8ClampedArray, b: Box, w: number, h: number, k: number) {
+  const [x0, x1, y0, y1] = [
+      clamp(b.x * k - 4, 0, w - 1),
+      clamp((b.x + b.w) * k + 4, 0, w - 1),
+      clamp(b.y * k - 4, 0, h - 1),
+      clamp((b.y + b.h) * k + 4, 0, h - 1),
+    ].map(Math.round) as [number, number, number, number],
+    all: number[] = [],
+    step = Math.max(1, Math.round(((x1 - x0) * (y1 - y0)) / 9000));
+  let i = 0;
+  for (let y = y0; y <= y1; y++)
+    for (let x = x0; x <= x1; x++)
+      if (i++ % step === 0) {
+        const p = (y * w + x) * 4;
+        all.push(lum(d[p]!, d[p + 1]!, d[p + 2]!));
+      }
+  if (all.length < 20) return 1;
+  const ink = new THREE.Color(b.ink),
+    L = 0.2126 * ink.r + 0.7152 * ink.g + 0.0722 * ink.b,
+    far = all.map((v) => (Math.max(v, L) + 0.05) / (Math.min(v, L) + 0.05)).sort((a, q) => a - q);
+  return Math.round(far[Math.floor(far.length * 0.55)]! * 100) / 100;
+}
+declare global {
+  interface Window {
+    stage: { load: typeof load; render: typeof render; thing: typeof thing; lost: () => boolean };
+  }
+}
+window.stage = { load, render, thing, lost: () => studio.renderer.getContext().isContextLost() };

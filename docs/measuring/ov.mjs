@@ -1,0 +1,16 @@
+import { pathToFileURL } from 'node:url'; import { readFileSync, writeFileSync } from 'node:fs';
+const B='C:/Users/keert/Downloads/', I=(p)=>import(pathToFileURL(B+p).href), R=(p)=>readFileSync(B+p,'utf8');
+const n=(s)=>s.toLowerCase().replace(/’/g,"'").replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean);
+const ov=(name,screen,script)=>{const s=' '+n(script).join(' ')+' ';let same=0,tot=0,hit=0;for(const t of screen){const w=n(t);if(w.length<3)continue;tot++;let run=0;for(let i=0;i+3<=w.length;i++)if(s.includes(' '+w.slice(i,i+3).join(' ')+' '))run++;if(run)hit++;if(s.includes(' '+w.join(' ')+' '))same++;}console.log(name,'texts>=3 words',tot,'verbatim',same,(same/tot).toFixed(2),'shares a 3-word run',hit,(hit/tot).toFixed(2));};
+const w=await I('wicketgate/promo/linkedin/voice/cues.mjs'),v=await I('fhe-vault-audit/promo/film/cues.mjs'),vb=await I('fhe-vault-audit/promo/film/beats.mjs'),h=await I('hgc-jepa/promo/film/lines.mjs'),c=await I('project-root/promo/film/lines.mjs'),d=await I('project-root/promo/film/doll-house/lines.mjs'),f=await I('project-root/promo/film/first-cut/lines.mjs');
+ov('wicket',[...R('wicketgate/promo/linkedin/film.html').matchAll(/<p class="(?:say|line)"[^>]*>(.*?)<\/p>/g)].map(m=>m[1].replace(/<[^>]+>/g,' ')),w.CUES.map(x=>x.says).join(' '));
+ov('vault',vb.SAYS.map(s=>s[2].join(' ')),v.CUES.map(x=>x.says).join(' '));
+ov('hgc',[...R('hgc-jepa/promo/film/scenes.mjs').matchAll(/(?:write|say|big)\('([^']{6,})'/g)].map(m=>m[1]).filter(x=>!/[=;]/.test(x)),h.LINES.map(x=>x.says).join(' '));
+ov('vercel',[...R('project-root/promo/film/overlay.mjs').matchAll(/text\(c, '([^']{6,})'/g)].map(m=>m[1]),c.SCENES.map(x=>x.says).join(' '));
+ov('doll',[...R('project-root/promo/film/doll-house/set.mjs').matchAll(/words3\('\w+', (?:null|'[^']*'), \[(.*?)\]/g)].map(m=>m[1].replace(/['",]/g,' ')),d.SCENES.map(x=>x.says).join(' '));
+ov('first',f.LINES.map(l=>l.text),f.LINES.map(l=>l.text).join(' '));
+const cues={wicket:w.CUES.map(x=>[x.at,x.at+x.to-x.from]),vault:v.CUES.map(x=>[x.at,x.at+x.to-x.from]),hgc:h.LINES.map(l=>[h.T[l.id].from,h.T[l.id].to])};
+cues.vercel=R('project-root/promo/film/critwall.vtt').split('\n').filter(l=>l.includes('-->')).map(l=>l.split(' --> ').map(t=>{const[a,b,s]=t.split(':');return a*3600+b*60+ +s})).map(([a,b])=>[a+.05,b-.6]);
+writeFileSync(new URL('cues.json',import.meta.url),JSON.stringify(cues));
+const sc=R('hgc-jepa/promo/film/scenes.mjs');const i=sc.indexOf('const SCENES');console.log(sc.slice(i-80,i+1500));
+console.log('hgc name',h.T.name,'end',h.END);

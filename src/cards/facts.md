@@ -1,0 +1,13 @@
+# Step 1 of 10. What does it really do?
+
+Read the CODE, not only the README. Then run the project, or its tests, and save real output under `film/research/`. You can quote those files too.
+
+Find the one rule that decides. Say it without the name of a category. "A reverse proxy" is wrong. "When the server runs out of time, visitors take a number" is right.
+
+Look for a gift: one real case in the data, the tests or the output that is already a picture and that a stranger can follow in ten seconds. A network that guesses the results of programs was filmed as a cook who imagines a pie, because one of its real test programs shared apples among pies.
+
+Write down what it does NOT do. At least two limits, with evidence. They will be said aloud. They are what makes the rest believable.
+
+Every fact carries a quotation, copied word for word from a file. The engine opens the file and looks. Facts that cannot be found are refused.
+
+Submit: { product, address, mechanism: { input, decision, at: "file:line", output, usual, surprise, verb }, facts: [{ id, says, number?, file, quote }] (6 or more, 3 with numbers), limits: [{ id, says, file, quote }] (2 or more), scene }

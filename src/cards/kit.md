@@ -1,0 +1,49 @@
+# The kit
+
+One unit is one metre. The floor is y = 0. x is right, y is up, z comes towards the camera.
+
+## World
+kit.add(thing, …)              put things in the room; returns the first
+kit.set('name', thing, …)      a place of its own: only shots with `set: 'name'` see it. Use one set per place, all at the middle
+kit.lamp([x, y, z], '#ffd9a0', power 0.2 to 3, size)   a small lamp, casts shadows. Its .intensity can be moved in play
+
+## Things (origin is the middle, except where noted)
+box(w, h, d, m, round)   rod(radius, height, m, topRadius)   ball(r, m)   ring(r, thick, m)   gear(r, teeth, thick, m)
+turned([[distance, height], …], m)    turned on a lathe, from bottom to top: bottles, bells, lamps, cups, handles
+cutout([[x, y], …], thick, m, soft)   any flat outline with a thickness, facing the camera
+cable([[x, y, z], …], radius, m)      wire, pipe, rope
+thread([[x, y, z], …], radius, colour, power)   a line of light; .grow 0 to 1 draws it, .fade 1 to 0 takes it away
+sheet(w, h, (c, W, H) => { canvas drawing }, { kind: 'paper'|'card'|'cloth', colour, curl, thick })   printed on, faces the camera
+screen(w, h, drawing or texture, { frame, edge, power })   a lit screen
+listing(text, w, { mark: [3], rows, as: 'sheet'|'screen', ink, ground })   real code or output as an object
+letters('word', height, m, { weight, thick })   solid letters in the headline font
+logo(svgText, height, thick, m?)   an SVG as a solid thing. `await kit.text('logo.svg')` reads film/assets
+await kit.photo('page.png', w)   a picture from film/assets as a printed sheet.   await kit.asset('page.png')   the same as a texture for screen()
+many(thing, count)    .set(i, [x, y, z], [turns], size, colour)   hundreds of the same, cheap. The thing must be a single box, rod, ball, cutout …
+group(a, b, …)   place(thing, [x, y, z], [turnX, turnY, turnZ] in degrees)
+
+## Surfaces
+surface(kind, colour?, { rough, bump, glow, see }): paper card wood steel brass copper gold iron plastic rubber ceramic glass cloth felt stone plaster leather wax lacquer
+light(colour, power): a surface that shines by itself.   kit.colours.<name>: the colours of the look
+
+## Time (t is the second of the scene)
+ease(t, a, b) 0 to 1, soft: use this nearly always.   arrive(t, a, b) fast, then settles.   leave(t, a, b)
+during(t, a, b, c, d) in, stays, out.   pulse(t, a, b) up and down.   settle(t, a, seconds, bounce) with weight.   drop(t, a, seconds, bounce) falls and lands: y = high * (1 - drop(…))
+wander(t, seed) -1 to 1, slowly.   chance(i, salt) 0 to 1, always the same for the same i.   step(t, 12) like hand-drawn animation.   mix(a, b, k)   clamp(x)   degrees(d)
+
+## A shot, solid
+export default {
+  set: 'desk', light: { key: { power: 0.6 } }, enter: 'cut' | 'dissolve' | 'black' | 'travel' (the camera goes on from the shot before, same set),
+  camera: (w, kit) => [ [0, kit.see(w.ticket, { fill: 0.6, yaw: -20, pitch: 12, side: 0.18 })], [4, kit.see(w.desk, { fill: 0.7, yaw: 15, pitch: 25 })] ],
+  subject: (w) => w.ticket,
+  play(t, w, kit, { light, length }) { w.ticket.position.y = 0.3 * (1 - kit.drop(t, 0.5)); light.key.power *= 1 - 0.5 * kit.ease(t, 3, 4); },
+  words(type, t, w, kit) { type.pin(t, w.ticket, 'a real ticket', { from: 2, to: 5, dir: [2, 1.5] }); },   // optional: the texts of the script are drawn by themselves
+}
+kit.see(thing or [x, y, z], { fill 0.1 to 1 | wide in metres, yaw, pitch, side, lift, roll, blur 0 to 3 }). `fill` measures the thing as it stands in the world, before play moves it.
+In play, everything starts as it was built, every time. Set positions, do not add to them: `x = start + …`, not `x += …`, unless it is from the built place.
+
+## A shot, printed
+export default { draw(ink, t, w, kit, length) { … } }   The picture is ink.W wide and 1080 high.
+ink.ground(colour)   ink.shape([[x, y], …], soft)   ink.round(x, y, rx, ry) points of an oval
+ink.plate(n, (c) => { … }, { off, worn }) one ink of a print, laid over the others, a little out of place.   ink.cut(shape, colour, { high }) a piece of cut paper with a shadow
+ink.line(points, colour, width, k) drawn by hand as far as k.   ink.dots(shape, colour, dark) halftone.   ink.hatch(shape, colour, every, angle)   ink.at(x, y, (c) => …, turn, size)   ink.fibres(0.5) last

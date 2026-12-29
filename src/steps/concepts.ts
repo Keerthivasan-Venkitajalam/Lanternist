@@ -1,0 +1,308 @@
+// Steps 2 and 3. Many ideas from places the model would not look by itself, then a contest in pairs.
+import { z } from 'zod';
+import type { Facts } from './facts.ts';
+import { alike, fault, plain, wordsOf, type Fault } from '../words.ts';
+
+const Card = z.object({
+  id: z.string().regex(/^[a-z0-9-]+$/),
+  source: z.enum(['object', 'trade', 'place', 'genre', 'name', 'artefact']),
+  sentence: z.string().describe('X is a Y, because both Z. Z is the decision of the mechanism, not a mood'),
+  maps: z
+    .array(z.object({ picture: z.string(), means: z.string() }))
+    .min(4)
+    .describe('Each thing in the picture, and the real part of the mechanism it is'),
+  data: z
+    .array(z.object({ fact: z.string(), sets: z.string() }))
+    .min(1)
+    .describe('Which real number sets which size, count, order or place'),
+  turn: z.string().describe('What looks true first and then breaks, and what the viewer sees at that moment'),
+  rule: z.string().describe('One visual rule that carries meaning without words, for example solid = it ran, dots = only imagined'),
+  breaks: z.string().describe('Where the comparison stops being true'),
+  first: z.string().describe('The first picture, so that somebody could draw it'),
+  limit: z.string().describe('How a limit of the product is part of the main picture'),
+  medium: z.enum(['studio', 'print']),
+  odds: z.number().min(0).max(1).optional().describe('How likely another writer would have this same idea'),
+  materials: z.array(z.string()).min(2).max(4),
+});
+export const ConceptsSchema = z.object({ concepts: z.array(Card).min(12) });
+export type Concept = z.infer<typeof Card>;
+const WELL: Record<string, string[]> = {
+  object: [
+    'a ticket roll',
+    'a kitchen scale',
+    'a slide projector',
+    'a loom',
+    'a tide table',
+    'a music box',
+    'a sieve',
+    'a dye vat',
+    'a card index',
+    'a pressure cooker',
+    'a plumb line',
+    'a photographic contact sheet',
+    'a switchboard',
+    'a seed tray',
+    'an hourglass',
+    'a rubber stamp and its pad',
+    'a mousetrap',
+    'a tea set',
+    'a sewing pattern',
+    'a chessboard',
+    'a pressed-flower book',
+    'a padlock and its key ring',
+    'a spirit level',
+    'a jigsaw saw',
+    'a paper fan',
+    'a shoe last',
+    'a ship in a bottle',
+    'an egg candler',
+    'a pin cushion',
+    'a pocket watch',
+  ],
+  trade: [
+    'a piano tuner',
+    'a restorer of paintings',
+    'a customs officer',
+    'a beekeeper',
+    'a lighthouse keeper',
+    'a baker at four in the morning',
+    'a bookbinder',
+    'a night watchman',
+    'a typesetter',
+    'a surveyor',
+    'a cheese taster',
+    'a clockmaker',
+    'a lifeguard',
+    'a stage prompter',
+    'a tailor',
+    'a wine cellarer',
+    'a glassblower',
+    'a railway signaller',
+    'a stamp dealer',
+    'an archaeologist with a brush',
+    'a knot maker',
+    'a falconer',
+    'a midwife',
+    'a chimney sweep',
+    'a map engraver',
+    'a perfumer',
+    'a wheelwright',
+    'a postal sorter',
+    'a tea blender',
+    'a referee',
+  ],
+  place: [
+    'a sorting office at night',
+    'a darkroom',
+    'a greenhouse in winter',
+    'a ferry landing',
+    'an observatory',
+    'a foundry',
+    'a cloakroom',
+    'a salt works',
+    'an anatomy theatre',
+    'a puppet workshop',
+    'a well in a village',
+    'a canal lock',
+    'a seed bank',
+    'a weighbridge',
+    'a bell tower',
+    'a flea market',
+    'a pharmacy with drawers',
+    'a cold store',
+    'a paper mill',
+    'a dry dock',
+    'an allotment',
+    'a school chemistry room',
+    'a museum store',
+    'a swimming bath before it opens',
+    'a quarry',
+    'a control tower',
+    'a print shop',
+    'a tram depot',
+    'a bakery window',
+    'an attic',
+  ],
+  genre: [
+    'a 1950s weather map',
+    'a botanical plate',
+    'a silent film with title cards',
+    'a shadow play',
+    'a railway safety poster',
+    'a cookery film',
+    'an airline safety card',
+    'a museum diorama',
+    'a woodcut broadsheet',
+    'a nature documentary at night',
+    'a sewing-pattern envelope',
+    'a chemistry-set manual',
+    'a stereoscope card',
+    'a tourist map',
+    'a court sketch',
+    'a pop-up book',
+    'an exploded engineering drawing',
+    'a public-information film',
+    'a star chart',
+    'an auction catalogue',
+    'a flip book',
+    'a paper theatre',
+    'a mail-order catalogue',
+    'a field guide to birds',
+    'a blueprint',
+    'a comic strip from 1910',
+    'a stained-glass window',
+    'a tapestry',
+    'an instruction leaflet',
+    'a time-lapse of a plant',
+  ],
+};
+const TIRED = [
+  'network globe',
+  'glowing node',
+  'neural network',
+  'shield',
+  'padlock',
+  'brain',
+  'robot',
+  'rocket',
+  'circuit board',
+  'dashboard',
+  'puzzle piece',
+  'traffic light',
+  'magnifying glass',
+  'iceberg',
+  'lightbulb',
+  'light bulb',
+  'assembly line',
+  'conveyor',
+  'swiss army knife',
+  'superhero',
+  'chess',
+  'orchestra',
+  'conductor',
+  'air traffic control',
+  'detective',
+  'maze',
+  'bridge',
+  'symphony',
+  'lego',
+  'building blocks',
+  'highway',
+  'toolbox',
+  'gps',
+  'compass',
+  'black box',
+  'crystal ball',
+  'librarian',
+  'chef',
+  'garden',
+];
+/** Four words from each well, always the same for the same film. They are there to push the thinking out of its usual place. */
+export function draw(seed: number) {
+  let s = seed || 1;
+  const r = (n: number) => {
+    s = (Math.imul(s, 48271) + 11) >>> 0;
+    return (s >>> 7) % n;
+  };
+  return Object.fromEntries(
+    Object.entries(WELL).map(([k, v]) => {
+      const a = [...v],
+        out: string[] = [];
+      while (out.length < 4) out.push(a.splice(r(a.length), 1)[0]!);
+      return [k, out];
+    }),
+  ) as Record<string, string[]>;
+}
+export interface Past {
+  film: string;
+  sentence: string;
+  aspect: string;
+  medium: string;
+  room: string;
+  ground: string;
+  fonts: string[];
+  light: string;
+  instruments: string[];
+  materials: string[];
+}
+export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Fault[] {
+  const f: Fault[] = [],
+    ids = new Set([...facts.facts, ...facts.limits].map((x) => x.id)),
+    used = new Set<string>();
+  const by: Record<string, number> = {};
+  for (const c of list) by[c.source] = (by[c.source] ?? 0) + 1;
+  for (const k of ['object', 'trade', 'place', 'genre', 'artefact'])
+    if ((by[k] ?? 0) < 2) f.push(fault('concepts', `Only ${by[k] ?? 0} from "${k}"`, 'At least 2 from each: object, trade, place, genre, artefact'));
+  for (const [i, c] of list.entries()) {
+    if (used.has(c.id)) f.push(fault(c.id, 'Two concepts have this id', 'Give each its own'));
+    used.add(c.id);
+    const all = plain(`${c.sentence} ${c.first}`),
+      t = TIRED.find((x) => new RegExp(`\\b${x}s?\\b`).test(all));
+    if (t && c.source !== 'artefact') f.push(fault(c.id, `"${t}" has been in a thousand films about software`, 'Replace this concept', false));
+    for (const d of c.data) if (!ids.has(d.fact)) f.push(fault(c.id, `There is no fact "${d.fact}"`, `Known: ${[...ids].join(', ')}`));
+    if (!/\bbecause\b/i.test(c.sentence)) f.push(fault(c.id, 'The sentence has no "because"', 'X is a Y, because both Z'));
+    if (wordsOf(c.turn).length < 8) f.push(fault(c.id, 'The turn is not described', 'What does the viewer believe, and what do they see when it breaks?'));
+    if (
+      alike(c.sentence.split(/because/i)[1] ?? '', `${facts.mechanism.decision} ${facts.mechanism.verb} ${facts.mechanism.input} ${facts.mechanism.output}`) <
+      0.1
+    )
+      f.push(fault(c.id, 'The reason has nothing to do with the decision', `The decision is: ${facts.mechanism.decision}`, false));
+    for (const d of list.slice(0, i))
+      if (alike(c.first, d.first) > 0.6 && alike(c.sentence.split(/because/i)[0]!, d.sentence.split(/because/i)[0]!) > 0.5)
+        f.push(fault(c.id, `It is nearly the same as "${d.id}"`, 'Replace one of them'));
+    for (const p of past)
+      if (alike(c.sentence.split(/because/i)[0]!, p.sentence.split(/because/i)[0]!) > 0.55)
+        f.push(fault(c.id, `It is like the film "${p.film}"`, 'Every film gets a world of its own'));
+  }
+  return f;
+}
+export const alive = (list: Concept[], faults: Fault[]) => list.filter((c) => !faults.some((x) => x.where === c.id));
+
+// ---- the contest
+export interface Match {
+  a: string;
+  b: string;
+}
+export interface Result extends Match {
+  winner: string;
+  why: string;
+}
+/** Points after some matches. Each win counts by how good the loser is (Bradley and Terry, 1952). */
+export function rank(ids: string[], results: Result[]): { id: string; points: number }[] {
+  let p = new Map(ids.map((i) => [i, 1]));
+  for (let r = 0; r < 60; r++) {
+    const q = new Map<string, number>();
+    for (const i of ids) {
+      let w = 0.3,
+        d = 0.6 / (p.get(i)! + 1);
+      for (const m of results)
+        if (m.a === i || m.b === i) {
+          const o = m.a === i ? m.b : m.a;
+          if (m.winner === i) w++;
+          d += 1 / (p.get(i)! + p.get(o)!);
+        }
+      q.set(i, w / d);
+    }
+    const s = [...q.values()].reduce((a, b) => a + b, 0) / ids.length;
+    p = new Map([...q].map(([k, v]) => [k, v / s]));
+  }
+  return ids.map((id) => ({ id, points: +p.get(id)!.toFixed(3) })).sort((a, b) => b.points - a.points);
+}
+/** First everybody meets three others. Then the best four meet each other twice, once from each side, because the first of two is liked better for no reason. */
+export function matches(ids: string[], results: Result[], round: 1 | 2): Match[] {
+  if (round === 1) {
+    const m: Match[] = [];
+    for (let k = 1; k <= 3; k++)
+      ids.forEach((a, i) => {
+        const b = ids[(i + k * 2 - 1) % ids.length]!;
+        if (a !== b && !m.some((x) => (x.a === a && x.b === b) || (x.a === b && x.b === a))) m.push((i + k) % 2 ? { a, b } : { a: b, b: a });
+      });
+    return m.slice(0, Math.ceil(ids.length * 1.5));
+  }
+  const top = rank(ids, results)
+      .slice(0, 4)
+      .map((x) => x.id),
+    m: Match[] = [];
+  for (const a of top) for (const b of top) if (a !== b) m.push({ a, b });
+  return m;
+}

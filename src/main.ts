@@ -1,0 +1,98 @@
+#!/usr/bin/env node
+// The command line. The same steps as the MCP server, for people, scripts, and agents without MCP.
+import { readFileSync } from 'node:fs';
+import { resolve } from 'node:path';
+import { fileURLToPath } from 'node:url';
+import { CLIENTS, connect, type Client } from './connect.ts';
+import * as flow from './flow.ts';
+
+declare const __VERSION__: string;
+const HELP = `lanternist: a film about your project, made by your coding agent
+
+  lanternist connect claude | codex | kiro | cursor | other    how to give it to your agent
+  lanternist mcp                                               the server itself
+
+The same steps by hand:
+  lanternist start <project> ["what you want"]
+  lanternist next <project>
+  lanternist submit <project> [answer.json] [--scene id]       - reads the answer from standard input
+  lanternist look <project> [--scene id] [--film] [seconds …]
+  lanternist guide ${flow.TOPICS.join(' | ')}
+  lanternist film <project> draft | final                      films it here, and waits
+  lanternist status <project>
+
+It needs Chrome or Edge, and ffmpeg. No account, no key.`;
+const print = (a: flow.Answer) => {
+  console.log(a.text);
+  for (const p of a.pictures ?? []) console.log(`\nPicture: ${p.file}`);
+  if (a.failed) process.exitCode = 1;
+};
+async function main() {
+  const [command, ...rest] = process.argv.slice(2),
+    flag = (n: string) => {
+      const i = rest.indexOf(`--${n}`);
+      return i < 0 ? undefined : rest.splice(i, 2)[1];
+    },
+    has = (n: string) => {
+      const i = rest.indexOf(`--${n}`);
+      if (i >= 0) rest.splice(i, 1);
+      return i >= 0;
+    },
+    folder = () => resolve(rest[0] ?? '.');
+  switch (command) {
+    case 'mcp':
+      return (await import('./mcp.ts')).serve();
+    case 'connect': {
+      const c = (rest[0] ?? 'other') as Client;
+      if (!CLIENTS.includes(c)) throw new Error(`One of: ${CLIENTS.join(', ')}`);
+      return console.log(connect(c, fileURLToPath(import.meta.url)));
+    }
+    case 'start':
+      return print(flow.start(folder(), rest[1]));
+    case 'next':
+      return print(flow.next(folder()));
+    case 'submit': {
+      const scene = flag('scene'),
+        seen = flag('seen'),
+        text = rest[1] ? readFileSync(rest[1] === '-' ? 0 : rest[1], 'utf8') : '{}';
+      return print(await flow.submit(folder(), { ...JSON.parse(text), ...(seen ? { seen } : {}) }, scene));
+    }
+    case 'look': {
+      const scene = flag('scene'),
+        film = has('film'),
+        large = has('large'),
+        seconds = rest.slice(1).map(Number).filter(Number.isFinite);
+      return print(await flow.look(folder(), { film, large, ...(scene ? { scene } : {}), ...(seconds.length ? { seconds } : {}) }));
+    }
+    case 'guide':
+      return print(flow.guide(rest[0] ?? 'kit'));
+    case 'film': {
+      const q = rest[1] === 'final' ? 'final' : 'draft';
+      let last = '';
+      const files = await flow.filming(folder(), q, (p) => {
+        const l = `${p.what} ${Math.round(p.share * 100)} %`;
+        if (l !== last && process.stdout.isTTY) process.stdout.write(`\r${l.padEnd(50)}`);
+        last = l;
+      });
+      return console.log(`\n${files.join('\n')}`);
+    }
+    case 'status':
+      return print(await flow.status(folder()));
+    case '--version':
+    case '-v':
+      return console.log(typeof __VERSION__ === 'string' ? __VERSION__ : 'dev');
+    default:
+      console.log(HELP);
+      if (command && !/^(-h|--help|help)$/.test(command)) process.exitCode = 1;
+  }
+}
+main()
+  .catch((e: Error) => {
+    console.error(e.message);
+    process.exitCode = 1;
+  })
+  .finally(async () => {
+    if (process.argv[2] === 'mcp') return;
+    await flow.closeStage();
+    process.exit();
+  });

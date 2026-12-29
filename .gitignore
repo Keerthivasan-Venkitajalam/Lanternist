@@ -1,0 +1,12 @@
+node_modules/
+dist/
+coverage/
+.env
+.env.*
+*.tgz
+.critwall/
+bench/pages/
+sbom.cdx.json
+*.log
+dist-site/
+build/

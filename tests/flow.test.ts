@@ -1,0 +1,125 @@
+// The whole way, from a small project to a filmed draft, with real files, a real browser and real ffmpeg.
+import { cpSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
+import * as flow from '../src/flow.ts';
+import { Film } from '../src/film.ts';
+import { loadState } from '../src/state.ts';
+import { CONCEPTS, FACTS, LOOK, PROJECT, SCORE, SCRIPT, shotFor } from './sample.ts';
+
+let dir = '';
+const step = () => loadState(new Film(dir)).step;
+beforeAll(() => {
+  dir = mkdtempSync(join(tmpdir(), 'lanternist-'));
+  process.env.LANTERNIST_HOME = join(dir, 'home');
+  for (const [f, t] of Object.entries(PROJECT)) {
+    mkdirSync(join(dir, f, '..'), { recursive: true });
+    writeFileSync(join(dir, f), t);
+  }
+});
+afterAll(() => flow.closeStage());
+
+describe('a film from beginning to end', () => {
+  it('begins with a look at the project', () => {
+    const a = flow.start(dir);
+    expect(a.text).toContain('src/bell.js');
+    expect(a.text).toContain('Step 1 of 10');
+    expect(flow.start(dir).text).toContain('goes on from there');
+  });
+  it('refuses a quotation that is not in the file, and a category instead of a rule', async () => {
+    const lie = structuredClone(FACTS);
+    lie.facts[0]!.quote = 'rings a million times a second';
+    const a = await flow.submit(dir, lie);
+    expect(a.failed).toBe(true);
+    expect(a.text).toContain('The quotation is not in');
+    const b = await flow.submit(dir, { ...FACTS, mechanism: { ...FACTS.mechanism, decision: 'A platform for bells' } });
+    expect(b.text).toContain('category');
+    expect(step()).toBe('facts');
+  });
+  it('takes true facts', async () => {
+    const a = await flow.submit(dir, FACTS);
+    expect(a.text).toContain('Step 2 of 10');
+    expect(a.text).toContain('Drawn for you');
+  });
+  it('sends twelve ideas through two rounds of pairs', async () => {
+    const a = await flow.submit(dir, { concepts: CONCEPTS });
+    expect(a.failed, a.text).toBeUndefined();
+    for (const name of ['contest', 'final']) {
+      expect(step()).toBe(name);
+      const pairs = [...flow.next(dir).text.matchAll(/a = "([^"]+)":[\s\S]*?b = "([^"]+)":/g)].map((m) => ({ a: m[1]!, b: m[2]! }));
+      expect((await flow.submit(dir, { results: [] })).failed).toBe(true);
+      const like = (x: string) => (x === 'desk-bell' ? 9 : x.length % 5);
+      const r = await flow.submit(dir, { results: pairs.map((p) => ({ ...p, winner: like(p.a) >= like(p.b) ? p.a : p.b, why: 'it is truer' })) });
+      expect(r.failed, r.text).toBeUndefined();
+    }
+    expect(loadState(new Film(dir)).concept).toBe('desk-bell');
+  });
+  it('refuses the look every model begins with, and takes one with a reason', async () => {
+    const usual = { ...LOOK, ground: '#f5efe2', ink: '#1f1b17', quiet: '#5b5248', accent: '#b5432a', fonts: { ...LOOK.fonts, head: 'Fraunces' } };
+    expect((await flow.submit(dir, usual)).text).toContain('every model does this first');
+    const a = await flow.submit(dir, LOOK);
+    expect(a.failed, a.text).toBeUndefined();
+  });
+  it('refuses advertising and takes the script', async () => {
+    const bad = structuredClone(SCRIPT);
+    bad.scenes[0]!.says[0]!.text = 'Introducing the revolutionary bell!';
+    expect((await flow.submit(dir, bad as never)).text).toContain('advertising word');
+    const a = await flow.submit(dir, SCRIPT as never);
+    expect(a.failed, a.text).toBeUndefined();
+    expect(readFileSync(join(dir, 'film/voice.txt'), 'utf8')).toContain('Somebody rings');
+  });
+  it('shows every thing of the world by itself, and wants the hero improved once', async () => {
+    cpSync('examples/kit/world.mjs', join(dir, 'film/world.mjs'));
+    const a = await flow.submit(dir, {});
+    expect(a.failed, a.text).toBeUndefined();
+    expect(a.pictures).toHaveLength(1);
+    expect(a.text).toContain('1. bell');
+    const b = await flow.submit(dir, { seen: 'a brass desk bell on a dark foot, I made the rim thicker' });
+    expect(b.text).toContain('film/shots/');
+  });
+  it('tells where a broken shot is broken, and keeps good ones after a second take', async () => {
+    const [first] = SCRIPT.scenes,
+      file = join(dir, 'film/shots', `${first!.id}.mjs`);
+    mkdirSync(join(dir, 'film/shots'), { recursive: true });
+    writeFileSync(file, 'export default { camera: (w) => [[0, { at: w.bell, fill: 0.5 }]],\n play(t, w) { w.nothing.position.x = 1; } }');
+    const a = await flow.submit(dir, {}, first!.id);
+    expect(a.failed).toBe(true);
+    expect(a.text).toMatch(/shots.*mjs:2/);
+    for (const s of SCRIPT.scenes)
+      for (const take of [1, 2]) {
+        writeFileSync(join(dir, 'film/shots', `${s.id}.mjs`), shotFor(s.id, take));
+        const r = await flow.submit(dir, take === 2 ? { seen: 'a brass bell in the middle that is pressed and leaves a stroke' } : {}, s.id);
+        if (take === 2) expect(r.text, r.text).toContain('is kept');
+      }
+    expect(step()).toBe('sound');
+  }, 120000);
+  it('writes the music and mixes it', async () => {
+    expect((await flow.submit(dir, { score: { chords: [9], scenes: {} } })).failed).toBe(true);
+    const a = await flow.submit(dir, { score: SCORE, voice: 'none' });
+    expect(a.failed, a.text).toBeUndefined();
+    expect(existsSync(join(dir, 'film/build/sound.wav'))).toBe(true);
+    expect(a.text).toContain('call `render`'.replace('call', 'Call'));
+  }, 60000);
+  it('films a draft, measures it, and asks a stranger', async () => {
+    expect(flow.render(dir, 'final').failed).toBe(true);
+    await flow.closeStage();
+    await flow.filming(dir, 'draft');
+    const a = await flow.status(dir, 1);
+    expect(a.pictures!.length).toBeGreaterThan(0);
+    expect(a.text).toContain('Step 10 of 10');
+    const ids = SCRIPT.scenes.map((s) => s.id),
+      r = await flow.submit(dir, {
+        does: 'It counts how often somebody rings',
+        does_not: 'It does not say who',
+        remember: 'the bell that shakes',
+        bored: { scene: ids[1], why: 'long' },
+        advert: 'none',
+        untrue: 'none',
+        by: 'myself',
+        weakest: ids.slice(0, 3).map((scene) => ({ scene, why: 'too far away', change: 'move the camera closer to the button' })),
+      });
+    expect(r.text).toContain('go back to the bench');
+    expect(step()).toBe('shots');
+  }, 180000);
+});

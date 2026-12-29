@@ -1,0 +1,10 @@
+# Step 8 of 10. One scene at a time
+
+Write `film/shots/<id>.mjs`, then submit. You get six moments of the scene and what was measured.
+
+- The scene must be understood with the sound off.
+- One thing changes. First it moves, then it arrives, half a second later the eye is told where to look, then the picture holds for a second or two.
+- The camera is told what to look at and how wide, never where to stand. Begin near, end further away, or the other way round. Moves take 1.5 to 4 seconds.
+- Words and subject do not share a place: `side: 0.2` moves the subject right when words stand left.
+- Large. The subject fills 40 to 70 % of the picture. Most first tries are too small and too far away.
+- Work from `t` only. No Math.random, no Date, no state between pictures.
