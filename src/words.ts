@@ -17,7 +17,7 @@ export const plain = (s: string) =>
 export const wordsOf = (s: string) => plain(s).split(' ').filter(Boolean);
 const HYPE =
   /\b(powerful|seamless(ly)?|revolutionary|revolutioni[sz]e|effortless(ly)?|unlock(s|ed)?|supercharge[sd]?|game.?chang(er|ing)|cutting.?edge|state.of.the.art|next.?gen(eration)?|blazing(ly)?|lightning.fast|robust|leverag(e|es|ing)|elevate[sd]?|empower(s|ed|ing)?|unleash(es|ed)?|delve|harness(es|ed)?|streamline[sd]?|world.?class|best.in.class|magic(al|ally)?|simply|just works|say goodbye|say hello|introducing|meet|imagine a world|in a world where|the future of|10x|disrupt(s|ive)?|transform(s|ative)?|journey|empower|holistic|synergy|ecosystem|solution|paradigm)\b/i;
-const MAKER = /\b(I|I'm|I've|my|mine|we|we're|we've|our|ours|us)\b|\b(built|made|created|developed) by\b/;
+const MAKER = /\b(I|I'm|I've|[Mm]y|[Mm]ine|[Ww]e|[Ww]e're|[Ww]e've|[Oo]ur|[Oo]urs|us)\b|\b(built|made|created|developed) by (a|an|me|us|the team)\b/;
 const EMPTY = /\b(downloads?|stars?|trusted by|loved by|users? love|join thousands|thousands of)\b/i;
 const SWEEPING = /\b(all|every|never|always|any|nothing|everything|nobody|everyone|only|first|fastest|best|most)\b/i;
 

@@ -20,6 +20,39 @@ beforeAll(() => {
 });
 afterAll(() => flow.closeStage());
 
+describe('a film', () => {
+  it('cannot reach anything but its own folder', async () => {
+    const { Theatre } = await import('../src/browser.ts');
+    const d = mkdtempSync(join(tmpdir(), 'lanternist-s-')),
+      f = new Film(d);
+    f.write('look.json', LOOK);
+    f.write('script.json', { title: 'x', bpm: 60, scenes: [{ id: 'a', beats: 4, job: 'open', sees: '', changes: '', says: [], words: [], cues: [] }] });
+    f.write('shots/a.mjs', 'export default { camera: [[0, { at: [0, 0, 0], wide: 2 }]] }');
+    f.write(
+      'world.mjs',
+      `export default async () => {
+        const tried = {};
+        const t = async (k, f) => { try { tried[k] = await f(); } catch { tried[k] = 'closed'; } };
+        await t('web', async () => (await fetch('https://example.com/', { mode: 'no-cors' })).type);
+        await t('above', async () => (await fetch('/film/../package.json')).status);
+        await t('encoded', async () => (await fetch('/film/%2e%2e%2fsecret.txt')).status);
+        await t('socket', () => new Promise((ok, no) => { const s = new WebSocket('wss://example.com'); s.onopen = () => ok('open'); s.onerror = no; }));
+        throw new Error(JSON.stringify(tried));
+      };`,
+    );
+    writeFileSync(join(d, 'secret.txt'), 'x');
+    const th = new Theatre(f);
+    const e = (await th.open().then(
+      () => null,
+      (x) => x,
+    )) as Error;
+    await th.close();
+    expect(e.message).toContain('"web":"closed"');
+    expect(e.message).toContain('"above":404');
+    expect(e.message).toContain('"encoded":404');
+    expect(e.message).toContain('"socket":"closed"');
+  });
+});
 describe('a film from beginning to end', () => {
   it('begins with a look at the project', () => {
     const a = flow.start(dir);

@@ -88,7 +88,12 @@ export class Theatre {
       const p = decodeURIComponent((q.url ?? '/').split('?')[0]!),
         f = p.startsWith('/film/') ? inside(dir, p.slice(5)) : p === '/stage.js' || p.startsWith('/fonts/') ? inside(dist, p) : null;
       if (p === '/') {
-        r.writeHead(200, { 'content-type': 'text/html' });
+        r.writeHead(200, {
+          'content-type': 'text/html',
+          // WebSockets and the like do not pass through the route below. This closes them as well.
+          'content-security-policy':
+            "default-src 'self' data: blob:; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'",
+        });
         return r.end(
           `<!doctype html><meta charset="utf-8"><title>stage</title><style>${css()}body{margin:0;background:#000}</style><script type="module" src="/stage.js"></script>`,
         );
