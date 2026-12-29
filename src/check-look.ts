@@ -4,6 +4,7 @@ import { homedir } from 'node:os';
 import { join } from 'node:path';
 import FONTS from './fonts.json' with { type: 'json' };
 import type { LookFile } from './film.ts';
+import { ROWS, WAYS, wayOf, type Dealt } from './way.ts';
 import { LIGHTS_SEED } from './lights.ts';
 import { INSTRUMENTS, MODES, ROOTS } from './sound.ts';
 import type { Past } from './steps/concepts.ts';
@@ -41,8 +42,9 @@ export const signature = (l: LookFile, film: string, sentence: string): Past => 
   light: typeof l.light === 'string' ? l.light : String((l.light as { from?: string }).from ?? 'own'),
   instruments: l.instruments,
   materials: l.materials,
+  way: wayOf(l.way),
 });
-const shelf = () => process.env.LANTERNIST_HOME ?? join(homedir(), '.lanternist');
+export const shelf = () => process.env.LANTERNIST_HOME ?? join(homedir(), '.lanternist');
 /** The films made before, on this computer. A new one must not look like them. */
 export function past(): Past[] {
   const f = join(shelf(), 'films.jsonl');
@@ -79,7 +81,7 @@ export function sameness(a: Past, b: Past) {
   if (a.aspect === b.aspect) same.push('the shape of the picture');
   return same;
 }
-export function checkLook(l: LookFile, before: Past[], name: string): Fault[] {
+export function checkLook(l: LookFile, before: Past[], name: string, dealt: Dealt[] = []): Fault[] {
   const f: Fault[] = [],
     hex = /^#[0-9a-f]{6}$/i,
     all = { ink: l.ink, quiet: l.quiet, accent: l.accent, ground: l.ground, ...l.colours };
@@ -139,11 +141,28 @@ export function checkLook(l: LookFile, before: Past[], name: string): Fault[] {
     f.push(fault('look: key', `${l.key.root} ${l.key.mode}`, `Root: ${ROOTS.join(' ')}. Mode: ${MODES.join(' ')}`));
   if (!l.hero || l.hero.length < 20)
     f.push(fault('look: hero', 'The hero is not described', 'The one object of this film, how it is made, and what about it is not perfect'));
+  const way = wayOf(l.way);
+  for (const [k, v] of Object.entries(l.way ?? {}))
+    if (!(k in WAYS)) f.push(fault('look: way', `There is no "${k}"`, `One of: ${ROWS.join(', ')}`));
+    else if (!(v in WAYS[k as keyof typeof WAYS]))
+      f.push(fault(`look: way.${k}`, `There is no "${v}"`, `One of: ${Object.keys(WAYS[k as keyof typeof WAYS]).join(', ')}`));
+  for (const d of dealt)
+    if (way[d.row] === d.not && (l.kept_because?.[d.row] ?? '').split(/\s+/).length < 6)
+      f.push(
+        fault(
+          `look: way.${d.row}`,
+          `"${d.not}" was dealt away for this film`,
+          `Use "${d.but}" (${(WAYS[d.row] as Record<string, string>)[d.but]}) or another one. If the concept needs "${d.not}", say why in "kept_because": { "${d.row}": "…" }`,
+        ),
+      );
   if (!l.rule) f.push(fault('look: rule', 'There is no visual rule', 'For example: solid = it ran, dots = only imagined'));
   const me = signature(l, name, '');
   for (const p of before) {
     if (p.film === name) continue;
     const s = sameness(me, p);
+    const w = p.way ? ROWS.filter((r) => wayOf(p.way)[r] === way[r]) : [];
+    if (w.length === ROWS.length)
+      f.push(fault('look: way', `It moves, sees, writes and plays exactly like the film "${p.film}"`, 'Change at least one of them'));
     if (s.length > 2) f.push(fault('look', `It shares ${s.join(', ')} with the film "${p.film}"`, 'At most two of these may be the same'));
   }
   return f;

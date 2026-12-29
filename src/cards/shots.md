@@ -7,4 +7,5 @@ Write `film/shots/<id>.mjs`, then submit. You get six moments of the scene and w
 - The camera is told what to look at and how wide, never where to stand. Begin near, end further away, or the other way round. Moves take 1.5 to 4 seconds.
 - Words and subject do not share a place: `side: 0.2` moves the subject right when words stand left.
 - Large. The subject fills 40 to 70 % of the picture. Most first tries are too small and too far away.
+- The way of the look (lens, clock, words) is done by the engine. With a clock of poses, let things jump from place to place instead of gliding.
 - Work from `t` only. No Math.random, no Date, no state between pictures.

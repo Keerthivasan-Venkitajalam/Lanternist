@@ -9,7 +9,7 @@ export interface Timed {
   start: number;
   seconds: number;
 }
-export const JOBS = ['open', 'break', 'name', 'part', 'proof', 'turn', 'limits', 'return'] as const;
+export const JOBS = ['open', 'break', 'name', 'whole', 'part', 'proof', 'turn', 'limits', 'return'] as const;
 export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults: Fault[]; numbers: Record<string, number | string> } {
   const f: Fault[] = [],
     total = scenes.reduce((a, x) => a + x.seconds, 0),
@@ -121,6 +121,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
   for (const [j, why] of [
     ['open', 'a first picture without the product'],
     ['break', 'the moment something believed turns out wrong'],
+    ['whole', 'everything it is good for, on one picture, soon after the name'],
     ['proof', 'the real thing: real output, real pixels, real data'],
     ['limits', 'what it does not do, said aloud'],
     ['return', 'the first picture again, changed'],
@@ -135,7 +136,43 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
         'At least 20 %: mark scenes that show it with "proof": true',
       ),
     );
-  if (part('limits') < 0.05) f.push(fault('script', `Limits get ${Math.round(part('limits') * 100)} % of the film`, 'At least 6 %, in the voice'));
+  if (part('limits') < 0.03) f.push(fault('script', `Limits get ${Math.round(part('limits') * 100)} % of the film`, 'At least 4 %, in the voice'));
+  if (part('limits') > 0.11)
+    f.push(fault('script', `Limits get ${Math.round(part('limits') * 100)} % of the film`, 'At most 10 %. One or two sentences, said plainly, and on'));
+  // A film that ends on what does not work is remembered as something unfinished.
+  const at = (j: string) => s.scenes.findIndex((x) => x.job === j),
+    lastLimit = s.scenes.findLastIndex((x) => x.job === 'limits');
+  if (lastLimit >= 0 && lastLimit === s.scenes.length - 2)
+    f.push(fault('script', 'The limits are the last thing before the end', 'Put them before the last "proof" or "turn". The end belongs to what it can do'));
+  const whole = s.scenes.filter((x) => x.job === 'whole');
+  if (whole.length) {
+    const told = new Set(whole.flatMap((x) => x.says.flatMap((p) => p.fact ?? []))),
+      left = facts.whole.can.filter((i) => !told.has(i));
+    if (left.length > facts.whole.can.length * 0.34)
+      f.push(
+        fault(
+          'script',
+          `The scene "whole" leaves out ${left.join(', ')}`,
+          'A visitor has to know what the project is for. Say all of it, short, and name the facts',
+        ),
+      );
+    if (part('whole') < 0.07) f.push(fault('script', `What it does gets ${Math.round(part('whole') * 100)} % of the film`, 'At least 8 %'));
+    if (at('whole') > s.scenes.length * 0.62) f.push(fault('script', 'What it does comes too late', 'Soon after the name'));
+  }
+  const end = s.scenes.at(-1)!.words.map((w) => w.text);
+  if (!end.some((t) => plain(t).includes(plain(facts.address)) || plain(facts.address).includes(plain(t))))
+    f.push(fault('script', 'The address is not on the last picture', `Show "${facts.address}" in the last scene`));
+  if (!end.some((t) => wordsOf(t).length > 3 && !plain(t).includes(plain(facts.address))))
+    f.push(fault('script', 'The last picture does not say what this is', `One short line under the name, from: ${facts.whole.does}`));
+  const mute = s.scenes.filter((x) => !x.words.length).length / s.scenes.length;
+  if (mute > 0.4)
+    f.push(
+      fault(
+        'script',
+        `${Math.round(mute * 100)} % of the scenes have no words on screen`,
+        'Most people watch without sound. Read only the words on screen, in order: do they say what this is, what is wrong today and what it does?',
+      ),
+    );
   const lim = s.scenes
     .filter((x) => x.job === 'limits')
     .flatMap((x) => x.says)

@@ -37,6 +37,23 @@ const inside = (root: string, p: string) => {
   return (f === root || f.startsWith(root + sep)) && existsSync(f) && statSync(f).isFile() ? f : null;
 };
 
+// On every answer, because a worker or a frame brings its own rules. WebSockets do not pass through the route below; this closes them too.
+const CLOSED =
+  "default-src 'self' data: blob:; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; worker-src blob:; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; sandbox allow-scripts allow-same-origin";
+/** Waits for the page, but not for ever: a film with an endless loop in it must not hold up everything else. */
+const within = <T>(work: Promise<T>, seconds: number, what: string) => {
+  let t: NodeJS.Timeout;
+  return Promise.race([
+    work,
+    new Promise<never>((_, no) => {
+      t = setTimeout(
+        () => no(new Error(`${what} took longer than ${seconds} seconds. Is there a loop that never ends, or a hundred thousand things?`)),
+        seconds * 1000,
+      );
+    }),
+  ]).finally(() => clearTimeout(t));
+};
+
 export interface Picture {
   jpeg: Buffer;
   info: Info;
@@ -44,7 +61,7 @@ export interface Picture {
 export interface Info {
   t: number;
   scene: string;
-  boxes: { text: string; role: string; x: number; y: number; w: number; h: number; size: number; ink: string; k: number; contrast?: number }[];
+  boxes: { text: string; role: string; x: number; y: number; w: number; h: number; size: number; ink: string; k: number; contrast?: number; over?: number }[];
   subject?: { x: number; y: number; w: number; h: number; inside: number };
   /** Real text on things in the picture, and how high its letters are, as a share of the picture. */
   prints?: { text: string; high: number }[];
@@ -87,15 +104,17 @@ export class Theatre {
     const dir = resolve(this.film.dir),
       dist = resolve(home);
     this.server = createServer((q, r) => {
-      const p = decodeURIComponent((q.url ?? '/').split('?')[0]!),
-        f = p.startsWith('/film/') ? inside(dir, p.slice(5)) : p === '/stage.js' || p.startsWith('/fonts/') ? inside(dist, p) : null;
+      let p: string;
+      try {
+        p = decodeURIComponent((q.url ?? '/').split('?')[0]!);
+      } catch {
+        r.writeHead(400);
+        return r.end();
+      }
+      r.setHeader('content-security-policy', CLOSED);
+      const f = p.startsWith('/film/') ? inside(dir, p.slice(5)) : p === '/stage.js' || p.startsWith('/fonts/') ? inside(dist, p) : null;
       if (p === '/') {
-        r.writeHead(200, {
-          'content-type': 'text/html',
-          // WebSockets and the like do not pass through the route below. This closes them as well.
-          'content-security-policy':
-            "default-src 'self' data: blob:; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; form-action 'none'; base-uri 'none'",
-        });
+        r.writeHead(200, { 'content-type': 'text/html' });
         return r.end(
           `<!doctype html><meta charset="utf-8"><title>stage</title><style>${css()}body{margin:0;background:#000}</style><script type="module" src="/stage.js"></script>`,
         );
@@ -109,12 +128,22 @@ export class Theatre {
     });
     await new Promise<void>((ok) => this.server!.listen(0, '127.0.0.1', ok));
     this.browser = await this.launch();
-    this.page = await this.browser.newPage();
+    const context = await this.browser.newContext({ serviceWorkers: 'block' });
+    await context.addInitScript(() => {
+      for (const k of ['RTCPeerConnection', 'webkitRTCPeerConnection', 'WebTransport']) delete (globalThis as Record<string, unknown>)[k];
+    });
     const at = `http://127.0.0.1:${(this.server.address() as { port: number }).port}`;
     // A film is code that an agent wrote. It gets this folder and nothing else: no other address is reachable from the page.
-    await this.page.route('**/*', (route) =>
-      route.request().url().startsWith(at) || /^(data|blob):/.test(route.request().url()) ? route.continue() : route.abort(),
-    );
+    // The rule is on the whole browser window, so that a second page has it as well.
+    await context.route('**/*', (route) => {
+      let okay = false;
+      try {
+        const u = new URL(route.request().url());
+        okay = (u.origin === at && !u.username && !u.password) || u.protocol === 'data:' || u.protocol === 'blob:';
+      } catch {}
+      return okay ? route.continue() : route.abort();
+    });
+    this.page = await context.newPage();
     this.page.on('pageerror', (e) => this.problems.push(e.message));
     this.page.on('console', (m) => {
       if (m.type() === 'error' || m.type() === 'warning') this.problems.push(m.text().slice(0, 500));
@@ -136,7 +165,11 @@ export class Theatre {
     const ask = { base: '/film/', W: ASPECT[look.aspect], scenes: there, look: forStage(look), stamp: Date.now() };
     let r: { gpu: string; world: string[]; sets: string[] };
     try {
-      r = (await this.page!.evaluate((x) => (window as unknown as { stage: { load(x: unknown): Promise<never> } }).stage.load(x), ask)) as never;
+      r = (await within(
+        this.page!.evaluate((x) => (window as unknown as { stage: { load(x: unknown): Promise<never> } }).stage.load(x), ask),
+        45,
+        'Building film/world.mjs',
+      )) as never;
     } catch (e) {
       throw new Error(this.clean(e as Error));
     }
@@ -179,19 +212,23 @@ export class Theatre {
   async inventory(most = 12): Promise<{ name: string; parts: number; stuffs: number; blank: boolean; size: number; low: number; jpeg: Buffer }[]> {
     const out: { name: string; parts: number; stuffs: number; blank: boolean; size: number; low: number; jpeg: Buffer }[] = [];
     for (let i = 0; i < most; i++) {
-      const r = await this.page!.evaluate(
-        (k) =>
-          (
-            window as unknown as {
-              stage: {
-                thing(
-                  i: number,
-                  w: number,
-                ): Promise<{ name: string; parts: number; stuffs: number; blank: boolean; size: number; low: number; url: string } | null>;
-              };
-            }
-          ).stage.thing(k, 640),
-        i,
+      const r = await within(
+        this.page!.evaluate(
+          (k) =>
+            (
+              window as unknown as {
+                stage: {
+                  thing(
+                    i: number,
+                    w: number,
+                  ): Promise<{ name: string; parts: number; stuffs: number; blank: boolean; size: number; low: number; url: string } | null>;
+                };
+              }
+            ).stage.thing(k, 640),
+          i,
+        ),
+        40,
+        'A picture of one thing',
       ).catch((e: Error) => {
         throw new Error(this.clean(e));
       });

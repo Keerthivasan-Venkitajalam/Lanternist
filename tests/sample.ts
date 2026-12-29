@@ -18,6 +18,7 @@ export const FACTS = {
     surprise: 'One press makes fourteen signals',
     verb: 'press',
   },
+  whole: { does: 'Counts how often somebody rings a desk bell, one stroke for each press', can: ['one', 'gap', 'forty'] },
   facts: [
     { id: 'signals', says: 'One press gives 14 signals', number: '14', file: 'test/run.log', quote: '14 signals from the contact' },
     { id: 'one', says: 'It counts 1 ring', number: '1', file: 'test/run.log', quote: '1 ring counted' },
@@ -92,6 +93,7 @@ export const LOOK = {
   rule: 'Red wax is a counted ring, nothing else is red',
   instruments: ['bells', 'felt'],
   key: { root: 'G', mode: 'dorian' },
+  way: { lens: 'long', clock: 'twelves', words: 'stamped', music: 'canon', picture: 'pen' },
 };
 const scene = (
   id: string,
@@ -138,16 +140,32 @@ export const SCRIPT = {
       [2.8, 'Then it counts.'],
     ]),
     scene(
+      'all',
+      16,
+      'whole',
+      'Three small cards stand in a row in front of the bell',
+      [
+        [0.5, 'One press, one stroke.', ['one']],
+        [2.6, 'It waits eighty milliseconds.', ['gap']],
+        [5, 'And it loses nobody.', ['forty']],
+      ],
+      [['waits, counts, writes it down', 1, 6]],
+    ),
+    scene(
       'count',
       16,
       'part',
       'One single stroke of wax is pressed into paper',
       [
-        [0.8, 'One press, one stroke.', ['one']],
+        [0.8, 'Now slowly.'],
         [5, 'Eighty milliseconds decide.', ['gap']],
       ],
       [['80 ms', 5, 7.6]],
     ),
+    scene('nobody', 11, 'limits', 'The bell alone and the dark behind it, nobody there', [
+      [0.4, 'It cannot tell you who rang.', ['who']],
+      [2.6, 'And two quick guests count as one.', ['fast']],
+    ]),
     scene(
       'test',
       24,
@@ -161,17 +179,16 @@ export const SCRIPT = {
       [['0 rings lost', 8.6, 11.6]],
       { proof: true },
     ),
-    scene('nobody', 14, 'limits', 'The bell alone and the dark behind it, nobody there', [
-      [0.6, 'It cannot tell you who rang.', ['who']],
-      [3.6, 'And two quick guests count as one.', ['fast']],
-    ]),
     scene(
       'again',
       13,
       'return',
       'The first bell again with a single red stroke beside it',
       [[0.8, 'Somebody rings a bell.']],
-      [['npm install dingdong', 2.4, 6.2]],
+      [
+        ['npm install dingdong', 2.4, 6.2],
+        ['counts rings, not trembling', 2.6, 6.2],
+      ],
     ),
   ],
 };
@@ -181,6 +198,7 @@ export const SCORE = {
     desk: { play: ['felt'], energy: 1 },
     shake: { play: ['bells'], energy: 2 },
     name: { play: ['felt', 'bells'], energy: 2 },
+    all: { play: ['bells'], energy: 1 },
     count: { play: ['felt'], energy: 2 },
     test: { play: ['felt', 'bells'], energy: 3 },
     nobody: { play: [], energy: 0 },

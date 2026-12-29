@@ -27,7 +27,9 @@ export interface Frames {
   n: number;
 }
 const cut = (rgb: Buffer, h: number): Frames => ({ rgb, w: GRID, h, n: Math.floor(rgb.length / (GRID * h * 3)) });
-export async function fromJpegs(list: Buffer[], ratio: number): Promise<Frames> {
+/** In a drawn picture the lines are the shade. Softened, what is left to measure are its shapes. */
+const SOFT = 'scale=640:-2:flags=area,gblur=sigma=2.4,';
+export async function fromJpegs(list: Buffer[], ratio: number, drawn = false): Promise<Frames> {
   const h = Math.round(GRID / ratio / 2) * 2;
   return cut(
     await ffmpeg(
@@ -39,7 +41,7 @@ export async function fromJpegs(list: Buffer[], ratio: number): Promise<Frames> 
         '-i',
         '-',
         '-vf',
-        `scale=${GRID}:${h}:flags=area`,
+        `${drawn ? SOFT : ''}scale=${GRID}:${h}:flags=area`,
         '-fps_mode',
         'passthrough',
         '-pix_fmt',
@@ -53,9 +55,9 @@ export async function fromJpegs(list: Buffer[], ratio: number): Promise<Frames> 
     h,
   );
 }
-export async function fromVideo(file: string, ratio: number, fps = 6): Promise<Frames> {
+export async function fromVideo(file: string, ratio: number, fps = 6, drawn = false): Promise<Frames> {
   const h = Math.round(GRID / ratio / 2) * 2;
-  return cut(await ffmpeg(['-i', file, '-vf', `fps=${fps},scale=${GRID}:${h}:flags=area`, '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-']), h);
+  return cut(await ffmpeg(['-i', file, '-vf', `fps=${fps},${drawn ? SOFT : ''}scale=${GRID}:${h}:flags=area`, '-pix_fmt', 'rgb24', '-f', 'rawvideo', '-']), h);
 }
 
 export interface One {

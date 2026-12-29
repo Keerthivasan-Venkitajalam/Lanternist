@@ -1,7 +1,7 @@
 // Words on the picture. They stand in places, not at coordinates, so they never leave the picture or lie on each other.
 // Every word is written down as it is drawn: the engine measures its size, its contrast and how long it stays.
 import * as THREE from 'three';
-import { arrive, clamp, ease } from './time.ts';
+import { arrive, chance, clamp, ease } from './time.ts';
 
 export type Role = 'display' | 'title' | 'line' | 'small' | 'label' | 'number' | 'code';
 export type Slot = 'left' | 'right' | 'top-left' | 'top-right' | 'bottom-left' | 'bottom-right' | 'bottom' | 'top' | 'centre';
@@ -55,11 +55,16 @@ const spare = (name: string, w: number, h: number) => {
 };
 export class Type {
   boxes: Box[] = [];
+  /** Lays the ground for the words and leaves the words away. */
+  silent = false;
   constructor(
     public c: CanvasRenderingContext2D,
     public look: Inks,
     public W: number,
     private project: (p: THREE.Vector3) => { x: number; y: number; z: number },
+    private way = 'fade',
+    /** On a printed picture there is nothing soft: the paper is left bare where words stand. */
+    private bare = false,
   ) {}
   get H() {
     return 1080;
@@ -93,7 +98,7 @@ export class Type {
   block(t: number, b: Block) {
     const { c, W, H } = this,
       slot = b.at ?? 'left',
-      gone = b.k !== undefined ? 1 : 1 - ease(t, (b.to ?? 1e9) - 0.4, b.to ?? 1e9),
+      gone = b.k !== undefined ? 1 : this.way === 'fade' ? 1 - ease(t, (b.to ?? 1e9) - 0.4, b.to ?? 1e9) : t < (b.to ?? 1e9) ? 1 : 0,
       mx = Math.max(72, W * 0.058),
       my = 84,
       half = slot === 'left' || slot === 'right' || /-/.test(slot);
@@ -128,24 +133,49 @@ export class Type {
       ),
       x0 = align === 'center' ? W / 2 : /right/.test(slot) ? W - mx - (half ? Math.max(widest, Math.min(wide, W * 0.3)) : widest) : mx;
     let y = /top/.test(slot) ? my : /bottom/.test(slot) ? H - my - high : (H - high) / 2;
-    if (b.wash && slot !== 'centre') this.wash(slot, b.wash === true ? 1 : b.wash, (b.k ?? ease(t, b.from ?? 0, (b.from ?? 0) + 0.7)) * gone, widest, high);
+    if (b.wash && slot !== 'centre')
+      this.wash(slot, b.wash === true ? 1 : b.wash, (b.k ?? ease(t, b.from ?? 0, (b.from ?? 0) + (this.way === 'fade' ? 0.7 : 0.1))) * gone, widest, high);
+    let before = 0,
+      same = -1;
     for (const r of rows) {
       const from = r.from ?? (b.from ?? 0) + r.i * (b.every ?? 0.18),
-        k = clamp(b.k ?? ease(t, from, from + 0.45)) * (r.to !== undefined ? 1 - ease(t, r.to - 0.35, r.to) : gone),
+        way = b.k !== undefined ? 'fade' : this.way,
+        soft = way === 'fade',
+        out = r.to ?? b.to ?? 1e9,
+        k = soft ? clamp(b.k ?? ease(t, from, from + 0.45)) * (r.to !== undefined ? 1 - ease(t, r.to - 0.35, r.to) : gone) : t >= from && t < out ? 1 : 0,
         base = y + r.size * 0.8;
+      if (r.i !== same) [before, same] = [0, r.i];
       if (k > 0.002) {
         c.save();
         c.globalAlpha = k;
         c.font = r.css;
-        c.textAlign = align;
         c.textBaseline = 'alphabetic';
         c.fillStyle = r.ink;
-        const up = b.k !== undefined ? 0 : (1 - arrive(t, from, from + 0.6)) * 14;
-        c.fillText(r.s, x0, base + up);
-        const w = c.measureText(r.s).width;
-        this.boxes.push({ text: r.s, role: r.role, x: align === 'center' ? x0 - w / 2 : x0, y: y + up, w, h: r.size, size: r.size, ink: r.ink, k });
+        const w = c.measureText(r.s).width,
+          x = align === 'center' ? x0 - w / 2 : x0,
+          up = soft && b.k === undefined ? (1 - arrive(t, from, from + 0.6)) * 14 : 0;
+        c.textAlign = 'left';
+        let say = r.s;
+        if (way === 'typed') say = r.s.slice(0, Math.max(0, Math.floor((t - from) * 32 + 1 - before)));
+        else if (way === 'stamped') {
+          // One frame too large, then down. Every stamp sits a little crooked, always in the same way.
+          const s = t < from + 0.05 ? 1.07 : 1;
+          c.translate(x + w / 2, base - r.size * 0.3);
+          c.rotate(((chance(r.s.length * 31 + r.s.charCodeAt(0), 3) - 0.5) * 2.2 * Math.PI) / 180);
+          c.scale(s, s);
+          c.translate(-x - w / 2, -base + r.size * 0.3);
+        } else if (way === 'shutter' || way === 'wiped') {
+          const q = way === 'shutter' ? arrive(t, from, from + 0.2) : ease(t, from + before * 0.012, from + before * 0.012 + 0.25 + w / 2600);
+          c.beginPath();
+          if (way === 'shutter') c.rect(x - 20, y + (r.size * 1.15 * (1 - q)) / 2 - r.size * 0.08, w + 40, r.size * 1.2 * q);
+          else c.rect(x - 20, y - r.size * 0.3, (w + 40) * q, r.size * 1.7);
+          c.clip();
+        }
+        if (!this.silent) c.fillText(say, x, base + up);
+        this.boxes.push({ text: r.s, role: r.role, x, y: y + up, w, h: r.size, size: r.size, ink: r.ink, k });
         c.restore();
       }
+      before += r.s.length;
       y += r.lead;
     }
   }
@@ -172,7 +202,7 @@ export class Type {
     // A little larger than the picture, so that nothing comes in from outside its edges.
     l.drawImage(own, -soft * 2, -soft * 2, layer.width + soft * 4, layer.height + soft * 4);
     l.filter = 'none';
-    l.fillStyle = alpha(this.look.ground, Math.min(0.9, 0.5 * strength));
+    l.fillStyle = alpha(this.look.ground, this.bare ? 1 : Math.min(0.9, 0.5 * strength));
     l.fillRect(0, 0, layer.width, layer.height);
     l.globalCompositeOperation = 'destination-in';
     l.setTransform(layer.width / W, 0, 0, layer.height / H, 0, 0);
@@ -192,8 +222,9 @@ export class Type {
     how: { from?: number; to?: number; dir?: [number, number]; role?: Role; ink?: string } = {},
   ) {
     const from = how.from ?? 0,
-      k = ease(t, from, from + 0.4) * (1 - ease(t, (how.to ?? 1e9) - 0.35, how.to ?? 1e9));
-    if (k <= 0.002) return;
+      soft = this.way === 'fade' || this.way === 'wiped',
+      k = soft ? ease(t, from, from + 0.4) * (1 - ease(t, (how.to ?? 1e9) - 0.35, how.to ?? 1e9)) : t >= from && t < (how.to ?? 1e9) ? 1 : 0;
+    if (k <= 0.002 || this.silent) return;
     const v = new THREE.Vector3();
     if (Array.isArray(thing)) v.set(...thing);
     else new THREE.Box3().setFromObject(thing).getCenter(v);
@@ -202,7 +233,8 @@ export class Type {
     const { c, W, H } = this,
       f = this.font(how.role ?? 'line'),
       [dx, dy] = how.dir ?? [1.6, 1.2],
-      grow = arrive(t, from, from + 0.5);
+      grow = soft ? arrive(t, from, from + 0.5) : 1,
+      plate = this.way === 'stamped' || this.way === 'shutter';
     c.save();
     c.font = f.css;
     const w = c.measureText(text).width,
@@ -218,12 +250,21 @@ export class Type {
     c.fillStyle = c.strokeStyle;
     c.lineWidth = 2.5;
     c.beginPath();
-    c.arc(p.x, p.y, 6, 0, 7);
-    c.fill();
+    // The end at the thing belongs to the way the words of this film arrive.
+    if (this.way === 'typed') c.rect(p.x - 6, p.y - 6, 12, 12);
+    else if (this.way !== 'set') c.arc(p.x, p.y, plate ? 9 : 6, 0, 7);
+    if (plate) c.stroke();
+    else c.fill();
     c.beginPath();
     c.moveTo(p.x, p.y);
     c.lineTo(p.x + (x - p.x) * grow, p.y + (y - f.size * 0.35 - p.y) * grow);
     c.stroke();
+    if (plate) {
+      c.fillStyle = this.look.ground;
+      c.fillRect(x1 - 16, y - f.size * 0.98, w + 32, f.size * 1.36);
+      c.lineWidth = 2;
+      c.strokeRect(x1 - 16, y - f.size * 0.98, w + 32, f.size * 1.36);
+    }
     c.fillStyle = how.ink ?? this.look.ink;
     c.textAlign = 'left';
     c.fillText(text, x1, y);

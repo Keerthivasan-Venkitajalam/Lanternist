@@ -1,4 +1,5 @@
 // Steps 2 and 3. Many ideas from places the model would not look by itself, then a contest in pairs.
+import type { Way } from '../way.ts';
 import { z } from 'zod';
 import type { Facts } from './facts.ts';
 import { alike, fault, plain, wordsOf, type Fault } from '../words.ts';
@@ -224,6 +225,7 @@ export interface Past {
   light: string;
   instruments: string[];
   materials: string[];
+  way?: Partial<Way>;
 }
 export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Fault[] {
   const f: Fault[] = [],

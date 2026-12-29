@@ -1,6 +1,7 @@
 // Light, lens and shutter. Every picture is the average of many, each with the lamps, the lens and the moment moved a little.
 // That is where soft shadows, light from the whole sky, blur in front and behind, and blur of movement come from. None of it is painted on.
 import * as THREE from 'three';
+import { press, shapes } from './press.ts';
 import { stand, type Full } from './camera.ts';
 import { surface, type Surface } from './materials.ts';
 import type { Lamp, Light } from './lights.ts';
@@ -57,6 +58,9 @@ export class Studio {
   private sum?: THREE.WebGLRenderTarget;
   private b1?: THREE.WebGLRenderTarget;
   private b2?: THREE.WebGLRenderTarget;
+  private shape?: THREE.WebGLRenderTarget;
+  /** How the room comes on the picture: film, or drawn in one of four ways. */
+  press: { kind: number; ink: string; paper: string; accent: string; tones: string[] } = { kind: 0, ink: '#000', paper: '#fff', accent: '#f00', tones: [] };
   private wet = 0;
   private back = new THREE.Color();
   private probe = new Float32Array(4);
@@ -96,16 +100,18 @@ export class Studio {
       colour: { value: 1 },
       film: { value: 1 },
       haze: { value: 0 },
+      tilt: { value: 0 },
       lo: { value: new THREE.Color('#808080') },
       hi: { value: new THREE.Color('#808080') },
       air: { value: new THREE.Color() },
     },
     vertexShader: vs,
     depthTest: false,
-    fragmentShader: `uniform sampler2D t,b;uniform float n,seed,black,aspect,exposure,grain,vig,bloom,contrast,colour,film,haze;uniform vec3 lo,hi,air;varying vec2 u;
+    fragmentShader: `uniform sampler2D t,b;uniform float n,seed,black,aspect,exposure,grain,vig,bloom,contrast,colour,film,haze,tilt;uniform vec3 lo,hi,air;varying vec2 u;
     vec3 s(vec3 c){return mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));}vec3 tone(vec3 x){x*=.72;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
     float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031+seed*.137);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
-    void main(){vec3 c=texture2D(t,u).rgb/n*exposure;vec3 g=texture2D(b,u).rgb;c+=g*.5*bloom+air*haze*.05;vec2 q=(u-.5)*vec2(aspect,1.);c*=1.-.3*vig*smoothstep(.3,1.05,length(q));c=film>.5?s(tone(c)):s(clamp(c,0.,1.));
+    vec3 seen(){float r=tilt*pow(smoothstep(.09,.5,abs(u.y-.5)),1.2);if(r<.0004)return texture2D(t,u).rgb;vec3 s=vec3(0.);float a=h(gl_FragCoord.xy)*6.283;for(int i=0;i<48;i++){float f=sqrt((float(i)+.5)/48.)*r,g=float(i)*2.39996+a;s+=min(texture2D(t,u+vec2(cos(g)/aspect,sin(g))*f).rgb/n,vec3(6.));}return s/48.*n;}
+    void main(){vec3 c=seen()/n*exposure;vec3 g=texture2D(b,u).rgb;c+=g*.5*bloom+air*haze*.05;vec2 q=(u-.5)*vec2(aspect,1.);c*=1.-.3*vig*smoothstep(.3,1.05,length(q));c=film>.5?s(tone(c)):s(clamp(c,0.,1.));
     float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,colour);c=clamp(mix(vec3(.5),c,contrast),0.,1.);c+=(lo-.5019)*.5*(1.-l)*(1.-l)+(hi-.5019)*.5*l*l;float d=h(gl_FragCoord.xy)+h(gl_FragCoord.xy+17.3)-1.;c+=d*(.006+.035*grain*(.35+.65*(1.-abs(l*2.-1.))));gl_FragColor=vec4(c*(1.-black),1.);}`,
   });
   constructor() {
@@ -302,7 +308,7 @@ export class Studio {
     for (let q = 0; q < n; q++) {
       const i = ++this.count,
         a = 2 * Math.PI * halton(i, 5),
-        r = s.lens * Math.sqrt(halton(i, 7));
+        r = this.press.kind ? 0 : s.lens * Math.sqrt(halton(i, 7));
       cam.position
         .copy(s.eye)
         .addScaledVector(right, r * Math.cos(a))
@@ -352,11 +358,61 @@ export class Studio {
       }
     }
     cam.clearViewOffset();
+    if (this.press.kind) this.outline(cam, s, above, w, h);
     for (const p of this.points)
       if (p.light.userData.home) {
         p.light.position.copy(p.light.userData.home as THREE.Vector3);
         delete p.light.userData.home;
       }
+  }
+  /** The bare shapes, for the pen to follow. Light and see-through things have no outline. */
+  private outline(cam: THREE.PerspectiveCamera, s: { eye: THREE.Vector3; look: THREE.Vector3; dist: number }, above: THREE.Vector3, w: number, h: number) {
+    if (this.shape?.width !== w || this.shape.height !== h) {
+      this.shape?.dispose();
+      this.shape = new THREE.WebGLRenderTarget(w, h, { type: THREE.HalfFloatType, minFilter: THREE.LinearFilter, magFilter: THREE.LinearFilter });
+    }
+    cam.position.copy(s.eye);
+    cam.up.copy(above);
+    cam.lookAt(s.look);
+    cam.updateProjectionMatrix();
+    const hidden: THREE.Object3D[] = [];
+    this.scene.traverseVisible((o) => {
+      const m = [(o as THREE.Mesh).material ?? []].flat()[0] as THREE.Material | undefined;
+      if (m && (m.transparent || (m as THREE.ShaderMaterial).isShaderMaterial)) hidden.push(o);
+    });
+    for (const o of hidden) o.visible = false;
+    shapes.uniforms.far!.value = s.dist * 2;
+    const R = this.renderer,
+      shadows = R.shadowMap.enabled;
+    R.shadowMap.enabled = false;
+    this.scene.overrideMaterial = shapes;
+    R.setRenderTarget(this.shape);
+    R.setClearColor('#000', 1);
+    R.autoClear = true;
+    R.render(this.scene, cam);
+    this.scene.overrideMaterial = null;
+    R.shadowMap.enabled = shadows;
+    for (const o of hidden) o.visible = true;
+  }
+  private printed(light: Light, black: number, seed: number, w: number, h: number) {
+    const u = press.uniforms,
+      p = this.press;
+    Object.entries({
+      t: this.sum!.texture,
+      g: this.shape!.texture,
+      n: this.count,
+      exposure: light.exposure,
+      kind: p.kind,
+      black,
+      seed,
+      many: Math.min(8, p.tones.length),
+    }).forEach(([k, v]) => {
+      u[k]!.value = v;
+    });
+    u.size!.value.set(w, h);
+    for (const k of ['ink', 'paper', 'accent'] as const) u[k]!.value.set(p[k]).convertLinearToSRGB();
+    for (const [i, c] of p.tones.slice(0, 8).entries()) (u.tones!.value[i] as THREE.Color).set(c).convertLinearToSRGB();
+    this.pass(press, null);
   }
   /** Adds one drawn picture, for films on paper. */
   flatten(c: HTMLCanvasElement) {
@@ -372,7 +428,8 @@ export class Studio {
     this.add.uniforms.t!.value = this.paper;
     this.pass(this.add, this.sum!, false);
   }
-  develop(f: Finish, light: Light, black: number, frame: number, w: number, h: number) {
+  develop(f: Finish, light: Light, black: number, frame: number, w: number, h: number, model = false, drawn = false) {
+    if (this.press.kind && !drawn) return this.printed(light, black, frame % 97, w, h);
     const u = this.show.uniforms,
       b = this.blur.uniforms;
     b.t!.value = this.sum!.texture;
@@ -400,6 +457,7 @@ export class Studio {
       colour: f.colour,
       film: f.film ? 1 : 0,
       haze: light.haze,
+      tilt: model ? 0.022 : 0,
     }).forEach(([k, v]) => {
       u[k]!.value = v;
     });

@@ -6,8 +6,10 @@ Find the one rule that decides. Say it without the name of a category. "A revers
 
 Look for a gift: one real case in the data, the tests or the output that is already a picture and that a stranger can follow in ten seconds. A network that guesses the results of programs was filmed as a cook who imagines a pie, because one of its real test programs shared apples among pies.
 
-Write down what it does NOT do. At least two limits, with evidence. They will be said aloud. They are what makes the rest believable.
+Then step back. `whole` is what a visitor has to know when the film is over: what goes in, what comes out, for whom, and everything it is good for. The rule makes a film memorable; the whole makes somebody use the project. A film that showed only its clever rule was remembered by every judge, and not one would have published it.
+
+Write down what it does NOT do. At least two limits, with evidence. One or two will be said aloud. They are what makes the rest believable.
 
 Every fact carries a quotation, copied word for word from a file. The engine opens the file and looks. Facts that cannot be found are refused.
 
-Submit: { product, address, mechanism: { input, decision, at: "file:line", output, usual, surprise, verb }, facts: [{ id, says, number?, file, quote }] (6 or more, 3 with numbers), limits: [{ id, says, file, quote }] (2 or more), scene }
+Submit: { product, address, mechanism: { input, decision, at: "file:line", output, usual, surprise, verb }, whole: { does: "one sentence", can: ["fact-id", … 3 to 8] }, facts: [{ id, says, number?, file, quote }] (6 or more, 3 with numbers), limits: [{ id, says, file, quote }] (2 or more), scene }

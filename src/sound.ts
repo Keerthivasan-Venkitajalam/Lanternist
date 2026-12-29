@@ -1,5 +1,6 @@
 // Music and noises, worked out from the same timeline as the picture. No samples: every sound is a formula.
 import type { Cue, Film } from './film.ts';
+import { wayOf } from './way.ts';
 
 const RATE = 48000,
   TAU = Math.PI * 2;
@@ -379,19 +380,26 @@ const bass = (m: Mix, at: number, n: number, long: number, loud: number) => {
 type Noise = (m: Mix, at: number, c: Required<Pick<Cue, 'loud' | 'pan'>> & { pitch: number; long: number }) => void;
 const hit =
   (ring: [number, number, number][], dust: number, dull: number, long = 0.5): Noise =>
-  (m, at, c) =>
+  (m, at, c) => {
+    // Nobody hits a thing twice in the same way. Force also wakes the bright part of the ring.
+    const own = ring.map(
+        ([f, a, d]) =>
+          [f * (1 + 0.015 * m.noise()), a * 10 ** (m.noise() / 10) * (f > 1500 ? 0.55 + 0.45 * Math.min(1.4, c.loud) : 1), d * (1 + 0.15 * m.noise())] as const,
+      ),
+      grit = dust * (0.85 + 0.15 * m.noise());
     m.put(
       at,
       long,
       0.2 * c.loud,
       (t) => {
-        let v = dust * m.noise() * Math.exp(-t * dull);
-        for (const [f, a, d] of ring) v += a * Math.sin(TAU * f * c.pitch * t) * Math.exp(-t * d);
+        let v = grit * m.noise() * Math.exp(-t * dull);
+        for (const [f, a, d] of own) v += a * Math.sin(TAU * f * c.pitch * t) * Math.exp(-t * d);
         return v;
       },
       c.pan,
       0.4,
     );
+  };
 const air =
   (g0: number, g1: number, loud: number): Noise =>
   (m, at, c) => {
@@ -705,28 +713,47 @@ export function compose(film: Film, only?: 'cues' | 'music'): Buffer {
       [0, 0.5, 2, 2.5],
       [0, 1, 2, 3.5],
     ][pick(4, 4)]!;
+  const form = wayOf(film.look.way).music;
+  // A chord goes to the next one by the shortest way, instead of jumping there in one piece.
+  let hands: number[] = [];
+  const near = (notes: number[]) => {
+    hands = notes.map((n, i) => {
+      const aim = hands[i] ?? 62 + i * 4;
+      return n + 12 * Math.round((aim - n) / 12);
+    });
+    return hands;
+  };
+  const drift = new Map<string, number>();
+  /** People are a few thousandths early or late, and stay so for a while. */
+  const human = (name: string, i: number) => {
+    const v = 0.85 * (drift.get(name) ?? 0) + 0.0028 * m.noise();
+    drift.set(name, v);
+    return v + 0.006 + (i ? 0.007 : 0);
+  };
+  let step = 0;
   if (only !== 'cues')
     for (const s of scenes) {
       const part = score.scenes[s.id] ?? { play: [], energy: 1 as const },
-        bars = Math.max(1, Math.ceil(s.beats / 4 - 1e-6));
-      if (!part.energy) continue;
+        bars = Math.max(1, Math.ceil(s.beats / 4 - 1e-6)),
+        e = part.energy;
+      if (!e) continue;
+      if (form === 'drone') {
+        const low = [degree(0, 36), degree(4, 36), ...(e > 1 ? [degree(0, 48)] : [])];
+        pad(m, s.start, low, s.seconds, 0.02 + 0.004 * e);
+      }
       for (let b = 0; b < bars; b++) {
         const t = s.start + b * beat * 4,
           left = s.start + s.seconds - t,
           c = h.at(t + 1e-4),
-          len = Math.min(4 * beat, left);
-        pad(
-          m,
-          t,
-          c.notes.slice(0, 3).map((n) => n + 12),
-          len,
-          0.011 + 0.004 * part.energy,
-        );
-        if (part.energy > 1) bass(m, t, c.notes[0]! - 12, len * 0.95, 0.09 + 0.02 * part.energy);
-        if (part.energy > 2) bass(m, t + beat * 2.5, c.notes[0]! - 12, beat, 0.08);
+          len = Math.min(4 * beat, left),
+          // Four bars are one breath: it rises to the third and comes down.
+          swell = [0.72, 0.88, 1.08, 0.78][b % 4]!;
+        if (form === 'song') pad(m, t, near(c.notes.slice(0, 3)), len, 0.011 + 0.004 * e);
+        if (e > 1 && form !== 'drone' && form !== 'machine') bass(m, t, c.notes[0]! - 12, len * 0.95, 0.09 + 0.02 * e);
+        if (e > 2 && (form === 'song' || form === 'answer')) bass(m, t + beat * 2.5, c.notes[0]! - 12, beat, 0.08);
         part.play.forEach((name, i) => {
           const ins = INSTRUMENTS[name]!,
-            loud = (0.075 / Math.sqrt(part.play.length)) * (0.8 + 0.12 * part.energy),
+            loud = (0.075 / Math.sqrt(part.play.length)) * (0.8 + 0.12 * e) * swell,
             pan = part.play.length === 1 ? 0.1 : -0.45 + (0.9 * i) / (part.play.length - 1),
             inRange = (n: number) => {
               while (n < ins.range[0]) n += 12;
@@ -734,40 +761,72 @@ export function compose(film: Film, only?: 'cues' | 'music'): Buffer {
               return n;
             };
           const put = (when: number, d: number, dur: number, k = 1) => {
-            if (when < len - 0.05) ins.play(m, t + when, inRange(degree(c.d + d, 60)), Math.min(dur, len - when), loud * k, pan);
+            if (when >= 0 && when < len - 0.05) ins.play(m, t + when + human(name, i), inRange(degree(c.d + d, 60)), Math.min(dur, len - when), loud * k, pan);
+          };
+          const theme = (shift: number, turn: (d: number, j: number) => number, k = 1, slow = 1) => {
+            for (const [j, q] of rhythm.entries())
+              put((q * slow + shift) * beat, turn(tune[j]!, j), beat * slow * ((rhythm[j + 1] ?? 4) - q) * 0.9, k * (j ? 0.75 : 1));
           };
           const phrase = (b + i) % 4;
-          if (i === 0) {
-            if (phrase < 3 || part.energy > 1)
-              for (const [j, r] of rhythm.entries())
-                put(r * beat, phrase === 1 ? tune[j]! + 1 : phrase === 3 ? tune[3 - j]! : tune[j]!, beat * ((rhythm[j + 1] ?? 4) - r) * 0.9, j ? 0.75 : 1);
+          if (form === 'pulse') {
+            // The same note, on and on. It gets denser, and what happens above it changes.
+            if (i === 0) for (let j = 0; j < (e > 2 ? 16 : 8); j++) put(j * beat * (e > 2 ? 0.25 : 0.5), 0, beat * 0.3, j % 4 ? 0.5 : 0.85);
+            else if (b % 2 === (i - 1) % 2) put(beat * (i % 2 ? 0 : 1), [4, 2, 6, 1][(b + i) % 4]!, beat * 3.4, 0.9);
+          } else if (form === 'canon') {
+            if (b >= i || bars < 2) theme(i * 2, (d, j) => (b % 4 === 3 ? tune[3 - j]! : d) + (i > 1 ? 2 : 0), i ? 0.8 : 1);
+          } else if (form === 'answer') {
+            const mine = part.play.length === 1 ? 0 : b % part.play.length;
+            if (mine === i) theme(0, (d, j) => (i % 2 ? 4 - tune[3 - j]! + 2 : b % 4 === 2 ? d + 2 : d));
+            else if (e > 2) put(beat * 3, 0, beat, 0.35);
+          } else if (form === 'machine') {
+            const long = [5, 7, 3, 4][i % 4]!,
+              at = [0, 4, 2, 7, 4, 1, 5];
+            for (let j = 0; j < 8; j++) {
+              const q = (step + b * 8 + j) % long;
+              if (q === 0 || q === 2 || (e > 1 && q === 3) || (e > 2 && q === 5)) put(j * beat * 0.5, at[q]!, beat * 0.4, q ? 0.6 : 1);
+            }
+          } else if (form === 'drone') {
+            if ((b + i * 2) % (e > 1 ? 2 : 4) === 0) theme(0, (d) => d + (b % 8 === 4 ? 1 : 0), 1, 1.8);
+          } else if (i === 0) {
+            if (phrase < 3 || e > 1) theme(0, (d, j) => (phrase === 1 ? d + 1 : phrase === 3 ? tune[3 - j]! : d));
           } else if (i === 1) {
-            for (let j = 0; j < (part.energy > 2 ? 8 : 4); j++)
-              put(j * beat * (part.energy > 2 ? 0.5 : 1) + (part.energy > 2 ? 0 : beat * 0.5), [0, 2, 4, 2, 7, 4, 2, 4][j]!, beat * 0.45, 0.55);
+            for (let j = 0; j < (e > 2 ? 8 : 4); j++)
+              put(j * beat * (e > 2 ? 0.5 : 1) + (e > 2 ? 0 : beat * 0.5), [0, 2, 4, 2, 7, 4, 2, 4][j]!, beat * 0.45, 0.55);
           } else {
             put(0, 4, beat * 1.9, 0.6);
             put(beat * 2, tune[2]!, beat * 1.9, 0.5);
           }
         });
-        if (part.energy > 2)
+        if (e > 2 && form !== 'drone' && form !== 'canon')
           for (let j = 0; j < 8; j++)
             if (j * beat * 0.5 < len) m.put(t + j * beat * 0.5, 0.06, j % 2 ? 0.012 : 0.022, (x) => m.noise() * Math.exp(-x * 90), 0.3, 0.1);
       }
+      step += bars * 8;
     }
   {
     const end = scenes.at(-1)!,
-      last = long - Math.min(3.2, end.seconds * 0.4);
-    if (only !== 'cues' && score.scenes[end.id]?.energy !== 0) {
-      pad(
-        m,
-        last,
-        [0, 2, 4].map((k) => degree(k, 60)),
-        long - last,
-        0.016,
-      );
-      bass(m, last, degree(0, 36), long - last, 0.14);
-      for (const [i, d] of tune.entries())
-        INSTRUMENTS[score.scenes[end.id]?.play[0] ?? 'felt']!.play(m, last + i * beat * 0.5, degree(d, 60) + 12, 2, 0.05, -0.3 + i * 0.2);
+      last = long - Math.min(3.2, end.seconds * 0.4),
+      own = score.scenes[end.id];
+    if (only !== 'cues' && own?.energy !== 0) {
+      const lead = INSTRUMENTS[own?.play[0] ?? 'felt']!,
+        say = (at: number, d: number, dur: number, loud: number, pan = 0) => {
+          let n = degree(d, 60);
+          while (n < lead.range[0]) n += 12;
+          while (n > lead.range[1]) n -= 12;
+          lead.play(m, at, n, dur, loud, pan);
+        };
+      // Each way of playing has its own way to stop.
+      if (form === 'song') {
+        pad(m, last, near([0, 2, 4].map((k) => degree(k, 60))), long - last, 0.016);
+        bass(m, last, degree(0, 36), long - last, 0.14);
+        for (const [i, d] of tune.entries()) say(last + i * beat * 0.5, d + 7, 2, 0.05, -0.3 + i * 0.2);
+      } else if (form === 'pulse') for (let i = 0, t = last; i < 5 && t < long - 0.2; t += beat * 0.5 * 1.35 ** i++) say(t, 0, 1.2, 0.07 * 0.85 ** i);
+      else if (form === 'canon') for (const [i, d] of tune.entries()) say(last + i * beat * 0.75, d, 2, 0.06);
+      else if (form === 'answer') {
+        say(last, 1, 2.4, 0.06, -0.3);
+        say(last + beat, 4, 2.4, 0.06, 0.3);
+      } else if (form === 'machine') for (const d of [0, 4, 7]) say(last, d, 0.6, 0.05, (d - 4) / 8);
+      else say(last, 7, long - last, 0.05);
     }
   }
   if (only !== 'music')

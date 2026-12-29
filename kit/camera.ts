@@ -24,7 +24,15 @@ export interface View {
 export type Full = { at: THREE.Vector3; wide: number; yaw: number; pitch: number; roll: number; side: number; lift: number; blur: number };
 export type Path = [number, View][];
 
-const ANGLE = degrees(30);
+/** How the camera of this film sees and moves. Set once, when the film is loaded. */
+export const LENS: Record<string, number> = { macro: 12, long: 18, normal: 30, wide: 62, parallel: 1.6 };
+const habit = { angle: degrees(30), sharp: false, breath: 0, even: false };
+export function useWay(w: { lens: string; camera: string; clock: string }) {
+  habit.angle = degrees(LENS[w.lens] ?? 30);
+  habit.sharp = w.lens === 'parallel';
+  habit.breath = w.camera === 'breathes' && w.clock === 'smooth' ? 1 : 0;
+  habit.even = w.clock !== 'smooth';
+}
 const axes = (yaw: number, pitch: number) => {
   const y = degrees(yaw),
     p = degrees(pitch),
@@ -92,29 +100,39 @@ export function full(v: View, aspect: number): Full {
   return { at, wide, yaw, pitch, roll: v.roll ?? 0, side: v.side ?? 0, lift: v.lift ?? 0, blur: v.blur ?? 1 };
 }
 const nums = ['yaw', 'pitch', 'roll', 'side', 'lift', 'blur'] as const;
+/** Moved by hand from pose to pose: nearly even, with a short start and stop. */
+const hand = (k: number) => k + 0.35 * (smooth(k) - k);
 export const between = (a: Full, b: Full, k: number): Full => {
   const o = { at: a.at.clone().lerp(b.at, k), wide: Math.exp(mix(Math.log(a.wide), Math.log(b.wide), k)) } as Full;
   for (const n of nums) o[n] = mix(a[n], b[n], k);
   return o;
 };
-/** The view at second t. It never stands quite still: a held camera breathes. */
-export function along(keys: [number, Full][], t: number, breath = 1): Full {
+/** The view at second t. */
+export function along(keys: [number, Full][], t: number, breath = habit.breath): Full {
   let i = 0;
   while (i < keys.length - 1 && t >= keys[i + 1]![0]) i++;
   const a = keys[i]!,
     b = keys[Math.min(i + 1, keys.length - 1)]!;
-  const v = between(a[1], b[1], b[0] > a[0] ? smooth(ramp(t, a[0], b[0])) : 0);
+  const v = between(a[1], b[1], b[0] > a[0] ? (habit.even ? hand : smooth)(ramp(t, a[0], b[0])) : 0);
+  if (!breath) return v;
   v.yaw += (wander(t * 0.35, 1) * 0.55 + Math.sin(t * 0.45) * 0.45) * breath;
   v.pitch += wander(t * 0.3, 2) * 0.35 * breath;
   return v;
 }
 export function stand(v: Full, aspect: number) {
   const { dir, right, up } = axes(v.yaw, v.pitch),
-    dist = v.wide / 2 / Math.tan(ANGLE / 2),
+    dist = v.wide / 2 / Math.tan(habit.angle / 2),
     look = v.at
       .clone()
       .addScaledVector(right, -v.side * v.wide)
       .addScaledVector(up, (-v.lift * v.wide) / aspect),
     eye = look.clone().addScaledVector(dir, dist);
-  return { eye, look, dist, fov: (2 * Math.atan(Math.tan(ANGLE / 2) / aspect) * 180) / Math.PI, lens: v.blur * v.wide * 0.0065, roll: degrees(v.roll) };
+  return {
+    eye,
+    look,
+    dist,
+    fov: (2 * Math.atan(Math.tan(habit.angle / 2) / aspect) * 180) / Math.PI,
+    lens: habit.sharp ? 0 : v.blur * v.wide * 0.0065 * Math.min(2, degrees(30) / habit.angle),
+    roll: degrees(v.roll),
+  };
 }

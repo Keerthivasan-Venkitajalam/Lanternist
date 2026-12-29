@@ -1,7 +1,8 @@
 // A film is a folder. Everything about it is a file in there that a person can read, change and keep.
-import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { LIGHTS_SEED } from './lights.ts';
+import { wayOf, type Way } from './way.ts';
 
 export interface Phrase {
   at: number;
@@ -26,7 +27,7 @@ export interface SceneFile {
   sees: string;
   changes: string;
   says: Phrase[];
-  words: { text: string; from: number; to: number; at?: string; role?: string; ink?: string; wash?: boolean | number }[];
+  words: { text: string; from: number; to: number; at?: string; role?: string; ink?: string; wash?: boolean | number; on?: boolean }[];
   cues: Cue[];
   proof?: boolean;
   hold?: boolean;
@@ -56,6 +57,10 @@ export interface LookFile {
   rule: string;
   instruments: string[];
   key: { root: string; mode: string };
+  /** How it moves, sees, writes and plays. What is left out is the plainest way. */
+  way?: Partial<Way>;
+  /** Why a habit that was dealt away is kept all the same. */
+  kept_because?: Record<string, string>;
 }
 export const ASPECT = { '16:9': 1920, '4:5': 864, '1:1': 1080, '9:16': 607.5, '4:3': 1440 } as const;
 export const PIXELS = { '16:9': [1920, 1080], '4:5': [1080, 1350], '1:1': [1080, 1080], '9:16': [1080, 1920], '4:3': [1440, 1080] } as const;
@@ -85,6 +90,22 @@ export class Film {
   write(p: string, data: unknown) {
     mkdirSync(join(this.path(p), '..'), { recursive: true });
     writeFileSync(this.path(p), typeof data === 'string' ? data : `${JSON.stringify(data, null, 2)}\n`);
+  }
+  /** Everything the pictures are made from besides the look and the script: assets, and modules of your own. */
+  sources(): string[] {
+    const out: string[] = [],
+      walk = (d: string, deep: number) => {
+        for (const e of existsSync(this.path(d)) ? readdirSync(this.path(d), { withFileTypes: true }) : []) {
+          const p = d ? `${d}/${e.name}` : e.name;
+          if (e.isDirectory()) {
+            if (!(deep === 0 && ['build', 'out', 'voice', 'shots', 'research', 'node_modules'].includes(e.name))) walk(p, deep + 1);
+          } else if (deep > 0 || (/\.(m?js)$/.test(e.name) && e.name !== 'world.mjs')) out.push(p);
+        }
+      };
+    walk('', 0);
+    const shots = new Set(this.has('script.json') ? this.script.scenes.map((s) => `${s.id}.mjs`) : []);
+    if (this.has('shots')) for (const n of readdirSync(this.path('shots'))) if (/\.m?js$/.test(n) && !shots.has(n)) out.push(`shots/${n}`);
+    return out.sort();
   }
   get script() {
     return this.read<Script>('script.json');
@@ -131,6 +152,9 @@ export function forStage(l: LookFile) {
     colours: l.colours,
     light: base,
     room: l.room,
-    finish: { grain: 0.35, vignette: 0.6, bloom: 0.6, contrast: 1, colour: 1, ...l.finish, film: l.medium === 'studio' },
+    way: wayOf(l.way),
+    fps: l.fps,
+    // Grain, dark corners and glow are choices, not a coat of varnish over every film.
+    finish: { grain: l.medium === 'studio' ? 0.15 : 0, vignette: 0, bloom: 0.25, contrast: 1, colour: 1, ...l.finish, film: l.medium === 'studio' },
   };
 }

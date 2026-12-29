@@ -29,6 +29,12 @@ export const FactsSchema = z.object({
     surprise: z.string().describe('What a clever stranger would guess wrong'),
     verb: z.string().describe('One physical verb for the decision: queue, sift, weigh, glow, untangle'),
   }),
+  whole: z
+    .object({
+      does: z.string().describe('One plain sentence for a stranger: what goes in, what comes out, for whom. Here the category may be named'),
+      can: z.array(z.string()).min(3).max(8).describe('Ids of the facts that together show everything it is good for, not only the rule above'),
+    })
+    .describe('What a visitor has to know when the film is over'),
   facts: z.array(Fact).min(6),
   limits: z.array(Fact).min(2).describe('What it misses, where it is slow, where the old way wins'),
   scene: z.string().describe('One real case from the project, with real names and numbers, that a stranger can follow in ten seconds'),
@@ -73,6 +79,11 @@ export function checkFacts(project: string, f: Facts): Fault[] {
   else if (/\.(md|txt|rst)$/i.test(file)) out.push(fault('mechanism.at', 'That is a text about the code', 'Read the code. The rule that decides is there'));
   const c = CATEGORY.exec(m.decision);
   if (c) out.push(fault('mechanism.decision', `"${c[0]}" is the name of a category`, 'Say what happens: "when time runs out, visitors take a number"'));
+  for (const i of f.whole.can)
+    if (!f.facts.some((x) => x.id === i)) out.push(fault('whole.can', `There is no fact "${i}"`, `Known: ${f.facts.map((x) => x.id).join(', ')}`));
+  const n = wordsOf(f.whole.does).length;
+  if (n < 6 || n > 24)
+    out.push(fault('whole.does', `${n} words`, '6 to 24. "Turns one invoice into the six national formats, and checks the ones you receive"'));
   if (wordsOf(m.verb).length > 2) out.push(fault('mechanism.verb', 'That is more than one verb', 'One verb you could film'));
   if (f.facts.filter((x) => /\d/.test(x.number ?? x.quote)).length < 3)
     out.push(fault('facts', 'Fewer than 3 facts have a number', 'Run the project or its tests, save the output under film/research, and quote it'));

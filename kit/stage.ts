@@ -1,6 +1,7 @@
 // The page the pictures are made in. It loads one film, and gives back any moment of it.
 import * as THREE from 'three';
-import { along, between, extent, full, type Full, type Path } from './camera.ts';
+import { along, useWay, between, extent, full, type Full, type Path } from './camera.ts';
+import { PRESSES } from './press.ts';
 import { Ink, type C2 } from './ink.ts';
 import { makeKit, type Kit } from './kit.ts';
 import { LIGHTS, Studio, type Finish, type Light, type Room } from './studio.ts';
@@ -42,6 +43,8 @@ export interface Look {
   light: Light;
   room: Room;
   finish: Finish;
+  way: { picture: string; lens: string; clock: string; camera: string; words: string; size: string };
+  fps: number;
 }
 interface Film {
   base: string;
@@ -149,10 +152,19 @@ const paper = document.createElement('canvas'),
 
 async function load(f: Film) {
   film = f;
+  useWay(f.look.way);
   studio?.renderer.dispose();
   studio = new Studio();
   document.body.replaceChildren(studio.renderer.domElement);
   const { look } = f;
+  const drawn = PRESSES[look.way.picture] ?? 0;
+  studio.press = {
+    kind: drawn,
+    ink: look.inks.ink,
+    paper: look.inks.ground,
+    accent: look.inks.accent,
+    tones: [...new Set([look.inks.ground, look.inks.ink, ...Object.values(look.colours), look.inks.accent])],
+  };
   studio.build(look.room);
   studio.reflections(look.light, look.room);
   const fonts = [look.inks.fonts.head, look.inks.fonts.body, look.inks.fonts.code];
@@ -202,14 +214,24 @@ const only = (set?: string) => {
 const sceneAt = (T: number) => film.scenes.findLast((s) => T >= s.start - 1e-6) ?? film.scenes[0]!;
 const viewAt = (s: Scene, t: number): Full => {
   const shot = shots.get(s.id)!,
-    own = along(views.get(s.id)!, t, shot.breath ?? 1),
+    own = along(views.get(s.id)!, t, shot.breath),
     i = film.scenes.indexOf(s),
     long = shot.enterSeconds ?? 1.6;
   if (shot.enter !== 'travel' || i === 0 || t >= long) return own;
   const p = film.scenes[i - 1]!;
   if (!views.has(p.id)) return own;
-  return between(along(views.get(p.id)!, p.seconds + t, shot.breath ?? 1), own, ease(t, 0, long));
+  return between(along(views.get(p.id)!, p.seconds + t, shot.breath), own, ease(t, 0, long));
 };
+/** With a clock of poses, everything stands still between two of them, also inside one picture. */
+const RATE: Record<string, number> = { twelves: 12, eights: 8 };
+const posed = (T: number) => {
+  const r = RATE[film.look.way.clock];
+  if (!r) return T;
+  const s = sceneAt(T);
+  return s.start + Math.floor((T - s.start) * r + 0.01) / r;
+};
+/** The moment a line drawn by hand was last drawn anew. It never changes while the shutter is open. */
+let held = 0;
 const drawnFlat = (s: Scene, t: number) => {
   const shot = shots.get(s.id)!,
     c = page.getContext('2d', { alpha: false })!,
@@ -220,7 +242,7 @@ const drawnFlat = (s: Scene, t: number) => {
   c.fillStyle = film.look.inks.ground;
   c.fillRect(0, 0, page.width, page.height);
   c.setTransform(k, 0, 0, k, 0, 0);
-  shot.draw!(new Ink(c, film.W, t), t, world, kit, s.seconds);
+  shot.draw!(new Ink(c, film.W, t, held), t, world, kit, s.seconds);
   return page;
 };
 
@@ -235,7 +257,7 @@ export interface Ask {
 export interface Info {
   t: number;
   scene: string;
-  boxes: (Box & { contrast?: number })[];
+  boxes: (Box & { contrast?: number; over?: number })[];
   subject?: { x: number; y: number; w: number; h: number; inside: number };
   prints?: { text: string; high: number }[];
   triangles: number;
@@ -248,7 +270,8 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
   studio.begin(w, h);
   let light = film.look.light,
     black = 0;
-  const T0 = ask.times[0]!,
+  const times = RATE[film.look.way.clock] ? [posed(ask.times[0]!)] : ask.times;
+  const T0 = times[0]!,
     s0 = sceneAt(T0),
     one = (s: Scene, t: number, n: number) => {
       const shot = shots.get(s.id)!;
@@ -263,8 +286,10 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
       studio.expose(viewAt(s, t), light, n, w, h);
     };
   const flat = !!shots.get(s0.id)!.draw,
-    each = Math.max(1, Math.round(ask.samples / ask.times.length));
-  for (const T of ask.times) {
+    each = Math.max(1, Math.round(ask.samples / times.length)),
+    boil = film.look.fps % 8 ? film.look.fps / 4 : 8;
+  held = Math.floor((T0 - s0.start) * boil + 0.01) / boil;
+  for (const T of times) {
     const s = sceneAt(T),
       shot = shots.get(s.id)!,
       t = T - s.start,
@@ -282,7 +307,7 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
   const shot = shots.get(s0.id)!,
     t0 = T0 - s0.start;
   if (shot.enter === 'black') black = 1 - ease(t0, 0, shot.enterSeconds ?? 0.8);
-  studio.develop(f, light, black, ask.frame ?? 0, w, h);
+  studio.develop(f, light, black, ask.frame ?? 0, w, h, !flat && film.look.way.size === 'miniature', flat);
   if (paper.width !== w || paper.height !== h) Object.assign(paper, { width: w, height: h });
   const c = paper.getContext('2d', { alpha: false, willReadFrequently: true }) as C2;
   c.setTransform(1, 0, 0, 1, 0, 0);
@@ -290,13 +315,23 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
   c.drawImage(studio.renderer.domElement, 0, 0);
   c.scale(w / film.W, h / 1080);
   const project = flat ? (p: THREE.Vector3) => ({ x: p.x, y: p.y, z: 0 }) : studio.projector(viewAt(s0, t0), film.W),
-    type = new Type(c, film.look.inks, film.W, project);
+    type = new Type(c, film.look.inks, film.W, project, film.look.way.words, !flat && !!studio.press.kind);
   const bare = ask.measure ? c.getImageData(0, 0, w, h) : null;
   if (!flat) {
     restore();
     only(shot.set);
     shot.play?.(t0, world, kit, { light: lit(film.look.light, shot.light), length: s0.seconds });
   }
+  // What is behind the words is measured with their wash and without them.
+  type.silent = true;
+  if (bare) {
+    written(type, t0, s0.words ?? []);
+    shot.words?.(type, t0, world, kit, s0.seconds);
+  }
+  const behind = bare ? c.getImageData(0, 0, w, h).data : new Uint8ClampedArray();
+  if (bare) c.putImageData(bare, 0, 0);
+  type.silent = false;
+  type.boxes = [];
   written(type, t0, s0.words ?? []);
   shot.words?.(type, t0, world, kit, s0.seconds);
   const boxes = type.boxes as Info['boxes'];
@@ -304,7 +339,10 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
   if (bare) {
     const now = c.getImageData(0, 0, w, h).data,
       k = w / film.W;
-    for (const b of boxes) b.contrast = contrast(now, b, w, h, k);
+    for (const b of boxes) {
+      b.contrast = contrast(now, b, w, h, k);
+      b.over = crossed(behind, b, w, h, k);
+    }
   }
   const prints: { text: string; high: number }[] = [];
   if (!flat && ask.measure) {
@@ -478,6 +516,25 @@ function contrast(d: Uint8ClampedArray, b: Box, w: number, h: number, k: number)
     L = 0.2126 * ink.r + 0.7152 * ink.g + 0.0722 * ink.b,
     far = all.map((v) => (Math.max(v, L) + 0.05) / (Math.min(v, L) + 0.05)).sort((a, q) => a - q);
   return Math.round(far[Math.floor(far.length * 0.55)]! * 100) / 100;
+}
+/** How much of the place under some words is edges: a line, a border, other letters. */
+function crossed(d: Uint8ClampedArray, b: Box, w: number, h: number, k: number) {
+  const x0 = Math.max(1, Math.round(b.x * k)),
+    x1 = Math.min(w - 2, Math.round((b.x + b.w) * k)),
+    y0 = Math.max(1, Math.round((b.y + b.h * 0.1) * k)),
+    y1 = Math.min(h - 2, Math.round((b.y + b.h) * k)),
+    l = (x: number, y: number) => {
+      const p = (y * w + x) * 4;
+      return 0.3 * d[p]! + 0.59 * d[p + 1]! + 0.11 * d[p + 2]!;
+    };
+  let n = 0,
+    all = 0;
+  for (let y = y0; y < y1; y++)
+    for (let x = x0; x < x1; x++) {
+      all++;
+      if (Math.abs(l(x + 1, y) - l(x - 1, y)) > 34 || Math.abs(l(x, y + 1) - l(x, y - 1)) > 34) n++;
+    }
+  return all ? Math.round((n / all) * 1000) / 1000 : 0;
 }
 declare global {
   interface Window {

@@ -6,6 +6,9 @@ import { fileURLToPath } from 'node:url';
 import { CLIENTS, connect, type Client } from './connect.ts';
 import * as flow from './flow.ts';
 
+// Windows looks for programs in the current folder first. A git.exe in somebody's project must never be the one that runs.
+process.env.NoDefaultCurrentDirectoryInExePath = '1';
+
 declare const __VERSION__: string;
 const HELP = `lanternist: a film about your project, made by your coding agent
 

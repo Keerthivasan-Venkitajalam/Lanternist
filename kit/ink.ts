@@ -1,5 +1,5 @@
 // Films on paper: ink that is a little out of place, cut paper with a shadow, lines drawn by a hand that is not a machine.
-import { chance, step, wander } from './time.ts';
+import { chance, wander } from './time.ts';
 import { canvas } from './materials.ts';
 
 type P = [number, number];
@@ -10,6 +10,8 @@ export class Ink {
     public c: C2,
     public W: number,
     public t: number,
+    /** The second a trembling line was last drawn at. */
+    private held = t,
   ) {}
   get H() {
     return 1080;
@@ -103,7 +105,7 @@ export class Ink {
       x.fillRect(0, 0, w, h);
     }
     const off = (how.off ?? 2) * s,
-      f = step(this.t, 8);
+      f = this.held;
     c.save();
     c.setTransform(1, 0, 0, 1, 0, 0);
     c.globalCompositeOperation = how.mix ?? 'multiply';
@@ -150,7 +152,7 @@ export class Ink {
   line(points: P[], colour: string, width = 5, k = 1, seed = 0) {
     if (k <= 0) return;
     const { c } = this,
-      f = step(this.t, 8),
+      f = this.held,
       out: P[] = [];
     for (let i = 1; i < points.length; i++) {
       const [a, b] = [points[i - 1]!, points[i]!],

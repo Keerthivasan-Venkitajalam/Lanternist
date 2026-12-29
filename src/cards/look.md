@@ -17,5 +17,6 @@ look.json:
   "fonts": { "head": "…", "body": "…", "code": "…" }, "weights": { "head": 600, "body": 450 },
   "light": "window" or { "from": "window", "key": { "yaw": -50, "pitch": 30, "size": 0.3, "power": 1.4, "colour": "#fff0dc" }, "sky": { "power": 0.4 }, "exposure": 1 },
   "room": { "kind": "cove | table | wet | dark | none", "colour": "#…", "surface": "wood", "wall": "#…" },
-  "finish": { "grain": 0.35, "vignette": 0.6, "bloom": 0.6, "contrast": 1, "colour": 1 },
+  "way": { "lens": "long", "clock": "twelves", "camera": "still", "words": "stamped", "music": "canon", "size": "miniature" },   // see below
+  "finish": { "grain": 0, "vignette": 0, "bloom": 0.25, "contrast": 1, "colour": 1 },   // leave it out unless the material asks for more
   "materials": ["…"], "hero": "…", "rule": "…", "instruments": ["…", "…"], "key": { "root": "D", "mode": "dorian" } }

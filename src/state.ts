@@ -2,6 +2,7 @@
 import { createHash } from 'node:crypto';
 import { existsSync, readFileSync } from 'node:fs';
 import type { Film } from './film.ts';
+import type { Dealt } from './way.ts';
 import type { Result } from './steps/concepts.ts';
 
 export const STEPS = ['facts', 'concepts', 'contest', 'final', 'look', 'script', 'world', 'shots', 'sound', 'review', 'done'] as const;
@@ -26,6 +27,8 @@ export interface State {
   /** What the pictures and the sound were made from when the last draft was filmed. */
   draft?: string;
   reviewed?: string;
+  /** The habits this film has to leave behind, and what it does instead. */
+  dealt?: Dealt[];
   weakest?: Record<string, string>;
   /** What the last review found weak and nobody changed. It goes into WHY.md. */
   known?: string[];
@@ -47,5 +50,6 @@ export const print = (f: Film) =>
   hash(
     ...['look.json', 'script.json', 'score.json', 'world.mjs'].map((x) => f.path(x)),
     ...f.script.scenes.map((s) => f.path('shots', `${s.id}.mjs`)),
+    ...f.sources().map((x) => f.path(x)),
     f.path('build', 'voice.wav'),
   );

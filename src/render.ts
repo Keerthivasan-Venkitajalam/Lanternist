@@ -8,6 +8,7 @@ import { PIXELS, type Film } from './film.ts';
 import { ffmpeg, listen, type Sound } from './gauge.ts';
 import { home } from './browser.ts';
 import { compose } from './sound.ts';
+import { wayOf } from './way.ts';
 
 export interface Progress {
   state: 'working' | 'done' | 'failed';
@@ -26,13 +27,15 @@ export interface Quality {
   fps: number;
 }
 export const DRAFT: Omit<Quality, 'fps'> = { width: 640, samples: 16, moments: 2, crf: 22 };
+const POSES: Record<string, number> = { twelves: 12, eights: 8 };
 const even = (n: number) => Math.round(n / 2) * 2;
-const digest = (film: Film, id: string, before: string | null, q: Quality) => {
+const digest = (film: Film, id: string, before: string | null, q: Quality, frames: number) => {
   const h = createHash('sha256'),
     add = (f: string) => {
       if (film.has(f)) h.update(readFileSync(film.path(f)));
     };
   add('look.json');
+  for (const f of film.sources()) add(f);
   add('world.mjs');
   add(`shots/${id}.mjs`);
   if (before) {
@@ -41,7 +44,7 @@ const digest = (film: Film, id: string, before: string | null, q: Quality) => {
   }
   const s = film.script,
     me = s.scenes.find((x) => x.id === id)!;
-  h.update(JSON.stringify([s.bpm, me.beats, me.words, q]));
+  h.update(JSON.stringify([s.bpm, me.beats, me.words, q, frames]));
   h.update(readFileSync(`${home}/stage.js`));
   return h.digest('hex').slice(0, 16);
 };
@@ -53,12 +56,13 @@ export async function filmScenes(film: Film, q: Quality, tell: (share: number, w
     height = even((width * ratio[1]) / ratio[0]),
     dir = film.path('build', 'scenes');
   mkdirSync(dir, { recursive: true });
-  const jobs = scenes.map((s, i) => {
+  const long = (s: { start: number; seconds: number }) => Math.round((s.start + s.seconds) * q.fps) - Math.round(s.start * q.fps),
+    jobs = scenes.map((s, i) => {
       const p = i ? scenes[i - 1]!.id : null;
-      return { s, i, file: `${dir}/${s.id}-${digest(film, s.id, p, q)}.mp4` };
+      return { s, i, file: `${dir}/${s.id}-${digest(film, s.id, p, q, long(s))}.mp4` };
     }),
     todo = jobs.filter((j) => !existsSync(j.file)),
-    frames = (j: (typeof jobs)[0]) => Math.round((j.s.start + j.s.seconds) * q.fps) - Math.round(j.s.start * q.fps),
+    frames = (j: (typeof jobs)[0]) => long(j.s),
     all = todo.reduce((a, j) => a + frames(j), 0);
   let done = 0;
   if (!todo.length) return jobs.map((j) => j.file);
@@ -112,14 +116,22 @@ export async function filmScenes(film: Film, q: Quality, tell: (share: number, w
         a = Math.round(j.s.start * q.fps),
         n = frames(j),
         last = j.s.start + j.s.seconds - 1e-4;
+      const poses = POSES[wayOf(film.look.way).clock] ?? 0;
+      let pose = -1,
+        jpeg: Buffer = Buffer.alloc(0);
       for (let i = 0; i < n; i++) {
         const t = Math.max(j.s.start, (a + i) / q.fps),
-          { jpeg } = await th.shoot({
+          now = Math.floor((t - j.s.start) * poses + 0.01);
+        // Between two poses nothing changes, so the picture is only needed once.
+        if (!poses || now !== pose) {
+          pose = now;
+          ({ jpeg } = await th.shoot({
             times: Array.from({ length: q.moments }, (_, k) => Math.min(last, t + (k / q.moments) * (0.5 / q.fps))),
             width,
             samples: q.samples,
             frame: a + i,
-          });
+          }));
+        }
         if (!ff.stdin.write(jpeg)) await Promise.race([once(ff.stdin, 'drain'), ended]);
         done++;
         if (done % 5 === 0) tell(done / all, `filming ${j.s.id}`);
@@ -145,14 +157,31 @@ export async function mix(film: Film, out: string): Promise<Sound> {
   const music = film.path('build', 'music.wav'),
     voice = film.path('build', 'voice.wav');
   mkdirSync(film.path('build'), { recursive: true });
-  writeFileSync(music, compose(film));
+  writeFileSync(music, compose(film, 'music'));
+  const noises = film.path('build', 'noises.wav');
+  writeFileSync(noises, compose(film, 'cues'));
   const long = String(film.length()),
     has = existsSync(voice),
-    bed = 'volume=-6dB,highpass=f=30',
+    // Three players. While somebody speaks, the music steps back as a whole and most of all where the voice is (1 to 4 kHz),
+    // a tenth of a second before the first word. The noises hardly move: they belong to the picture.
+    // Each is set to a level that was measured, before anybody steps back.
+    [mu, no, vo] = await Promise.all([listen(music), listen(noises), has ? listen(voice) : null]),
+    set = (now: number, want: number) => `volume=${(Number.isFinite(now) && now > -70 ? want - now : 0).toFixed(2)}dB`,
+    duck = (threshold: number, ratio: number) => `sidechaincompress=threshold=${threshold}:ratio=${ratio}:attack=80:release=350:makeup=1:detection=rms`,
     graph = has
-      ? `[1:a]asplit=2[v][key];[0:a]${bed}[m];[m][key]sidechaincompress=threshold=0.02:ratio=4:attack=60:release=600:makeup=1[low];[v]pan=stereo|c0=c0|c1=c0[vv];[low][vv]amix=inputs=2:normalize=0`
-      : `[0:a]${bed}`,
-    input = ['-i', music, ...(has ? ['-i', voice] : [])],
+      ? [
+          `[2:a]${set(vo!.loud, -16)},acompressor=threshold=-22dB:ratio=2.2:attack=8:release=120:makeup=1.6,asplit=2[v][k0]`,
+          '[k0]atrim=start=0.12,asetpts=PTS-STARTPTS,apad=pad_dur=0.12,asplit=4[k1][k2][k3][k4]',
+          `[0:a]${set(mu.loud, -22)},highpass=f=30,acrossover=split=1000 4000[lo][mid][hi]`,
+          `[lo][k1]${duck(0.02, 2)}[lo1]`,
+          `[mid][k2]${duck(0.008, 5)}[mid1]`,
+          `[hi][k3]${duck(0.02, 2)}[hi1]`,
+          `[1:a]${set(no.peak, -8)},highpass=f=30[n0];[n0][k4]${duck(0.05, 1.6)}[n1]`,
+          '[v]pan=stereo|c0=c0|c1=c0[vv]',
+          '[lo1][mid1][hi1][n1][vv]amix=inputs=5:normalize=0',
+        ].join(';')
+      : `[0:a]${set(mu.loud, -20)},highpass=f=30[m];[1:a]${set(no.peak, -6)},highpass=f=30[n];[m][n]amix=inputs=2:normalize=0`,
+    input = ['-i', music, '-i', noises, ...(has ? ['-i', voice] : [])],
     raw = film.path('build', 'raw.wav');
   // Twice: once to measure, once to set the level in one step, so that quiet places stay quiet.
   await ffmpeg([...input, '-filter_complex', `${graph}[a]`, '-map', '[a]', '-t', long, '-ar', '48000', raw]);

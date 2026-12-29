@@ -7,18 +7,29 @@ import * as flow from './flow.ts';
 declare const __VERSION__: string;
 export const VERSION = typeof __VERSION__ === 'string' ? __VERSION__ : 'dev';
 const project = z.string().min(1).describe('Full path of the project folder. The film is made in its folder film/');
+// One browser, one state.json: calls that change a film wait for each other.
+let last: Promise<unknown> = Promise.resolve();
+const inTurn = <T>(work: () => T | Promise<T>): Promise<T> => {
+  const now = last.then(work, work);
+  last = now.catch(() => {});
+  return now;
+};
 const say = async (work: () => flow.Answer | Promise<flow.Answer>) => {
   try {
-    const a = await work();
+    const a = await work(),
+      seen = !!a.pictures?.length;
     return {
       content: [
         {
           type: 'text' as const,
-          text: a.pictures?.length ? `${a.text}\n\nPicture${a.pictures.length > 1 ? 's' : ''}: ${a.pictures.map((p) => p.file).join(', ')}` : a.text,
+          text: seen
+            ? `${a.failed ? 'NOT YET. ' : ''}${a.text}\n\nPicture${a.pictures!.length > 1 ? 's' : ''}: ${a.pictures!.map((p) => p.file).join(', ')}`
+            : a.text,
         },
         ...(a.pictures ?? []).map((p) => ({ type: 'image' as const, data: p.jpeg.toString('base64'), mimeType: 'image/jpeg' })),
       ],
-      ...(a.failed ? { isError: true } : {}),
+      // Some clients drop the pictures of an answer that is marked as an error, and those are the ones that matter most.
+      ...(a.failed && !seen ? { isError: true } : {}),
     };
   } catch (e) {
     return { content: [{ type: 'text' as const, text: (e as Error).message }], isError: true };
@@ -39,7 +50,7 @@ export function build(): McpServer {
       description: 'Looks through a project and begins its film, or goes on with the one that is there. Returns the card of the current step.',
       inputSchema: { project, wish: z.string().optional().describe('What the person asked for, in their words: length, place, mood, what to show') },
     },
-    (a) => say(() => flow.start(a.project, a.wish)),
+    (a) => say(() => inTurn(() => flow.start(a.project, a.wish))),
   );
   server.registerTool(
     'next',
@@ -57,8 +68,9 @@ export function build(): McpServer {
         data: z.record(z.string(), z.unknown()).optional().describe('What the card asks for, as an object'),
         scene: z.string().optional().describe('Only in the shots step: the id of the scene'),
       },
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
-    (a) => say(() => flow.submit(a.project, a.data ?? {}, a.scene)),
+    (a) => say(() => inTurn(() => flow.submit(a.project, a.data ?? {}, a.scene))),
   );
   server.registerTool(
     'look',
@@ -73,9 +85,9 @@ export function build(): McpServer {
         film: z.boolean().optional(),
         large: z.boolean().optional(),
       },
-      annotations: { readOnlyHint: true },
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
-    (a) => say(() => flow.look(a.project, a)),
+    (a) => say(() => inTurn(() => flow.look(a.project, a))),
   );
   server.registerTool(
     'guide',
@@ -94,17 +106,18 @@ export function build(): McpServer {
       title: 'Film it',
       description: 'Starts filming and returns at once. draft: small, with sound, for the review. final: full size, after the review.',
       inputSchema: { project, quality: z.enum(['draft', 'final']) },
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
-    (a) => say(() => flow.render(a.project, a.quality)),
+    (a) => say(() => inTurn(() => flow.render(a.project, a.quality))),
   );
   server.registerTool(
     'status',
     {
       title: 'How far is the filming',
       description:
-        'Waits up to 40 seconds and tells how far the filming is. When a draft is done, it returns the film as sheets of pictures and all measurements.',
+        'Waits up to 25 seconds and tells how far the filming is. When a draft is done, it returns the film as sheets of pictures and all measurements.',
       inputSchema: { project },
-      annotations: { readOnlyHint: true },
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
     (a) => say(() => flow.status(a.project)),
   );
