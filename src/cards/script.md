@@ -25,5 +25,5 @@ The words on screen never repeat the voice. They are a label, a unit, a quotatio
   "cues": [ { "at": 1.2, "sound": "stamp", "loud": 1, "times": 3, "every": 0.4 } ] } ] }
 
 Times are seconds from the start of the scene. A beat is 60 / bpm seconds; use beats in fours.
-"at" for words: left, right, top, bottom, centre, top-left, top-right, bottom-left, bottom-right. "role": display, title, line, small, number, code. "wash" darkens that side to the ground colour.
+"at" for words: left, right, top, bottom, centre, top-left, top-right, bottom-left, bottom-right. "role": display, title, line, small, number, code. "wash": true makes the picture soft behind the words; 1.4 is stronger, 0.6 is less.
 A noise belongs to something that happens in the picture at that moment.

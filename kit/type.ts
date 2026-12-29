@@ -46,6 +46,13 @@ export interface Inks {
 const SIZE: Record<Role, number> = { display: 132, title: 88, line: 54, small: 42, label: 40, number: 210, code: 40 },
   LEAD: Record<Role, number> = { display: 1.02, title: 1.14, line: 1.32, small: 1.36, label: 1.3, number: 1, code: 1.45 };
 
+const spares = new Map<string, HTMLCanvasElement>();
+const spare = (name: string, w: number, h: number) => {
+  const q = spares.get(name) ?? document.createElement('canvas');
+  spares.set(name, q);
+  Object.assign(q, { width: w, height: h });
+  return [q, q.getContext('2d')!] as const;
+};
 export class Type {
   boxes: Box[] = [];
   constructor(
@@ -121,7 +128,7 @@ export class Type {
       ),
       x0 = align === 'center' ? W / 2 : /right/.test(slot) ? W - mx - (half ? Math.max(widest, Math.min(wide, W * 0.3)) : widest) : mx;
     let y = /top/.test(slot) ? my : /bottom/.test(slot) ? H - my - high : (H - high) / 2;
-    if (b.wash && slot !== 'centre') this.wash(slot, (b.wash === true ? 1 : b.wash) * (b.k ?? ease(t, b.from ?? 0, (b.from ?? 0) + 0.7)) * gone, widest, high);
+    if (b.wash && slot !== 'centre') this.wash(slot, b.wash === true ? 1 : b.wash, (b.k ?? ease(t, b.from ?? 0, (b.from ?? 0) + 0.7)) * gone, widest, high);
     for (const r of rows) {
       const from = r.from ?? (b.from ?? 0) + r.i * (b.every ?? 0.18),
         k = clamp(b.k ?? ease(t, from, from + 0.45)) * (r.to !== undefined ? 1 - ease(t, r.to - 0.35, r.to) : gone),
@@ -143,7 +150,7 @@ export class Type {
     }
   }
   /** The light falls off towards the side where the words stand, so that they can be read. */
-  private wash(slot: Slot, k: number, wide: number, high: number) {
+  private wash(slot: Slot, strength: number, k: number, wide: number, high: number) {
     const { c, W, H } = this;
     if (k <= 0) return;
     const side = slot === 'left' || slot === 'right' || (/-/.test(slot) && W > 1200),
@@ -154,11 +161,27 @@ export class Type {
       g = side ? c.createLinearGradient(right ? W : 0, 0, right ? W - w : w, 0) : c.createLinearGradient(0, low ? H : 0, 0, low ? H - h : h);
     for (let i = 0; i <= 14; i++) {
       const q = i / 14;
-      g.addColorStop(q, alpha(this.look.ground, 0.86 * k * (q < 0.42 ? 1 : 0.5 + 0.5 * Math.cos(((q - 0.42) / 0.58) * Math.PI))));
+      g.addColorStop(q, `rgba(0,0,0,${k * (q < 0.38 ? 1 : 0.5 + 0.5 * Math.cos(((q - 0.38) / 0.62) * Math.PI))})`);
     }
+    // The picture itself, very soft and a little nearer to the ground colour: the room stays, only its detail goes.
+    const own = c.canvas,
+      [layer, l] = spare('layer', Math.round(W / 4), Math.round(H / 4)),
+      soft = layer.width * 0.02;
+    l.imageSmoothingQuality = 'high';
+    l.filter = `blur(${soft}px)`;
+    // A little larger than the picture, so that nothing comes in from outside its edges.
+    l.drawImage(own, -soft * 2, -soft * 2, layer.width + soft * 4, layer.height + soft * 4);
+    l.filter = 'none';
+    l.fillStyle = alpha(this.look.ground, Math.min(0.9, 0.5 * strength));
+    l.fillRect(0, 0, layer.width, layer.height);
+    l.globalCompositeOperation = 'destination-in';
+    l.setTransform(layer.width / W, 0, 0, layer.height / H, 0, 0);
+    l.fillStyle = g;
+    l.fillRect(0, 0, W, H);
+    l.setTransform(1, 0, 0, 1, 0, 0);
     c.save();
-    c.fillStyle = g;
-    c.fillRect(side && right ? W - w : 0, !side && low ? H - h : 0, side ? w : W, h);
+    c.imageSmoothingQuality = 'high';
+    c.drawImage(layer, 0, 0, W, H);
     c.restore();
   }
   /** A name with a thin line to a thing in the picture. `dir` is where the words stand: [right, up], in steps of about 100. */

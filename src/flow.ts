@@ -162,6 +162,15 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean)
         once('cut', fault(at(s.info), `Only ${Math.round(q.inside * 100)} % of the subject is in the picture`, 'Look at it, or use a wider view', false));
     }
   });
+  const wide = shots.flatMap((x) => (x.info.subject && x.info.subject.inside > 0.3 ? [Math.max(x.info.subject.w, x.info.subject.h)] : []));
+  if (shots.length > 3 && wide.length && Math.max(...wide) < 0.34)
+    f.push(
+      fault(
+        where,
+        `The subject never fills more than ${Math.round(Math.max(...wide) * 100)} % of the picture`,
+        'At some moment of the scene it has to fill half of it: { fill: 0.55 }',
+      ),
+    );
   if (shots.length > 3 && Math.max(...m.change) < 0.0025)
     f.push(fault(where, 'Nothing changes in this scene', 'One thing has to move, arrive, break or light up'));
   if (shots.length > 3 && m.change.filter((c) => c < 0.0012).length > m.change.length * 0.6)
