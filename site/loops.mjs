@@ -58,6 +58,7 @@ export const REEL = [
   ['critwall-2', 14.5, 2.6, 0.5],
   ['wicketgate', 3.2, 2.2, 0.62],
   ['critwall', 15.5, 2.6, 0.5],
+  ['invoice-21', 34, 2.6, 0.5],
   ['vaultlint', 13.5, 2.4, 0.72],
   ['invoice-4', 41, 2.4, 0.5],
   ['hgc-jepa', 27.5, 2.2, 0.6],

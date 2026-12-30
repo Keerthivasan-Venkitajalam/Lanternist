@@ -931,7 +931,7 @@ export const FILMS = [
       [
         9,
         'Dark, neon, code',
-        'Nobody told this model anything. It made what such films usually look like, and four times out of four most judges would rather publish it.',
+        'Nobody told this model anything. It made what such films usually look like, and it took until round 21 before most judges would rather publish the other one.',
       ],
       [
         40,
@@ -1019,7 +1019,7 @@ export const ROUNDS = [
   'Invoice 17',
 ];
 // The film that stands in the gate first.
-export const FIRST = 'critwall';
+export const FIRST = 'invoice-21';
 // What the server really answered on the way to the newest film, word for word.
 export const SENT_BACK = {
   Facts: 'deadline: It says 2.1, and the quotation does not.',
@@ -1029,7 +1029,7 @@ export const SENT_BACK = {
 };
 // The two films of the vote on the page.
 export const JURY = {
-  engine: 'invoice-9',
+  engine: 'invoice-21',
   plain: 'plain-invoice',
-  said: 'All four judges understood the engine’s film better without sound. All four would rather have published the other one.',
+  said: 'Three of four judges would publish the one made with lanternist. All four found the other one more finished.',
 };

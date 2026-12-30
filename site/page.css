@@ -135,8 +135,17 @@ header {
   align-items: center;
   gap: 1rem;
   padding: 1rem var(--side);
-  background: linear-gradient(rgb(5 3 5 / 0.82), rgb(5 3 5 / 0));
   pointer-events: none;
+}
+/* What passes under the header goes out of focus and gets dark, without an edge. */
+header::before {
+  content: "";
+  position: absolute;
+  inset: 0 0 -1.8rem;
+  z-index: -1;
+  background: linear-gradient(rgb(5 3 5 / 0.92) 45%, rgb(5 3 5 / 0));
+  backdrop-filter: blur(14px);
+  mask-image: linear-gradient(#000 62%, transparent);
 }
 header > * {
   pointer-events: auto;
@@ -151,8 +160,10 @@ header > * {
   letter-spacing: -0.02em;
   text-decoration: none;
 }
-header.day {
+header.day::before {
   background: none;
+}
+header.day {
   color: #1c0d02;
 }
 .day nav a {
@@ -579,19 +590,19 @@ h1 {
 .shot {
   position: relative;
   border-radius: 10px;
-  overflow: hidden;
   box-shadow: 0 30px 90px rgb(0 0 0 / 0.55);
   background: #000;
 }
 .shot video {
+  border-radius: inherit;
   width: 100%;
   aspect-ratio: 16 / 9;
   object-fit: contain;
 }
 .letter {
   position: absolute;
-  left: 0.8rem;
-  top: 0.8rem;
+  left: -0.9rem;
+  top: -0.9rem;
   width: 2.6rem;
   height: 2.6rem;
   display: grid;
