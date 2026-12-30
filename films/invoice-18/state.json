@@ -1,0 +1,570 @@
+{
+  "film": "eu-einvoice",
+  "seed": 1268923010,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 2,
+    "script": 1,
+    "world": 3,
+    "seen-open": 0,
+    "seen-name": 1,
+    "seen-turn": 1,
+    "seen-refused": 1,
+    "seen-break": 1,
+    "seen-check": 0,
+    "seen-whole": 1,
+    "seen-trust": 1,
+    "seen-end": 1,
+    "sound": 1,
+    "review": 2
+  },
+  "takes": {
+    "open": [
+      {
+        "n": 1,
+        "hash": "2da567ff5e0c",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "break": [
+      {
+        "n": 1,
+        "hash": "f707b389ff7b",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "19adf242e9be",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "e10f7fedf800",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "1f4bda4262a8",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "1bbcec8e2ded",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "7c82c90f8d49",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "9c0e00f5bef4",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e9f50684fd94",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "turn": [
+      {
+        "n": 1,
+        "hash": "6d5401872dc8",
+        "hard": 2,
+        "soft": 3
+      },
+      {
+        "n": 2,
+        "hash": "88691b44f615",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "2e8a1dabe4cf",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "6d5936c3b76c",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "check": [
+      {
+        "n": 1,
+        "hash": "5c6fec86a410",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "refused": [
+      {
+        "n": 1,
+        "hash": "c4537ebf1492",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "3e8541e64439",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "e1d947c3e62a",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "90abbd7d0a4a",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "720803da5867",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "9a2308dd5fb3",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "trust": [
+      {
+        "n": 1,
+        "hash": "63008a067001",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "9dece810f3aa",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "d7df01362c6f",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "4c4d2df29002",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "name": "e9f50684fd94",
+    "turn": "6d5936c3b76c",
+    "break": "7c82c90f8d49",
+    "refused": "e1d947c3e62a",
+    "whole": "9a2308dd5fb3",
+    "end": "4c4d2df29002",
+    "open": "2da567ff5e0c",
+    "check": "5c6fec86a410",
+    "trust": "9dece810f3aa"
+  },
+  "results": [
+    {
+      "a": "duplicate-book",
+      "b": "shop-new-year",
+      "winner": "duplicate-book",
+      "why": "The book shows one writing becoming many copies, which is the main ability; the calendar only says a date."
+    },
+    {
+      "a": "signer",
+      "b": "shop-new-year",
+      "winner": "signer",
+      "why": "A wrong total about to be signed costs money and is visible; a calendar turning into rows explains nothing."
+    },
+    {
+      "a": "signer",
+      "b": "blind-clerk",
+      "winner": "signer",
+      "why": "The signer loses eighteen euros in front of us, while the clerk's silence cannot be seen."
+    },
+    {
+      "a": "shape-sorter",
+      "b": "blind-clerk",
+      "winner": "shape-sorter",
+      "why": "Pieces dropping or not is readable with the sound off."
+    },
+    {
+      "a": "shape-sorter",
+      "b": "lighthouse",
+      "winner": "shape-sorter",
+      "why": "A shape sorter is known to every child and the fit is the rule."
+    },
+    {
+      "a": "pharmacy-drawers",
+      "b": "lighthouse",
+      "winner": "pharmacy-drawers",
+      "why": "Drawers answer to formats, while a ship is nothing like an invoice."
+    },
+    {
+      "a": "pharmacy-drawers",
+      "b": "tram-depot",
+      "winner": "tram-depot",
+      "why": "One car splitting onto many tracks is a clearer picture of one into many."
+    },
+    {
+      "a": "blueprint",
+      "b": "tram-depot",
+      "winner": "blueprint",
+      "why": "Dimension lines that overshoot show the arithmetic fault itself."
+    },
+    {
+      "a": "blueprint",
+      "b": "woodcut",
+      "winner": "woodcut",
+      "why": "One block printing many sheets carries the main ability; the blueprint carries only the check."
+    },
+    {
+      "a": "sealed-envelope",
+      "b": "woodcut",
+      "winner": "woodcut",
+      "why": "The woodcut shows one source and many outputs; the envelope shows just one pair."
+    },
+    {
+      "a": "sealed-envelope",
+      "b": "till-roll",
+      "winner": "till-roll",
+      "why": "The roll makes the addition walkable, which the envelope hides."
+    },
+    {
+      "a": "stamp-dealer",
+      "b": "till-roll",
+      "winner": "till-roll",
+      "why": "The roll is the real sum under a bill, stamps are a borrowed prop."
+    },
+    {
+      "a": "stamp-dealer",
+      "b": "duplicate-book",
+      "winner": "duplicate-book",
+      "why": "The duplicate book is the invoice itself and needs no explaining."
+    },
+    {
+      "a": "blind-clerk",
+      "b": "duplicate-book",
+      "winner": "duplicate-book",
+      "why": "Copies fanning out is a picture one could draw tomorrow."
+    },
+    {
+      "a": "shop-new-year",
+      "b": "shape-sorter",
+      "winner": "shop-new-year",
+      "why": "A bill sent back on the eve of a new law is a need somebody feels."
+    },
+    {
+      "a": "lighthouse",
+      "b": "signer",
+      "winner": "signer",
+      "why": "The bill with a wrong total is the real thing of the project."
+    },
+    {
+      "a": "blind-clerk",
+      "b": "pharmacy-drawers",
+      "winner": "blind-clerk",
+      "why": "A mute scan against readable data is at least about invoices."
+    },
+    {
+      "a": "tram-depot",
+      "b": "shape-sorter",
+      "winner": "shape-sorter",
+      "why": "The sorter is more familiar and its refusal is clearer."
+    },
+    {
+      "a": "lighthouse",
+      "b": "blueprint",
+      "winner": "blueprint",
+      "why": "The blueprint at least shows parts summing to a whole."
+    },
+    {
+      "a": "woodcut",
+      "b": "pharmacy-drawers",
+      "winner": "woodcut",
+      "why": "A block printing a row of sheets reads instantly, a wall of drawers needs explanation."
+    },
+    {
+      "a": "duplicate-book",
+      "b": "signer",
+      "winner": "duplicate-book",
+      "why": "The book shows one writing becoming many copies and the wrong total, the pen only the check."
+    },
+    {
+      "a": "duplicate-book",
+      "b": "woodcut",
+      "winner": "duplicate-book",
+      "why": "A duplicate book is the invoice itself; a printing block is a borrowed craft."
+    },
+    {
+      "a": "duplicate-book",
+      "b": "till-roll",
+      "winner": "duplicate-book",
+      "why": "The book carries formats and sum, the roll only the sum."
+    },
+    {
+      "a": "signer",
+      "b": "duplicate-book",
+      "winner": "duplicate-book",
+      "why": "The book shows one writing becoming many copies and the wrong total, the pen only the check."
+    },
+    {
+      "a": "signer",
+      "b": "woodcut",
+      "winner": "woodcut",
+      "why": "The block shows the main ability, one into many, where the signer shows a side check."
+    },
+    {
+      "a": "signer",
+      "b": "till-roll",
+      "winner": "signer",
+      "why": "A wrong total under a pen is felt by anyone."
+    },
+    {
+      "a": "woodcut",
+      "b": "duplicate-book",
+      "winner": "duplicate-book",
+      "why": "A duplicate book is the invoice itself; a printing block is a borrowed craft."
+    },
+    {
+      "a": "woodcut",
+      "b": "signer",
+      "winner": "woodcut",
+      "why": "The block shows the main ability, one into many, where the signer shows a side check."
+    },
+    {
+      "a": "woodcut",
+      "b": "till-roll",
+      "winner": "woodcut",
+      "why": "One press giving many sheets is the main thing the project does."
+    },
+    {
+      "a": "till-roll",
+      "b": "duplicate-book",
+      "winner": "duplicate-book",
+      "why": "The book carries formats and sum, the roll only the sum."
+    },
+    {
+      "a": "till-roll",
+      "b": "signer",
+      "winner": "signer",
+      "why": "A wrong total under a pen is felt by anyone."
+    },
+    {
+      "a": "till-roll",
+      "b": "woodcut",
+      "winner": "woodcut",
+      "why": "One press giving many sheets is the main thing the project does."
+    }
+  ],
+  "let": [],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "duplicate-book",
+  "dealt": [
+    {
+      "row": "words",
+      "not": "set",
+      "but": "fade"
+    },
+    {
+      "row": "music",
+      "not": "song",
+      "but": "pulse"
+    }
+  ],
+  "worldShown": "7280df5d0f9b",
+  "numbers": {
+    "open": [
+      "1 January 2027"
+    ],
+    "break": [
+      "retyped: 2486.56"
+    ],
+    "name": [],
+    "turn": [],
+    "check": [
+      "BR-CO-16"
+    ],
+    "refused": [
+      "PEPPOL-EN16931-R003"
+    ],
+    "whole": [],
+    "trust": [
+      "415 tests"
+    ],
+    "end": []
+  },
+  "away": [],
+  "grounds": {
+    "open": "rgb(223, 230, 224)",
+    "break": "rgb(223, 230, 224)",
+    "name": "rgb(223, 230, 224)",
+    "turn": "rgb(223, 230, 224)",
+    "check": "rgb(223, 230, 224)",
+    "refused": "rgb(223, 230, 224)",
+    "whole": "rgb(223, 230, 224)",
+    "trust": "rgb(223, 230, 224)",
+    "end": "rgb(223, 230, 224)"
+  },
+  "deep": {
+    "open": false,
+    "break": false,
+    "name": false,
+    "turn": false,
+    "check": false,
+    "refused": false,
+    "whole": false,
+    "trust": false,
+    "end": false
+  },
+  "frames": {},
+  "lit": {
+    "open": false,
+    "break": false,
+    "name": false,
+    "turn": false,
+    "check": false,
+    "refused": false,
+    "whole": false,
+    "trust": false,
+    "end": false
+  },
+  "did": {
+    "open": [
+      "room",
+      "object"
+    ],
+    "break": [
+      "room",
+      "object"
+    ],
+    "name": [
+      "room",
+      "object"
+    ],
+    "turn": [
+      "room",
+      "object"
+    ],
+    "check": [
+      "room",
+      "object"
+    ],
+    "refused": [
+      "room",
+      "object",
+      "mood"
+    ],
+    "whole": [
+      "room",
+      "object"
+    ],
+    "trust": [
+      "room",
+      "object"
+    ],
+    "end": [
+      "room",
+      "object"
+    ]
+  },
+  "shapes": {},
+  "plans": {
+    "name": false,
+    "turn": false,
+    "break": false,
+    "refused": false,
+    "whole": false,
+    "end": false,
+    "open": false,
+    "check": false,
+    "trust": false
+  },
+  "bright": {
+    "name": [
+      0.7023414919208136,
+      0.6220287536310839,
+      0.5178518291576032
+    ],
+    "turn": [
+      0.7027811365286576,
+      0.6168815132534469,
+      0.5030029729484545
+    ],
+    "break": [
+      0.7180050381263849,
+      0.6230507103304322,
+      0.5022490922294865
+    ],
+    "refused": [
+      0.6715432098765296,
+      0.5464628608387532,
+      0.4503261732933921
+    ],
+    "whole": [
+      0.7113589211147158,
+      0.6205990718046479,
+      0.4987635711692317
+    ],
+    "end": [
+      0.695184878812651,
+      0.6059532157770474,
+      0.4870922748729219
+    ],
+    "open": [
+      0.6968722199527898,
+      0.6129666507806759,
+      0.5051654071350953
+    ],
+    "check": [
+      0.6587790940450656,
+      0.5596692765069087,
+      0.46257591230937084
+    ],
+    "trust": [
+      0.7091566131081756,
+      0.6250737109658466,
+      0.5088101057552652
+    ]
+  },
+  "views": {},
+  "draft": "c6b02e6db79e",
+  "weakest": {},
+  "reviewed": "c6b02e6db79e",
+  "known": [
+    "whole: The six sheets carry little and read as a list.",
+    "trust: A still row for five seconds, and small stamps.",
+    "name: Little happens after the stamp."
+  ]
+}

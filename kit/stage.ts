@@ -195,6 +195,10 @@ async function load(f: Film) {
       }
   };
   world = ((await (await bring('world.mjs')).default(kit)) ?? {}) as World;
+  // The light of the window falls where the thing of the film stands before anything has moved.
+  const thing = (world.place as Behind | undefined)?.thing as THREE.Object3D | undefined;
+  studio.pane.set(0, 0, 0);
+  if (thing?.isObject3D) studio.pane.copy(extent(thing, 0, 0).mid).setY(0);
   shots = new Map();
   for (const s of f.scenes) {
     const m = (await bring(`shots/${s.id}.mjs`).catch((e) => {
@@ -471,6 +475,8 @@ function alone(thing: THREE.Object3D, yaw: number, pitch: number, lit: number, s
     },
   };
 }
+/** Where the camera of the place stood in the picture before, and how far it still has to come from there: from scene to scene it travels, and nobody sees a cut. */
+let stands: Full | undefined, leaves: { from: Full; k: number } | undefined;
 /** The whole room of the film behind a page: a real place, real light, a camera that travels. */
 function around(path: Path | View, t: number, how: Behind, w: number, h: number) {
   const { look } = film,
@@ -482,14 +488,18 @@ function around(path: Path | View, t: number, how: Behind, w: number, h: number)
   const keys = (Array.isArray(path) ? path : [[0, path]]) as Path;
   if (!keys.length || keys.some((k) => !Array.isArray(k) || typeof k[0] !== 'number' || !k[1]))
     throw new Error('p.room(t, views): give it one view, or a list like [[0, kit.see(w.desk, { fill: 0.6 })], [4, kit.see(w.bell, { fill: 0.8 })]]');
-  const v = along(
+  const goes = along(
       keys.map(([s, x]) => [s, full(x, film.W / 1080)]),
       t,
       1,
     ),
+    v = leaves ? between(leaves.from, goes, leaves.k) : goes,
     n = w > 1200 ? 24 : 12;
+  stands = v;
   studio.begin(w, h);
+  studio.glazed = true;
   studio.expose(v, light, n, w, h);
+  studio.glazed = false;
   studio.develop({ ...look.finish, film: true, grain: 0, vignette: 0.6, bloom: 0.3 }, light, 0, Math.round(t * 30), w, h);
   const c = document.createElement('canvas');
   c.width = w;
@@ -503,6 +513,23 @@ function around(path: Path | View, t: number, how: Behind, w: number, h: number)
       return [q.x, q.y];
     },
     printed: studio.lettered(v, film.W),
+    /** From where it is seen: to tell one scene from the next. */
+    view: { yaw: goes.yaw, pitch: goes.pitch, wide: goes.wide, at: goes.at.toArray() as [number, number, number], set: how.set ?? '' },
+    /** The pictures of the real program that stand in the place, and how large they are seen. */
+    photos: () => {
+      const found: { file: string; sharp: number; wide: number }[] = [];
+      studio.root.traverseVisible((o) => {
+        const f = o.userData.photo as { file: string; px: number; w: number } | undefined;
+        if (!f) return;
+        const l = to(o.localToWorld(new THREE.Vector3(-f.w / 2, 0, 0))),
+          r = to(o.localToWorld(new THREE.Vector3(f.w / 2, 0, 0))),
+          x = (l.x + r.x) / 2,
+          y = (l.y + r.y) / 2,
+          long = Math.hypot(r.x - l.x, r.y - l.y);
+        if (x > 0 && x < film.W && y > 0 && y < 1080) found.push({ file: f.file, sharp: long / f.px, wide: long / film.W });
+      });
+      return found;
+    },
     /** What a thing covers of the picture. */
     box: (o: THREE.Object3D) => {
       o.updateWorldMatrix(true, true);
@@ -569,13 +596,32 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     return p;
   };
   for (const p of pages.values()) p.host.style.display = 'none';
-  let from: Rect | undefined;
-  if (carried && t < long) from = show(before!, before!.seconds - 0.01, 1, 1).hero();
-  if (changes && t < half) show(before!, before!.seconds + t, 1, 3).veil(1 - ease(t, 0, half));
-  else if (before) pages.get(before.id)?.host.style.setProperty('display', 'none');
+  let from: Rect | undefined, last: HTMLCanvasElement | undefined;
+  leaves = undefined;
+  // Two scenes in the same place are one take: the words change, the camera goes on to where the next scene looks.
+  const placed = (x: Scene) => !!world.place && shots.get(x.id)!.page!.place !== false,
+    take = carried && placed(before!) && placed(s),
+    way = Math.max(long, 1.5);
+  if (carried && t < (take ? way : long)) {
+    const old = show(before!, before!.seconds - 0.01, 1, 1);
+    from = take ? undefined : old.hero();
+    if (take && stands) {
+      last = old.place();
+      leaves = { from: stands, k: ease(t, half + 0.2, way) };
+    }
+  }
+  if (changes && t < half) {
+    const go = leaves;
+    leaves = undefined;
+    show(before!, before!.seconds - 0.01, 1, 3).veil(1 - ease(t, 0, half), take);
+    leaves = go;
+  } else if (before) pages.get(before.id)?.host.style.setProperty('display', 'none');
   const p = show(s, t, 1, 2);
   if (from) p.carry(from, ease(t, half * 0.8, long));
-  if (changes) p.veil(ease(t, half, half * 2.4));
+  leaves = undefined;
+  if (changes) p.veil(ease(t, half, half * 2.4), take);
+  // What moved or was taken away in between goes softly, before the camera moves.
+  if (last && t >= half && t < half + 0.24) p.over(last, 1 - ease(t, half, half + 0.24));
   Object.assign(glass, { width: w, height: h });
   glass.style.display = 'block';
   glass.style.zIndex = '3';
@@ -613,6 +659,7 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     if (r.covered) info.covered = r.covered;
     if (r.over) info.over = r.over;
     if (r.boxed) info.boxed = r.boxed;
+    if (r.view) info.view = r.view;
     if (r.whites) info.whites = r.whites;
     if (r.plan) info.plan = true;
     if (r.stood) info.stood = r.stood;

@@ -5,7 +5,7 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { Theatre } from '../src/browser.ts';
 import { Film } from '../src/film.ts';
-import { fromJpegs } from '../src/gauge.ts';
+import { each, fromJpegs } from '../src/gauge.ts';
 import { posters } from '../src/posters.ts';
 import { dimensions } from '../src/scout.ts';
 import { LOOK, SCRIPT } from './sample.ts';
@@ -333,6 +333,29 @@ it('stands every page in the place of the film, unless it says no: with the exam
   await th.load();
   await expect(at(1)).rejects.toThrow(/where is the camera/);
   writeFileSync(world, before);
+});
+it('two scenes in the same place are one take: the place never goes away between them', async () => {
+  const world = join(dir, 'film', 'world.mjs'),
+    script = join(dir, 'film', 'script.json'),
+    files = [world, script, join(dir, 'film', 'shots', `${first.id}.mjs`)],
+    second = join(dir, 'film', 'shots', 'second.mjs'),
+    before = files.map((x) => readFileSync(x, 'utf8'));
+  writeFileSync(world, readFileSync('examples/page/world.mjs', 'utf8'));
+  writeFileSync(script, JSON.stringify({ ...SCRIPT, scenes: [first, { ...first, id: 'second' }].map((x) => ({ ...x, words: [], says: [], cues: [] })) }));
+  const shot = (yaw: number) => `export default { page: { html: '', views: (w, kit) => kit.see(w.hero, { fill: 0.6, yaw: ${yaw}, pitch: 30 }) } };`;
+  writeFileSync(files[2]!, shot(-30));
+  writeFileSync(second, shot(30));
+  await th.load();
+  const cut = new Film(dir).scenes()[1]!.start,
+    pics = [];
+  for (const t of [cut - 0.05, cut + 0.1, cut + 0.24, cut + 0.4, cut + 0.9]) pics.push((await th.shoot({ times: [t], width: 640, samples: 8 })).jpeg);
+  const { one } = each(await fromJpegs(pics, 16 / 9)),
+    light = one.map((x) => x.luma);
+  expect(Math.max(...light) - Math.min(...light)).toBeLessThan(0.12);
+  files.forEach((x, i) => {
+    writeFileSync(x, before[i]!);
+  });
+  rmSync(second);
 });
 it('takes what a shot imports as it is now, not as it was', async () => {
   const other = join(dir, 'film', 'other.mjs'),

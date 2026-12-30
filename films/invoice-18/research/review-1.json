@@ -1,0 +1,29 @@
+{
+  "does": "You write an invoice's lines once; it works out the total, makes the e-invoice files European countries ask for, and catches a wrong or incomplete one.",
+  "does_not": "It does not send over the Peppol network by itself.",
+  "remember": "The one bill book throwing out a rising staircase of coloured copies that all say 2468.56.",
+  "bored": {
+    "scene": "trust",
+    "why": "Small things in one flat row, and the first five seconds only sit there while a sentence about Peppol is said."
+  },
+  "advert": "One invoice in, e-invoices out",
+  "untrue": "Nothing with two numbers. The stamps on the three copies name the checks the test suite runs on files of these kinds, not a run made on these three sheets; the names on the bill are examples and nothing on screen says so.",
+  "weakest": [
+    {
+      "scene": "trust",
+      "why": "The stamped check marks are too small to read and the camera hardly moves.",
+      "change": "Bigger marks, camera closer on the three copies."
+    },
+    {
+      "scene": "check",
+      "why": "The fault is lit almost like everything else.",
+      "change": "Lower the light while the wrong total is there, bring it back when it is solved."
+    },
+    {
+      "scene": "open",
+      "why": "Nothing says that Lea and the brewery are an example.",
+      "change": "A small line: example invoice."
+    }
+  ],
+  "by": "myself"
+}

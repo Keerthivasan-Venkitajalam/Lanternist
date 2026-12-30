@@ -143,6 +143,21 @@ export function makeKit(
       if (!r.ok) throw new Error(`film/assets/${file} is not there`);
       return r.text();
     },
+    /** The real program on a tablet that lies or stands in the place: a picture from film/assets, or a part of it, on a lit screen with glass over it. `w` is the width of the screen. */
+    async tablet(file: string, w: number, how: { crop?: [number, number, number, number]; colour?: string } = {}) {
+      const screen = await kit.photo(file, w, { thick: 0.002, paper: false, ...(how.crop ? { crop: how.crop } : {}) }),
+        f = screen.children.at(-1) as THREE.Mesh<THREE.PlaneGeometry>,
+        h = f.geometry.parameters.height,
+        e = Math.min(0.06, w * 0.045),
+        glass = new THREE.Mesh(new THREE.PlaneGeometry(w + e * 1.5, h + e * 1.5), materials.surface('glass', '#ffffff', { see: 0.05 }));
+      screen.position.z = 0.016;
+      glass.position.z = 0.021;
+      glass.castShadow = false;
+      return Object.assign(
+        props.group(props.box(w + e * 2, h + e * 2, 0.03, materials.surface('plastic', how.colour ?? '#16181c', { rough: 0.3 }), 0.014), screen, glass),
+        { screen: f },
+      );
+    },
     /** A picture from film/assets, `w` wide, or a part of it: crop is [x, y, width, height] in its own pixels. */
     async photo(file: string, w: number, how: number | { thick?: number; crop?: [number, number, number, number]; paper?: boolean; lit?: number } = {}) {
       const o = typeof how === 'number' ? { thick: how } : how,

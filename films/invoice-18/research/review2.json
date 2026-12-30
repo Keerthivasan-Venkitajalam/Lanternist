@@ -1,0 +1,30 @@
+{
+ "does": "You write the lines of one invoice; it adds them up, writes the files European countries ask for, and catches a wrong or incomplete invoice.",
+ "does_not": "It does not send over the Peppol network by itself.",
+ "remember": "The bill book throwing out a rising staircase of coloured copies that all say 2468.56.",
+ "bored": {
+  "scene": "whole",
+  "why": "Six sheets with two short lines each read as a list."
+ },
+ "advert": "One invoice in, e-invoices out",
+ "untrue": "none with two numbers; the stamps name the checks the test suite runs on such files, not a run on these three sheets.",
+ "weakest": [
+  {
+   "scene": "whole",
+   "why": "The six sheets carry little and read as a list.",
+   "change": "Real output of each format on its sheet."
+  },
+  {
+   "scene": "trust",
+   "why": "A still row for five seconds, and small stamps.",
+   "change": "Closer camera."
+  },
+  {
+   "scene": "name",
+   "why": "Little happens after the stamp.",
+   "change": "Make the scene shorter."
+  }
+ ],
+ "by": "myself",
+ "good_enough": "The story reads with the sound off, every figure on screen comes from the project's real output or its README, nothing measurable is wrong, and what is weak is modesty of picture, not truth."
+}

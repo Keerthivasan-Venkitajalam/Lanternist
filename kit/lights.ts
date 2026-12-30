@@ -15,6 +15,8 @@ export interface Light {
   haze: number;
   /** How much the light falls off around the subject: 0 is an even light. */
   pool?: number;
+  /** The light comes through the panes of a window, and they lie on the table. */
+  panes?: number;
 }
 const lamp = (yaw: number, pitch: number, size: number, power: number, colour: string): Lamp => ({ yaw, pitch, size, power, colour });
 export const LIGHTS: Record<string, Light & Record<string, unknown>> = {
@@ -26,6 +28,7 @@ export const LIGHTS: Record<string, Light & Record<string, unknown>> = {
     exposure: 1,
     haze: 0,
     pool: 0.75,
+    panes: 1,
   },
   noon: {
     key: lamp(35, 58, 0.03, 1.5, '#fff6e6'),

@@ -3,7 +3,7 @@
 import * as THREE from 'three';
 import { press, shapes } from './press.ts';
 import { stand, type Full } from './camera.ts';
-import { surface, type Surface } from './materials.ts';
+import { BOARDS, boards, surface, type Surface } from './materials.ts';
 import type { Lamp, Light } from './lights.ts';
 export { LIGHTS, type Lamp, type Light } from './lights.ts';
 
@@ -255,7 +255,7 @@ export class Studio {
     }
     if (room.kind === 'table') {
       const m = surface(room.surface ?? 'wood', room.colour, { every: room.every ?? 3 });
-      this.floor = add(new THREE.Mesh(new THREE.PlaneGeometry(16, 16), m));
+      this.floor = add(new THREE.Mesh(new THREE.PlaneGeometry(16, 16), m.userData.wood ? boards(m, 16 / BOARDS) : m));
       this.floor.rotation.x = -Math.PI / 2;
     }
     if (dark) {
@@ -355,6 +355,12 @@ export class Studio {
       d.y = Math.max(0.05, d.y);
       return d.normalize();
     };
+    // The window: a wall with panes in it, between the lamp and the table. Nobody sees it, only what it does to the light.
+    const wall = light.panes && this.glazed && !this.press.kind ? this.window() : undefined;
+    if (wall) {
+      wall.visible = true;
+      wall.scale.setScalar(light.panes!);
+    }
     for (let q = 0; q < n; q++) {
       const i = ++this.count,
         a = 2 * Math.PI * halton(i, 5),
@@ -367,7 +373,15 @@ export class Studio {
       cam.lookAt(s.look);
       cam.setViewOffset(w, h, halton(i, 2) - 0.5, halton(i, 3) - 0.5, w, h);
       cam.updateProjectionMatrix();
-      aim(key, soft(light.key, halton(i, 3), halton(i, 11)), light.key.power, light.key.colour);
+      const sun = soft(light.key, halton(i, 3), halton(i, 11));
+      aim(key, sun, light.key.power * (wall ? 1.35 : 1), light.key.colour);
+      if (wall) {
+        // It lies flat, as the table does, and goes along with the sample of the lamp: so its light falls on the same boards every time.
+        wall.position.copy(this.pane).addScaledVector(sun, 5 / sun.y);
+        wall.position.x += (halton(i, 7) - 0.5) * 0.14;
+        wall.position.z += (halton(i, 13) - 0.5) * 0.14;
+        wall.updateMatrixWorld(true);
+      }
       aim(rim, soft(light.rim, halton(i, 5), halton(i, 13)), light.rim.power, light.rim.colour);
       const z = Math.sqrt(1 - halton(i, 2)),
         f = 2 * Math.PI * halton(i, 3),
@@ -407,6 +421,7 @@ export class Studio {
         this.gl.readPixels(0, 0, 1, 1, this.gl.RGBA, this.gl.FLOAT, this.probe);
       }
     }
+    if (wall) wall.visible = false;
     cam.clearViewOffset();
     if (this.press.kind) this.outline(cam, s, above, w, h);
     for (const p of this.points)
@@ -580,6 +595,40 @@ export class Studio {
     this.through = 1;
     this.wet = wet;
     this.press.kind = kind;
+  }
+  /** Only the place of a page film has a window. */
+  glazed = false;
+  /** Where the light of the window falls. */
+  pane = new THREE.Vector3();
+  private panes?: THREE.Group;
+  private window() {
+    if (!this.panes) {
+      const m = new THREE.MeshBasicMaterial({ colorWrite: false, depthWrite: false }),
+        bar = (w: number, h: number, x: number, y: number) => {
+          const b = new THREE.Mesh(new THREE.BoxGeometry(w, h, 0.02), m);
+          b.position.set(x, y, 0);
+          b.castShadow = true;
+          // It stands in the way of the sun only, not of the sky.
+          b.onBeforeShadow = (_r, _s, _c, from) => {
+            if (from !== this.suns[0]!.shadow.camera) b.modelViewMatrix.makeScale(0, 0, 0);
+          };
+          return b;
+        };
+      this.panes = new THREE.Group();
+      // Three panes wide, two high, 5.4 m by 3.8 m of light on the table, and wall around it.
+      this.panes.add(
+        bar(16, 6, 0, 4.9),
+        bar(16, 6, 0, -4.9),
+        bar(6, 4, 5.7, 0),
+        bar(6, 4, -5.7, 0),
+        bar(0.14, 4, 0.9, 0),
+        bar(0.14, 4, -0.9, 0),
+        bar(5.6, 0.11, 0, 0.35),
+      );
+      this.panes.rotation.set(-Math.PI / 2, 0, 0.42);
+      this.scene.add(this.panes);
+    }
+    return this.panes;
   }
   /** Where a point of the room is in the picture, 1080 high. */
   projector(view: Full, W: number) {

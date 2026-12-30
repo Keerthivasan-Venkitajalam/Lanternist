@@ -1,0 +1,13 @@
+$ POST /v1/invoices/ubl < input.json without buyerReference
+HTTP 422
+{
+  "valid": false,
+  "errors": [
+    {
+      "rule": "PEPPOL-EN16931-R003",
+      "path": "buyerReference",
+      "message": "Peppol requires a buyer reference or an order reference."
+    }
+  ],
+  "warnings": []
+}

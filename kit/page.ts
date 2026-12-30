@@ -103,6 +103,8 @@ export interface Behind {
   /** What goes through it. */
   through?: object;
 }
+/** From where the camera of the place looks. */
+type Seen = { yaw: number; pitch: number; wide: number; at: [number, number, number]; set: string };
 export class Page {
   readonly host = document.createElement('div');
   private stage = document.createElement('div');
@@ -123,9 +125,18 @@ export class Page {
     path: object,
     t: number,
     how: Behind,
-  ) => { picture: HTMLCanvasElement; at: (p: never) => [number, number]; printed: (b: Rect) => number; box: (o: never) => Rect };
+  ) => {
+    picture: HTMLCanvasElement;
+    at: (p: never) => [number, number];
+    printed: (b: Rect) => number;
+    box: (o: never) => Rect;
+    view: Seen;
+    photos: () => { file: string; sharp: number; wide: number }[];
+  };
   /** How much of a part of the picture is taken by printed things of the place. */
   private printed?: (b: Rect) => number;
+  private seenFrom?: Seen;
+  private shows?: () => { file: string; sharp: number; wide: number }[];
   /** The place of the film: what world.mjs gives back as `place`. */
   home: Behind & { views?: object } = {};
   /** Photographs a solid thing alone. The stage gives it to every page. */
@@ -192,7 +203,7 @@ export class Page {
   reset() {
     this.ends.clear();
     this.dark = undefined;
-    this.printed = undefined;
+    this.printed = this.seenFrom = this.shows = undefined;
     this.looked = this.leans = false;
     this.skies = {};
     this.did.clear();
@@ -940,10 +951,24 @@ export class Page {
     });
     return passed;
   };
+  /** The picture of the place that is behind this page now. */
+  place() {
+    return this.stage.querySelector<HTMLCanvasElement>('.place') ?? undefined;
+  }
+  /** The picture of the scene before, over the one of this scene, on its way out. */
+  over(old: HTMLCanvasElement, k: number) {
+    const c = document.createElement('canvas');
+    c.width = old.width;
+    c.height = old.height;
+    c.getContext('2d')!.drawImage(old, 0, 0);
+    c.style.cssText = `position:absolute;left:0;top:0;width:${this.W}px;height:1080px;z-index:-1;opacity:${k}`;
+    this.place()?.after(c);
+  }
   /** Between two scenes: what stands in the room goes or comes, the room stays. Two pictures never lie over each other. */
-  veil(o: number) {
+  veil(o: number, stays = false) {
     for (const e of this.stage.children as unknown as Iterable<HTMLElement>)
-      if (!e.classList.contains('air') && !e.classList.contains('mood')) e.style.opacity = String(o * Number(getComputedStyle(e).opacity));
+      if (!(stays && e.classList.contains('place')) && !e.classList.contains('air') && !e.classList.contains('mood'))
+        e.style.opacity = String(o * Number(getComputedStyle(e).opacity));
   }
   /** Where the letters of an element are on the picture, in pixels of the page. */
   private inked(e: Element): Rect | undefined {
@@ -1077,6 +1102,8 @@ export class Page {
     // The room has its own light and its own dark edges.
     this.stage.classList.add('plain');
     this.printed = s.printed;
+    this.seenFrom = s.view;
+    this.shows = s.photos;
     this.did.add('room');
     if (how.thing) {
       // Nothing to see: it says where the object is, for the measuring and for the words that must not lie on it.
@@ -1252,6 +1279,7 @@ export class Page {
       if (b.width && !/\.svg/.test(src) && seen(i) > 0.5 && b.right > o.left && b.left < o.right && b.bottom > o.top && b.top < o.bottom)
         photos.push({ file: src.replace(/^.*assets\//, '').replace(/\?.*/, ''), sharp: b.width / k / i.naturalWidth, wide: b.width / o.width });
     }
+    if (this.shows) photos.push(...this.shows());
     // The object may also be built in html: data-object says which thing it is.
     let laid: string | undefined;
     for (const e of this.stage.querySelectorAll<HTMLElement>('[data-object], .sheet, .paper, .glass, .window, .panel, img')) {
@@ -1315,6 +1343,7 @@ export class Page {
       laid,
       over,
       boxed: this.boxed(o),
+      view: this.seenFrom,
       shape: this.shape(o),
       covered: this.covered(o),
       whites: this.whites(o),

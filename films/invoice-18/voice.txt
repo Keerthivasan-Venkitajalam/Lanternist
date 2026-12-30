@@ -1,0 +1,29 @@
+Lea runs a design studio in Brussels.
+Country by country, bills must become data.
+
+Every country wants its own kind of file.
+Type it again for each, and one slip
+asks a customer for eighteen euros too much.
+
+So she uses eu-einvoice, which writes it once.
+
+She writes two lines, and no total.
+The engine adds them up itself.
+Every copy says the same.
+
+But a copy comes back eighteen euros richer.
+It adds the lines again and names the difference.
+
+And if her customer's reference is missing,
+nothing leaves until she writes it in.
+
+Other countries are just other sheets.
+Germany, France, Croatia, Romania, Poland.
+And bills sent to her get checked too.
+
+Sending over Peppol still needs a certified access point.
+But four hundred and fifteen tests check the files
+against the official validators.
+
+Lea writes it once.
+The sums are not her job.

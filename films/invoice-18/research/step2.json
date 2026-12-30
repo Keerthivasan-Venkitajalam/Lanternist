@@ -1,0 +1,1040 @@
+{
+ "concepts": [
+  {
+   "id": "duplicate-book",
+   "source": "object",
+   "sentence": "eu-einvoice is a carbonless duplicate book, because both take one writing and hand out every copy with the same figures, and nobody can change one copy without the others telling on it",
+   "maps": [
+    {
+     "picture": "the top white sheet with two written lines",
+     "means": "the one JSON invoice"
+    },
+    {
+     "picture": "coloured sheets under it",
+     "means": "the formats each country demands"
+    },
+    {
+     "picture": "the total box nobody writes in",
+     "means": "totals computed by the engine"
+    },
+    {
+     "picture": "a figure overwritten on a returned sheet",
+     "means": "a received file whose amount due was altered"
+    }
+   ],
+   "carries": [
+    {
+     "fact": "one-json",
+     "shown": "two lines are written once on the top sheet and every sheet below receives them"
+    },
+    {
+     "fact": "formats",
+     "shown": "the pad fans out and each coloured sheet carries its format's name"
+    },
+    {
+     "fact": "totals",
+     "shown": "the total box is empty under the pen and fills with 2468.56 by itself"
+    },
+    {
+     "fact": "refused",
+     "shown": "with the reference box empty the pad stays shut and shows the rule number"
+    },
+    {
+     "fact": "check",
+     "shown": "a returned sheet saying 2486.56 is laid back on the pad and its copy shows 2468.56"
+    },
+    {
+     "fact": "studio",
+     "shown": "the pad's cover page flags each empty box in words while the lines are written"
+    }
+   ],
+   "data": [
+    {
+     "fact": "sum",
+     "sets": "the figure that fills the total box"
+    },
+    {
+     "fact": "eighteen",
+     "sets": "the difference between the returned sheet and its copy"
+    },
+    {
+     "fact": "tests",
+     "sets": "the number stamped on the pad's cover"
+    }
+   ],
+   "turn": "The returned bill looks perfectly printed and says 2486.56; laid over its own lines the copy underneath says 2468.56, and the 18 euros stand out in red",
+   "wonder": "One bill written once lifts and fans into a staircase of coloured copies, each another country's format, all with the same total",
+   "object": {
+    "what": "the bill pad: a carbonless duplicate book, white top sheet over coloured sheets",
+    "is": "the one JSON invoice, with its real lines Brand identity workshop 2 x 950.00 and Design books 4 x 39.99",
+    "known": "a receipt book at a plumber's, a waiter or a market stall",
+    "does": "written once, the sheets fan out with the same lines on each; a wrong total no longer matches the sheet below",
+    "why": "its make is exactly one writing and many faithful copies"
+   },
+   "rule": "every sheet holds the same figures in the same boxes",
+   "breaks": "a real carbon copy cannot add up; the engine does, so the total box fills by itself",
+   "first": "a hand-sized bill pad lying on a counter, two lines written, the total box empty",
+   "limit": "the last sheet of the pad stays blank and sealed: it does not send over the real Peppol network",
+   "medium": "page",
+   "materials": [
+    "paper",
+    "carbon",
+    "ink",
+    "wood"
+   ],
+   "odds": 0.15
+  },
+  {
+   "id": "shop-new-year",
+   "source": "case",
+   "sentence": "A small supplier needs a big customer to take their bill on 1 January, because the law changes and the eighteen euro slip would be bounced",
+   "maps": [
+    {
+     "picture": "the supplier's desk",
+     "means": "the business that writes invoices"
+    },
+    {
+     "picture": "the calendar page torn off",
+     "means": "the date duties start"
+    },
+    {
+     "picture": "the bill",
+     "means": "the JSON invoice"
+    },
+    {
+     "picture": "the bounced bill with a red line",
+     "means": "a refused invoice and its rule number"
+    }
+   ],
+   "carries": [
+    {
+     "fact": "one-json",
+     "shown": "the supplier types two lines once"
+    },
+    {
+     "fact": "formats",
+     "shown": "the same bill comes out in the country's format for the customer"
+    },
+    {
+     "fact": "totals",
+     "shown": "the total appears without being typed"
+    },
+    {
+     "fact": "refused",
+     "shown": "a missing reference is named before the bill leaves"
+    },
+    {
+     "fact": "check",
+     "shown": "a bill that came back wrong shows 18 euros too much"
+    },
+    {
+     "fact": "studio",
+     "shown": "the fields are marked as they are typed"
+    }
+   ],
+   "data": [
+    {
+     "fact": "new-year",
+     "sets": "the calendar page"
+    },
+    {
+     "fact": "sum",
+     "sets": "the bill's total"
+    }
+   ],
+   "turn": "A printed bill looks fine and is not accepted by a machine; with the engine the same bill passes",
+   "wonder": "A calendar page tears off and underneath it the paper bill turns into rows of structured data that the customer's machine swallows",
+   "object": {
+    "what": "the desk calendar, a tear-off block",
+    "is": "the date the law applies",
+    "known": "on any office desk",
+    "does": "each torn leaf brings a country's duty; a wrong bill stays on the spike",
+    "why": "a tear-off block counts days to a law"
+   },
+   "rule": "red means refused",
+   "breaks": "a calendar does not read invoices",
+   "first": "a tear-off calendar showing 31 December",
+   "limit": "a leaf marked Peppol network stays stuck",
+   "medium": "page",
+   "materials": [
+    "paper",
+    "wood"
+   ],
+   "odds": 0.3,
+   "person": "a small supplier in Germany",
+   "needs": "to be paid by a large customer",
+   "without": "types sums by hand into a PDF the customer's system cannot take",
+   "with": "writes two lines and gets the legal format",
+   "cost": "the money for the work arrives weeks late because the bill is sent back"
+  },
+  {
+   "id": "signer",
+   "source": "case",
+   "sentence": "A bookkeeper needs to know the received bill before signing, because the printed total is not trusted: the engine works out every total itself from the lines",
+   "maps": [
+    {
+     "picture": "the received bill",
+     "means": "one invoice read back from a UBL, CII or Factur-X file in any of the formats"
+    },
+    {
+     "picture": "the lines added one by one",
+     "means": "the totals the engine computes itself"
+    },
+    {
+     "picture": "the red 18",
+     "means": "the broken rule BR-CO-16 that the check refused to pass"
+    },
+    {
+     "picture": "the signing pen over the total",
+     "means": "the person about to pay"
+    }
+   ],
+   "carries": [
+    {
+     "fact": "one-json",
+     "shown": "the received bill is one invoice read back into the model"
+    },
+    {
+     "fact": "formats",
+     "shown": "the bill can be a UBL, CII or Factur-X file"
+    },
+    {
+     "fact": "totals",
+     "shown": "the lines are added into the total"
+    },
+    {
+     "fact": "refused",
+     "shown": "the red 18 carries the broken rule"
+    },
+    {
+     "fact": "check",
+     "shown": "the received bill is checked"
+    },
+    {
+     "fact": "studio",
+     "shown": "the signing pen waits while the lines are marked"
+    }
+   ],
+   "data": [
+    {
+     "fact": "eighteen",
+     "sets": "the gap between the two totals"
+    },
+    {
+     "fact": "caught",
+     "sets": "the two figures"
+    }
+   ],
+   "turn": "The total looks printed and official, then the lines are added and it breaks",
+   "wonder": "A pen hovers over To pay while the line amounts fly up and stack into a different figure that pushes the printed one out",
+   "object": {
+    "what": "the bill, an ordinary sheet with a signature line",
+    "is": "the received invoice file",
+    "known": "every bill on a kitchen table",
+    "does": "the figures lift off their rows and add; the wrong total falls off",
+    "why": "a signature makes it somebody's money"
+   },
+   "rule": "only the sum that was computed stays black",
+   "breaks": "a signature is not part of the software",
+   "first": "a pen about to sign next to 2486.56 on the received bill, the lines and total waiting to be checked",
+   "limit": "the pen cannot post it: no real Peppol sending",
+   "medium": "page",
+   "materials": [
+    "paper",
+    "ink",
+    "wood"
+   ],
+   "odds": 0.25,
+   "person": "the bookkeeper who pays",
+   "needs": "to pay the right amount",
+   "without": "pays 18 euros too much",
+   "with": "sees the figure the lines really make",
+   "cost": "they pay 18 euros that nobody owes, and the books are wrong"
+  },
+  {
+   "id": "blind-clerk",
+   "source": "case",
+   "sentence": "A clerk who cannot see the bill needs it read to them as data, because a picture of a bill says nothing to a screen reader or a machine",
+   "maps": [
+    {
+     "picture": "headphones",
+     "means": "the person who hears"
+    },
+    {
+     "picture": "a scanned picture of a bill",
+     "means": "plain PDF"
+    },
+    {
+     "picture": "the voice reading rows",
+     "means": "the structured XML"
+    },
+    {
+     "picture": "a beep",
+     "means": "a broken rule"
+    }
+   ],
+   "carries": [
+    {
+     "fact": "one-json",
+     "shown": "one invoice model is read aloud once"
+    },
+    {
+     "fact": "formats",
+     "shown": "the voice names the format it can be written in"
+    },
+    {
+     "fact": "totals",
+     "shown": "the total is spoken as computed"
+    },
+    {
+     "fact": "refused",
+     "shown": "the refused rule is read out"
+    },
+    {
+     "fact": "check",
+     "shown": "a received file is read back"
+    },
+    {
+     "fact": "studio",
+     "shown": "the Studio works with a screen reader"
+    }
+   ],
+   "data": [
+    {
+     "fact": "sum",
+     "sets": "the spoken total"
+    },
+    {
+     "fact": "tests",
+     "sets": "a count said at the end"
+    }
+   ],
+   "turn": "The scanned bill sounds like silence; the structured one is read row by row",
+   "wonder": "A flat picture of a bill shatters into separate labelled words that line up one by one",
+   "object": {
+    "what": "the bill, a scanned page",
+    "is": "a PDF without data of one invoice in the project",
+    "known": "a photocopy that everybody has seen",
+    "does": "the flat picture stays mute; the data comes apart into fields",
+    "why": "it contrasts picture with data"
+   },
+   "rule": "what is spoken is what is data",
+   "breaks": "the engine does not speak",
+   "first": "headphones lying on a bill",
+   "limit": "the voice stops at Peppol sending",
+   "medium": "page",
+   "materials": [
+    "paper",
+    "plastic"
+   ],
+   "odds": 0.08,
+   "person": "a clerk who uses a screen reader",
+   "needs": "to check a bill before it is paid",
+   "without": "hears nothing at all from a scanned picture of it",
+   "with": "hears every field and every broken rule",
+   "cost": "they cannot do the work and depend on somebody else's eyes"
+  },
+  {
+   "id": "shape-sorter",
+   "source": "object",
+   "sentence": "eu-einvoice is a child's shape sorter, because both let a piece through only the hole whose shape it fits",
+   "maps": [
+    {
+     "picture": "holes in the lid",
+     "means": "country formats"
+    },
+    {
+     "picture": "the block",
+     "means": "the invoice"
+    },
+    {
+     "picture": "a block that does not fit",
+     "means": "a broken rule"
+    },
+    {
+     "picture": "the box inside",
+     "means": "sent invoices"
+    }
+   ],
+   "carries": [
+    {
+     "fact": "one-json",
+     "shown": "one block of clay is made once"
+    },
+    {
+     "fact": "formats",
+     "shown": "it is pressed into each hole's shape"
+    },
+    {
+     "fact": "totals",
+     "shown": "the block weighs its own parts"
+    },
+    {
+     "fact": "refused",
+     "shown": "a wrong block sits on the lid"
+    },
+    {
+     "fact": "check",
+     "shown": "a returned block is tried in its hole"
+    },
+    {
+     "fact": "studio",
+     "shown": "the hole outlines light while shaping"
+    }
+   ],
+   "data": [
+    {
+     "fact": "formats",
+     "sets": "the number of holes"
+    },
+    {
+     "fact": "eighteen",
+     "sets": "a bump of 18 on the block"
+    }
+   ],
+   "turn": "The block looks right and does not drop",
+   "wonder": "One lump goes over the lid and comes out as a star, a square and a circle",
+   "object": {
+    "what": "a wooden shape sorter box",
+    "is": "the validators of one invoice in the project",
+    "known": "every nursery that everybody has seen",
+    "does": "fitting pieces drop, wrong pieces stay",
+    "why": "shape equals rule"
+   },
+   "rule": "only fitting things drop",
+   "breaks": "an invoice is not reshaped by force",
+   "first": "a wooden box with holes",
+   "limit": "one hole is corked: Peppol network",
+   "medium": "studio",
+   "materials": [
+    "wood",
+    "clay"
+   ],
+   "odds": 0.2
+  },
+  {
+   "id": "lighthouse",
+   "source": "trade",
+   "sentence": "eu-einvoice is a lighthouse keeper, because both work out every total from the cargo itself and let nothing in that breaks a rule",
+   "maps": [
+    {
+     "picture": "ships",
+     "means": "invoices"
+    },
+    {
+     "picture": "flags",
+     "means": "country formats"
+    },
+    {
+     "picture": "the signal book",
+     "means": "the rules"
+    },
+    {
+     "picture": "red lamp",
+     "means": "a refused invoice"
+    }
+   ],
+   "carries": [
+    {
+     "fact": "one-json",
+     "shown": "one ship is described once"
+    },
+    {
+     "fact": "formats",
+     "shown": "it hoists each harbour's flags"
+    },
+    {
+     "fact": "totals",
+     "shown": "the keeper counts the cargo"
+    },
+    {
+     "fact": "refused",
+     "shown": "a ship without its flag waits"
+    },
+    {
+     "fact": "check",
+     "shown": "an arriving ship is counted again"
+    },
+    {
+     "fact": "studio",
+     "shown": "the keeper calls out missing flags"
+    }
+   ],
+   "data": [
+    {
+     "fact": "sum",
+     "sets": "crates on deck"
+    },
+    {
+     "fact": "tests",
+     "sets": "pages in the signal book"
+    }
+   ],
+   "turn": "The manifest says more crates than the deck holds",
+   "wonder": "One ship passes a beam and its sail turns into another country's flag",
+   "object": {
+    "what": "a harbour lamp",
+    "is": "the validator of one invoice in the project",
+    "known": "a toy lighthouse",
+    "does": "the beam turns green or red",
+    "why": "it judges arrivals"
+   },
+   "rule": "red stops",
+   "breaks": "ships are not invoices",
+   "first": "a lamp in the dark over water",
+   "limit": "one harbour is fogged out",
+   "medium": "studio",
+   "materials": [
+    "water",
+    "brass"
+   ],
+   "odds": 0.07
+  },
+  {
+   "id": "pharmacy-drawers",
+   "source": "place",
+   "sentence": "eu-einvoice is a pharmacy with a wall of drawers, because both take one prescription and fill it from exactly the drawers that the country's label demands",
+   "maps": [
+    {
+     "picture": "prescription",
+     "means": "the invoice"
+    },
+    {
+     "picture": "drawers",
+     "means": "formats"
+    },
+    {
+     "picture": "scales",
+     "means": "totals"
+    },
+    {
+     "picture": "a locked drawer",
+     "means": "what is not supported"
+    }
+   ],
+   "carries": [
+    {
+     "fact": "one-json",
+     "shown": "one slip is handed over"
+    },
+    {
+     "fact": "formats",
+     "shown": "each country's drawer opens with its own label"
+    },
+    {
+     "fact": "totals",
+     "shown": "the scales weigh the lines"
+    },
+    {
+     "fact": "refused",
+     "shown": "an unsigned slip is returned with its number"
+    },
+    {
+     "fact": "check",
+     "shown": "a brought-in bottle is counted again"
+    },
+    {
+     "fact": "studio",
+     "shown": "the pharmacist points at blanks"
+    }
+   ],
+   "data": [
+    {
+     "fact": "formats",
+     "sets": "six drawers"
+    },
+    {
+     "fact": "sum",
+     "sets": "the weight on the scales"
+    }
+   ],
+   "turn": "A full-looking bottle holds fewer pills than its label",
+   "wonder": "A wall of drawers springs open in a wave, each with the same bill folded differently",
+   "object": {
+    "what": "a wall of labelled drawers",
+    "is": "the format writers of one invoice in the project",
+    "known": "old pharmacies that everybody has seen",
+    "does": "drawers slide open, in front of the eye",
+    "why": "many labels, one content"
+   },
+   "rule": "a drawer opens only for a whole slip",
+   "breaks": "bills are not medicine",
+   "first": "a slip on a counter before the drawers",
+   "limit": "a drawer with a padlock",
+   "medium": "studio",
+   "materials": [
+    "wood",
+    "glass"
+   ],
+   "odds": 0.06
+  },
+  {
+   "id": "tram-depot",
+   "source": "place",
+   "sentence": "eu-einvoice is a tram depot, because both send one passenger list out along the line that leads to the right country and hold the car with a fault",
+   "maps": [
+    {
+     "picture": "tram cars",
+     "means": "invoices"
+    },
+    {
+     "picture": "tracks",
+     "means": "formats"
+    },
+    {
+     "picture": "points lever",
+     "means": "the profile"
+    },
+    {
+     "picture": "red signal",
+     "means": "broken rule"
+    }
+   ],
+   "carries": [
+    {
+     "fact": "one-json",
+     "shown": "one car is loaded once"
+    },
+    {
+     "fact": "formats",
+     "shown": "the points set its track"
+    },
+    {
+     "fact": "totals",
+     "shown": "a counter adds passengers"
+    },
+    {
+     "fact": "refused",
+     "shown": "a faulty car stays in the shed"
+    },
+    {
+     "fact": "check",
+     "shown": "an arriving car is recounted"
+    },
+    {
+     "fact": "studio",
+     "shown": "the dispatcher's board marks gaps"
+    }
+   ],
+   "data": [
+    {
+     "fact": "formats",
+     "sets": "number of tracks"
+    },
+    {
+     "fact": "sum",
+     "sets": "the counter"
+    }
+   ],
+   "turn": "The destination sign is right and the count is wrong",
+   "wonder": "One car reaches the points and splits into a fan of cars on every track",
+   "object": {
+    "what": "a tin tram on tin rails",
+    "is": "the invoice of one invoice in the project",
+    "known": "toy railways that everybody has seen",
+    "does": "runs or is held, in front of the eye",
+    "why": "routing by country"
+   },
+   "rule": "one track per country",
+   "breaks": "a car cannot duplicate",
+   "first": "a tin tram before a fan of rails",
+   "limit": "one track ends at a buffer: Peppol",
+   "medium": "studio",
+   "materials": [
+    "tin",
+    "wood"
+   ],
+   "odds": 0.05
+  },
+  {
+   "id": "blueprint",
+   "source": "genre",
+   "sentence": "eu-einvoice is a blueprint, because both draw every part with its measure and reject a drawing whose measures do not add up",
+   "maps": [
+    {
+     "picture": "the drawing",
+     "means": "the invoice"
+    },
+    {
+     "picture": "dimension lines",
+     "means": "line amounts"
+    },
+    {
+     "picture": "the overall dimension",
+     "means": "the total"
+    },
+    {
+     "picture": "revision stamp",
+     "means": "a rule number"
+    }
+   ],
+   "carries": [
+    {
+     "fact": "one-json",
+     "shown": "one drawing is made"
+    },
+    {
+     "fact": "formats",
+     "shown": "it is redrawn in each country's sheet frame"
+    },
+    {
+     "fact": "totals",
+     "shown": "overall dimension adds from parts"
+    },
+    {
+     "fact": "refused",
+     "shown": "a missing dimension is circled"
+    },
+    {
+     "fact": "check",
+     "shown": "a received drawing is measured"
+    },
+    {
+     "fact": "studio",
+     "shown": "gaps are flagged while drawing"
+    }
+   ],
+   "data": [
+    {
+     "fact": "sum",
+     "sets": "the overall measure"
+    },
+    {
+     "fact": "eighteen",
+     "sets": "the error arrow"
+    }
+   ],
+   "turn": "The overall length printed is longer than its parts",
+   "wonder": "Dimension lines slide end to end and overshoot the printed overall by a red 18",
+   "object": {
+    "what": "a rolled blueprint",
+    "is": "the invoice's lines of one invoice in the project",
+    "known": "building sites that everybody has seen",
+    "does": "unrolls; measures chain",
+    "why": "sums are measured"
+   },
+   "rule": "parts must chain to the whole",
+   "breaks": "money is not length",
+   "first": "a blueprint half unrolled",
+   "limit": "one room left unhatched",
+   "medium": "print",
+   "materials": [
+    "cyan paper",
+    "chalk"
+   ],
+   "odds": 0.08
+  },
+  {
+   "id": "woodcut",
+   "source": "genre",
+   "sentence": "eu-einvoice is a woodcut printing block, because both cut the text once and print it in as many inks as there are countries",
+   "maps": [
+    {
+     "picture": "the block",
+     "means": "the JSON"
+    },
+    {
+     "picture": "prints",
+     "means": "formats"
+    },
+    {
+     "picture": "the proofreader's mark",
+     "means": "rule numbers"
+    },
+    {
+     "picture": "a smudged print",
+     "means": "a wrong file"
+    }
+   ],
+   "carries": [
+    {
+     "fact": "one-json",
+     "shown": "one block is cut"
+    },
+    {
+     "fact": "formats",
+     "shown": "each ink is a country"
+    },
+    {
+     "fact": "totals",
+     "shown": "the press totals a column"
+    },
+    {
+     "fact": "refused",
+     "shown": "a cracked block is not printed"
+    },
+    {
+     "fact": "check",
+     "shown": "a brought print is laid on the block"
+    },
+    {
+     "fact": "studio",
+     "shown": "blank places show on the proof"
+    }
+   ],
+   "data": [
+    {
+     "fact": "formats",
+     "sets": "number of prints"
+    },
+    {
+     "fact": "eighteen",
+     "sets": "the smudged digits"
+    }
+   ],
+   "turn": "A print says a figure the block never cut",
+   "wonder": "A block presses down once and a whole row of coloured broadsheets lies there",
+   "object": {
+    "what": "a wooden printing block",
+    "is": "the JSON of one invoice in the project",
+    "known": "a potato stamp that everybody has seen",
+    "does": "presses copies, in front of the eye",
+    "why": "one source many prints"
+   },
+   "rule": "what is not on the block is not printed",
+   "breaks": "a block does not add",
+   "first": "a carved block on a bench",
+   "limit": "one sheet left unprinted",
+   "medium": "print",
+   "materials": [
+    "wood",
+    "ink"
+   ],
+   "odds": 0.1
+  },
+  {
+   "id": "sealed-envelope",
+   "source": "artefact",
+   "sentence": "eu-einvoice is a window envelope, because both work out the total itself and let nothing out that breaks a rule",
+   "maps": [
+    {
+     "picture": "the printed page",
+     "means": "the PDF"
+    },
+    {
+     "picture": "the slip inside",
+     "means": "factur-x.xml"
+    },
+    {
+     "picture": "the slip's figure",
+     "means": "computed total"
+    },
+    {
+     "picture": "the torn flap",
+     "means": "a rule broken"
+    }
+   ],
+   "carries": [
+    {
+     "fact": "one-json",
+     "shown": "one JSON makes both"
+    },
+    {
+     "fact": "formats",
+     "shown": "the slip changes with each format"
+    },
+    {
+     "fact": "totals",
+     "shown": "the figure on the page is copied from the computation"
+    },
+    {
+     "fact": "refused",
+     "shown": "an incomplete slip leaves the envelope unsealed"
+    },
+    {
+     "fact": "check",
+     "shown": "a received envelope is opened and read"
+    },
+    {
+     "fact": "studio",
+     "shown": "the page changes as the lines are typed"
+    }
+   ],
+   "data": [
+    {
+     "fact": "sum",
+     "sets": "both figures"
+    },
+    {
+     "fact": "tests",
+     "sets": "seals on the flap"
+    }
+   ],
+   "turn": "Page and slip look alike until the slip's sum is checked",
+   "wonder": "The bill splits along its edge into the page for eyes and the data for machines, floating one behind the other",
+   "object": {
+    "what": "an envelope with a window",
+    "is": "the Factur-X PDF of one invoice in the project",
+    "known": "post that everybody has seen",
+    "does": "opens to show a second sheet",
+    "why": "it hides data inside a document"
+   },
+   "rule": "what the window shows equals what is inside",
+   "breaks": "envelopes do not compute",
+   "first": "a window envelope with 2468.56 showing",
+   "limit": "the envelope is not posted",
+   "medium": "page",
+   "materials": [
+    "paper",
+    "card"
+   ],
+   "odds": 0.12
+  },
+  {
+   "id": "till-roll",
+   "source": "artefact",
+   "sentence": "eu-einvoice is the adding machine's paper roll under every bill, because both show how the total was made from the lines and will not accept a total from outside",
+   "maps": [
+    {
+     "picture": "paper roll",
+     "means": "the computation"
+    },
+    {
+     "picture": "each printed row",
+     "means": "a line net or VAT"
+    },
+    {
+     "picture": "the last row",
+     "means": "payable"
+    },
+    {
+     "picture": "a pasted-over figure",
+     "means": "the altered amount"
+    }
+   ],
+   "carries": [
+    {
+     "fact": "one-json",
+     "shown": "two lines are keyed once"
+    },
+    {
+     "fact": "formats",
+     "shown": "the roll is torn and fitted to each format"
+    },
+    {
+     "fact": "totals",
+     "shown": "rows add on the roll"
+    },
+    {
+     "fact": "refused",
+     "shown": "a missing key stops the roll"
+    },
+    {
+     "fact": "check",
+     "shown": "a brought bill's total is held against the roll"
+    },
+    {
+     "fact": "studio",
+     "shown": "the roll prints remarks while keying"
+    }
+   ],
+   "data": [
+    {
+     "fact": "sum",
+     "sets": "the last row"
+    },
+    {
+     "fact": "eighteen",
+     "sets": "the pasted figure's excess"
+    }
+   ],
+   "turn": "The pasted figure looks printed until the roll runs down to it",
+   "wonder": "The bill unrolls into a long strip on which every cent of the total can be walked down row by row",
+   "object": {
+    "what": "a paper roll from an adding machine",
+    "is": "the totals of one invoice in the project",
+    "known": "shop tills that everybody has seen",
+    "does": "grows row by row, in front of the eye",
+    "why": "it is addition made visible"
+   },
+   "rule": "no number without a row above it",
+   "breaks": "a roll does not write XML",
+   "first": "a roll curling off a counter",
+   "limit": "the roll ends before the post box",
+   "medium": "page",
+   "materials": [
+    "paper",
+    "ink"
+   ],
+   "odds": 0.09
+  },
+  {
+   "id": "stamp-dealer",
+   "source": "trade",
+   "sentence": "eu-einvoice is a stamp dealer, because both work out what a sheet is worth piece by piece and let nothing out that breaks a rule",
+   "maps": [
+    {
+     "picture": "an album page",
+     "means": "the invoice"
+    },
+    {
+     "picture": "stamps of many countries",
+     "means": "the country formats"
+    },
+    {
+     "picture": "the added-up catalogue value",
+     "means": "totals"
+    },
+    {
+     "picture": "a perforation gauge on a forgery",
+     "means": "a received file that fails a rule"
+    }
+   ],
+   "carries": [
+    {
+     "fact": "one-json",
+     "shown": "one album page is written with the invoice"
+    },
+    {
+     "fact": "formats",
+     "shown": "its stamps are cut for many countries"
+    },
+    {
+     "fact": "totals",
+     "shown": "the catalogue value is added stamp by stamp"
+    },
+    {
+     "fact": "refused",
+     "shown": "a forgery is not let onto the page"
+    },
+    {
+     "fact": "check",
+     "shown": "the gauge is laid on a received stamp"
+    },
+    {
+     "fact": "studio",
+     "shown": "the album page shows its empty places"
+    }
+   ],
+   "data": [
+    {
+     "fact": "sum",
+     "sets": "crates on deck"
+    },
+    {
+     "fact": "tests",
+     "sets": "pages in the signal book"
+    }
+   ],
+   "turn": "A stamp looks genuine until the gauge finds the wrong perforation",
+   "wonder": "One stamp sheet tears along its perforations into a stamp for every country, each cancelled with the same sum",
+   "object": {
+    "what": "a sheet of postage stamps with perforations",
+    "is": "the formats made from one invoice in the project",
+    "known": "every post office and every stamp collector",
+    "does": "tears into single country stamps; a forged one does not fit the row",
+    "why": "one sheet divides into many equal pieces"
+   },
+   "rule": "torn along the holes means allowed",
+   "breaks": "a stamp carries no invoice lines",
+   "first": "an open stamp album page with a perforation gauge lying on one stamp",
+   "limit": "one stamp is missing: the Peppol network",
+   "medium": "studio",
+   "materials": [
+    "paper",
+    "brass"
+   ],
+   "odds": 0.04
+  }
+ ]
+}

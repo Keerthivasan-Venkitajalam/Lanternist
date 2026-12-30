@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { asItIs, canvas, surface } from './materials.ts';
+import { BOARDS, boards, asItIs, canvas, surface } from './materials.ts';
 
 type V3 = [number, number, number];
 type Mat = THREE.Material | THREE.Material[];
@@ -30,7 +30,20 @@ export const group = (...parts: THREE.Object3D[]) => {
 /** A box with soft edges. Its origin is its middle. */
 export const box = (w: number, h: number, d: number, m: Mat, round = 0.02) => {
   const r = Math.min(round, w / 2.05, h / 2.05, d / 2.05);
-  return mesh(r > 0.0004 ? new RoundedBoxGeometry(w, h, d, 4, r) : new THREE.BoxGeometry(w, h, d), m);
+  const g = r > 0.0004 ? new RoundedBoxGeometry(w, h, d, 4, r) : new THREE.BoxGeometry(w, h, d),
+    wood = m as THREE.MeshPhysicalMaterial;
+  if (Math.max(w, d) < 1.6 || !wood.userData?.wood) return mesh(g, m);
+  // A table top: boards in their real size, along its longer side.
+  const p = g.attributes.position!,
+    q = g.attributes.normal!,
+    uv = g.attributes.uv!;
+  for (let i = 0; i < p.count; i++) {
+    const flat = Math.abs(q.getY(i)) > 0.5,
+      a = flat || Math.abs(q.getZ(i)) > 0.5 ? p.getX(i) : p.getZ(i),
+      b = flat ? p.getZ(i) : p.getY(i);
+    uv.setXY(i, (w >= d ? a : b) / BOARDS, (w >= d ? b : a) / BOARDS);
+  }
+  return mesh(g, boards(wood));
 };
 /** A round bar, standing up. */
 export const rod = (radius: number, height: number, m: Mat, top = radius) => mesh(new THREE.CylinderGeometry(top, radius, height, 72), m);

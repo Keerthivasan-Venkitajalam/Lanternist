@@ -1,0 +1,11 @@
+{"aspect":"16:9","fps":30,"medium":"page",
+"colours":{"topsheet":"#f7f5ee","yellowcopy":"#f4dd6e","pinkcopy":"#f0b2ba","bluecopy":"#a9cbe8","carbon":"#2b3a8c","counter":"#6f8f86"},
+"ink":"#141c2e","quiet":"#3f4a5c","accent":"#c4001a","ground":"#dfe6e0",
+"fonts":{"head":"Bricolage Grotesque","body":"Atkinson Hyperlegible Next","code":"IBM Plex Mono"},"weights":{"head":700,"body":450},
+"light":{"from":"window","key":{"yaw":-48,"pitch":38,"size":0.35,"power":1.3,"colour":"#fff2df"},"sky":{"power":0.55},"exposure":1},
+"room":{"kind":"table","colour":"#dfe6e0","surface":"wood","wall":"#dfe6e0"},
+"way":{"picture":"film","lens":"long","clock":"smooth","camera":"still","words":"fade","music":"pulse","size":"real"},
+"materials":["paper","carbon paper","ink","wood","cloth tape binding"],
+"hero":"A carbonless duplicate book about the size of a hand and a half: a stapled and cloth-taped spine at the top, a stack of thin sheets a finger thick, white on top, then yellow, pink and blue copies, a dark blue sheet of carbon paper loose between them, lower corners curled, the top sheet slightly askew",
+"rule":"every sheet holds the same figures in the same boxes; red is only ever the figure that is wrong",
+"instruments":["marimba","felt"],"key":{"root":"F","mode":"major"}}

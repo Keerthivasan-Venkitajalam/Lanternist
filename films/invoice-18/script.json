@@ -1,0 +1,503 @@
+{
+ "title": "One book, every copy",
+ "bpm": 96,
+ "silent": "On 1 January 2027 bills become data. Every country wants its own format. eu-einvoice writes it once: one bill in, copies out. A wrong total gets caught, a broken bill stays in. Six formats from one book, checked against official validators.",
+ "scenes": [
+  {
+   "id": "open",
+   "beats": 12,
+   "job": "open",
+   "sees": "The wooden counter in window light. The carbonless duplicate book lies at rest, white top sheet with two written lines, the total box empty, copies underneath",
+   "changes": "The date is pressed large beside the book",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "Lea runs a design studio in Brussels."
+    },
+    {
+     "at": 3.4,
+     "text": "Country by country, bills must become data.",
+     "fact": [
+      "new-year"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "1 January 2027",
+     "from": 1.2,
+     "to": 7.3,
+     "at": "top-left",
+     "role": "display"
+    },
+    {
+     "text": "Germany: larger firms issue e-invoices",
+     "from": 2.2,
+     "to": 7.3,
+     "at": "bottom-left",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.4,
+     "sound": "paper"
+    },
+    {
+     "at": 1.2,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "beats": 16,
+   "link": "but each customer's country asks for another file",
+   "job": "break",
+   "sees": "The same book closer. Beside the top sheet, loose hand-copied slips pile up, one for each country; on one of them two digits of the total swap",
+   "changes": "A retyped slip says 2486.56 instead of 2468.56",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Every country wants its own kind of file.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 3.9,
+     "text": "Type it again for each, and one slip"
+    },
+    {
+     "at": 6.8,
+     "text": "asks a customer for eighteen euros too much.",
+     "fact": [
+      "eighteen"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Every country wants its own format",
+     "from": 0.6,
+     "to": 9.6,
+     "at": "top-left",
+     "role": "title"
+    },
+    {
+     "text": "retyped: 2486.56",
+     "from": 6.8,
+     "to": 9.6,
+     "at": "bottom-right",
+     "role": "number"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "paper"
+    },
+    {
+     "at": 2.4,
+     "sound": "paper"
+    },
+    {
+     "at": 3.6,
+     "sound": "paper"
+    },
+    {
+     "at": 7,
+     "sound": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "beats": 8,
+   "link": "so she writes it once, with eu-einvoice",
+   "job": "name",
+   "sees": "The book alone again in the middle of the counter; its cloth spine carries the name eu-einvoice",
+   "changes": "The name is stamped on the spine tape",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "So she uses eu-einvoice, which writes it once.",
+     "fact": [
+      "one-json"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice writes it once",
+     "from": 0.8,
+     "to": 4.8,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.8,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "beats": 22,
+   "link": "so the engine does the sums and makes the copies",
+   "job": "turn",
+   "sees": "The book large. Two lines on the top sheet, the total box empty; the box fills; then the sheets lift and fan into a staircase of coloured copies marked UBL, CII and Factur-X, each with 2468.56",
+   "changes": "One sheet becomes a staircase of copies with the same total",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "She writes two lines, and no total.",
+     "fact": [
+      "one-json"
+     ]
+    },
+    {
+     "at": 3.2,
+     "text": "The engine adds them up itself.",
+     "fact": [
+      "totals"
+     ]
+    },
+    {
+     "at": 10.6,
+     "text": "Every copy says the same.",
+     "fact": [
+      "one-json",
+      "sum"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "One bill in, copies out",
+     "from": 0.8,
+     "to": 13.5,
+     "at": "top-left",
+     "role": "title"
+    },
+    {
+     "text": "Three copies, three file kinds",
+     "from": 7,
+     "to": 13.5,
+     "at": "bottom-left",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "scratch"
+    },
+    {
+     "at": 3.6,
+     "sound": "chime"
+    },
+    {
+     "at": 6,
+     "sound": "page"
+    },
+    {
+     "at": 6.5,
+     "sound": "page"
+    },
+    {
+     "at": 7,
+     "sound": "page"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "check",
+   "beats": 18,
+   "link": "but one comes back altered",
+   "job": "part",
+   "sees": "The same counter. A returned sheet saying To pay 2486.56 is laid over the book; the sheet below shows 2468.56; then the real Studio picture of the check, printed, very close on its one red problem",
+   "changes": "The printed total is struck in red and the lines' own total stands beside it",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "But a copy comes back eighteen euros richer.",
+     "fact": [
+      "eighteen"
+     ]
+    },
+    {
+     "at": 4.4,
+     "text": "It adds the lines again and names the difference.",
+     "fact": [
+      "caught"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "A wrong total gets caught",
+     "from": 0.8,
+     "to": 11,
+     "at": "top-left",
+     "role": "title"
+    },
+    {
+     "text": "BR-CO-16",
+     "from": 5,
+     "to": 11,
+     "at": "bottom-right",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "paper"
+    },
+    {
+     "at": 4.6,
+     "sound": "wrong"
+    },
+    {
+     "at": 7,
+     "sound": "page"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "refused",
+   "beats": 14,
+   "link": "so a broken rule stops the bill before it leaves",
+   "job": "part",
+   "sees": "The book again, the customer's reference box on the top sheet empty; the copies stay flat and shut; a rule number is stamped beside the box; then the reference is written and the real Studio page saying every rule passes lies beside it",
+   "changes": "The empty box is stamped with its rule number, then filled",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "And if her customer's reference is missing,"
+    },
+    {
+     "at": 3.4,
+     "text": "nothing leaves until she writes it in.",
+     "fact": [
+      "refused"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "A broken bill stays in",
+     "from": 0.8,
+     "to": 8.5,
+     "at": "top-left",
+     "role": "title"
+    },
+    {
+     "text": "PEPPOL-EN16931-R003",
+     "from": 2.4,
+     "to": 8.5,
+     "at": "bottom-left",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 2.4,
+     "sound": "stamp"
+    },
+    {
+     "at": 6,
+     "sound": "scratch"
+    },
+    {
+     "at": 7,
+     "sound": "chime"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "whole",
+   "beats": 18,
+   "link": "so the same book serves the other countries",
+   "job": "whole",
+   "sees": "The same book fans wide into six coloured sheets in one staircase, each headed with its format and country: Peppol, XRechnung, Factur-X, eRacun, CIUS-RO, KSeF",
+   "changes": "Sheet after sheet lifts out of the one book",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "Other countries are just other sheets.",
+     "fact": [
+      "one-json"
+     ]
+    },
+    {
+     "at": 4,
+     "text": "Germany, France, Croatia, Romania, Poland.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 8.8,
+     "text": "And bills sent to her get checked too.",
+     "fact": [
+      "check"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Six formats from one book",
+     "from": 0.8,
+     "to": 11,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "page"
+    },
+    {
+     "at": 2,
+     "sound": "page"
+    },
+    {
+     "at": 3,
+     "sound": "page"
+    },
+    {
+     "at": 4,
+     "sound": "page"
+    },
+    {
+     "at": 5,
+     "sound": "page"
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "beats": 18,
+   "link": "so you can believe what comes out",
+   "job": "proof",
+   "sees": "The fanned copies on the counter; over each in turn a validator's stamp lands, and the real Studio page lies large beside them with its green line",
+   "changes": "Check stamps land on the real results one after another",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "Sending over Peppol still needs a certified access point.",
+     "fact": [
+      "not-peppol"
+     ]
+    },
+    {
+     "at": 5.4,
+     "text": "But four hundred and fifteen tests check the files",
+     "fact": [
+      "tests"
+     ]
+    },
+    {
+     "at": 8.6,
+     "text": "against the official validators.",
+     "fact": [
+      "tests"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Checked against official validators",
+     "from": 5.4,
+     "to": 11,
+     "at": "top-left",
+     "role": "title"
+    },
+    {
+     "text": "415 tests",
+     "from": 6,
+     "to": 11,
+     "at": "bottom-left",
+     "role": "number"
+    }
+   ],
+   "cues": [
+    {
+     "at": 5.6,
+     "sound": "stamp"
+    },
+    {
+     "at": 6.6,
+     "sound": "stamp"
+    },
+    {
+     "at": 7.6,
+     "sound": "stamp"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "end",
+   "beats": 14,
+   "link": "so Lea only writes the lines",
+   "job": "return",
+   "sees": "The first picture again: the book at rest, the total box now filled with 2468.56; then the name large out of light, what it is, and the address",
+   "changes": "The total box is full",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Lea writes it once."
+    },
+    {
+     "at": 3,
+     "text": "The sums are not her job.",
+     "fact": [
+      "totals"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 2.8,
+     "to": 8.6,
+     "at": "top",
+     "role": "display"
+    },
+    {
+     "text": "One invoice in, e-invoices out",
+     "from": 3.6,
+     "to": 8.6,
+     "at": "bottom",
+     "role": "line"
+    },
+    {
+     "text": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+     "from": 4.4,
+     "to": 8.6,
+     "at": "bottom",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.5,
+     "sound": "paper"
+    },
+    {
+     "at": 2.8,
+     "sound": "chime"
+    }
+   ]
+  }
+ ]
+}

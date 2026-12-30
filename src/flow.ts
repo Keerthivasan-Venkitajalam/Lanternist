@@ -440,7 +440,7 @@ const real = (film: Film) => (facts(film).pictures ?? []).map((x) => ({ name: ba
 const realCard = (film: Film) => {
   const r = real(film);
   return r.length
-    ? `\n## The real thing, ready in film/assets\n${r.map((x) => `${x.name}: ${x.shows}`).join('\n')}\nAt least one has to be in the film, large: \`await kit.photo('${r[0]!.name}', 1.2)\` is a printed sheet, \`kit.screen(1.2, 0.75, await kit.asset('${r[0]!.name}'))\` a lit screen. They keep their own colours in every kind of picture. Go close to the part that matters. This is what makes a viewer believe the rest.\n`
+    ? `\n## The real thing, ready in film/assets\n${r.map((x) => `${x.name}: ${x.shows}`).join('\n')}\nAt least one has to be in the film, large, half the picture wide and for five seconds: \`await kit.tablet('${r[0]!.name}', 1.4, { crop: [x, y, w, h] })\` is a tablet with the real program on it, that lies in the place beside the thing and shows the same case, \`await kit.photo('${r[0]!.name}', 1.2)\` is a printed sheet, \`kit.screen(1.2, 0.75, await kit.asset('${r[0]!.name}'))\` a lit screen. They keep their own colours in every kind of picture. Go close to the part that matters. This is what makes a viewer believe the rest.\n`
     : '';
 };
 /** Whether a file of the film names one of these pictures. */
@@ -1215,6 +1215,16 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           'The object lower or smaller, or the words beside it. Nothing stands on the one thing people should remember',
         ),
       );
+    // A film that never shows the program looks like a film about paper.
+    s.product = { ...s.product, [me.id]: Math.max(0, ...pages.flatMap((x) => x.info.photos ?? []).map((x) => x.wide ?? 0)) };
+    if (thing && real(film).length && scenes.every((x) => s.product![x.id] !== undefined) && !scenes.some((x) => s.product![x.id]! >= 0.4))
+      f.push(
+        fault(
+          me.id,
+          'In no scene is the real program seen large',
+          `Every judge of the last film missed it: "a viewer cannot tell whether this is an app or a paper product". In the turn, or right after it, kit.tablet('${real(film)[0]!.name}', 1.4, { crop }) lies beside the thing, in the same light, at least half the picture wide, for five seconds, and it shows the same figures as the thing`,
+        ),
+      );
     const over = pages.find((x) => x.info.over);
     if (over)
       f.push(
@@ -1321,7 +1331,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
         fault(
           me.id,
           `The camera stands where it stood in ${like.map((x) => `"${x}"`).join(' and ')}`,
-          `Now: ${place(view)}. Go to one part and fill the picture with it, or to the other side, or look from above. A film that keeps one view is a slide show`,
+          `Now: ${place(view)}. ${film.look.medium === 'page' ? 'One place does not mean one picture: low over the table with the far things out of focus (pitch 14 to 24), straight from above (pitch 86, yaw 0), one corner that fills the picture (wide 0.9), all of it from far (wide 6)' : 'Go to one part and fill the picture with it, or to the other side, or look from above'}. A film that keeps one view is a slide show`,
         ),
       );
     s.views[me.id] = view;

@@ -1,0 +1,124 @@
+{
+ "results": [
+  {
+   "a": "duplicate-book",
+   "b": "shop-new-year",
+   "winner": "duplicate-book",
+   "why": "The book shows one writing becoming many copies, which is the main ability; the calendar only says a date."
+  },
+  {
+   "a": "signer",
+   "b": "shop-new-year",
+   "winner": "signer",
+   "why": "A wrong total about to be signed costs money and is visible; a calendar turning into rows explains nothing."
+  },
+  {
+   "a": "signer",
+   "b": "blind-clerk",
+   "winner": "signer",
+   "why": "The signer loses eighteen euros in front of us, while the clerk's silence cannot be seen."
+  },
+  {
+   "a": "shape-sorter",
+   "b": "blind-clerk",
+   "winner": "shape-sorter",
+   "why": "Pieces dropping or not is readable with the sound off."
+  },
+  {
+   "a": "shape-sorter",
+   "b": "lighthouse",
+   "winner": "shape-sorter",
+   "why": "A shape sorter is known to every child and the fit is the rule."
+  },
+  {
+   "a": "pharmacy-drawers",
+   "b": "lighthouse",
+   "winner": "pharmacy-drawers",
+   "why": "Drawers answer to formats, while a ship is nothing like an invoice."
+  },
+  {
+   "a": "pharmacy-drawers",
+   "b": "tram-depot",
+   "winner": "tram-depot",
+   "why": "One car splitting onto many tracks is a clearer picture of one into many."
+  },
+  {
+   "a": "blueprint",
+   "b": "tram-depot",
+   "winner": "blueprint",
+   "why": "Dimension lines that overshoot show the arithmetic fault itself."
+  },
+  {
+   "a": "blueprint",
+   "b": "woodcut",
+   "winner": "woodcut",
+   "why": "One block printing many sheets carries the main ability; the blueprint carries only the check."
+  },
+  {
+   "a": "sealed-envelope",
+   "b": "woodcut",
+   "winner": "woodcut",
+   "why": "The woodcut shows one source and many outputs; the envelope shows just one pair."
+  },
+  {
+   "a": "sealed-envelope",
+   "b": "till-roll",
+   "winner": "till-roll",
+   "why": "The roll makes the addition walkable, which the envelope hides."
+  },
+  {
+   "a": "stamp-dealer",
+   "b": "till-roll",
+   "winner": "till-roll",
+   "why": "The roll is the real sum under a bill, stamps are a borrowed prop."
+  },
+  {
+   "a": "stamp-dealer",
+   "b": "duplicate-book",
+   "winner": "duplicate-book",
+   "why": "The duplicate book is the invoice itself and needs no explaining."
+  },
+  {
+   "a": "blind-clerk",
+   "b": "duplicate-book",
+   "winner": "duplicate-book",
+   "why": "Copies fanning out is a picture one could draw tomorrow."
+  },
+  {
+   "a": "shop-new-year",
+   "b": "shape-sorter",
+   "winner": "shop-new-year",
+   "why": "A bill sent back on the eve of a new law is a need somebody feels."
+  },
+  {
+   "a": "lighthouse",
+   "b": "signer",
+   "winner": "signer",
+   "why": "The bill with a wrong total is the real thing of the project."
+  },
+  {
+   "a": "blind-clerk",
+   "b": "pharmacy-drawers",
+   "winner": "blind-clerk",
+   "why": "A mute scan against readable data is at least about invoices."
+  },
+  {
+   "a": "tram-depot",
+   "b": "shape-sorter",
+   "winner": "shape-sorter",
+   "why": "The sorter is more familiar and its refusal is clearer."
+  },
+  {
+   "a": "lighthouse",
+   "b": "blueprint",
+   "winner": "blueprint",
+   "why": "The blueprint at least shows parts summing to a whole."
+  },
+  {
+   "a": "woodcut",
+   "b": "pharmacy-drawers",
+   "winner": "woodcut",
+   "why": "A block printing a row of sheets reads instantly, a wall of drawers needs explanation."
+  }
+ ]
+}

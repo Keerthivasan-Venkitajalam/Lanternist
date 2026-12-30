@@ -1,0 +1,76 @@
+{
+ "results": [
+  {
+   "a": "duplicate-book",
+   "b": "signer",
+   "winner": "duplicate-book",
+   "why": "The book shows one writing becoming many copies and the wrong total, the pen only the check."
+  },
+  {
+   "a": "duplicate-book",
+   "b": "woodcut",
+   "winner": "duplicate-book",
+   "why": "A duplicate book is the invoice itself; a printing block is a borrowed craft."
+  },
+  {
+   "a": "duplicate-book",
+   "b": "till-roll",
+   "winner": "duplicate-book",
+   "why": "The book carries formats and sum, the roll only the sum."
+  },
+  {
+   "a": "signer",
+   "b": "duplicate-book",
+   "winner": "duplicate-book",
+   "why": "The book shows one writing becoming many copies and the wrong total, the pen only the check."
+  },
+  {
+   "a": "signer",
+   "b": "woodcut",
+   "winner": "woodcut",
+   "why": "The block shows the main ability, one into many, where the signer shows a side check."
+  },
+  {
+   "a": "signer",
+   "b": "till-roll",
+   "winner": "signer",
+   "why": "A wrong total under a pen is felt by anyone."
+  },
+  {
+   "a": "woodcut",
+   "b": "duplicate-book",
+   "winner": "duplicate-book",
+   "why": "A duplicate book is the invoice itself; a printing block is a borrowed craft."
+  },
+  {
+   "a": "woodcut",
+   "b": "signer",
+   "winner": "woodcut",
+   "why": "The block shows the main ability, one into many, where the signer shows a side check."
+  },
+  {
+   "a": "woodcut",
+   "b": "till-roll",
+   "winner": "woodcut",
+   "why": "One press giving many sheets is the main thing the project does."
+  },
+  {
+   "a": "till-roll",
+   "b": "duplicate-book",
+   "winner": "duplicate-book",
+   "why": "The book carries formats and sum, the roll only the sum."
+  },
+  {
+   "a": "till-roll",
+   "b": "signer",
+   "winner": "signer",
+   "why": "A wrong total under a pen is felt by anyone."
+  },
+  {
+   "a": "till-roll",
+   "b": "woodcut",
+   "winner": "woodcut",
+   "why": "One press giving many sheets is the main thing the project does."
+  }
+ ]
+}

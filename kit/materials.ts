@@ -150,7 +150,10 @@ export function surface(
     const t = relief(k.grain, 256, grains[k.grain]!(), how.every ?? k.every ?? 1);
     m.bumpMap = t;
     m.bumpScale = (how.bump ?? k.bump ?? 1) * 1.2;
-    if (kind === 'wood') m.map = woodMap(colour ?? k.colour, how.every ?? 1);
+    if (kind === 'wood') {
+      m.map = woodMap(colour ?? k.colour, how.every ?? 1);
+      m.userData.wood = colour ?? k.colour;
+    }
     if (kind === 'wood') m.color.set('#fff');
   }
   if (kind === 'glass' || how.see !== undefined) {
@@ -195,6 +198,62 @@ function woodMap(colour: string, every: number) {
   t.anisotropy = 16;
   woods.set(key, t);
   return t;
+}
+/** A table is not a small piece of wood made large: it has boards, with joints between them, each from another tree, and grain as fine as on a real one. One picture is 1.3 m of it. */
+export const BOARDS = 1.3;
+export function boards(m: THREE.MeshPhysicalMaterial, repeat = 1): THREE.MeshPhysicalMaterial {
+  const colour = m.userData.wood as string,
+    key = `boards ${colour}/${repeat}`,
+    n = 1024;
+  let t = woods.get(key);
+  if (!t) {
+    const [c, x] = canvas(n, n),
+      base = new THREE.Color(colour),
+      deep = base.clone().multiplyScalar(0.5),
+      o = new THREE.Color(),
+      d = x.createImageData(n, n),
+      wave = lattice(n, 4, 21),
+      broad = lattice(n, 8, 22),
+      small = lattice(n, 32, 23),
+      count = 4,
+      high = n / count;
+    for (let j = 0; j < n; j++) {
+      const b = Math.floor(j / high),
+        y = j - b * high,
+        tone = 0.86 + 0.28 * chance(b, 31),
+        shift = Math.floor(chance(b, 32) * n),
+        joint = Math.min(y, high - y);
+      for (let i = 0; i < n; i++) {
+        const u = i + shift,
+          // The rings of the tree, cut along: long curves that lie closer together at one side of the board.
+          r = y / high + (wave(u, j * 0.6 + b * 190) - 0.5) * 0.55,
+          ring = Math.abs(((r * (5 + 4 * chance(b, 33)) + 40) % 1) - 0.5) * 2,
+          // Pores: short dark strokes, never a line from one side to the other.
+          pore = chance((u >> 5) + (chance(j, 34) > 0.5 ? 1 : 0) * 977, j + 7000) > 0.86 ? chance(u >> 2, j) * 0.3 : 0,
+          v = 0.62 + ring ** 3 * -0.3 + (broad(u, j) - 0.5) * 0.24 + (small(u * 0.25, j) - 0.5) * 0.18 - pore;
+        o.copy(deep)
+          .lerp(base, Math.max(0, Math.min(1.25, v + 0.28)))
+          .multiplyScalar(tone * (joint < 1.5 ? 0.35 : joint < 4 ? 0.82 : 1))
+          .convertLinearToSRGB();
+        const q = (j * n + i) * 4;
+        d.data[q] = o.r * 255;
+        d.data[q + 1] = o.g * 255;
+        d.data[q + 2] = o.b * 255;
+        d.data[q + 3] = 255;
+      }
+    }
+    x.putImageData(d, 0, 0);
+    t = new THREE.CanvasTexture(c);
+    t.colorSpace = THREE.SRGBColorSpace;
+    t.wrapS = t.wrapT = THREE.RepeatWrapping;
+    t.repeat.set(repeat, repeat);
+    t.anisotropy = 16;
+    woods.set(key, t);
+  }
+  const q = m.clone();
+  q.map = q.bumpMap = t;
+  q.bumpScale = 1.4;
+  return q;
 }
 /** Light itself: a colour that is as bright as you say, whatever shines on it. */
 export const light = (colour: string, power = 2) => new THREE.MeshBasicMaterial({ color: new THREE.Color(colour).multiplyScalar(power) });
