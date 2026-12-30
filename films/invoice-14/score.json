@@ -1,0 +1,79 @@
+{
+  "chords": [
+    1,
+    4,
+    6,
+    5
+  ],
+  "scenes": {
+    "date": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "bill": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 2,
+      "chords": [
+        6,
+        4,
+        6,
+        3
+      ]
+    },
+    "name": {
+      "play": [
+        "bells"
+      ],
+      "energy": 1
+    },
+    "turn": {
+      "play": [
+        "marimba",
+        "bells"
+      ],
+      "energy": 2
+    },
+    "cause": {
+      "play": [
+        "bells"
+      ],
+      "energy": 1,
+      "chords": [
+        4,
+        1,
+        4,
+        5
+      ]
+    },
+    "whole": {
+      "play": [
+        "marimba",
+        "bells"
+      ],
+      "energy": 3
+    },
+    "trust": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "end": {
+      "play": [
+        "bells",
+        "marimba"
+      ],
+      "energy": 2,
+      "chords": [
+        4,
+        5,
+        1,
+        1
+      ]
+    }
+  }
+}

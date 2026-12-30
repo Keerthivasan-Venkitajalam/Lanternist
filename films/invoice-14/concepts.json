@@ -1,0 +1,1245 @@
+{
+  "concepts": [
+    {
+      "id": "shop-till",
+      "source": "object",
+      "sentence": "eu-einvoice is a shop till, because both take the items and never ask you for the total: they add it themselves",
+      "maps": [
+        {
+          "picture": "a price slip fed into the till",
+          "means": "a line of the invoice with quantity, price and VAT rate"
+        },
+        {
+          "picture": "number drums on top rolling",
+          "means": "the engine adding the total"
+        },
+        {
+          "picture": "the till bell",
+          "means": "every rule of the format passes"
+        },
+        {
+          "picture": "slips coming out in six shapes",
+          "means": "the six national formats"
+        },
+        {
+          "picture": "two digit drums changing places",
+          "means": "a received file whose total does not match its lines"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "the drums stop at 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six output slips"
+        },
+        {
+          "fact": "inbound",
+          "sets": "the two digits that swap"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "one slip of items goes in once and the till serves every country"
+        },
+        {
+          "fact": "formats",
+          "shown": "six slips of different width come out of the same till"
+        },
+        {
+          "fact": "totals",
+          "shown": "the drums roll to 2,468.56 with nobody typing it"
+        },
+        {
+          "fact": "plain",
+          "shown": "the little window spells the mistake in a sentence with its rule number"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received slip is rung through again and the drums disagree with it"
+        },
+        {
+          "fact": "studio",
+          "shown": "the whole till fits in one small case with no cable to the wall"
+        }
+      ],
+      "turn": "A received invoice looks perfect and asks 2,486.56; rung through again the drums stop at 2,468.56 and the 8 and the 6 change places in front of us",
+      "wonder": "two number drums, 8 and 6, roll past each other and the wrong amount becomes the right one",
+      "object": {
+        "what": "a shop till with number drums",
+        "known": "every shop, toy tills in every nursery",
+        "does": "rolls up a total from the items, rings when all is right, stays silent when not",
+        "why": "the engine also takes items only and computes the total"
+      },
+      "rule": "nobody ever writes a total: only drums make numbers",
+      "breaks": "a till does not know tax law by country",
+      "first": "a blank total line on a slip and a hand that is about to write it, stopped: the drums roll instead",
+      "limit": "a plug hanging unplugged beside it: the real Peppol network needs a certified Access Point",
+      "medium": "page",
+      "odds": 0.09,
+      "materials": [
+        "glass",
+        "brass",
+        "paper"
+      ]
+    },
+    {
+      "id": "swapped-digits",
+      "source": "case",
+      "person": "the owner of a two person design studio in Brussels",
+      "needs": "to pay and send invoices that are right before e-invoicing rules bite",
+      "without": "the wrong total goes through and 18 euros too much is paid",
+      "cost": "18 euros paid too much, and a dispute with the supplier to get it back",
+      "with": "the file is added up again and the fault is named",
+      "sentence": "A studio owner needs to pay a bill of the right amount and two swapped digits stand in the way, because the engine adds the lines itself and believes no typed total",
+      "maps": [
+        {
+          "picture": "a received invoice asking 2,486.56",
+          "means": "the CII file with a changed amount due"
+        },
+        {
+          "picture": "two lines on it",
+          "means": "what was really delivered"
+        },
+        {
+          "picture": "the lines adding up on the page",
+          "means": "recomputed totals"
+        },
+        {
+          "picture": "a red sentence under the amount",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "the same two lines becoming six files",
+          "means": "one JSON, every format"
+        }
+      ],
+      "data": [
+        {
+          "fact": "inbound",
+          "sets": "the wrong figure 2486.56"
+        },
+        {
+          "fact": "sum",
+          "sets": "the right figure 2468.56"
+        },
+        {
+          "fact": "tests",
+          "sets": "415 small ticks behind the verdict"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "she types her own two lines once and sends to any market"
+        },
+        {
+          "fact": "formats",
+          "shown": "her next customer in another country gets their own format"
+        },
+        {
+          "fact": "totals",
+          "shown": "the total appears under her lines before she can type it"
+        },
+        {
+          "fact": "plain",
+          "shown": "a plain sentence tells her the file says one amount and the lines another"
+        },
+        {
+          "fact": "inbound",
+          "shown": "the supplier file is dropped on a page and checked"
+        },
+        {
+          "fact": "studio",
+          "shown": "it all happens on a page on her own computer"
+        }
+      ],
+      "turn": "The bill looks correct; then its lines are added and it is 18 euros too high, and we see the sentence",
+      "wonder": "the figure 2,486.56 comes apart and its two middle digits trade places",
+      "object": {
+        "what": "a shop till",
+        "known": "every shop, and toy tills in every nursery",
+        "does": "adds the items up itself and shows the sum on its number drums",
+        "why": "the engine takes only the items and computes the total"
+      },
+      "rule": "a typed number is grey, an added number is ink black",
+      "breaks": "a magnifier cannot add",
+      "first": "one bill, the amount large, nothing seen to be wrong",
+      "limit": "a plug hanging unplugged beside it: the real Peppol network needs a certified Access Point",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "paper",
+        "glass",
+        "ink"
+      ]
+    },
+    {
+      "id": "balance",
+      "source": "object",
+      "sentence": "the checker is a balance scale, because both refuse a claim that does not weigh the same as the goods, and the total is what the engine adds itself, never what the sender typed",
+      "maps": [
+        {
+          "picture": "left pan",
+          "means": "the lines"
+        },
+        {
+          "picture": "right pan",
+          "means": "the stated amount"
+        },
+        {
+          "picture": "a level beam",
+          "means": "the rules pass"
+        },
+        {
+          "picture": "a tipped beam",
+          "means": "BR-CO-16"
+        },
+        {
+          "picture": "small weights being picked by the scale itself",
+          "means": "computed totals"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "weight on the left 2468.56"
+        },
+        {
+          "fact": "inbound",
+          "sets": "weight on the right 2486.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "one set of goods is weighed once and is good in every shop"
+        },
+        {
+          "fact": "formats",
+          "shown": "six differently shaped pans receive the same goods"
+        },
+        {
+          "fact": "totals",
+          "shown": "the scale finds the right weight itself"
+        },
+        {
+          "fact": "plain",
+          "shown": "a paper tag on the beam says what is wrong"
+        },
+        {
+          "fact": "inbound",
+          "shown": "somebody else bill is put on the pan and it tips"
+        },
+        {
+          "fact": "studio",
+          "shown": "a kitchen scale needs no network"
+        }
+      ],
+      "turn": "Both pans seem equal; the beam slowly tips because 18 more was claimed",
+      "wonder": "a beam that swings and settles level as the wrong weight falls off",
+      "object": {
+        "what": "a balance scale",
+        "known": "every school, market and kitchen",
+        "does": "tips when the claim is heavier than the lines",
+        "why": "the check compares the same two things"
+      },
+      "rule": "level means true",
+      "breaks": "weight is not addition of tax",
+      "first": "a bill on a pan",
+      "limit": "an empty third pan for the French platform",
+      "medium": "page",
+      "odds": 0.4,
+      "materials": [
+        "brass",
+        "paper"
+      ]
+    },
+    {
+      "id": "prism",
+      "source": "object",
+      "sentence": "one JSON invoice is a beam of white light and the engine a prism, because one thing goes in and each country gets its own colour",
+      "maps": [
+        {
+          "picture": "white beam",
+          "means": "the JSON invoice"
+        },
+        {
+          "picture": "prism",
+          "means": "the engine"
+        },
+        {
+          "picture": "six coloured beams",
+          "means": "six formats"
+        },
+        {
+          "picture": "dark gap in the spectrum",
+          "means": "a missing required field"
+        },
+        {
+          "picture": "beam coming back through",
+          "means": "reading a received file"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six beams"
+        },
+        {
+          "fact": "tests",
+          "sets": "415 fine lines in the spectrum"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "one white beam is all you send"
+        },
+        {
+          "fact": "formats",
+          "shown": "six colours leave the glass"
+        },
+        {
+          "fact": "totals",
+          "shown": "the brightness of each beam equals the sum computed inside"
+        },
+        {
+          "fact": "plain",
+          "shown": "a gap in a colour is labelled in words"
+        },
+        {
+          "fact": "inbound",
+          "shown": "light sent backwards recombines and a wrong figure does not recombine"
+        },
+        {
+          "fact": "studio",
+          "shown": "the prism sits on a table with no cable"
+        }
+      ],
+      "turn": "The six beams look the same until one carries a changed amount and will not rejoin",
+      "wonder": "white light opens into six named colours",
+      "object": {
+        "what": "a coin sorting machine",
+        "known": "arcades, banks and supermarket coin counters",
+        "does": "takes a heap of coins and drops them into six tubes by kind",
+        "why": "one input is split into the kind each country takes"
+      },
+      "rule": "colour is country",
+      "breaks": "a prism adds nothing up",
+      "first": "a thin white line in the dark",
+      "limit": "a seventh colour that stops at a wall",
+      "medium": "page",
+      "odds": 0.5,
+      "materials": [
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "bakery-window",
+      "source": "place",
+      "sentence": "eu-einvoice is a bakery window where the price card writes itself, because the baker lays out goods and never writes the sum, and the total is what the engine adds itself, never what the sender typed",
+      "maps": [
+        {
+          "picture": "loaves laid out",
+          "means": "invoice lines"
+        },
+        {
+          "picture": "price card turning its own numbers",
+          "means": "computed total"
+        },
+        {
+          "picture": "six boxes for six towns",
+          "means": "formats"
+        },
+        {
+          "picture": "a bell over the door",
+          "means": "all rules pass"
+        },
+        {
+          "picture": "a delivery note sent back",
+          "means": "inbound check"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "card reads 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six boxes"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the baker lays the tray once"
+        },
+        {
+          "fact": "formats",
+          "shown": "the box changes with the town it goes to"
+        },
+        {
+          "fact": "totals",
+          "shown": "the card shows the sum as each loaf lands"
+        },
+        {
+          "fact": "plain",
+          "shown": "a chalk line says which loaf lacks its price"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a supplier note is laid next to the loaves and disagrees"
+        },
+        {
+          "fact": "studio",
+          "shown": "the window needs no wire"
+        }
+      ],
+      "turn": "The supplier note agrees at a glance and then has one loaf of money too much",
+      "wonder": "a price card flipping by itself each time something is set down",
+      "object": {
+        "what": "a kitchen scale",
+        "known": "stands in every kitchen and bakery",
+        "does": "shows the weight of what is laid on it without being told",
+        "why": "the total comes from the goods alone"
+      },
+      "rule": "only cards carry numbers",
+      "breaks": "bread has no VAT categories",
+      "first": "an empty card and a full tray",
+      "limit": "a closed seventh box",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "cut paper",
+        "flour"
+      ]
+    },
+    {
+      "id": "canal-lock",
+      "source": "place",
+      "sentence": "a lock in a canal is the rule check, because the boat is let through only when the water on both sides is level, and the total is what the engine adds itself, never what the sender typed",
+      "maps": [
+        {
+          "picture": "a boat",
+          "means": "an invoice"
+        },
+        {
+          "picture": "two gates",
+          "means": "the rules"
+        },
+        {
+          "picture": "water levels",
+          "means": "stated total and computed total"
+        },
+        {
+          "picture": "six canals beyond",
+          "means": "formats"
+        },
+        {
+          "picture": "a lock keeper board",
+          "means": "plain messages"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "level mark 2468.56"
+        },
+        {
+          "fact": "inbound",
+          "sets": "other mark 2486.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "one boat enters once"
+        },
+        {
+          "fact": "formats",
+          "shown": "the lock opens onto six canals"
+        },
+        {
+          "fact": "totals",
+          "shown": "the water finds its own level with nobody pouring"
+        },
+        {
+          "fact": "plain",
+          "shown": "a board at the gate says why it is shut"
+        },
+        {
+          "fact": "inbound",
+          "shown": "boats arriving from the other side are levelled too"
+        },
+        {
+          "fact": "studio",
+          "shown": "the lock works by gravity alone"
+        }
+      ],
+      "turn": "The boat floats as if ready while the gate stays shut: the levels differ by 18",
+      "wonder": "water rising to meet the mark and two gates swinging open",
+      "object": {
+        "what": "a canal lock",
+        "known": "canals, school geography",
+        "does": "opens only at level",
+        "why": "rules gate the file"
+      },
+      "rule": "open only when level",
+      "breaks": "a lock does not write documents",
+      "first": "a boat before shut gates",
+      "limit": "a seventh canal with a chain",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "cut paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "botanical-plate",
+      "source": "genre",
+      "sentence": "the invoice is a specimen on a botanical plate, because every part is named and the whole is counted from its parts, and the total is what the engine adds itself, never what the sender typed",
+      "maps": [
+        {
+          "picture": "a plant",
+          "means": "an invoice"
+        },
+        {
+          "picture": "petals counted",
+          "means": "lines"
+        },
+        {
+          "picture": "the count under the plate",
+          "means": "computed total"
+        },
+        {
+          "picture": "six plates",
+          "means": "formats"
+        },
+        {
+          "picture": "a pinned error label",
+          "means": "rule number"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six plates"
+        },
+        {
+          "fact": "sum",
+          "sets": "the count 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "one specimen drawn once"
+        },
+        {
+          "fact": "formats",
+          "shown": "six plates of the same plant in six national styles"
+        },
+        {
+          "fact": "totals",
+          "shown": "the count is made from the petals"
+        },
+        {
+          "fact": "plain",
+          "shown": "each fault has a latin-like label in plain words"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a found specimen is compared petal by petal"
+        },
+        {
+          "fact": "studio",
+          "shown": "the plate is one sheet that travels alone"
+        }
+      ],
+      "turn": "The viewer believes the printed count, then the petals are counted one by one and there is one less than printed",
+      "wonder": "a flower taken apart into its petals which then count themselves",
+      "object": {
+        "what": "a botanical plate",
+        "known": "on museum and classroom posters",
+        "does": "labels and counts parts",
+        "why": "totals come from parts"
+      },
+      "rule": "every number has a leader line to its parts",
+      "breaks": "a plant is not a bill",
+      "first": "one flower, one number",
+      "limit": "a petal drawn in outline only",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "ink",
+        "old paper"
+      ]
+    },
+    {
+      "id": "silent-film",
+      "source": "genre",
+      "sentence": "the bookkeeper is the hero of a silent film with title cards, because the calculating clerk never lets anyone else write the sum, and the total is what the engine adds itself, never what the sender typed",
+      "maps": [
+        {
+          "picture": "a clerk",
+          "means": "the engine"
+        },
+        {
+          "picture": "title cards",
+          "means": "plain messages"
+        },
+        {
+          "picture": "a sneaky extra digit",
+          "means": "wrong total"
+        },
+        {
+          "picture": "six mail trains",
+          "means": "formats"
+        },
+        {
+          "picture": "a stamp",
+          "means": "rules pass"
+        }
+      ],
+      "data": [
+        {
+          "fact": "inbound",
+          "sets": "18 euros too much"
+        },
+        {
+          "fact": "germany",
+          "sets": "a calendar page turning to 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "one sheet handed over once"
+        },
+        {
+          "fact": "formats",
+          "shown": "six trains leave with their own sheets"
+        },
+        {
+          "fact": "totals",
+          "shown": "the clerk adds on fingers, never reads the total box"
+        },
+        {
+          "fact": "plain",
+          "shown": "cards say what is wrong"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a stranger sheet is snatched and re-added"
+        },
+        {
+          "fact": "studio",
+          "shown": "the clerk works alone in one room"
+        }
+      ],
+      "turn": "The stranger sheet gets a stamp until the clerk adds again",
+      "wonder": "two digits sneaking past each other on tiptoe and getting caught",
+      "object": {
+        "what": "an alarm clock with two bells",
+        "known": "every bedroom and every old comedy",
+        "does": "rings when the time set is wrong and stays quiet when right",
+        "why": "it speaks only when a rule is broken"
+      },
+      "rule": "the clerk never looks at totals",
+      "breaks": "comedy trivialises law",
+      "first": "a clock at midnight",
+      "limit": "a train that does not leave",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "ink",
+        "grain"
+      ]
+    },
+    {
+      "id": "anatomy",
+      "source": "artefact",
+      "sentence": "the e-invoice is a body opened in an anatomy theatre, because what decides is inside, below the printed face, and the total is what the engine adds itself, never what the sender typed",
+      "maps": [
+        {
+          "picture": "the printed page",
+          "means": "what people see"
+        },
+        {
+          "picture": "the XML underneath",
+          "means": "what machines read"
+        },
+        {
+          "picture": "numbers as organs",
+          "means": "totals"
+        },
+        {
+          "picture": "a faulty organ glowing",
+          "means": "broken rule"
+        },
+        {
+          "picture": "six cuts",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "2468.56 assembled"
+        },
+        {
+          "fact": "tests",
+          "sets": "415 marks on the tray"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "one page lifted shows its data"
+        },
+        {
+          "fact": "formats",
+          "shown": "six insides for six countries"
+        },
+        {
+          "fact": "totals",
+          "shown": "the sum is rebuilt organ by organ"
+        },
+        {
+          "fact": "plain",
+          "shown": "the sick part is named with its rule"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a stranger file is opened the same way"
+        },
+        {
+          "fact": "studio",
+          "shown": "all on one table"
+        }
+      ],
+      "turn": "The face says 2486.56 and the inside sums to 2468.56",
+      "wonder": "the paper face peeling up to show the machine figures that disagree",
+      "object": {
+        "what": "a row of seven wooden nesting dolls",
+        "known": "toy shelves and souvenir shops everywhere",
+        "does": "open one inside the other until the figure inside is found",
+        "why": "the computed total is found inside the file"
+      },
+      "rule": "face matte, inside lit",
+      "breaks": "an invoice is not alive",
+      "first": "a flat bill that starts to lift",
+      "limit": "an unopened seventh flap",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "paper",
+        "light"
+      ]
+    },
+    {
+      "id": "knot-maker",
+      "source": "trade",
+      "sentence": "the engine is a knot maker, because every line is a strand and the knot at the end is made by the strands alone, and the total is what the engine adds itself, never what the sender typed",
+      "maps": [
+        {
+          "picture": "strands",
+          "means": "lines"
+        },
+        {
+          "picture": "beads on strands",
+          "means": "amounts"
+        },
+        {
+          "picture": "the knot",
+          "means": "total"
+        },
+        {
+          "picture": "six knots",
+          "means": "formats"
+        },
+        {
+          "picture": "a snagged strand",
+          "means": "mistake"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "beads in the knot"
+        },
+        {
+          "fact": "formats",
+          "sets": "six knots"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "one bundle of strands serves all"
+        },
+        {
+          "fact": "formats",
+          "shown": "six kinds of knot are tied from it"
+        },
+        {
+          "fact": "totals",
+          "shown": "the beads slide together into the knot by themselves"
+        },
+        {
+          "fact": "plain",
+          "shown": "a tag on the snag says why"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received knot is untied and counted"
+        },
+        {
+          "fact": "studio",
+          "shown": "it needs only hands"
+        }
+      ],
+      "turn": "A received knot holds one bead more than its strands carried",
+      "wonder": "beads sliding down two strings and merging into one number",
+      "object": {
+        "what": "an abacus on strings",
+        "known": "on toy shelves in every nursery",
+        "does": "slides beads into a sum",
+        "why": "addition is physical"
+      },
+      "rule": "beads only move downwards into the sum",
+      "breaks": "knots carry no law",
+      "first": "two strings with beads",
+      "limit": "a strand cut short",
+      "medium": "page",
+      "odds": 0.04,
+      "materials": [
+        "cord",
+        "wood"
+      ]
+    },
+    {
+      "id": "lifeguard",
+      "source": "case",
+      "person": "somebody who has made invoices by hand for twenty years",
+      "needs": "to switch to e-invoices before January",
+      "without": "they type a total that does not match and it goes out",
+      "cost": "an invoice with a wrong total is rejected and they are paid weeks late",
+      "with": "the total is added for them and checked",
+      "sentence": "Somebody who has typed invoices by hand for twenty years needs to stop typing totals and habit stands in the way, because the engine takes only the lines",
+      "maps": [
+        {
+          "picture": "their fingers over a number pad",
+          "means": "old habit"
+        },
+        {
+          "picture": "a total box that will not take typing",
+          "means": "no total in the input"
+        },
+        {
+          "picture": "lines entered",
+          "means": "JSON"
+        },
+        {
+          "picture": "the total appearing",
+          "means": "computed"
+        },
+        {
+          "picture": "a red sentence",
+          "means": "rule"
+        }
+      ],
+      "data": [
+        {
+          "fact": "germany",
+          "sets": "a calendar turning to 2027"
+        },
+        {
+          "fact": "sum",
+          "sets": "2468.56 fills in"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "they enter the lines once"
+        },
+        {
+          "fact": "formats",
+          "shown": "they pick the country and get its file"
+        },
+        {
+          "fact": "totals",
+          "shown": "the box fills itself"
+        },
+        {
+          "fact": "plain",
+          "shown": "a sentence replaces their red pencil"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a supplier file is dropped and re-added"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page works on their own computer"
+        }
+      ],
+      "turn": "They try to type the total and there is no place for it",
+      "wonder": "a total box that fills from the lines above it like a glass filling",
+      "object": {
+        "what": "a measuring jug",
+        "known": "every kitchen cupboard",
+        "does": "fills by what is poured",
+        "why": "totals come from lines"
+      },
+      "rule": "nothing is typed into the total",
+      "breaks": "a jug does not check law",
+      "first": "a hand over an empty box",
+      "limit": "a plug not in the socket",
+      "medium": "page",
+      "odds": 0.25,
+      "materials": [
+        "paper",
+        "water"
+      ]
+    },
+    {
+      "id": "blueprint",
+      "source": "genre",
+      "sentence": "the invoice is a building drawn on a blueprint, because the height of the house follows from its floors and nobody may write it in, and the total is what the engine adds itself, never what the sender typed",
+      "maps": [
+        {
+          "picture": "floors",
+          "means": "lines"
+        },
+        {
+          "picture": "dimension line",
+          "means": "total"
+        },
+        {
+          "picture": "six city plans",
+          "means": "formats"
+        },
+        {
+          "picture": "a red cross",
+          "means": "failed rule"
+        },
+        {
+          "picture": "a surveyor pole",
+          "means": "inbound check"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "total height 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six plans"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "one plan drawn once"
+        },
+        {
+          "fact": "formats",
+          "shown": "six permit versions come from it"
+        },
+        {
+          "fact": "totals",
+          "shown": "the height measures itself floor by floor"
+        },
+        {
+          "fact": "plain",
+          "shown": "the note beside a fault is plain"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a stranger plan is measured again and is off"
+        },
+        {
+          "fact": "studio",
+          "shown": "one sheet, no network"
+        }
+      ],
+      "turn": "The written height on a stranger plan is 18 more than its floors",
+      "wonder": "floors stacking while the dimension line stretches itself",
+      "object": {
+        "what": "a tape measure",
+        "known": "every home has one in a drawer",
+        "does": "reads the height of what was built",
+        "why": "totals follow parts"
+      },
+      "rule": "dimension lines only stretch, are never written",
+      "breaks": "money is not height",
+      "first": "two floors and a blank dimension",
+      "limit": "a floor left dashed",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "cyanotype paper",
+        "white ink"
+      ]
+    },
+    {
+      "id": "payroll-night",
+      "source": "case",
+      "person": "the owner of a small design studio",
+      "needs": "to be paid before their own rent is due",
+      "without": "the bill is rejected over a wrong total",
+      "cost": "the money arrives a month late and the rent is due first",
+      "with": "the total is added for them and the bill passes",
+      "sentence": "A shop owner needs their invoice paid before the month ends and a wrong typed total stands in the way, because the engine adds the total itself from the lines",
+      "maps": [
+        {
+          "picture": "a calendar at 30 December",
+          "means": "the deadline"
+        },
+        {
+          "picture": "two lines typed",
+          "means": "the JSON"
+        },
+        {
+          "picture": "the total appearing",
+          "means": "computed total"
+        },
+        {
+          "picture": "six files fanned out",
+          "means": "formats"
+        },
+        {
+          "picture": "a returned invoice",
+          "means": "failed rule"
+        }
+      ],
+      "data": [
+        {
+          "fact": "germany",
+          "sets": "the calendar date 2027"
+        },
+        {
+          "fact": "sum",
+          "sets": "2468.56 to pay"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "they type the lines once"
+        },
+        {
+          "fact": "formats",
+          "shown": "the customer abroad gets their own format"
+        },
+        {
+          "fact": "totals",
+          "shown": "the sum appears by itself"
+        },
+        {
+          "fact": "plain",
+          "shown": "a returned bill says in words what was wrong"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a supplier bill is dropped and added again"
+        },
+        {
+          "fact": "studio",
+          "shown": "it works on their own laptop"
+        }
+      ],
+      "turn": "They believe the bill is sent; it comes back because the typed total did not fit the lines",
+      "wonder": "a returned envelope opening and its wrong number falling off the page",
+      "object": {
+        "what": "a rubber date stamp",
+        "known": "every post office and library desk",
+        "does": "clicks the date forward and prints it on what is sent",
+        "why": "the deadline is a date the law sets"
+      },
+      "rule": "returned things are red, sent things are black",
+      "breaks": "a stamp adds nothing",
+      "first": "a calendar page reading 30 December",
+      "limit": "a plug hanging unplugged beside it: the real Peppol network needs a certified Access Point",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "cloth-measurer",
+      "source": "trade",
+      "sentence": "the engine is a surveyor, because a surveyor never writes a distance they have not measured and the engine adds the total itself",
+      "maps": [
+        {
+          "picture": "pegs in the ground",
+          "means": "lines"
+        },
+        {
+          "picture": "a chain between pegs",
+          "means": "adding"
+        },
+        {
+          "picture": "the measured length",
+          "means": "total"
+        },
+        {
+          "picture": "six maps",
+          "means": "formats"
+        },
+        {
+          "picture": "a peg out of line",
+          "means": "failed rule"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "length 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six maps"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "one walk over the ground"
+        },
+        {
+          "fact": "formats",
+          "shown": "six maps drawn from it"
+        },
+        {
+          "fact": "totals",
+          "shown": "the chain adds link by link"
+        },
+        {
+          "fact": "plain",
+          "shown": "the field book notes each fault in words"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a stranger map is measured again"
+        },
+        {
+          "fact": "studio",
+          "shown": "all carried in one bag"
+        }
+      ],
+      "turn": "A stranger map says one length and the chain, laid out, ends 18 links short",
+      "wonder": "a chain unrolling link by link and stopping short of the written mark",
+      "object": {
+        "what": "a measuring wheel",
+        "known": "road crews and school sports days",
+        "does": "clicks up the distance as it rolls",
+        "why": "a total is counted, not claimed"
+      },
+      "rule": "only measured things are solid",
+      "breaks": "land is not money",
+      "first": "one peg and an empty field",
+      "limit": "a fenced plot the surveyor cannot enter",
+      "medium": "page",
+      "odds": 0.04,
+      "materials": [
+        "cut paper",
+        "string"
+      ]
+    },
+    {
+      "id": "receipt-cut",
+      "source": "artefact",
+      "sentence": "the till receipt is the invoice itself unrolled and cut into six, because every total on it was added by the engine and none typed by a sender",
+      "maps": [
+        {
+          "picture": "one long receipt",
+          "means": "one JSON invoice"
+        },
+        {
+          "picture": "cuts",
+          "means": "formats"
+        },
+        {
+          "picture": "the foot of the slip",
+          "means": "computed total"
+        },
+        {
+          "picture": "a crossed line",
+          "means": "failed rule"
+        },
+        {
+          "picture": "a second receipt laid over",
+          "means": "inbound check"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "foot reads 2468.56"
+        },
+        {
+          "fact": "tests",
+          "sets": "415 perforation holes"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "one receipt feeds in"
+        },
+        {
+          "fact": "formats",
+          "shown": "it is cut into six shapes"
+        },
+        {
+          "fact": "totals",
+          "shown": "its foot prints by itself"
+        },
+        {
+          "fact": "plain",
+          "shown": "a note is printed next to the fault"
+        },
+        {
+          "fact": "inbound",
+          "shown": "another receipt is laid over it and the figures differ"
+        },
+        {
+          "fact": "studio",
+          "shown": "the roll needs no line out"
+        }
+      ],
+      "turn": "Two receipts look alike until laid over one another: one digit pair does not cover",
+      "wonder": "a long paper roll coming out and splitting into six ribbons",
+      "object": {
+        "what": "a receipt printer",
+        "known": "every shop counter",
+        "does": "prints the sum at the foot of what was rung up",
+        "why": "the foot comes from the lines"
+      },
+      "rule": "ink appears from the top down",
+      "breaks": "a receipt is not a legal e-invoice",
+      "first": "a blank roll",
+      "limit": "a seventh ribbon stays blank",
+      "medium": "page",
+      "odds": 0.06,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    }
+  ],
+  "out": []
+}

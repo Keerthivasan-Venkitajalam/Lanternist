@@ -322,7 +322,7 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
       f.push(
         fault(c.id, `"${c.object.what}" stands in every second film about software`, 'Take the object from the trade or the place that was drawn for you'),
       );
-    if (/^(an? |the )?(loom|scale|bell)s?$/.test(what))
+    if (/^(an? |the )?(loom|scale|bell|toaster)s?$/.test(what))
       f.push(fault(c.id, `"${c.object.what}" is an example from the card`, 'Find the one that belongs to this project alone'));
     if (things.has(what)) f.push(fault(c.id, `The object "${c.object.what}" is taken already`, 'Every concept has its own'));
     things.add(what);

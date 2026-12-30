@@ -1,0 +1,756 @@
+{
+  "film": "eu-einvoice",
+  "seed": 501521132,
+  "step": "done",
+  "tries": {
+    "concepts": 1,
+    "script": 0,
+    "seen-date": 1,
+    "seen-name": 1,
+    "seen-bill": 1,
+    "seen-whole": 1,
+    "seen-trust": 1,
+    "sound": 0,
+    "script-again": 1,
+    "review": 2,
+    "seen-cause": 0
+  },
+  "takes": {
+    "date": [
+      {
+        "n": 1,
+        "hash": "96e32775739e",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "0194140bfdb5",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "8ca6de5e470d",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "a271ba511067",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "bill": [
+      {
+        "n": 1,
+        "hash": "88ca71b52a0c",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e3edbd103a95",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "1b37db12ce6f",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "232cb6ee01c6",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "823d6c9c67d5",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "d711da85de85",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 7,
+        "hash": "823d6c9c67d5",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "a1068ad086c1",
+        "hard": 4,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "dcac6abfb19c",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "d1c0ed55d55c",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "turn": [
+      {
+        "n": 1,
+        "hash": "4f9c075cdc64",
+        "hard": 45,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "3271ca4395a4",
+        "hard": 9,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "3c8b5c49c32f",
+        "hard": 8,
+        "soft": 2
+      },
+      {
+        "n": 4,
+        "hash": "34adfc83cc1e",
+        "hard": 5,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "6ecf7e2e0320",
+        "hard": 4,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "3c3a8852b0a6",
+        "hard": 2,
+        "soft": 2
+      },
+      {
+        "n": 7,
+        "hash": "ca7847d29f0d",
+        "hard": 1,
+        "soft": 2
+      }
+    ],
+    "cause": [
+      {
+        "n": 1,
+        "hash": "3f8c60710779",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "eb4c2bb9de3c",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "1ea7014995bd",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "eeedf64adaa9",
+        "hard": 5,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "557079080f40",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "6f4a24373125",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "d408eeab286f",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "trust": [
+      {
+        "n": 1,
+        "hash": "635b5532418f",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "126d0fa3a17f",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "3bdbe2a80b2c",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "5716d58fa5b1",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "a85f745b2677",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "5bfe9557bc4e",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "8ded19f86253",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "191525a313e4",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "322185e3c5ab",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "ee16682e1eda",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "6652c53a1eaa",
+        "hard": 1,
+        "soft": 1
+      }
+    ]
+  },
+  "kept": {
+    "bill": "823d6c9c67d5",
+    "date": "a271ba511067",
+    "turn": "ca7847d29f0d",
+    "end": "6652c53a1eaa",
+    "trust": "a85f745b2677",
+    "name": "d1c0ed55d55c",
+    "whole": "d408eeab286f",
+    "cause": "1ea7014995bd"
+  },
+  "results": [
+    {
+      "a": "shop-till",
+      "b": "swapped-digits",
+      "winner": "shop-till",
+      "why": "The till is one object that carries both the adding and the six outputs."
+    },
+    {
+      "a": "balance",
+      "b": "swapped-digits",
+      "winner": "swapped-digits",
+      "why": "A named person loses 18 euros and the digits trade places."
+    },
+    {
+      "a": "balance",
+      "b": "prism",
+      "winner": "balance",
+      "why": "The scale behaves differently when a claim is wrong."
+    },
+    {
+      "a": "bakery-window",
+      "b": "prism",
+      "winner": "bakery-window",
+      "why": "A scale that names a sum from goods shows that nobody types the total."
+    },
+    {
+      "a": "bakery-window",
+      "b": "canal-lock",
+      "winner": "bakery-window",
+      "why": "The price card adding itself is the decision itself."
+    },
+    {
+      "a": "botanical-plate",
+      "b": "canal-lock",
+      "winner": "canal-lock",
+      "why": "A lock visibly refuses, a plate only labels."
+    },
+    {
+      "a": "botanical-plate",
+      "b": "silent-film",
+      "winner": "silent-film",
+      "why": "Two digits caught swapping is a picture one can draw."
+    },
+    {
+      "a": "anatomy",
+      "b": "silent-film",
+      "winner": "anatomy",
+      "why": "The paper face lifting to show the data underneath is truer to the file."
+    },
+    {
+      "a": "anatomy",
+      "b": "knot-maker",
+      "winner": "knot-maker",
+      "why": "Beads sliding into one number is adding one can see."
+    },
+    {
+      "a": "lifeguard",
+      "b": "knot-maker",
+      "winner": "lifeguard",
+      "why": "A person who cannot type a total shows the surprise directly."
+    },
+    {
+      "a": "lifeguard",
+      "b": "blueprint",
+      "winner": "lifeguard",
+      "why": "It has somebody who loses money and time."
+    },
+    {
+      "a": "payroll-night",
+      "b": "blueprint",
+      "winner": "payroll-night",
+      "why": "Rent due and a bill bounced is felt at once."
+    },
+    {
+      "a": "payroll-night",
+      "b": "cloth-measurer",
+      "winner": "payroll-night",
+      "why": "A person and a deadline beat an empty field."
+    },
+    {
+      "a": "receipt-cut",
+      "b": "cloth-measurer",
+      "winner": "receipt-cut",
+      "why": "One roll becoming six ribbons shows the main ability."
+    },
+    {
+      "a": "receipt-cut",
+      "b": "shop-till",
+      "winner": "shop-till",
+      "why": "The till holds the printer, the sum and the refusal in one outline."
+    },
+    {
+      "a": "prism",
+      "b": "shop-till",
+      "winner": "shop-till",
+      "why": "A child names a till; the prism adds nothing up."
+    },
+    {
+      "a": "swapped-digits",
+      "b": "bakery-window",
+      "winner": "swapped-digits",
+      "why": "The loss is concrete and the digits are unforgettable."
+    },
+    {
+      "a": "canal-lock",
+      "b": "balance",
+      "winner": "balance",
+      "why": "The scale is named faster and weighs the very claim."
+    },
+    {
+      "a": "prism",
+      "b": "botanical-plate",
+      "winner": "prism",
+      "why": "One in and six out is the main thing."
+    },
+    {
+      "a": "silent-film",
+      "b": "bakery-window",
+      "winner": "bakery-window",
+      "why": "The sum writing itself is closer to the engine than a clock ringing."
+    },
+    {
+      "a": "canal-lock",
+      "b": "anatomy",
+      "winner": "anatomy",
+      "why": "It uses the real file as the thing opened."
+    },
+    {
+      "a": "knot-maker",
+      "b": "botanical-plate",
+      "winner": "knot-maker",
+      "why": "The strands really produce the number."
+    },
+    {
+      "a": "silent-film",
+      "b": "lifeguard",
+      "winner": "lifeguard",
+      "why": "A real need and a real empty box beat a comedy."
+    },
+    {
+      "a": "shop-till",
+      "b": "lifeguard",
+      "winner": "shop-till",
+      "why": "A till is named from its outline and carries all abilities."
+    },
+    {
+      "a": "shop-till",
+      "b": "swapped-digits",
+      "winner": "shop-till",
+      "why": "It has the same swapped digits plus the six outputs from one slip."
+    },
+    {
+      "a": "shop-till",
+      "b": "payroll-night",
+      "winner": "shop-till",
+      "why": "The date stamp is decoration; the till adds."
+    },
+    {
+      "a": "lifeguard",
+      "b": "shop-till",
+      "winner": "shop-till",
+      "why": "The till behaves differently when wrong."
+    },
+    {
+      "a": "lifeguard",
+      "b": "swapped-digits",
+      "winner": "swapped-digits",
+      "why": "18 euros and two swapped digits are felt."
+    },
+    {
+      "a": "lifeguard",
+      "b": "payroll-night",
+      "winner": "payroll-night",
+      "why": "The rent makes the loss felt."
+    },
+    {
+      "a": "swapped-digits",
+      "b": "shop-till",
+      "winner": "shop-till",
+      "why": "The till reaches further than the single bill."
+    },
+    {
+      "a": "swapped-digits",
+      "b": "lifeguard",
+      "winner": "swapped-digits",
+      "why": "The fault is visible to anyone."
+    },
+    {
+      "a": "swapped-digits",
+      "b": "payroll-night",
+      "winner": "swapped-digits",
+      "why": "The digit swap is the more memorable picture."
+    },
+    {
+      "a": "payroll-night",
+      "b": "shop-till",
+      "winner": "shop-till",
+      "why": "The drums are the mechanism itself."
+    },
+    {
+      "a": "payroll-night",
+      "b": "lifeguard",
+      "winner": "payroll-night",
+      "why": "A deadline and a bounced bill matter more."
+    },
+    {
+      "a": "payroll-night",
+      "b": "swapped-digits",
+      "winner": "swapped-digits",
+      "why": "The turn there is forced by the real output."
+    }
+  ],
+  "let": [
+    {
+      "where": "turn",
+      "says": "The object of the film (a shop till with number drums) is not in the main scene",
+      "why": "The object is the shop till itself, built in HTML with live number drums, about 60 percent of the picture high in this scene; the two real lines fall into grains through its window. The check only sees p.object solids, which cannot carry live digits."
+    },
+    {
+      "where": "end",
+      "says": "The object is in 1 of 8 scenes",
+      "why": "The object is the HTML shop till with live number drums, large in date, name, turn, whole and end; the check counts only p.object solids, which cannot carry live digits."
+    },
+    {
+      "where": "cause",
+      "says": "studio-check-light.png is a picture of a whole window: its letters are about 12 pixels high here",
+      "why": "The screenshot is the real proof of the program and is at once rebuilt in a window with the same words at 60 px, so nothing has to be read from the small picture."
+    }
+  ],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "shop-till",
+  "dealt": [
+    {
+      "row": "music",
+      "not": "song",
+      "but": "answer"
+    },
+    {
+      "row": "words",
+      "not": "set",
+      "but": "fade"
+    }
+  ],
+  "numbers": {
+    "date": [
+      "1 January 2027",
+      "31",
+      "December 2026",
+      "1",
+      "January 2027"
+    ],
+    "bill": [
+      "The bill asks €2,486.56",
+      "Atelier Lumière BV · INV-2026-0042",
+      "2 × €950.00 · 21 %",
+      "4 × €39.99 · 6 %",
+      "€2,486.56",
+      "€2,48"
+    ],
+    "name": [
+      "€2,486.56"
+    ],
+    "turn": [
+      "Its lines make €2,468.56",
+      "BR-CO-16",
+      "2 × €950.00 · 21 %",
+      "4 × €39.99 · 6 %",
+      "2",
+      "4",
+      "6",
+      "8",
+      "5",
+      "€2,468.56"
+    ],
+    "cause": [
+      "1 problem found",
+      "The file says 2486.56, but its lines add up to 2468.56. BR-CO-16"
+    ],
+    "whole": [
+      "\"number\": \"INV-2026-0042\", \"lines\": [ … ]",
+      "2",
+      "4",
+      "6",
+      "8",
+      "5",
+      "RE-2026-1001",
+      "838.31",
+      "FX-2026-0001",
+      "14-P1-1",
+      "812.45",
+      "FCJ-2026-0153",
+      "9392.45",
+      "KSeF FA(3)"
+    ],
+    "trust": [
+      "415 tests",
+      "KSeF FA(3)"
+    ],
+    "end": [
+      "2",
+      "4",
+      "6",
+      "8",
+      "5"
+    ]
+  },
+  "away": [],
+  "grounds": {
+    "date": "rgb(11, 29, 21)",
+    "bill": "rgb(11, 29, 21)",
+    "name": "rgb(11, 29, 21)",
+    "turn": "rgb(11, 29, 21)",
+    "cause": "rgb(11, 29, 21)",
+    "whole": "rgb(11, 29, 21)",
+    "trust": "rgb(11, 29, 21)",
+    "end": "rgb(11, 29, 21)"
+  },
+  "deep": {
+    "date": false,
+    "bill": false,
+    "name": false,
+    "turn": false,
+    "cause": false,
+    "whole": true,
+    "trust": false,
+    "end": false
+  },
+  "frames": {
+    "date": [
+      -0.10481138229370117,
+      0.24055266203703704,
+      0.422807502746582,
+      0.5814592714662905
+    ],
+    "turn": [
+      0.02599717378616333,
+      0.27502189918800635,
+      0.4266132036844889,
+      0.5900484438295718
+    ],
+    "end": [
+      0.38622493743896485,
+      0.09344507853190104,
+      0.22735958099365233,
+      0.3145714653862847
+    ],
+    "bill": [
+      0.07281482219696045,
+      0.1748012966579861,
+      0.6014145533243815,
+      0.5748027660228588
+    ],
+    "name": [
+      0.2828563054402669,
+      0.3015478911223235,
+      0.43320013682047526,
+      0.6001352945963542
+    ],
+    "whole": [
+      0.41455376942952477,
+      0.10942926053647642,
+      0.1710025151570638,
+      0.2369041160300926
+    ],
+    "cause": [
+      0.17124509811401367,
+      0.17382600572374132,
+      0.6559238433837891,
+      0.7301265010127315
+    ]
+  },
+  "lit": {
+    "date": true,
+    "bill": true,
+    "name": false,
+    "turn": true,
+    "cause": false,
+    "whole": false,
+    "trust": true,
+    "end": false
+  },
+  "did": {
+    "date": [],
+    "bill": [],
+    "name": [],
+    "turn": [
+      "become",
+      "through",
+      "mood"
+    ],
+    "cause": [],
+    "whole": [
+      "spread",
+      "become",
+      "through"
+    ],
+    "trust": [
+      "approve"
+    ],
+    "end": [
+      "mood",
+      "object",
+      "gather"
+    ]
+  },
+  "shapes": {
+    "date": "beside",
+    "turn": "beside",
+    "end": "middle",
+    "trust": "middle",
+    "bill": "middle",
+    "name": "middle",
+    "whole": "middle",
+    "cause": "middle"
+  },
+  "plans": {
+    "date": false,
+    "turn": false,
+    "end": false,
+    "trust": false,
+    "bill": false,
+    "name": false,
+    "whole": false,
+    "cause": false
+  },
+  "bright": {
+    "date": [
+      0.24719365014524183,
+      0.2702082425562469,
+      0.23260923883441642
+    ],
+    "turn": [
+      0.2359269358206176,
+      0.2745427786855416,
+      0.2229400417574445
+    ],
+    "end": [
+      0.20370285266885188,
+      0.29619268563909046,
+      0.22159435139795614
+    ],
+    "trust": [
+      0.12137973175381356,
+      0.1750980846042136,
+      0.16160218091868847
+    ],
+    "bill": [
+      0.3255391589505896,
+      0.3534591843681943,
+      0.3485372412853669
+    ],
+    "name": [
+      0.22843105482934353,
+      0.2516727487290884,
+      0.19631504175744327
+    ],
+    "whole": [
+      0.1609643019245031,
+      0.20448124319169425,
+      0.18431278367828452
+    ],
+    "cause": [
+      0.42156235248723667,
+      0.457545014070317,
+      0.4406663602939842
+    ]
+  },
+  "views": {},
+  "draft": "270b2e35639f",
+  "weakest": {},
+  "reviewed": "270b2e35639f",
+  "known": [
+    "name: Little happens after the slip has gone in.",
+    "cause: The real screen is too small to read before the window takes over.",
+    "whole: The small till behind the headline is hard to read as a till."
+  ]
+}

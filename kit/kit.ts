@@ -27,6 +27,43 @@ export function makeKit(studio: Studio, look: { inks: Inks; colours: Record<stri
       props.letters(text, size, m, { font: `"${look.inks.fonts.head}"`, weight: look.inks.weights?.head ?? 700, ...how }),
     listing: (text: string, w: number, how: Parameters<typeof props.listing>[2] = {}) =>
       props.listing(text, w, { font: look.inks.fonts.code, accent: look.inks.accent, ...how }),
+    /**
+     * A plane whose drawing changes: a number on a drum, a needle on a dial, a lit display. `f.show(value)` draws it anew.
+     * With `power` it shines by itself.
+     */
+    face(
+      w: number,
+      h: number,
+      draw: (c: CanvasRenderingContext2D, W: number, H: number, value: never) => void,
+      how: { px?: number; power?: number; kind?: materials.Surface } = {},
+    ) {
+      const c = document.createElement('canvas');
+      c.width = how.px ?? 768;
+      c.height = Math.round((c.width * h) / w);
+      const t = new THREE.CanvasTexture(c),
+        m = materials.surface(how.kind ?? 'card', '#fff', { bump: 0.05 });
+      t.colorSpace = THREE.SRGBColorSpace;
+      t.anisotropy = 16;
+      m.map = t;
+      // What is not drawn is not there.
+      m.alphaTest = 0.5;
+      if (how.power) Object.assign(m, { emissiveMap: t, emissive: new THREE.Color('#fff'), emissiveIntensity: how.power });
+      const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m) as unknown as THREE.Mesh & { show: (value: unknown) => void };
+      f.castShadow = false;
+      f.receiveShadow = true;
+      f.show = (value) => {
+        const key = JSON.stringify(value) ?? '';
+        if (f.userData.v === key) return;
+        f.userData.v = key;
+        const x = c.getContext('2d')!;
+        x.save();
+        x.clearRect(0, 0, c.width, c.height);
+        draw(x, c.width, c.height, value as never);
+        x.restore();
+        t.needsUpdate = true;
+      };
+      return f;
+    },
     surface: materials.surface,
     light: materials.light,
     /** The width of the picture when it is 1080 high. */

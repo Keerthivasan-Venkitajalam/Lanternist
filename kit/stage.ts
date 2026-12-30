@@ -5,7 +5,7 @@ import { PRESSES } from './press.ts';
 import { Ink, type C2 } from './ink.ts';
 import { makeKit, type Kit } from './kit.ts';
 import { Page, type PageShot, type Rect, type Said } from './page.ts';
-import { LIGHTS, Studio, type Finish, type Light, type Room } from './studio.ts';
+import { ALONE, LIGHTS, Studio, type Finish, type Light, type Room } from './studio.ts';
 import { clamp, ease } from './time.ts';
 import { Type, type Box, type Inks, type Role, type Slot } from './type.ts';
 
@@ -175,6 +175,7 @@ async function load(f: Film) {
     tones: [...new Set([look.inks.ground, look.inks.ink, ...Object.values(look.colours), look.inks.accent])],
   };
   studio.build(look.room);
+  solids.clear();
   studio.reflections(look.light, look.room);
   const fonts = [look.inks.fonts.head, look.inks.fonts.body, look.inks.fonts.code];
   await Promise.all(fonts.flatMap((n) => ['400', '700'].map((w) => document.fonts.load(`${w} 64px "${n}"`))));
@@ -199,6 +200,16 @@ async function load(f: Film) {
     })) as { default: Shot };
     if (!m.default) throw new Error(`shots/${s.id}.mjs has no default export`);
     shots.set(s.id, m.default);
+  }
+  // What world.mjs gives back and did not put into the room are things for a page to stand in.
+  if ([...shots.values()].some((x) => x.page)) {
+    // A flat side of metal shows what stands in front of it. In a black room it would be black.
+    studio.reflections(ALONE, { kind: 'cove', colour: '#3d4149' });
+    const find = (x: unknown, deep: number) => {
+      if ((x as THREE.Object3D)?.isObject3D) known(x as THREE.Object3D);
+      else if (x && typeof x === 'object' && deep < 3 && !(x instanceof THREE.Material)) for (const y of Object.values(x)) find(y, deep + 1);
+    };
+    find(world, 0);
   }
   studio.mirror(studio.root, look.light.shine);
   studio.mirror(studio.room, look.light.shine);
@@ -365,9 +376,77 @@ export interface Info {
   plan?: boolean;
   /** How large the object of the film stands, as a part of the height of the picture. */
   stood?: number;
+  /** A headline that lies on the object. */
+  laid?: string;
   frame?: { x: number; y: number; w: number; h: number };
   deep?: boolean;
   triangles: number;
+}
+type Solid = { back: () => void; mid: THREE.Vector3; w: number; h: number; floor: number; shots: Map<string, HTMLCanvasElement> };
+const solids = new Map<THREE.Object3D, Solid>();
+function known(thing: THREE.Object3D) {
+  if (thing.parent || solids.has(thing)) return;
+  const e = extent(thing, 0, 0);
+  if (!e.any) return;
+  studio.mirror(thing, ALONE.shine);
+  // Its size is the one it was built with: what moves out of it must not make the rest smaller.
+  solids.set(thing, { back: remember(thing), mid: e.mid.clone(), w: e.w, h: e.h, floor: e.mid.y - e.h / 2, shots: new Map() });
+}
+/** One thing alone, in the light of a studio, for a page to stand it in. The same pose is taken once. */
+function alone(thing: THREE.Object3D, yaw: number, pitch: number, lit: number, sharp: boolean) {
+  const s = solids.get(thing);
+  if (!s) throw new Error('p.solid: this thing is not known. world.mjs has to give it back, like return { till }, and it must not go through kit.add');
+  const side = 1.45 * Math.max(s.w, s.h),
+    view: Full = { at: s.mid, wide: side, yaw, pitch, roll: 0, side: 0, lift: 0, blur: 0.12 },
+    S = sharp ? 1200 : 640;
+  let key = `${S}/${yaw.toFixed(2)}/${pitch.toFixed(2)}/${lit.toFixed(2)}`,
+    n = 7;
+  thing.traverse((o) => {
+    o.updateMatrix();
+    for (const v of o.matrix.elements) n = (Math.imul(n, 31) + Math.round(v * 4000)) | 0;
+    n = (Math.imul(n, 31) + (o.visible ? 1 : 0)) | 0;
+    for (const c of String(o.userData.v ?? '')) n = (Math.imul(n, 31) + c.charCodeAt(0)) | 0;
+  });
+  key += `/${n}`;
+  const project = studio.projector(view, 1080);
+  let picture = s.shots.get(key);
+  if (!picture) {
+    studio.cut(thing, view, s.floor, { ...ALONE, exposure: ALONE.exposure * lit }, sharp ? 30 : 14, S);
+    picture = document.createElement('canvas');
+    picture.width = picture.height = S;
+    const c = picture.getContext('2d')!,
+      base =
+        Math.max(...[-1, 1].flatMap((x) => [-1, 1].map((z) => project(new THREE.Vector3(s!.mid.x + (x * s!.w) / 2, s!.floor, s!.mid.z + z * 0.01)).y))) *
+        (S / 1080);
+    // The dark floor of a page is a little wet: the thing is seen in it, upside down and fading.
+    c.save();
+    c.translate(0, 2 * base);
+    c.scale(1, -1);
+    c.filter = `blur(${S / 300}px)`;
+    c.drawImage(studio.renderer.domElement, 0, 0, S, S);
+    c.restore();
+    c.globalCompositeOperation = 'destination-in';
+    const fade = c.createLinearGradient(0, base, 0, base + S * 0.15);
+    fade.addColorStop(0, 'rgba(0,0,0,.3)');
+    fade.addColorStop(1, 'rgba(0,0,0,0)');
+    c.fillStyle = fade;
+    c.fillRect(0, 0, S, S);
+    c.clearRect(0, 0, S, base);
+    c.globalCompositeOperation = 'source-over';
+    c.drawImage(studio.renderer.domElement, 0, 0, S, S);
+    if (s.shots.size > 6) s.shots.delete(s.shots.keys().next().value!);
+    s.shots.set(key, picture);
+  }
+  return {
+    picture,
+    side,
+    w: s.w,
+    h: s.h,
+    at: (p: [number, number, number]): [number, number] => {
+      const q = project(thing.localToWorld(new THREE.Vector3(...p)));
+      return [q.x / 1080, q.y / 1080];
+    },
+  };
 }
 /** A page is not drawn here: it is laid out and stands in the window, and the browser is photographed from outside. */
 function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }; info: Info } {
@@ -395,6 +474,11 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     p.host.style.opacity = String(opacity);
     p.host.style.zIndex = String(z);
     p.reset();
+    for (const q of solids.values()) q.back();
+    p.take = (thing, yaw, pitch, lit) => {
+      const o = thing as THREE.Object3D;
+      return alone(o, yaw, pitch, lit, w > 1200);
+    };
     // A text of the script that has a place in the html stands there, at its time. The others lie over the page.
     for (const [i, e] of p.homes) {
       const q = x.words?.[i];
@@ -453,6 +537,7 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     if (r.whites) info.whites = r.whites;
     if (r.plan) info.plan = true;
     if (r.stood) info.stood = r.stood;
+    if (r.laid) info.laid = r.laid;
     if (r.frame) info.frame = r.frame;
     // Words that are there and that nobody can read.
     const on = r.texts.filter((x) => !x.meant && x.x + x.w > 0 && x.x < film.W);

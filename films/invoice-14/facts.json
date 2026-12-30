@@ -1,0 +1,122 @@
+{
+  "product": "eu-einvoice",
+  "address": "keerthivasan-venkitajalam.github.io/eu-einvoice",
+  "mechanism": {
+    "input": "one JSON invoice: who, to whom, and the lines with quantity, price and VAT rate",
+    "decision": "no total is ever taken from the sender: the engine adds them itself and holds the result to the rules of the chosen format",
+    "at": "src/calc.ts:45",
+    "output": "an e-invoice file in the format that country requires",
+    "usual": "a person types the totals and the file carries whatever was typed",
+    "surprise": "you never send a total",
+    "verb": "adds up"
+  },
+  "whole": {
+    "now": "e-invoicing becomes mandatory country by country, with more dates on 1 January 2027",
+    "does": "Turns one JSON invoice into the e-invoice format each EU market asks for, and checks the invoices you receive.",
+    "main": "onejson",
+    "trust": "tests",
+    "can": [
+      "onejson",
+      "formats",
+      "totals",
+      "plain",
+      "inbound",
+      "studio"
+    ]
+  },
+  "facts": [
+    {
+      "id": "onejson",
+      "says": "One JSON invoice becomes every format the EU mandates",
+      "file": "README.md",
+      "quote": "### One JSON invoice, every format the EU mandates"
+    },
+    {
+      "id": "formats",
+      "says": "Peppol BIS, XRechnung, Factur-X/ZUGFeRD, Croatia eRacun, Romania CIUS-RO and Poland KSeF",
+      "file": "README.md",
+      "quote": "Peppol BIS, XRechnung, Factur-X/ZUGFeRD, Croatia's eRačun, Romania's CIUS-RO and Poland's KSeF FA(3), checked against the official validators"
+    },
+    {
+      "id": "totals",
+      "says": "The engine computes every total and the VAT breakdown",
+      "file": "README.md",
+      "quote": "the engine computes every total and the VAT breakdown with exact decimal arithmetic"
+    },
+    {
+      "id": "sum",
+      "says": "For the example invoice it computes 2468.56 to pay",
+      "number": "2468.56",
+      "file": "film/research/validate.txt",
+      "quote": "\"payable\":\"2468.56\""
+    },
+    {
+      "id": "inbound",
+      "says": "A received file that claimed 2486.56 is caught: its lines add up to 2468.56",
+      "number": "2486.56",
+      "file": "film/research/inbound.txt",
+      "quote": "The file says 2486.56, but its lines add up to 2468.56."
+    },
+    {
+      "id": "plain",
+      "says": "Mistakes are written in plain words with the official rule number",
+      "file": "README.md",
+      "quote": "Each is written in plain words, links to its field, and shows the official rule number for whoever needs it."
+    },
+    {
+      "id": "studio",
+      "says": "The Studio can be one file that makes no network requests",
+      "file": "README.md",
+      "quote": "It is one file of about 1 MB (a quarter of it the Croatian product codes) that makes no network requests"
+    },
+    {
+      "id": "tests",
+      "says": "415 tests check invoices against the official artefacts",
+      "number": "415",
+      "file": "README.md",
+      "quote": "The test suite (415 tests) checks generated invoices against the official artefacts, not just against itself"
+    },
+    {
+      "id": "germany",
+      "says": "Germany: paper and plain PDF are allowed until 31 December 2026, issuing starts 1 January 2027 above 800,000 euros turnover",
+      "number": "2027",
+      "file": "README.md",
+      "quote": "paper and plain PDF still allowed until 31 December 2026 | Issuing from 1 January 2027 above €800,000 turnover in the year before"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "docs/studio-light.png",
+      "shows": "the form on the left, the finished invoice on the right, 2,468.56 to pay and a green line: every rule passes"
+    },
+    {
+      "file": "docs/studio-check-light.png",
+      "shows": "a received invoice with one red problem: the file says 2486.56 but its lines add up to 2468.56"
+    },
+    {
+      "file": "docs/studio-croatia.png",
+      "shows": "a Croatian product code found by typing Croatian words"
+    }
+  ],
+  "limits": [
+    {
+      "id": "nopeppol",
+      "says": "It does not send on the real Peppol network; that needs a certified Access Point",
+      "file": "README.md",
+      "quote": "**Sending on the real Peppol network.** That requires a certified Access Point"
+    },
+    {
+      "id": "nolive",
+      "says": "The Romanian and Polish clients have not talked to the real services",
+      "file": "README.md",
+      "quote": "The ANAF and KSeF clients have not talked to the real services"
+    },
+    {
+      "id": "nofrance",
+      "says": "No French platform connection",
+      "file": "README.md",
+      "quote": "**France's platform connection and French-specific rules.**"
+    }
+  ],
+  "scene": "A small design studio in Brussels billing a brewery in Ghent at the end of December: one invoice, two lines, and a received file whose amount to pay has two digits swapped."
+}

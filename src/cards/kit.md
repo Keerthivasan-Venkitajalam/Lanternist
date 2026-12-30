@@ -68,18 +68,34 @@ p.follow(t, '.item' or [elements in ANY order], from, { every: 0.4, colour, line
 IN THE AIR, what makes a page film a film. Every one of these is more than any card that slides in:
 p.become(t, '.old', '.new' or [several], 1, { seconds: 2.6 }) the first thing falls into thousands of grains in its own colours, they fly, and are the other thing. One page becomes six, a heap becomes one line. Both stand in the html at their own places, the engine hides what is not there yet. Nothing else moves meanwhile, and nothing lies over the way of the grains. This is mostly the wonder of the film: once, in the middle, large.
 p.spread(t, '.sheet', '.card', 0.8, { every: 1.5 }) THE GREAT SHOT, whole, in one call: one thing falls into light, the light becomes a row of cards on one thread of light, every card comes to the front, large, for `every` seconds, and at the end all stand together. Takes 3.5 s + every x cards + 1. In html: `<div class="parade">` with a `<div class="glass card" style="--c:…;width:560px;height:640px">` for each: the name at 60 px, one line of what it is, and four to eight lines of the REAL result at 26 px and more (`<pre class="code">`). An empty card is worse than none. The headline stands at the top (`left:0; right:0; top:60px; text-align:center`). Use it for everything the project makes, reads or supports, and leave the camera alone meanwhile.
-THE OBJECT of your concept, made of glass and light, from a few simple solids. Put it into film/world.mjs once as a function of what moves, so that it is the same in every scene:
+THE OBJECT of your concept is a real solid thing in real light: brass, steel, wood, glass, with its shadow and its reflection on the dark floor. A flat drawing of it was called "clip art" by three of four judges. Built once in film/world.mjs from the parts under "Things" and "Surfaces" above, in metres, standing on y = 0, its front towards +z. It is given back by world.mjs and NOT given to kit.add:
 ```
-export const scale = (tilt) => [
-  { lathe: [[10,-260],[16,-250],[16,150],[60,170],[150,200],[150,220]] },          // a turned thing: [radius, height] from top to bottom, y goes down
-  { box: [620,16,26], at: [0,-240,0], turn: tilt },                                 // width, height, depth
-  { rod: [[-300,-240,0],[-390,-30,0]], thick: 3 },                                  // a wire or a stick through points
-  { plate: [[0,-60],[50,40],[-50,40]], deep: 20, at: [0,-240,0], colour: '#e9c46a', fill: 0.6 },   // an outline with a thickness
-];
+function toaster(kit) {
+  const { group, box, rod, surface, place } = kit, t = group();
+  const steel = surface('steel', '#c9ced6', { rough: 0.22 }), red = surface('ceramic', '#b3261e'), black = surface('plastic', '#101214', { rough: 0.3 }), crust = surface('cloth', '#8a4f1d'), crumb = surface('cloth', '#e9c58c');
+  t.add(place(box(1.5, 0.08, 0.86, black, 0.03), [0, 0.04, 0]));                                          // the foot
+  t.add(place(box(1.42, 0.86, 0.78, red, 0.16), [0, 0.51, 0]), place(box(1.46, 0.1, 0.82, steel, 0.04), [0, 0.2, 0]));   // the body, and a band of steel
+  for (const z of [-0.16, 0.16]) t.add(place(box(1.08, 0.03, 0.17, black, 0.01), [0, 0.935, z]));          // two slots
+  const slices = [-0.16, 0.16].map((z) => group(place(box(0.92, 0.8, 0.09, crust, 0.04), [0, 0, 0]), place(box(0.82, 0.7, 0.1, crumb, 0.04), [0, 0, 0])));
+  slices.forEach((s, i) => t.add(place(s, [0, 0.52, i ? 0.16 : -0.16])));
+  const lever = group(place(box(0.05, 0.05, 0.2, steel, 0.02), [0, 0, 0]), place(box(0.12, 0.09, 0.26, black, 0.03), [0.07, 0, 0])); t.add(place(lever, [0.74, 0.78, 0]));
+  // A drawing that can change: the scale of a dial, a figure on a drum, a lit display. show(value) draws it anew
+  const dial = kit.face(0.34, 0.34, (c, W, H, v) => { c.translate(W / 2, H / 2); c.fillStyle = '#f4f1e8'; c.beginPath(); c.arc(0, 0, W * 0.49, 0, 7); c.fill(); c.fillStyle = '#14181c'; c.font = `700 ${W * 0.16}px ${kit.fonts.head}`; c.textAlign = 'center'; c.textBaseline = 'middle'; for (let n = 1; n < 7; n++) c.fillText(n, W * 0.36 * Math.cos(n * 0.8 - 4), W * 0.36 * Math.sin(n * 0.8 - 4)); c.rotate(v * 0.8 - 4); c.fillStyle = '#c62f22'; c.fillRect(0, -W * 0.02, W * 0.26, W * 0.04); }, { px: 512 });
+  t.add(place(rod(0.19, 0.04, steel), [-0.4, 0.55, 0.39], [90, 0, 0]), place(dial, [-0.4, 0.55, 0.412]));
+  return Object.assign(t, { slices, lever, dial });
+}
+export default async (kit) => ({ toaster: toaster(kit), css: `…` });
 ```
-const at = p.object(t, w.scale(6 * Math.sin(t)), { at: [960, 480], size: 1, yaw: -24, nod: -10, colour: 'var(--calm)', draw: kit.ease(t, 0, 1.4), lit: 0.5 })   Sizes are pixels, the middle of the thing is [0,0,0] and stands `at` a place of the page. `draw` 0 to 1: it draws itself in lines, then the glass is there. `lit`: how much light is in it; raise it for the second in which something happens. Turn it slowly (yaw: -24 + 3 * t). It gives back where a point of it is on the page: at([0, 30, 0]).
-Six to fifteen solids, 500 to 800 pixels high, recognised at once in its outline: look at the picture, and ask what a child would say it is. It has to MOVE as the real thing moves.
-Through it: `p.become(t, '.old', '.new', 1, { by: at([0, 30, 0]) })` and `p.spread(t, '.sheet', '.card', 1, { by: at([0, 60, 0]) })`: the grains of the one thing fly into this place and leave it as the other. The object stands in the upper middle, the cards come out below it. This is the picture of the film.
+In a shot: `html: '<div class="obj"></div>'`, css `.obj { position: absolute; left: 160px; top: 200px; width: 900px; height: 720px }`, and in play first the parts, then the picture:
+```
+const up = kit.settle(t, 1.6, 0.6, 0.4);
+w.toaster.slices.forEach((s) => { s.position.y = 0.52 + 0.36 * up; });   w.toaster.lever.position.y = 0.34 + 0.44 * up;   w.toaster.dial.show(1 + 4 * kit.ease(t, 0, 1.4));
+const at = p.solid(t, '.obj', w.toaster, { yaw: -26 + 3 * t, pitch: 16 });      // yaw below 0 shows its left side. It turns slowly, all the time
+```
+`at([x, y, z])` says where a point of the thing (in its own metres) is on the page: for a mark, a beam, for what goes through it.
+The toaster is the example, not your object. Yours has 20 to 60 parts too, rounded edges, at least two materials, one part that MOVES when the project does its work, and one that does something else when the input is wrong. kit.made has some ready: scales() lamp() clock() stamper() key() hourglass() jar() lantern() gauge() index() cabinet() crate(). Look at it alone first and ask what a child would say it is. It stands 550 to 900 pixels high; a headline never lies on it.
+Only when the thing is light itself: p.object(t, [{ lathe | box | plate | rod … }], { at: [960, 480], … }), lines and clear glass.
+Through it: `p.become(t, '.old', '.new', 1, { by: at([0, 1.4, 0]) })` and `p.spread(t, '.sheet', '.card', 1, { by: at([0, 1.4, 0]) })`: the grains of the one thing fly into this place and leave it as the other. The object stands in the upper middle, the cards come out below it. This is the picture of the film.
 p.approve(t, '.card', 1, { seconds: 2.6 }) somebody checks them all: the thread runs on under the row, and what it reaches is lit and gets its tick (leave the lower half of these cards empty for it). For the reason to believe it, on the same cards as before, smaller, with the name of who checks under each.
 p.beam(t, from, '.card' or [several], 1, { every: 0.2, colour, width: 5 }) a beam of light goes from a thing (or [x, y]) to each of the others and stays behind them. Each has the colour of the thing it reaches: `style="--c:#7db8ff"`.
 p.parade(t, '.parade > *', 0.5, { every: 1.6 }) things pass in the depth of the room, one in front, sharp and large, the others waiting behind it. In html: `<div class="parade"><div class="glass">…</div>…</div>`. Gives back which one is in front.

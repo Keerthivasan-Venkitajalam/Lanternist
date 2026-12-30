@@ -1,0 +1,30 @@
+{
+  "does": "It adds up an invoice's lines itself, catches a received bill whose total does not match them, and writes six national e-invoice formats.",
+  "does_not": "It does not send over the Peppol network by itself.",
+  "remember": "The large 2,486.56 whose 8 and 6 pass each other and turn green.",
+  "bored": {
+    "scene": "name",
+    "why": "The till stands with blank drums while the slip slides aside."
+  },
+  "advert": "JSON in, six national formats out.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "whole",
+      "why": "The six cards in a row are too small to read; only the one in front can be read.",
+      "change": "Fewer lines on each card."
+    },
+    {
+      "scene": "name",
+      "why": "Little happens for five seconds.",
+      "change": "Let the slip go into the slot."
+    },
+    {
+      "scene": "cause",
+      "why": "The real screen is small before the window takes over.",
+      "change": "Crop to the red problem."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The case, the adding, the swapped digits and the six formats read with the sound off, every number is the same everywhere and comes from real output, and nothing on screen is untrue."
+}

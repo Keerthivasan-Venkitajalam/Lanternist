@@ -41,6 +41,15 @@ const towards = (yaw: number, pitch: number) => {
 };
 const vs = 'varying vec2 u;void main(){u=uv;gl_Position=vec4(position.xy,0.,1.);}';
 
+/** For one thing alone on a page: a large soft window from the left, a bright edge from behind, dark in between. */
+export const ALONE: Light = {
+  key: { yaw: -42, pitch: 46, size: 0.4, power: 1.05, colour: '#ffeed6' },
+  rim: { yaw: 148, pitch: 30, size: 0.3, power: 1.5, colour: '#dfe9ff' },
+  sky: { power: 0.16, colour: '#c9d6ee' },
+  shine: 0.95,
+  exposure: 1.05,
+  haze: 0,
+};
 export class Studio {
   renderer: THREE.WebGLRenderer;
   scene = new THREE.Scene();
@@ -84,6 +93,18 @@ export class Studio {
       'uniform sampler2D t;uniform vec2 d;uniform float cut,n;varying vec2 u;void main(){vec3 s=vec3(0.);float w=0.;for(int i=-16;i<=16;i++){float k=exp(-float(i*i)/90.);s+=max(texture2D(t,u+d*float(i)).rgb/n-cut,0.)*k;w+=k;}gl_FragColor=vec4(s/w,1.);}',
     depthTest: false,
   });
+  /** Develops one thing with nothing behind it. */
+  private clear = new THREE.ShaderMaterial({
+    uniforms: { t: { value: null }, n: { value: 1 }, exposure: { value: 1 } },
+    vertexShader: vs,
+    depthTest: false,
+    fragmentShader: `uniform sampler2D t;uniform float n,exposure;varying vec2 u;
+    vec3 s(vec3 c){return mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));}vec3 tone(vec3 x){x*=.72;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
+    void main(){vec4 q=texture2D(t,u)/n;float a=clamp(q.a,0.,1.);gl_FragColor=vec4(s(tone(q.rgb/max(a,.001)*exposure))*a,a);}`,
+  });
+  private alone = new THREE.Group();
+  private ground = new THREE.Mesh(new THREE.PlaneGeometry(60, 60), new THREE.ShadowMaterial({ opacity: 0.42 }));
+  private through = 1;
   private show = new THREE.ShaderMaterial({
     uniforms: {
       t: { value: null },
@@ -118,7 +139,7 @@ export class Studio {
     float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,colour);c=clamp(mix(vec3(.5),c,contrast),0.,1.);c+=(lo-.5019)*.5*(1.-l)*(1.-l)+(hi-.5019)*.5*l*l;float d=h(gl_FragCoord.xy)+h(gl_FragCoord.xy+17.3)-1.;c+=d*(.006+.035*grain*(.35+.65*(1.-abs(l*2.-1.))));gl_FragColor=vec4(c*(1.-black),1.);}`,
   });
   constructor() {
-    const r = new THREE.WebGLRenderer({ antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
+    const r = new THREE.WebGLRenderer({ alpha: true, antialias: false, preserveDrawingBuffer: true, powerPreference: 'high-performance' });
     this.renderer = r;
     r.toneMapping = THREE.NoToneMapping;
     r.shadowMap.enabled = true;
@@ -135,7 +156,11 @@ export class Studio {
       this.scene.add(l, l.target);
       return l;
     });
-    this.scene.add(this.root, this.room);
+    this.ground.rotation.x = -Math.PI / 2;
+    this.ground.receiveShadow = true;
+    this.alone.visible = false;
+    this.alone.add(this.ground);
+    this.scene.add(this.root, this.room, this.alone);
     this.quad.frustumCulled = false;
     this.board.add(this.quad);
   }
@@ -303,7 +328,7 @@ export class Studio {
     cam.fov = s.fov;
     cam.near = Math.max(0.01, s.dist * 0.05);
     cam.far = s.dist + 90;
-    this.renderer.setClearColor(this.back, 1);
+    this.renderer.setClearColor(this.through ? this.back : '#000', this.through);
     const aim = (l: THREE.DirectionalLight, d: THREE.Vector3, power: number, colour: string) => {
       l.visible = power > 0.001;
       l.intensity = power * 3;
@@ -532,6 +557,29 @@ export class Studio {
     u.hi!.value.set(f.lights ?? '#808080').convertLinearToSRGB();
     u.air!.value.set(light.rim.colour);
     this.pass(this.show, null);
+  }
+  /** A picture of one thing, `S` pixels square, see-through where nothing is. It stands in renderer.domElement until the next one. */
+  cut(thing: THREE.Object3D, view: Full, floor: number, light: Light, n: number, S: number) {
+    const wet = this.wet,
+      kind = this.press.kind;
+    this.wet = this.through = this.press.kind = 0;
+    this.root.visible = this.room.visible = false;
+    this.alone.visible = true;
+    this.ground.position.y = floor;
+    this.alone.add(thing);
+    this.begin(S, S);
+    this.expose(view, light, n, S, S);
+    const u = this.clear.uniforms;
+    u.t!.value = this.sum!.texture;
+    u.n!.value = this.count;
+    u.exposure!.value = light.exposure;
+    this.pass(this.clear, null);
+    thing.removeFromParent();
+    this.alone.visible = false;
+    this.root.visible = this.room.visible = true;
+    this.through = 1;
+    this.wet = wet;
+    this.press.kind = kind;
   }
   /** Where a point of the room is in the picture, 1080 high. */
   projector(view: Full, W: number) {

@@ -178,6 +178,8 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean,
       if (b.x < -2 || b.y < -2 || b.x + b.w > ASPECT[film.look.aspect] + 2 || b.y + b.h > 1082)
         once(`o${b.text}`, fault(`${at(s.info)}, "${b.text}"`, 'It is partly outside the picture', 'Shorter, or a smaller role'));
       const meant = film.script.scenes.find((x) => x.id === s.info.scene)?.words.some((x) => x.on && x.text.includes(b.text));
+      if (b.y + b.h > 1048 && b.y + b.h <= 1082 && film.scenes().at(-1)?.id === s.info.scene)
+        once(`e${b.text}`, fault(`${at(s.info)}, "${b.text}"`, 'It sticks to the lower edge of the last page', 'At least 60 pixels of air below it'));
       if ((b.over ?? 0) > 0.02 && !meant)
         once(
           `v${b.text}`,
@@ -666,7 +668,7 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
                 fault(
                   'look: medium',
                   `"${l.medium}" is only for a person who asked for it`,
-                  '"page": it has the depth, the dust, the glass and the light. The object is made with p.object',
+                  '"page": it has the depth, the dust, the glass and the light. The object is a solid thing that stands in it, with p.solid',
                 ),
               ]
             : []),
@@ -1183,12 +1185,21 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           `${Math.round(least * 100)} % or more, at least once in the scene: { size: … } or the camera close to it. If it is not needed here, leave it out: as a thumbnail at the side it was called "a grey gadget"`,
         ),
       );
+    const laid = pages.find((x) => x.info.laid);
+    if (laid)
+      f.push(
+        fault(
+          `${me.id}, "${laid.info.laid}"`,
+          `At ${(laid.info.t - me.start).toFixed(1)} s these words lie on the object`,
+          'The object lower or smaller, or the words beside it. Nothing stands on the one thing people should remember',
+        ),
+      );
     if (main && thing && s.did[me.id]!.includes('object') && !s.did[me.id]!.includes('through'))
       f.push(
         fault(
           me.id,
           `Nothing goes through the object (${thing.what})`,
-          "It only stands there. const at = p.object(…); p.become(t, '.before', '.after', 1, { by: at([0, 0, 0]) }) or p.spread(t, '.sheet', '.card', 1, { by: at([0, 60, 0]) })",
+          "It only stands there. const at = p.solid(…); p.become(t, '.before', '.after', 1, { by: at([0, 1, 0]) }) or p.spread(t, '.sheet', '.card', 1, { by: at([0, 1, 0]) })",
         ),
       );
     if (me.job === 'return' && thing) {
@@ -1207,7 +1218,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
         fault(
           me.id,
           `The object of the film (${thing.what}) is not in the main scene`,
-          `${thing.does}. Build it with p.object, and let the real thing go through it: p.become(t, '.before', '.after', 1, { by: at([0, 0, 0]) })`,
+          `${thing.does}. Build it in world.mjs from solid parts, stand it in the page with const at = p.solid(t, '.obj', w.thing, { yaw, pitch }), and let the real thing go through it: p.become(t, '.before', '.after', 1, { by: at([0, 0, 0]) })`,
         ),
       );
     if (me.job === 'return' && thing && !s.did[me.id]!.includes('object'))

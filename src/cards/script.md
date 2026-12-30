@@ -27,6 +27,10 @@ The middle is where films die. Each scene goes deeper into the SAME case instead
 
 The object of the concept is an actor, not a decoration. It stands in the first picture or arrives with the name, the fault cannot get past it, in the turn the real thing goes through it and comes out right, in "whole" everything comes out of it, and on the last page it stands still, beside the name. The voice never explains it ("it is like a loom"): one plain word at most, the eye does the rest.
 
+The second half stays in the same story. What comes out of the object in "whole" is the SAME thing that went in, with the same name and the same figure, or with no figure at all: six cards with six other amounts looked as if one bill became six sums, and all four judges called that half a list. On each card stands what is really written there, two lines of it, large. The real input is seen once as well, three lines, large.
+
+What it does not do is only said. No picture of it, no scene that goes dark for it.
+
 The person has a trade and a first name in the first two sentences, and is there again in the last two. "She" alone is nobody.
 
 A headline says what happens in ITS scene, in words a stranger knows, and never stands over a second or third thing. With the sound off, the headlines alone tell the story: read them in a row and see whether they do.

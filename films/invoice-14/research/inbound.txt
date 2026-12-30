@@ -1,0 +1,2 @@
+$ curl -s -X POST localhost:8787/v1/inbound/validate --data-binary @changed.xml   # amount due raised by 18 euros
+{"valid":false,"errors":[{"rule":"BR-CO-16","path":"PayableAmount","message":"The file says 2486.56, but its lines add up to 2468.56."}],"warnings":[],"syntax":"cii","profile":"peppol"}

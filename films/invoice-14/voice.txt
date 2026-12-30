@@ -1,0 +1,25 @@
+Lotte keeps the books at a Ghent brewery.
+More invoice rules start on the first of January.
+
+But today a studio bill reaches her.
+Two lines, and one big number below.
+It looks fine, so she starts to pay it.
+
+So E U e-invoice adds it up first.
+
+It takes the lines, never the total.
+The file claimed eighteen euros too much.
+
+So the screen says why, in plain words.
+Two digits had traded places.
+
+Their own bills go in too.
+One kind of input, each country’s own format.
+Germany, France, Croatia, Romania, Poland, Belgium.
+It even runs as one page, with no network.
+
+It does not send on Pepple by itself.
+But 415 tests check what it writes.
+
+Lotte pays what her lines add up to.
+Send the lines. It does the sums.

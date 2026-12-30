@@ -1,0 +1,422 @@
+{
+ "title": "The till that never asks for a total",
+ "bpm": 96,
+ "silent": "More invoice rules start in January 2027. A bill asks 2,486.56 but its own lines make 2,468.56, because two digits changed places. eu-einvoice adds it up, takes one kind of input for six national formats, and 415 tests check them.",
+ "scenes": [
+  {
+   "id": "date",
+   "beats": 12,
+   "job": "open",
+   "sees": "The brass till stands closed on the green counter, its seven drums blank, beside a tear-off calendar; a large date stands above.",
+   "changes": "The calendar leaf tears off and 1 January 2027 is underneath.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Lotte keeps the books at a Ghent brewery."
+    },
+    {
+     "at": 3.2,
+     "text": "More invoice rules start on the first of January.",
+     "fact": [
+      "germany",
+      "onejson"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "1 January 2027",
+     "from": 2.4,
+     "to": 7.4,
+     "at": "top",
+     "role": "display"
+    },
+    {
+     "text": "more e-invoice duties begin",
+     "from": 3.6,
+     "to": 7.4,
+     "at": "bottom",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 2.3,
+     "sound": "page"
+    },
+    {
+     "at": 2.6,
+     "sound": "thud"
+    }
+   ]
+  },
+  {
+   "id": "bill",
+   "beats": 16,
+   "link": "but today a bill lands on her desk",
+   "job": "break",
+   "sees": "A received invoice on receipt paper with two lines and a printed total of 2,486.56; a pencil moves to copy the big number into a payment.",
+   "changes": "The pencil writes the big number while the two lines above stay unread.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "But today a studio bill reaches her."
+    },
+    {
+     "at": 3.4,
+     "text": "Two lines, and one big number below.",
+     "fact": [
+      "inbound"
+     ]
+    },
+    {
+     "at": 6.3,
+     "text": "It looks fine, so she starts to pay it."
+    }
+   ],
+   "words": [
+    {
+     "text": "The bill asks €2,486.56",
+     "from": 0.6,
+     "to": 9.8,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "paper"
+    },
+    {
+     "at": 6.6,
+     "sound": "scratch"
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "beats": 8,
+   "link": "so the till gets the bill first",
+   "job": "name",
+   "sees": "The till grows large in the middle and its paper slot opens; the bill waits above it.",
+   "changes": "The till lights up and the bill leans into the slot.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "So eu-einvoice adds it up first.",
+     "say": "So E U e-invoice adds it up first.",
+     "fact": [
+      "totals"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice adds it up",
+     "from": 0.5,
+     "to": 4.8,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.5,
+     "sound": "key"
+    },
+    {
+     "at": 2.6,
+     "sound": "motor"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "beats": 24,
+   "link": "but it takes only the two lines, never the total",
+   "job": "turn",
+   "sees": "The two lines go into the slot, the printed total is left outside; the seven number drums roll and stop at 2,468.56; the old 2,486.56 hangs above, its 8 and 6 cross over.",
+   "changes": "The digits 8 and 6 roll past each other and the wrong amount becomes the right one.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "It takes the lines, never the total.",
+     "fact": [
+      "totals",
+      "onejson"
+     ]
+    },
+    {
+     "at": 11,
+     "text": "The file claimed eighteen euros too much.",
+     "fact": [
+      "inbound"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Its lines make €2,468.56",
+     "from": 5.4,
+     "to": 14.8,
+     "at": "top",
+     "role": "title"
+    },
+    {
+     "text": "BR-CO-16",
+     "from": 11.4,
+     "to": 14.8,
+     "at": "bottom-right",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.8,
+     "sound": "paper"
+    },
+    {
+     "at": 2.2,
+     "sound": "clack",
+     "times": 8,
+     "every": 0.28
+    },
+    {
+     "at": 5.2,
+     "sound": "thud"
+    },
+    {
+     "at": 6.3,
+     "sound": "wrong"
+    },
+    {
+     "at": 7.6,
+     "sound": "switch"
+    },
+    {
+     "at": 9.8,
+     "sound": "chime"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "cause",
+   "beats": 16,
+   "link": "so she sees exactly why on her screen",
+   "job": "part",
+   "sees": "The real Check a file screen of the Studio, large, going close to the red problem and its sentence, the till small in the corner with its drums at 2,468.56.",
+   "changes": "The view moves from the whole page to the red sentence.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "So the screen says why, in plain words.",
+     "fact": [
+      "plain"
+     ]
+    },
+    {
+     "at": 4.2,
+     "text": "Two digits had traded places.",
+     "fact": [
+      "inbound"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Two digits changed places",
+     "from": 0.8,
+     "to": 9.8,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "page"
+    },
+    {
+     "at": 4.2,
+     "sound": "tick"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "whole",
+   "beats": 28,
+   "link": "so her own invoices go through the same till",
+   "job": "whole",
+   "sees": "Lotte's one slip of two lines goes into the till; six receipt slips of different widths and shapes fan out, each headed by its format and filled with real content; a small case with an unplugged cord stands beside.",
+   "changes": "One slip becomes six.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Their own bills go in too."
+    },
+    {
+     "at": 3.6,
+     "text": "One kind of input, each country’s own format.",
+     "fact": [
+      "formats",
+      "onejson"
+     ]
+    },
+    {
+     "at": 8.2,
+     "text": "Germany, France, Croatia, Romania, Poland, Belgium.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 14,
+     "text": "It even runs as one page, with no network.",
+     "fact": [
+      "studio"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "One kind of input, six formats",
+     "from": 3.2,
+     "to": 17.3,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "paper"
+    },
+    {
+     "at": 4,
+     "sound": "motor"
+    },
+    {
+     "at": 5,
+     "sound": "paper",
+     "times": 6,
+     "every": 0.45
+    },
+    {
+     "at": 7.8,
+     "sound": "chime"
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "beats": 16,
+   "link": "but it is not a post office, and says so",
+   "job": "proof",
+   "sees": "The six slips lie in a row; a stamp presses a green check on each, naming the official checker; an unplugged plug lies beside the till; a large 415.",
+   "changes": "The checks land on the slips one after another.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "It does not send on Peppol by itself.",
+     "say": "It does not send on Pepple by itself.",
+     "fact": [
+      "nopeppol"
+     ]
+    },
+    {
+     "at": 4.2,
+     "text": "But 415 tests check what it writes.",
+     "fact": [
+      "tests"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "415 tests",
+     "from": 4.2,
+     "to": 9.8,
+     "at": "top",
+     "role": "display"
+    },
+    {
+     "text": "against official rules and schemas",
+     "from": 5,
+     "to": 9.8,
+     "at": "bottom",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 5,
+     "sound": "stamp",
+     "times": 6,
+     "every": 0.45
+    },
+    {
+     "at": 1,
+     "sound": "key"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "end",
+   "beats": 16,
+   "link": "so Lotte pays the right amount",
+   "job": "return",
+   "sees": "The first picture again: the till and the calendar, the bill now shows 2,468.56 on the drums; then the logo and name printed on a till slip out of light.",
+   "changes": "The drums ring green, then the slip with the name rises.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "Lotte pays what her lines add up to."
+    },
+    {
+     "at": 5.4,
+     "text": "Send the lines. It does the sums.",
+     "fact": [
+      "totals"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 3.4,
+     "to": 9.8,
+     "at": "centre",
+     "role": "display"
+    },
+    {
+     "text": "JSON in, six national formats out",
+     "from": 4.4,
+     "to": 9.8,
+     "at": "bottom",
+     "role": "line"
+    },
+    {
+     "text": "keerthivasan-venkitajalam.github.io/eu-einvoice",
+     "from": 5.4,
+     "to": 9.8,
+     "at": "bottom",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.4,
+     "sound": "chime"
+    },
+    {
+     "at": 3.2,
+     "sound": "paper"
+    }
+   ]
+  }
+ ]
+}

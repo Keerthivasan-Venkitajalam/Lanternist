@@ -1,7 +1,7 @@
 // The third way to draw: a real page, with real type, sharp and flat. The browser lays it out, a camera moves over it.
 // A shot gives the html once. Before every picture the page is put back as it was, so `play` only says how it is at second t.
 import * as air from './air.ts';
-import { glass, type Part } from './glass.ts';
+import { glass, type P3, type Part } from './glass.ts';
 import { arrive, chance, clamp, ease, mix, smooth } from './time.ts';
 
 export interface Rect {
@@ -105,6 +105,13 @@ export class Page {
   private looked = false;
   private leans = false;
   /** What happened in the air in this picture: become, beam, parade, apart. */
+  /** Photographs a solid thing alone. The stage gives it to every page. */
+  take?: (
+    thing: object,
+    yaw: number,
+    pitch: number,
+    lit: number,
+  ) => { picture: HTMLCanvasElement; side: number; w: number; h: number; at: (p: P3) => [number, number] };
   readonly did = new Set<string>();
   /** The largest the object stood in this picture, as a part of its height. */
   stood = 0;
@@ -938,6 +945,34 @@ export class Page {
     }
     return made.at;
   };
+  /**
+   * A real solid thing, of brass, wood or glass, in real light, standing in the page where `where` is: a <div> with a place and a size.
+   * The thing is built in world.mjs with the kit (group, box, turned, surface …) and is NOT given to kit.add. Move its parts before this call.
+   * Gives back a function: where a point [x, y, z] of the thing is on the page.
+   */
+  solid = (_t: number, where: string | Element, thing: object, how: { yaw?: number; pitch?: number; lit?: number } = {}) => {
+    const e = this.$(where) as HTMLElement;
+    if (!(thing as { isObject3D?: boolean })?.isObject3D)
+      throw new Error(`shots/${this.name}.mjs: p.solid(t, '.place', thing) needs a thing from world.mjs, for example w.till. This is ${typeof thing}`);
+    const [W, H] = [e.offsetWidth, e.offsetHeight];
+    if (W < 40 || H < 40) throw new Error(`shots/${this.name}.mjs: p.solid: the place of the thing is ${W} x ${H} pixels. Give the div a width and a height`);
+    const s = this.take!(thing, how.yaw ?? -22, how.pitch ?? 10, how.lit ?? 1),
+      scale = Math.min(W / s.w, H / s.h),
+      C = s.side * scale,
+      c = document.createElement('canvas'),
+      S = s.picture.width;
+    c.width = c.height = S;
+    c.getContext('2d')!.drawImage(s.picture, 0, 0);
+    c.style.cssText = `position:absolute;left:${(W - C) / 2}px;top:${(H - C) / 2}px;width:${C}px;height:${C}px;max-width:none;pointer-events:none`;
+    e.prepend(c);
+    e.dataset.object ??= '';
+    return (p: P3): [number, number] => {
+      const b = this.box(e),
+        q = s.at(p),
+        k = (b.w / W) * C;
+      return [b.x + b.w / 2 + (q[0] - 0.5) * k, b.y + b.h / 2 + (q[1] - 0.5) * k];
+    };
+  };
   /** The camera over the page: [[0, {}], [3, { at: '#total', fill: 0.6 }]]. It rests at each view and moves softly between them. */
   camera = (t: number, keys: [number, PageView][]) => {
     const view = (v: PageView) => {
@@ -1017,7 +1052,19 @@ export class Page {
   read() {
     const o = this.host.getBoundingClientRect(),
       k = o.width / this.W || 1,
-      texts: { text: string; x: number; y: number; w: number; h: number; size: number; ink: string; k: number; head: boolean; meant: boolean }[] = [],
+      texts: {
+        text: string;
+        x: number;
+        y: number;
+        w: number;
+        h: number;
+        size: number;
+        ink: string;
+        k: number;
+        head: boolean;
+        meant: boolean;
+        from: Element;
+      }[] = [],
       photos: { file: string; sharp: number; wide: number }[] = [],
       seen = (e: Element) => {
         let v = 1;
@@ -1077,6 +1124,7 @@ export class Page {
         head: Number.parseFloat(c.fontSize) * zoom >= 60,
         // Pale because that is the fault the film is showing.
         meant: !!e.closest('[data-faint], [data-voice]') || this.shaded(e),
+        from: e,
       });
     }
     for (const i of this.stage.querySelectorAll('img')) {
@@ -1084,6 +1132,30 @@ export class Page {
         src = i.getAttribute('src') ?? '';
       if (b.width && !/\.svg/.test(src) && seen(i) > 0.5 && b.right > o.left && b.left < o.right && b.bottom > o.top && b.top < o.bottom)
         photos.push({ file: src.replace(/^.*assets\//, '').replace(/\?.*/, ''), sharp: b.width / k / i.naturalWidth, wide: b.width / o.width });
+    }
+    // The object may also be built in html: data-object says which thing it is.
+    let laid: string | undefined;
+    for (const e of this.stage.querySelectorAll<HTMLElement>('[data-object], .sheet, .paper, .glass, .window, .panel, img')) {
+      const b = e.getBoundingClientRect(),
+        [x0, x1] = [Math.max(b.left, o.left), Math.min(b.right, o.right)],
+        [y0, y1] = [Math.max(b.top, o.top), Math.min(b.bottom, o.bottom)];
+      if (x1 <= x0 || y1 <= y0 || seen(e) < 0.5) continue;
+      const main = 'object' in e.dataset;
+      if (main) {
+        this.did.add('object');
+        this.stood = Math.max(this.stood, (y1 - y0) / o.height, ((x1 - x0) / o.height) * 0.6);
+      }
+      const [l, u, r, d] = [(b.left - o.left) / k, (b.top - o.top) / k, (b.right - o.left) / k, (b.bottom - o.top) / k];
+      laid ??= texts.find(
+        (q) =>
+          q.head &&
+          q.k > 0.5 &&
+          !e.contains(q.from) &&
+          Math.min(q.x + q.w, r) - Math.max(q.x, l) > 20 &&
+          Math.min(q.y + q.h, d) - Math.max(q.y, u) > q.h * 0.12 &&
+          // On a sheet a headline may stand, but not across its edge.
+          (main || q.y < u - 4 || q.y + q.h > d + 4 || q.x < l - 4 || q.x + q.w > r + 4),
+      )?.text;
     }
     const h = this.stage.querySelector('[data-hero]')?.getBoundingClientRect(),
       hero = h && {
@@ -1107,13 +1179,14 @@ export class Page {
     const ground = [...seenAt].sort((a, b) => b[1] - a[1])[0]?.[0],
       deep = this.leans || !!this.world.querySelector('[style*="3d("]');
     return {
-      texts,
+      texts: texts.map(({ from: _, ...q }) => q),
       photos,
       ground,
       deep,
       lit: (this.dark?.dim ?? 0) > 0.4,
       did: [...this.did],
       stood: this.stood ? Math.round(this.stood * 100) / 100 : undefined,
+      laid,
       shape: this.shape(o),
       covered: this.covered(o),
       whites: this.whites(o),

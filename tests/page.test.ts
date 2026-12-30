@@ -252,3 +252,32 @@ it('builds an object from solids, says where its points are, and sends the grain
   await th.load();
   await expect(at(1)).rejects.toThrow(/lathe, box, plate or rod/);
 });
+it('stands a real thing in the page: turned by its parts, the same whenever it is asked for, and no words may lie on it', async () => {
+  const world = (body: string) => writeFileSync(join(dir, 'film', 'world.mjs'), body);
+  world(
+    `export default (kit) => { const { group, box, surface, place } = kit, t = group(place(box(1, 1, 1, surface('brass', '#d8a94a')), [0, 0.5, 0])); t.knob = place(box(0.2, 0.2, 0.2, surface('plastic', '#f00')), [0, 1.1, 0]); t.add(t.knob); return { t }; };`,
+  );
+  const place = '<div class="obj" style="position:absolute;left:900px;top:200px;width:600px;height:700px"></div>';
+  put(
+    "w.t.knob.position.x += 0.3 * kit.ease(t, 1, 2); const q = p.solid(t, '.obj', w.t, { yaw: 0, pitch: 0 })([0, 0.6, 0]); p.$('#n').textContent = q.map(Math.round).join(' ');",
+    place,
+  );
+  await th.load();
+  const a = await at(0.5),
+    moved = await at(2.5),
+    b = await at(0.5);
+  expect(moved.jpeg.equals(a.jpeg)).toBe(false);
+  // What moved is put back by itself.
+  expect(b.jpeg.equals(a.jpeg)).toBe(true);
+  expect(a.info.did).toContain('object');
+  expect(a.info.stood).toBeGreaterThan(0.6);
+  expect(a.info.prints!.some((x) => x.text === '1200 550')).toBe(true);
+  expect(a.info.laid).toBeUndefined();
+  put("p.solid(t, '.obj', w.t, {});", `${place}<h2 style="left:1000px;top:400px;bottom:auto;font-size:90px">A headline</h2>`);
+  await th.load();
+  expect((await at(1)).info.laid).toBe('A headline');
+  put("p.solid(t, '.obj', w.nothing, {});", place);
+  await th.load();
+  await expect(at(1)).rejects.toThrow(/needs a thing from world.mjs/);
+  world('export default () => ({});');
+});

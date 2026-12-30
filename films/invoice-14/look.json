@@ -1,0 +1,52 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "page",
+  "colours": {
+    "counter": "#0b1d15",
+    "slip": "#f3f4ee",
+    "brass": "#d2a94f",
+    "wrong": "#ff6a4d",
+    "right": "#58d68d"
+  },
+  "ink": "#f3f4ee",
+  "quiet": "#a9bfb1",
+  "accent": "#ff6a4d",
+  "ground": "#0b1d15",
+  "fonts": {
+    "head": "Big Shoulders",
+    "body": "Hanken Grotesk",
+    "code": "DM Mono"
+  },
+  "weights": {
+    "head": 750,
+    "body": 450
+  },
+  "light": "window",
+  "room": {
+    "kind": "none",
+    "colour": "#0b1d15"
+  },
+  "materials": [
+    "glass of the number window",
+    "worn brass",
+    "thermal receipt paper"
+  ],
+  "hero": "A shop till seen from the front: a squat brass-edged glass case, a row of seven number drums behind a window, a small bell on its right shoulder, a paper slot on top with a torn zig-zag edge, a drawer slightly ajar below; the drum for the tens sits a hair crooked and the brass is rubbed bright where hands touch.",
+  "rule": "Nobody ever writes a total: only the drums make numbers. A claimed number is flat print; an added number stands on a drum.",
+  "instruments": [
+    "marimba",
+    "bells"
+  ],
+  "key": {
+    "root": "F",
+    "mode": "major"
+  },
+  "way": {
+    "lens": "long",
+    "clock": "smooth",
+    "camera": "still",
+    "words": "typed",
+    "music": "answer"
+  }
+}
