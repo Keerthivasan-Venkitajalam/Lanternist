@@ -367,7 +367,7 @@ The whole job, for the scene "whole": ${f.whole.does} It can: ${f.whole.can.join
         if (!n)
           return `${shotsCard}\n## Every scene is kept\nTo change one, change its file and submit { "scene": "its id", "seen": "what the pictures show now" }. When nothing is left to change, submit { "finished": true }.`;
         const t = film.scenes().find((x) => x.id === n.id)!;
-        return `${shotsCard}\n## Next: film/shots/${n.id}.mjs (${film.script.scenes.length - open.length} of ${film.script.scenes.length} are done)\n${JSON.stringify({ job: n.job, seconds: +t.seconds.toFixed(2), sees: n.sees, changes: n.changes, says: n.says.map((p) => ({ at: p.at, text: p.text })), words: n.words, cues: n.cues })}${s.weakest?.[n.id] ? `\nFrom the review: ${s.weakest[n.id]}` : ''}\nMedium: ${film.look.medium}. In the world: ${worldNames(film)}\n\nSubmit { "scene": "${n.id}" } when the file is there.${open.length === film.script.scenes.length ? `\n\n## A complete example of a shot\n${beginning('shot.mjs')}` : ''}`;
+        return `${shotsCard}\n## Next: film/shots/${n.id}.mjs (${film.script.scenes.length - open.length} of ${film.script.scenes.length} are done)\n${JSON.stringify({ job: n.job, seconds: +t.seconds.toFixed(2), sees: n.sees, changes: n.changes, says: n.says.map((p) => ({ at: p.at, text: p.text })), words: n.words, cues: n.cues })}${s.weakest?.[n.id] ? `\nFrom the review: ${s.weakest[n.id]}` : ''}\nMedium: ${film.look.medium}. In the world: ${worldNames(film)}\n\nSubmit { "scene": "${n.id}" } when the file is there. Quicker: write two to four scenes, then hand them in together: { "scenes": { "${n.id}": "", "another": "" } }. All scenes with their words and times are in film/script.json.${open.length === film.script.scenes.length ? `\n\n## A complete example of a shot\n${beginning('shot.mjs')}` : ''}`;
       }
       case 'sound':
         return `${soundCard}\n## Scenes\n${film
@@ -653,7 +653,7 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
       return world(film, s, data);
     }
     case 'shots':
-      return shot(film, s, scene ?? (data.scene as string | undefined), data);
+      return several(film, s, scene ?? (data.scene as string | undefined), data);
     case 'sound':
       return sound(film, s, data);
     case 'review':
@@ -859,6 +859,41 @@ export const sameView = (a: View, b: View) => {
   return a.set === b.set && turn < 16 && Math.abs(a.pitch - b.pitch) < 11 && wide < 1.4 && off < 0.28;
 };
 
+/** Up to four scenes in one call: { "scenes": { "open": "", "name": "what its pictures show" } }, or the ids in a row. */
+async function several(film: Film, s: State, scene: string | undefined, data: Data): Promise<Answer> {
+  const given = data.scenes,
+    ids = film.script.scenes.map((x) => x.id),
+    asked: [string, string][] =
+      given && typeof given === 'object' && !Array.isArray(given)
+        ? Object.entries(given).map(([k, v]) => [k, typeof v === 'string' ? v : ''])
+        : Array.isArray(given) && given.every((x) => typeof x === 'string')
+          ? (given as string[]).map((x) => [x, ''])
+          : (scene
+              ?.split(/[\s,]+/)
+              .filter(Boolean)
+              .map((x) => [x, '']) ?? []);
+  if (asked.length < 2 && !(asked.length && given)) return shot(film, s, scene, data);
+  const odd = asked.filter(([k]) => !ids.includes(k)).map(([k]) => k);
+  if (odd.length) return refuse(`There is no scene "${odd.join('", "')}". There are: ${ids.join(', ')}`);
+  const pictures: NonNullable<Answer['pictures']> = [],
+    said: string[] = [];
+  let bad = false;
+  for (const [id, seen] of asked.slice(0, 4)) {
+    const { scenes: _, scene: _s, seen: _w, ...rest } = data,
+      a = await shot(film, s, id, { ...rest, ...(seen ? { seen } : {}) });
+    bad ||= !!a.failed;
+    // The card is told once, at the end.
+    said.push(`## ${id}\n${a.text.split('\n\n# Step ')[0]}`);
+    pictures.push(...(a.pictures ?? []));
+    if (s.step !== 'shots') return { ...a, text: said.concat(card(film, s)).join('\n\n'), pictures };
+  }
+  const later = asked.slice(4).map(([k]) => k),
+    open = ids.filter((x) => !kept(film, s, x));
+  return (bad ? refuse : ok)(
+    `${said.join('\n\n')}\n\n${later.length ? `Four scenes at a time. Not looked at yet: ${later.join(', ')}. ` : ''}Still open: ${open.join(', ')}. Hand in what you changed together, and with it what the pictures of the good ones show: { "scenes": { "id": "", "other": "what its pictures show" } }`,
+    pictures,
+  );
+}
 async function shot(film: Film, s: State, id: string | undefined, data: Data): Promise<Answer> {
   const scenes = film.scenes(),
     me = scenes.find((x) => x.id === id);

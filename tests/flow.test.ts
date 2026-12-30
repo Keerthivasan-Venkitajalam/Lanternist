@@ -100,16 +100,25 @@ describe('a film from beginning to end', () => {
     const a = await flow.submit(dir, {}, first!.id);
     expect(a.failed).toBe(true);
     expect(a.text).toMatch(/shots.*mjs:2/);
-    for (const s of SCRIPT.scenes)
+    const saw = 'a brass bell in the middle that is pressed and leaves a stroke',
+      ids = SCRIPT.scenes.map((x) => x.id);
+    // One by one, and three together.
+    for (const group of [ids.slice(0, 1), ids.slice(1, 4), ids.slice(4, 5), ids.slice(5)]) {
+      const hand = (text: string) =>
+        group.length === 1
+          ? flow.submit(dir, text ? { seen: text } : {}, group[0])
+          : flow.submit(dir, { scenes: Object.fromEntries(group.map((x) => [x, text])) });
       for (const take of [1, 2]) {
-        writeFileSync(join(dir, 'film/shots', `${s.id}.mjs`), shotFor(s.id, take));
-        const seen = { seen: 'a brass bell in the middle that is pressed and leaves a stroke' },
-          r = await flow.submit(dir, take === 2 ? seen : {}, s.id);
-        if (take === 1) continue;
+        for (const id of group) writeFileSync(join(dir, 'film/shots', `${id}.mjs`), shotFor(id, take));
+        const r = await hand(take === 2 ? saw : '');
+        expect(r.pictures).toHaveLength(Math.min(4, group.length));
         // Nobody can have seen pictures that were not made yet.
-        expect(r.text, r.text).toContain('these pictures are new');
-        expect((await flow.submit(dir, seen, s.id)).text).toContain('is kept');
+        if (take === 2) expect(r.text.match(/these pictures are new/g)).toHaveLength(Math.min(4, group.length));
       }
+      const kept = await hand(saw);
+      expect(kept.text.match(/is kept/g), kept.text).toHaveLength(group.length);
+      if (group.length > 1) expect(kept.text.match(/# Step /g) ?? []).toHaveLength(step() === 'shots' ? 0 : 1);
+    }
     expect(step()).toBe('sound');
   }, 120000);
   it('writes the music and mixes it', async () => {
