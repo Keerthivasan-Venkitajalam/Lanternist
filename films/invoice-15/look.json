@@ -1,0 +1,54 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "page",
+  "colours": {
+    "walnut": "#170e08",
+    "brass": "#d8a648",
+    "leaf": "#f6f3ec",
+    "wrong": "#ff5a4f",
+    "right": "#4ecb80"
+  },
+  "ink": "#f6f1e6",
+  "quiet": "#c2b29c",
+  "accent": "#ff5a4f",
+  "ground": "#170e08",
+  "fonts": {
+    "head": "Rokkitt",
+    "body": "Hanken Grotesk",
+    "code": "JetBrains Mono"
+  },
+  "weights": {
+    "head": 700,
+    "body": 500
+  },
+  "light": "lamp",
+  "room": {
+    "kind": "none",
+    "colour": "#170e08"
+  },
+  "materials": [
+    "paper",
+    "glass",
+    "light"
+  ],
+  "hero": "A two-pan counter balance drawn in light and glass with a brass beam, a slightly worn post and shallow round pans hung on three thin chains; it stands level only when the stamped total equals the sum of the lines.",
+  "rule": "Level means passes: the beam is tilted while the written total differs from the sum of the lines.",
+  "instruments": [
+    "marimba",
+    "bells"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "dorian"
+  },
+  "way": {
+    "picture": "film",
+    "lens": "long",
+    "clock": "smooth",
+    "camera": "still",
+    "words": "stamped",
+    "music": "drone",
+    "size": "real"
+  }
+}

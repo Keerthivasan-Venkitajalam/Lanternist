@@ -1,0 +1,736 @@
+{
+  "film": "eu-einvoice",
+  "seed": 3738713850,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 2,
+    "script": 0,
+    "seen-date": 0,
+    "seen-bill": 1,
+    "seen-name": 0,
+    "seen-trust": 1,
+    "seen-formats": 1,
+    "seen-end": 0,
+    "seen-turn": 1,
+    "sound": 1,
+    "review": 2,
+    "seen-type": 0
+  },
+  "takes": {
+    "date": [
+      {
+        "n": 1,
+        "hash": "4c13bcea00c1",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "bill": [
+      {
+        "n": 1,
+        "hash": "b80fc325ac35",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "3a737d4248b5",
+        "hard": 2,
+        "soft": 2
+      },
+      {
+        "n": 3,
+        "hash": "df39e0b4f8ca",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 4,
+        "hash": "d1d7d46796b0",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 5,
+        "hash": "2b19f27da55f",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 6,
+        "hash": "d1d7d46796b0",
+        "hard": 1,
+        "soft": 2
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "117861f1af97",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "turn": [
+      {
+        "n": 1,
+        "hash": "11a29d015750",
+        "hard": 9,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "5894b13fd2ff",
+        "hard": 3,
+        "soft": 2
+      },
+      {
+        "n": 3,
+        "hash": "f8d00b9e455a",
+        "hard": 3,
+        "soft": 2
+      },
+      {
+        "n": 4,
+        "hash": "9599ab12e081",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 5,
+        "hash": "fc40a4936f95",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 6,
+        "hash": "5da5a56db500",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 7,
+        "hash": "d3c3bf1343d7",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 8,
+        "hash": "ce9bf1a6ed03",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "screen": [
+      {
+        "n": 1,
+        "hash": "1aca350c7d51",
+        "hard": 4,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "720d7f03b542",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "8df39f724e5f",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "15636dfdd8c7",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "886b2c50b669",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "type": [
+      {
+        "n": 1,
+        "hash": "b5c65ee7670f",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e28f5e9fb3fb",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "b8a38adbaf5c",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "formats": [
+      {
+        "n": 1,
+        "hash": "4674c5b9fad8",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "5664e2eb433d",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "62fea887b018",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "7d402d78b35d",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "trust": [
+      {
+        "n": 1,
+        "hash": "6a4386474072",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "75189afa4907",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "5e74bc1d7c60",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "6d904cfb89be",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "formats": "7d402d78b35d",
+    "trust": "5e74bc1d7c60",
+    "screen": "886b2c50b669",
+    "bill": "d1d7d46796b0",
+    "turn": "ce9bf1a6ed03",
+    "end": "6d904cfb89be",
+    "name": "117861f1af97",
+    "date": "4c13bcea00c1",
+    "type": "b8a38adbaf5c"
+  },
+  "results": [
+    {
+      "a": "lastday",
+      "b": "bookkeeper",
+      "winner": "lastday",
+      "why": "Money paid wrongly is felt at once and the two swapped digits can be remembered."
+    },
+    {
+      "a": "friday",
+      "b": "bookkeeper",
+      "winner": "bookkeeper",
+      "why": "One becoming seven is what the project exists for."
+    },
+    {
+      "a": "friday",
+      "b": "abacus",
+      "winner": "abacus",
+      "why": "The abacus shows the adding itself, where the lunch box only hides something."
+    },
+    {
+      "a": "scale",
+      "b": "abacus",
+      "winner": "scale",
+      "why": "A tipping balance says wrong without a single word, beads need reading."
+    },
+    {
+      "a": "scale",
+      "b": "tailor",
+      "winner": "scale",
+      "why": "The balance weighs the lines against the tag, which is exactly the check."
+    },
+    {
+      "a": "beekeeper",
+      "b": "tailor",
+      "winner": "tailor",
+      "why": "A measure against a label is nearer to adding again than honey in a jar."
+    },
+    {
+      "a": "beekeeper",
+      "b": "printshop",
+      "winner": "printshop",
+      "why": "One set text giving many editions is the main ability."
+    },
+    {
+      "a": "coldstore",
+      "b": "printshop",
+      "winner": "coldstore",
+      "why": "A barrier that stays down behaves differently when something is wrong."
+    },
+    {
+      "a": "coldstore",
+      "b": "airline",
+      "winner": "coldstore",
+      "why": "Counting a crate against its lid can be seen with no sound."
+    },
+    {
+      "a": "starchart",
+      "b": "airline",
+      "winner": "airline",
+      "why": "A crossed panel is readable, a star out of place is not."
+    },
+    {
+      "a": "starchart",
+      "b": "cutopen",
+      "winner": "cutopen",
+      "why": "The invoice and its lines are the real mechanism."
+    },
+    {
+      "a": "musicbox",
+      "b": "cutopen",
+      "winner": "cutopen",
+      "why": "The film has to work with the sound off."
+    },
+    {
+      "a": "musicbox",
+      "b": "xmltree",
+      "winner": "xmltree",
+      "why": "Code rising into one figure shows the sum without sound."
+    },
+    {
+      "a": "lastday",
+      "b": "xmltree",
+      "winner": "lastday",
+      "why": "A person pays too much, which a scroll of code does not make anyone feel."
+    },
+    {
+      "a": "abacus",
+      "b": "lastday",
+      "winner": "lastday",
+      "why": "The till case has a person and a cost."
+    },
+    {
+      "a": "bookkeeper",
+      "b": "scale",
+      "winner": "scale",
+      "why": "The balance forces the turn where the envelopes only list formats."
+    },
+    {
+      "a": "tailor",
+      "b": "friday",
+      "winner": "tailor",
+      "why": "The tape shows the fault in front of the eye."
+    },
+    {
+      "a": "abacus",
+      "b": "beekeeper",
+      "winner": "abacus",
+      "why": "Beads add, honey does not."
+    },
+    {
+      "a": "printshop",
+      "b": "scale",
+      "winner": "scale",
+      "why": "The beam tipping is a picture somebody can draw tomorrow."
+    },
+    {
+      "a": "tailor",
+      "b": "coldstore",
+      "winner": "coldstore",
+      "why": "The crate and barrier cover both the check and the many roads."
+    },
+    {
+      "a": "airline",
+      "b": "beekeeper",
+      "winner": "airline",
+      "why": "Numbered panels can carry every ability."
+    },
+    {
+      "a": "lastday",
+      "b": "coldstore",
+      "winner": "lastday",
+      "why": "A person pays eighteen euros too much, which is felt more than a gate or a magnet."
+    },
+    {
+      "a": "lastday",
+      "b": "scale",
+      "winner": "scale",
+      "why": "A ten-year-old names a balance from its outline, it tips when the sum is wrong and parcels can leave it for every format."
+    },
+    {
+      "a": "lastday",
+      "b": "cutopen",
+      "winner": "lastday",
+      "why": "A person pays eighteen euros too much, which is felt more than a gate or a magnet."
+    },
+    {
+      "a": "coldstore",
+      "b": "lastday",
+      "winner": "lastday",
+      "why": "A person pays eighteen euros too much, which is felt more than a gate or a magnet."
+    },
+    {
+      "a": "coldstore",
+      "b": "scale",
+      "winner": "scale",
+      "why": "A ten-year-old names a balance from its outline, it tips when the sum is wrong and parcels can leave it for every format."
+    },
+    {
+      "a": "coldstore",
+      "b": "cutopen",
+      "winner": "coldstore",
+      "why": "The crate counted against its lid behaves differently when wrong and leads to many roads."
+    },
+    {
+      "a": "scale",
+      "b": "lastday",
+      "winner": "scale",
+      "why": "A ten-year-old names a balance from its outline, it tips when the sum is wrong and parcels can leave it for every format."
+    },
+    {
+      "a": "scale",
+      "b": "coldstore",
+      "winner": "scale",
+      "why": "A ten-year-old names a balance from its outline, it tips when the sum is wrong and parcels can leave it for every format."
+    },
+    {
+      "a": "scale",
+      "b": "cutopen",
+      "winner": "scale",
+      "why": "A ten-year-old names a balance from its outline, it tips when the sum is wrong and parcels can leave it for every format."
+    },
+    {
+      "a": "cutopen",
+      "b": "lastday",
+      "winner": "lastday",
+      "why": "A person pays eighteen euros too much, which is felt more than a gate or a magnet."
+    },
+    {
+      "a": "cutopen",
+      "b": "coldstore",
+      "winner": "coldstore",
+      "why": "The crate counted against its lid behaves differently when wrong and leads to many roads."
+    },
+    {
+      "a": "cutopen",
+      "b": "scale",
+      "winner": "scale",
+      "why": "A ten-year-old names a balance from its outline, it tips when the sum is wrong and parcels can leave it for every format."
+    }
+  ],
+  "let": [
+    {
+      "where": "screen",
+      "says": "problem.png is a picture of a whole window: its letters are about 9 pixels high here",
+      "why": "problem.png is a tight crop of one result card, photographed at five times the size from the built Studio. Its sentence stands more than 30 pixels high in the film, as the returned pictures show."
+    },
+    {
+      "where": "type",
+      "says": "ready.png is a picture of a whole window: its letters are about 13 pixels high here",
+      "why": "ready.png is a tight crop of one Studio card photographed from the built Studio, not a whole window; its amount and green sentence are readable in the returned pictures."
+    }
+  ],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "scale",
+  "dealt": [
+    {
+      "row": "music",
+      "not": "song",
+      "but": "drone"
+    },
+    {
+      "row": "words",
+      "not": "set",
+      "but": "stamped"
+    }
+  ],
+  "numbers": {
+    "date": [
+      "1 January 2027: e-invoices",
+      "Germany · firms above €800,000 turnover"
+    ],
+    "bill": [
+      "The total is 18 euros too high",
+      "INV-2026-0042 · to Brouwerij De Kroon NV",
+      "€1,900.00",
+      "€159.96",
+      "VAT 21 %",
+      "€399.00",
+      "VAT 6 %",
+      "€9.60",
+      "€2,486.56"
+    ],
+    "name": [
+      "1,900.00",
+      "1,900.00 + 159.96",
+      "1,900.00 + 159.96 + 399.00",
+      "1,900.00 + 159.96 + 399.00 + 9.60"
+    ],
+    "turn": [
+      "The lines add up to 2468.56",
+      "1,900.00",
+      "159.96",
+      "399.00",
+      "9.60",
+      "€2,4",
+      "8",
+      "6",
+      ".56",
+      "€2,468.56",
+      "INV-2026-0042"
+    ],
+    "screen": [],
+    "type": [
+      "BE0123456",
+      "BE0123456749",
+      "4",
+      "3",
+      "39.99"
+    ],
+    "formats": [
+      "INV-2026-0042",
+      "€2,468.56",
+      "CustomizationID …peppol.eu:2017: poacc:billing:3.0 PayableAmount 2468.56",
+      "CustomizationID …xeinkauf.de:kosit: xrechnung_3.0 PayableAmount 2468.56",
+      "DuePayableAmount 2468.56 …peppol.eu:2017: poacc:billing:3.0",
+      "%PDF-1.7 PDF/A-3 factur-x.xml attached inside",
+      "…mfin.gov.hr: cius-2025:1.0 KPD product codes, found by words",
+      "…efactura. mfinante.ro: CIUS-RO:1.0.1",
+      "KSeF FA(3)",
+      "FA (3) schema 1-0E"
+    ],
+    "trust": [
+      "415 tests, against official validators",
+      "KSeF FA(3)"
+    ],
+    "end": []
+  },
+  "away": [],
+  "grounds": {
+    "date": "rgb(23, 14, 8)",
+    "bill": "rgb(23, 14, 8)",
+    "name": "rgb(23, 14, 8)",
+    "turn": "rgb(23, 14, 8)",
+    "screen": "rgb(23, 14, 8)",
+    "type": "rgb(23, 14, 8)",
+    "formats": "rgb(23, 14, 8)",
+    "trust": "rgb(23, 14, 8)",
+    "end": "rgb(23, 14, 8)"
+  },
+  "deep": {
+    "date": false,
+    "bill": false,
+    "name": false,
+    "turn": false,
+    "screen": false,
+    "type": false,
+    "formats": true,
+    "trust": false,
+    "end": false
+  },
+  "frames": {
+    "formats": [
+      0.31041727066040037,
+      0.3310264587402344,
+      0.3797080675760905,
+      0.2673040601942274
+    ],
+    "trust": [
+      0.031899805863698324,
+      0.3317844814724392,
+      0.9329916636149088,
+      0.41129384923864293
+    ],
+    "screen": [
+      0.014370945096015931,
+      0.17918784530074508,
+      1.0540369033813477,
+      0.5992270010489005
+    ],
+    "bill": [
+      0.47364304860432943,
+      0.22822919774938513,
+      0.5054283142089844,
+      0.580979241265191
+    ],
+    "turn": [
+      0.39455798467000325,
+      0.4812550862630208,
+      0.5581905364990234,
+      0.44983656141493056
+    ],
+    "end": [
+      0.2890194257100423,
+      0.2657661437988281,
+      0.42130683263142904,
+      0.46864807694046584
+    ],
+    "name": [
+      0.26756079991658527,
+      0.21947540000632956,
+      0.4636329968770345,
+      0.5614882857711226
+    ],
+    "date": [
+      0.1838264306386312,
+      0.23814253630461515,
+      0.6302404403686523,
+      0.5990666142216435
+    ],
+    "type": [
+      0.08850225607554117,
+      0.49645357485170716,
+      0.8194341659545898,
+      0.3826798050491898
+    ]
+  },
+  "lit": {
+    "date": false,
+    "bill": true,
+    "name": false,
+    "turn": true,
+    "screen": false,
+    "type": false,
+    "formats": false,
+    "trust": false,
+    "end": false
+  },
+  "did": {
+    "date": [
+      "mood",
+      "object"
+    ],
+    "bill": [
+      "object",
+      "mood"
+    ],
+    "name": [
+      "mood",
+      "object"
+    ],
+    "turn": [
+      "object",
+      "become",
+      "through",
+      "mood"
+    ],
+    "screen": [],
+    "type": [
+      "mood"
+    ],
+    "formats": [
+      "mood",
+      "spread",
+      "become"
+    ],
+    "trust": [
+      "mood",
+      "approve"
+    ],
+    "end": [
+      "mood",
+      "object",
+      "gather"
+    ]
+  },
+  "shapes": {
+    "formats": "middle",
+    "trust": "middle",
+    "screen": "middle",
+    "bill": "beside",
+    "turn": "beside",
+    "end": "middle",
+    "name": "middle",
+    "date": "middle",
+    "type": "middle"
+  },
+  "plans": {
+    "formats": true,
+    "trust": false,
+    "screen": false,
+    "bill": false,
+    "turn": false,
+    "end": false,
+    "name": false,
+    "date": false,
+    "type": false
+  },
+  "bright": {
+    "formats": [
+      0.1696932189542362,
+      0.20826977805008662,
+      0.1663750113471338
+    ],
+    "trust": [
+      0.13980393291574836,
+      0.16852199074072371,
+      0.1380436751089603
+    ],
+    "screen": [
+      0.5552281227304205,
+      0.5379281045750471,
+      0.5274901960782904
+    ],
+    "bill": [
+      0.27482318899784225,
+      0.24073401189181143,
+      0.2360786129266781
+    ],
+    "turn": [
+      0.1839531363471235,
+      0.17586223447712912,
+      0.14219731526868915
+    ],
+    "end": [
+      0.18255698529408973,
+      0.23408462690631673,
+      0.17031601761073223
+    ],
+    "name": [
+      0.2793013003812784,
+      0.16835381490557969,
+      0.13638976261803784
+    ],
+    "date": [
+      0.2689907066993665,
+      0.2183963893427574,
+      0.14092140976764325
+    ],
+    "type": [
+      0.26805928876177193,
+      0.26550805646331055,
+      0.2345541825526355
+    ]
+  },
+  "views": {},
+  "draft": "1aa4ba29d4dc",
+  "weakest": {},
+  "reviewed": "1aa4ba29d4dc",
+  "known": [
+    "trust: The cards stand empty while the limit is spoken.",
+    "formats: The row of all seven is too small to read.",
+    "date: The balance has little to do."
+  ]
+}

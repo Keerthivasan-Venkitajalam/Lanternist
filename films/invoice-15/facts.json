@@ -1,0 +1,141 @@
+{
+  "product": "eu-einvoice",
+  "address": "keerthivasan-venkitajalam.github.io/eu-einvoice",
+  "mechanism": {
+    "input": "one invoice typed in once, or a received invoice file",
+    "decision": "every total is worked out again from the lines; no total is taken on trust",
+    "at": "src/app.ts:326",
+    "output": "the file the country asks for, or the sum that does not add up, with its rule number",
+    "usual": "the amount at the bottom is believed as it is written",
+    "surprise": "a file that says 2486.56 is answered with: its lines add up to 2468.56",
+    "verb": "add up"
+  },
+  "whole": {
+    "now": "E-invoices are becoming law across the EU: Germany starts issuing from 1 January 2027 for larger businesses.",
+    "does": "One invoice goes in and a checked e-invoice comes out, in the format each country asks for.",
+    "main": "formats",
+    "trust": "official",
+    "can": [
+      "formats",
+      "catch",
+      "studio",
+      "pdf",
+      "hr",
+      "inbound"
+    ]
+  },
+  "facts": [
+    {
+      "id": "formats",
+      "says": "One JSON invoice becomes every format in its table, checked against the official validators",
+      "file": "README.md",
+      "quote": "### One JSON invoice, every format the EU mandates"
+    },
+    {
+      "id": "official",
+      "says": "Checked against the official validators",
+      "file": "README.md",
+      "quote": "Poland's KSeF FA(3), checked against the official validators, with an Invoice Studio front end."
+    },
+    {
+      "id": "tests",
+      "says": "The test suite has 415 tests against the official artefacts",
+      "number": "415",
+      "file": "README.md",
+      "quote": "The test suite (415 tests) checks generated invoices against the official artefacts, not just against itself"
+    },
+    {
+      "id": "germany",
+      "says": "Germany: issuing from 1 January 2027 above 800,000 euros turnover",
+      "number": "800000",
+      "file": "README.md",
+      "quote": "Issuing from 1 January 2027 above €800,000 turnover in the year before"
+    },
+    {
+      "id": "belgium",
+      "says": "Belgium: structured invoices between businesses since 1 January 2026",
+      "number": "2026",
+      "file": "README.md",
+      "quote": "Structured invoices between businesses [since 1 January 2026]"
+    },
+    {
+      "id": "catch",
+      "says": "A received CII file that says 2486.56 has lines that add up to 2468.56",
+      "number": "2486.56",
+      "file": "README.md",
+      "quote": "rule BR-CO-16 reports that the file says 2486.56 while its lines add up to 2468.56"
+    },
+    {
+      "id": "run",
+      "says": "On a test invoice, a raised amount due was caught",
+      "number": "2409.55",
+      "file": "film/research/run.txt",
+      "quote": "The file says 2409.55, but its lines add up to 2391.55."
+    },
+    {
+      "id": "totals",
+      "says": "The engine computes every total with exact decimal arithmetic",
+      "file": "README.md",
+      "quote": "the engine computes every total and the VAT breakdown with exact decimal arithmetic"
+    },
+    {
+      "id": "studio",
+      "says": "A web page where every rule is checked while you type, in plain words",
+      "file": "README.md",
+      "quote": "**Every rule is checked while you type.**"
+    },
+    {
+      "id": "pdf",
+      "says": "Factur-X / ZUGFeRD: a PDF with the data inside, for France and Germany",
+      "file": "README.md",
+      "quote": "PDF/A-3 with the CII inside"
+    },
+    {
+      "id": "hr",
+      "says": "Croatia's eRačun with product codes found by words",
+      "file": "README.md",
+      "quote": "For Croatia, product codes are found by number or by Croatian words"
+    },
+    {
+      "id": "inbound",
+      "says": "Received UBL, CII or Factur-X files are read and checked",
+      "file": "README.md",
+      "quote": "Drop in a received UBL, CII or Factur-X PDF and see the invoice itself"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "docs/studio-check-light.png",
+      "shows": "a received invoice on the left, and on the right: 1 problem found, the file says 2486.56 but its lines add up to 2468.56"
+    },
+    {
+      "file": "docs/studio-light.png",
+      "shows": "a form filled in, the finished invoice beside it, and the line: every rule passes"
+    },
+    {
+      "file": "docs/studio-croatia.png",
+      "shows": "a Croatian invoice with product codes found by words"
+    }
+  ],
+  "limits": [
+    {
+      "id": "nosend",
+      "says": "It does not send on the real Peppol network; only a sandbox ships",
+      "file": "README.md",
+      "quote": "Only a sandbox ships."
+    },
+    {
+      "id": "nolive",
+      "says": "The Romanian and Polish clients have not talked to the real services",
+      "file": "README.md",
+      "quote": "The ANAF and KSeF clients have not talked to the real services"
+    },
+    {
+      "id": "france",
+      "says": "French invoices must travel through an accredited platform, which this is not",
+      "file": "README.md",
+      "quote": "French invoices must travel through an accredited platform"
+    }
+  ],
+  "scene": "an invoice on a desk whose printed total is off by eighteen euros"
+}

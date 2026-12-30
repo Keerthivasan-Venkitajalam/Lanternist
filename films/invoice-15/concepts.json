@@ -1,0 +1,1060 @@
+{
+  "concepts": [
+    {
+      "id": "lastday",
+      "source": "case",
+      "person": "a shop owner who pays suppliers",
+      "needs": "to pay exactly what was really ordered",
+      "without": "pays 2486.56 because that is what is printed",
+      "cost": "18 euros paid too much, and the books no longer match",
+      "with": "sees that the lines add up to 2468.56 before paying",
+      "sentence": "A shop owner in Gent needs to believe the amount at the bottom of a bill, and what stands in the way is that nobody adds the lines again.",
+      "maps": [
+        {
+          "picture": "a received invoice with its total",
+          "means": "the file that arrives"
+        },
+        {
+          "picture": "the four lines of the invoice",
+          "means": "what the total should come from"
+        },
+        {
+          "picture": "a red ring on the total",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "the sum written again under the lines",
+          "means": "the engine computing it again"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catch",
+          "sets": "the two amounts, digit for digit"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same bill leaves again in each country's form"
+        },
+        {
+          "fact": "catch",
+          "shown": "the ring closes on 2486.56"
+        },
+        {
+          "fact": "studio",
+          "shown": "the owner types it in a form that checks while typing"
+        },
+        {
+          "fact": "pdf",
+          "shown": "the bill becomes a PDF with data inside"
+        },
+        {
+          "fact": "hr",
+          "shown": "a Croatian bill gets its product code by words"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file dropped on the page is read"
+        }
+      ],
+      "turn": "The bill looks correct. The lines add up again and two digits change places.",
+      "wonder": "Two digits of the total trade places in the air, 86 back to 68.",
+      "object": {
+        "what": "a shop till drawer",
+        "known": "seen in every shop everywhere",
+        "does": "it stays shut when the sum is wrong and opens when it adds up",
+        "why": "a till is where sums must be right"
+      },
+      "rule": "Only a number that was added again turns black.",
+      "breaks": "A till does not send bills.",
+      "first": "A bill with a large total, alone.",
+      "limit": "A small line says it does not send over the real network.",
+      "medium": "page",
+      "odds": 0.35,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "bookkeeper",
+      "source": "case",
+      "person": "a bookkeeper on the last working day of the year",
+      "needs": "to bill three countries before the year ends",
+      "without": "writes it three times and one comes back refused",
+      "cost": "payment waits until the refused bill is redone",
+      "with": "types it once and every country gets its own file",
+      "sentence": "A bookkeeper needs one bill to satisfy Germany, Belgium and Croatia, and what stands in the way is that each law wants another file.",
+      "maps": [
+        {
+          "picture": "one typed invoice",
+          "means": "one JSON input"
+        },
+        {
+          "picture": "envelopes of different countries",
+          "means": "the formats"
+        },
+        {
+          "picture": "a rejected envelope returned",
+          "means": "a rule that fails"
+        },
+        {
+          "picture": "a calendar leaf 1 January 2027",
+          "means": "the German date"
+        }
+      ],
+      "data": [
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one sheet goes into every envelope"
+        },
+        {
+          "fact": "catch",
+          "shown": "an envelope comes back with the sum ringed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the sheet is filled in by hand while ticks appear"
+        },
+        {
+          "fact": "pdf",
+          "shown": "one envelope is a PDF holding a second sheet"
+        },
+        {
+          "fact": "hr",
+          "shown": "one envelope asks for a code found by words"
+        },
+        {
+          "fact": "inbound",
+          "shown": "an arriving envelope is opened and read"
+        }
+      ],
+      "turn": "One file seems enough until the next country refuses it.",
+      "wonder": "One sheet becomes seven, each in its own shape, at once.",
+      "object": {
+        "what": "a coin sorting tray",
+        "known": "at every shop counter and in every piggy bank kit",
+        "does": "takes one pile and drops each coin into its own groove, and a false coin stays on top",
+        "why": "one heap goes in and each kind comes out in its place"
+      },
+      "rule": "One goes in, many come out.",
+      "breaks": "Nothing is really posted.",
+      "first": "A sheet and a calendar.",
+      "limit": "The slot for the real network is taped shut.",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "friday",
+      "source": "case",
+      "person": "a designer with one client in Belgium",
+      "needs": "to be paid by the brewery on time",
+      "without": "sends a plain PDF that no longer counts between businesses",
+      "cost": "the designer waits weeks for the money and has to send it again",
+      "with": "sends the structured invoice the law asks for",
+      "sentence": "A designer needs to be paid by a brewery, and what stands in the way is a PDF no accounting machine can read.",
+      "maps": [
+        {
+          "picture": "a PDF bill",
+          "means": "what people send today"
+        },
+        {
+          "picture": "the brewery inbox",
+          "means": "the buyer"
+        },
+        {
+          "picture": "a file lifted out of the PDF",
+          "means": "the embedded XML"
+        },
+        {
+          "picture": "a returned stamp",
+          "means": "refusal"
+        }
+      ],
+      "data": [
+        {
+          "fact": "belgium",
+          "sets": "the year on the returned stamp"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same bill is made in the format the buyer must receive"
+        },
+        {
+          "fact": "catch",
+          "shown": "a wrong sum is ringed before it leaves"
+        },
+        {
+          "fact": "studio",
+          "shown": "a form that lists what is still to fill in"
+        },
+        {
+          "fact": "pdf",
+          "shown": "the PDF opens and the data is inside"
+        },
+        {
+          "fact": "hr",
+          "shown": "the same for a Croatian client with a code"
+        },
+        {
+          "fact": "inbound",
+          "shown": "the brewery's answer file is read"
+        }
+      ],
+      "turn": "The PDF looks finished, then the machine sees nothing in it.",
+      "wonder": "A flat page opens like a box and a lattice of fields unfolds out of it.",
+      "object": {
+        "what": "a lunch box",
+        "known": "every school",
+        "does": "closed it looks like one thing, open it holds what matters",
+        "why": "PDF with data inside"
+      },
+      "rule": "Only fields are readable.",
+      "breaks": "A lunch box is not a file.",
+      "first": "A handsome PDF.",
+      "limit": "A label says a platform is still needed in France.",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "abacus",
+      "source": "object",
+      "sentence": "eu-einvoice is a school abacus, because both work every total out again from the lines, bead by bead.",
+      "maps": [
+        {
+          "picture": "beads pushed along a wire",
+          "means": "one line amount"
+        },
+        {
+          "picture": "the bottom wire holding the sum",
+          "means": "the computed total"
+        },
+        {
+          "picture": "a paper tag with another number",
+          "means": "the stated total"
+        },
+        {
+          "picture": "the frame turning into rows of sheets",
+          "means": "the formats per country"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catch",
+          "sets": "the two totals"
+        },
+        {
+          "fact": "tests",
+          "sets": "415 points of light on the glass edge"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one sheet in, a fan of sheets out, each with its country"
+        },
+        {
+          "fact": "catch",
+          "shown": "the glass stays dark until 2486.56 becomes 2468.56"
+        },
+        {
+          "fact": "studio",
+          "shown": "the sheet is typed while light already flickers through"
+        },
+        {
+          "fact": "pdf",
+          "shown": "one colour is a page with a second page folded inside"
+        },
+        {
+          "fact": "hr",
+          "shown": "one colour carries a product code found by a word"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a coloured sheet goes back in and comes out white and readable"
+        }
+      ],
+      "turn": "The tag says 2486.56 and looks right; the beads settle at 2468.56 and the tag drops.",
+      "wonder": "Every figure on the invoice breaks into beads that race along wires and settle into one sum, pushing the false tag off.",
+      "object": {
+        "what": "a bead abacus",
+        "known": "in every primary school and toy box",
+        "does": "slides beads until the sum of the rows shows, whatever a tag says",
+        "why": "counting again is what decides"
+      },
+      "rule": "Only counted beads shine.",
+      "breaks": "An abacus cannot write a file.",
+      "first": "A wooden abacus standing before a flat invoice.",
+      "limit": "One beam ends before the wall: nothing is sent to the real network.",
+      "medium": "page",
+      "odds": 0.1,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "scale",
+      "source": "trade",
+      "sentence": "eu-einvoice is a two-pan balance, because both work out every total again from the lines and take no written figure on trust.",
+      "maps": [
+        {
+          "picture": "the lines as weights in one pan",
+          "means": "line amounts"
+        },
+        {
+          "picture": "the printed total as a tag in the other pan",
+          "means": "stated total"
+        },
+        {
+          "picture": "the beam tipping",
+          "means": "BR-CO-16"
+        },
+        {
+          "picture": "wrapped parcels coming off the level scale",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catch",
+          "sets": "18 euros of tilt"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "a level scale releases parcels, one per country"
+        },
+        {
+          "fact": "catch",
+          "shown": "the beam tips at 2486.56"
+        },
+        {
+          "fact": "studio",
+          "shown": "weights are placed one by one and the needle moves at once"
+        },
+        {
+          "fact": "pdf",
+          "shown": "one parcel is see-through with a list inside"
+        },
+        {
+          "fact": "hr",
+          "shown": "one parcel has a code tag found by words"
+        },
+        {
+          "fact": "inbound",
+          "shown": "an arriving parcel is unpacked onto the pans"
+        }
+      ],
+      "turn": "The tag says one thing, the pan another.",
+      "wonder": "The beam tips, the tag's digits swap, the beam settles and parcels rise off it.",
+      "object": {
+        "what": "a two-pan balance",
+        "known": "markets, kitchens, school",
+        "does": "tips when the sum is wrong",
+        "why": "adding up is weighing"
+      },
+      "rule": "Level means passes.",
+      "breaks": "Money is not weight.",
+      "first": "A balance, level and empty.",
+      "limit": "One parcel stays on the counter: not sent.",
+      "medium": "page",
+      "odds": 0.45,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "tailor",
+      "source": "trade",
+      "sentence": "eu-einvoice is a tailor, because both measure the body again instead of trusting the number on the old label.",
+      "maps": [
+        {
+          "picture": "a measuring tape along the lines",
+          "means": "recomputation"
+        },
+        {
+          "picture": "an old label with a number",
+          "means": "stated total"
+        },
+        {
+          "picture": "one cloth cut into several coats",
+          "means": "formats"
+        },
+        {
+          "picture": "a coat that does not close",
+          "means": "a failed rule"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "the label number"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one measure, a coat per country"
+        },
+        {
+          "fact": "catch",
+          "shown": "the tape shows the label is wrong"
+        },
+        {
+          "fact": "studio",
+          "shown": "chalk marks appear as you measure"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a coat with the pattern sewn inside"
+        },
+        {
+          "fact": "hr",
+          "shown": "a coat with a Croatian label"
+        },
+        {
+          "fact": "inbound",
+          "shown": "an old coat is measured back into numbers"
+        }
+      ],
+      "turn": "The label on the coat says one size and looks right; then the tape runs along it and shows another number.",
+      "wonder": "One bolt of cloth falls into seven coats.",
+      "object": {
+        "what": "a tape measure",
+        "known": "sewing box at home",
+        "does": "pulls out and shows the true length",
+        "why": "measuring again, as the engine does"
+      },
+      "rule": "Only measured numbers are black.",
+      "breaks": "Coats are not files.",
+      "first": "A label swinging.",
+      "limit": "One coat has no hanger.",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "beekeeper",
+      "source": "trade",
+      "sentence": "eu-einvoice is a honey jar, because both show the total worked out from the lines and not the one on the label.",
+      "maps": [
+        {
+          "picture": "hexagon cells",
+          "means": "rules"
+        },
+        {
+          "picture": "a drop filling each cell",
+          "means": "each line amount"
+        },
+        {
+          "picture": "a comb in another shape",
+          "means": "another format"
+        },
+        {
+          "picture": "a leaking cell",
+          "means": "a failure"
+        }
+      ],
+      "data": [
+        {
+          "fact": "tests",
+          "sets": "415 cells"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one comb pours into many jars"
+        },
+        {
+          "fact": "catch",
+          "shown": "a jar labelled 2486.56 is not filled to the label"
+        },
+        {
+          "fact": "studio",
+          "shown": "cells fill as you type"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a jar with a paper inside"
+        },
+        {
+          "fact": "hr",
+          "shown": "a jar labelled in Croatian"
+        },
+        {
+          "fact": "inbound",
+          "shown": "honey poured back into cells"
+        }
+      ],
+      "turn": "The jar looks full to its label; then the level is measured and it stops short of the written figure.",
+      "wonder": "415 cells light one after another.",
+      "object": {
+        "what": "a honey jar",
+        "known": "every breakfast table",
+        "does": "shows its level against the label",
+        "why": "a level is a sum"
+      },
+      "rule": "Gold is checked, grey is not.",
+      "breaks": "Honey does not have rules.",
+      "first": "One empty comb.",
+      "limit": "One jar without a lid.",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "printshop",
+      "source": "place",
+      "sentence": "eu-einvoice is a print shop, because both set one text once and print it in every edition, recounting the columns each time.",
+      "maps": [
+        {
+          "picture": "one set text",
+          "means": "the invoice"
+        },
+        {
+          "picture": "editions coming off",
+          "means": "formats"
+        },
+        {
+          "picture": "a proof with a ringed sum",
+          "means": "failed rule"
+        },
+        {
+          "picture": "a bound book with a second booklet inside",
+          "means": "Factur-X"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "the number of editions"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "editions stack up"
+        },
+        {
+          "fact": "catch",
+          "shown": "the proof is ringed"
+        },
+        {
+          "fact": "studio",
+          "shown": "type is set while a proof updates"
+        },
+        {
+          "fact": "pdf",
+          "shown": "the booklet inside"
+        },
+        {
+          "fact": "hr",
+          "shown": "the Croatian edition with its codes"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a foreign edition is set back into type"
+        }
+      ],
+      "turn": "The proof looks fine but the column is wrong.",
+      "wonder": "One stroke of the roller, many different pages.",
+      "object": {
+        "what": "a paint roller",
+        "known": "seen in every home everywhere",
+        "does": "one pass leaves many prints",
+        "why": "one to many, as the engine does"
+      },
+      "rule": "Ink only where the sum holds.",
+      "breaks": "Rollers cannot refuse.",
+      "first": "A roller over a blank sheet.",
+      "limit": "One sheet left blank.",
+      "medium": "page",
+      "odds": 0.12,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "coldstore",
+      "source": "place",
+      "sentence": "eu-einvoice is a customs gate, because both count the lines again and take no total on trust.",
+      "maps": [
+        {
+          "picture": "a crate with a number on the lid",
+          "means": "stated total"
+        },
+        {
+          "picture": "items counted out",
+          "means": "line amounts"
+        },
+        {
+          "picture": "the barrier",
+          "means": "validation"
+        },
+        {
+          "picture": "lorries to different borders",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catch",
+          "sets": "the lid number"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "crates leave for each border"
+        },
+        {
+          "fact": "catch",
+          "shown": "the barrier stays down"
+        },
+        {
+          "fact": "studio",
+          "shown": "the crate is packed while a counter runs"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a crate with its list nailed inside"
+        },
+        {
+          "fact": "hr",
+          "shown": "a lorry for Croatia with codes"
+        },
+        {
+          "fact": "inbound",
+          "shown": "an incoming crate is counted"
+        }
+      ],
+      "turn": "The lid promises more than the crate holds.",
+      "wonder": "The barrier lifts and lorries fan out.",
+      "object": {
+        "what": "a level crossing barrier",
+        "known": "seen in streets everywhere",
+        "does": "stays down when something is wrong",
+        "why": "a gate, as the engine does"
+      },
+      "rule": "Barrier red or up.",
+      "breaks": "Customs do not compute sums.",
+      "first": "A crate on the floor.",
+      "limit": "The French road needs another gate.",
+      "medium": "page",
+      "odds": 0.25,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "airline",
+      "source": "genre",
+      "sentence": "eu-einvoice is an airline safety card, because both show in numbered panels what must be right before anything moves.",
+      "maps": [
+        {
+          "picture": "numbered panels",
+          "means": "the steps"
+        },
+        {
+          "picture": "a crossed-out panel",
+          "means": "a failed rule"
+        },
+        {
+          "picture": "arrows to flags",
+          "means": "formats"
+        },
+        {
+          "picture": "a figure dropping a file",
+          "means": "inbound"
+        }
+      ],
+      "data": [
+        {
+          "fact": "germany",
+          "sets": "the date panel"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one arrow splits into flags"
+        },
+        {
+          "fact": "catch",
+          "shown": "panel with the two totals crossed"
+        },
+        {
+          "fact": "studio",
+          "shown": "a hand types and ticks appear"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a panel of a page unfolding"
+        },
+        {
+          "fact": "hr",
+          "shown": "a Croatian panel"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a figure reads a received file"
+        }
+      ],
+      "turn": "Three panels pass with ticks and the card seems done; then panel four is struck through by the sum.",
+      "wonder": "The panels fold into one card that unfolds as many.",
+      "object": {
+        "what": "a folded leaflet",
+        "known": "seat pockets",
+        "does": "opens into many panels",
+        "why": "one to many, as the engine does"
+      },
+      "rule": "Green tick, red cross.",
+      "breaks": "Invoices are not emergencies.",
+      "first": "The card cover.",
+      "limit": "A panel marked not covered.",
+      "medium": "page",
+      "odds": 0.06,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "starchart",
+      "source": "genre",
+      "sentence": "eu-einvoice is a star chart, because both fix each point by computing its place and not by trusting a drawing.",
+      "maps": [
+        {
+          "picture": "stars",
+          "means": "line amounts"
+        },
+        {
+          "picture": "constellation lines",
+          "means": "sums"
+        },
+        {
+          "picture": "a star drawn in the wrong place",
+          "means": "a wrong total"
+        },
+        {
+          "picture": "other sky projections",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "tests",
+          "sets": "415 stars"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one sky projected several ways"
+        },
+        {
+          "fact": "catch",
+          "shown": "a star jumps to its computed place"
+        },
+        {
+          "fact": "studio",
+          "shown": "stars appear as typed"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a chart with coordinates folded inside"
+        },
+        {
+          "fact": "hr",
+          "shown": "a Croatian name beside a star"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a photographed sky read into coordinates"
+        }
+      ],
+      "turn": "The drawn star is not where the sum puts it.",
+      "wonder": "Scattered grains of numbers snap into a constellation.",
+      "object": {
+        "what": "a telescope",
+        "known": "shops and roofs",
+        "does": "brings the true place into view",
+        "why": "looking again, as the engine does"
+      },
+      "rule": "Computed points shine.",
+      "breaks": "Stars do not need laws.",
+      "first": "A dark sky.",
+      "limit": "One region unmapped.",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "cutopen",
+      "source": "artefact",
+      "sentence": "eu-einvoice is the invoice taken apart, because both work out every total again from the lines above it.",
+      "maps": [
+        {
+          "picture": "the Studio page",
+          "means": "the product"
+        },
+        {
+          "picture": "lines lifting off the page",
+          "means": "the input"
+        },
+        {
+          "picture": "a sum growing under them",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the page turning into XML",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catch",
+          "sets": "the two totals"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the page rotates through UBL, CII and PDF"
+        },
+        {
+          "fact": "catch",
+          "shown": "the stated total falls away"
+        },
+        {
+          "fact": "studio",
+          "shown": "the form beside the page"
+        },
+        {
+          "fact": "pdf",
+          "shown": "the PDF splits into page and data"
+        },
+        {
+          "fact": "hr",
+          "shown": "the Croatian page"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a dropped file becomes a page"
+        }
+      ],
+      "turn": "The page looks right until the lines lift off.",
+      "wonder": "The amounts lift off the page, merge into one sum, and the wrong one falls away.",
+      "object": {
+        "what": "a magnet",
+        "known": "the fridge door",
+        "does": "pulls the figures together; the false one is not attracted",
+        "why": "sum from parts, as the engine does"
+      },
+      "rule": "Only summed figures stick.",
+      "breaks": "Magnets do not add.",
+      "first": "The Studio page, flat and sharp.",
+      "limit": "A sent list says nothing sent.",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "musicbox",
+      "source": "object",
+      "sentence": "eu-einvoice is a music box, because both take the total from the lines themselves and never on trust from the lid.",
+      "maps": [
+        {
+          "picture": "pins on a drum",
+          "means": "lines"
+        },
+        {
+          "picture": "the tune",
+          "means": "the total"
+        },
+        {
+          "picture": "a sour note",
+          "means": "BR-CO-16"
+        },
+        {
+          "picture": "changing drums",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catch",
+          "sets": "the sour note"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same tune on several instruments"
+        },
+        {
+          "fact": "catch",
+          "shown": "a sour note at the total"
+        },
+        {
+          "fact": "studio",
+          "shown": "pins set one by one and heard"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a lid with the score inside"
+        },
+        {
+          "fact": "hr",
+          "shown": "a Croatian song"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a tune heard and written back into pins"
+        }
+      ],
+      "turn": "The tune sounds sweet until the last bar; then one pin is wrong and the note sours.",
+      "wonder": "The drum turns and one tune comes out as many.",
+      "object": {
+        "what": "a music box",
+        "known": "childhood shelves",
+        "does": "sounds wrong when a pin is wrong",
+        "why": "the parts decide"
+      },
+      "rule": "A clean note is a pass.",
+      "breaks": "Invoices make no sound.",
+      "first": "A closed box.",
+      "limit": "One note missing: no network.",
+      "medium": "page",
+      "odds": 0.04,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "xmltree",
+      "source": "artefact",
+      "sentence": "eu-einvoice is its own XML file unrolled, because both set every total beside the lines it was worked out from.",
+      "maps": [
+        {
+          "picture": "the Studio page",
+          "means": "the product"
+        },
+        {
+          "picture": "lines lifting off the page",
+          "means": "the input"
+        },
+        {
+          "picture": "a sum growing under them",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the page turning into XML",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catch",
+          "sets": "the two totals"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the page rotates through UBL, CII and PDF"
+        },
+        {
+          "fact": "catch",
+          "shown": "the stated total falls away"
+        },
+        {
+          "fact": "studio",
+          "shown": "the form beside the page"
+        },
+        {
+          "fact": "pdf",
+          "shown": "the PDF splits into page and data"
+        },
+        {
+          "fact": "hr",
+          "shown": "the Croatian page"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a dropped file becomes a page"
+        }
+      ],
+      "turn": "The long file looks complete and orderly; then one amount near its end does not match the lines above it.",
+      "wonder": "A scroll of code unrolls across the dark and its amount tags rise and add themselves into one glowing figure.",
+      "object": {
+        "what": "a kitchen sieve",
+        "known": "in every kitchen drawer and sand pit",
+        "does": "lets fine grains through and holds back the lump that does not belong",
+        "why": "only what really adds up passes"
+      },
+      "rule": "Only summed figures stick.",
+      "breaks": "Magnets do not add.",
+      "first": "The Studio page, flat and sharp.",
+      "limit": "A sent list says nothing sent.",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    }
+  ],
+  "out": []
+}

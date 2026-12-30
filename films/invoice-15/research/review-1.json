@@ -1,0 +1,29 @@
+{
+  "does": "It takes one invoice, adds its lines up again, says when the printed total is wrong, and writes the invoice in the format each European country asks for.",
+  "does_not": "It does not send on the real Peppol network itself; that is only said by the voice.",
+  "remember": "A brass balance tipped by a paper tag, and then two digits of 2,486.56 trading places into 2,468.56.",
+  "bored": {
+    "scene": "name",
+    "why": "The balance only hangs tipped for five seconds and nothing happens to it."
+  },
+  "advert": "One invoice in. Checked e-invoices out.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "name",
+      "why": "Nothing changes apart from the headline arriving.",
+      "change": "Let the four line weights be lifted and counted one after another."
+    },
+    {
+      "scene": "date",
+      "why": "A still balance for seven seconds, and who has to act from that date is not on screen.",
+      "change": "Let the pans swing gently to rest and add the label of who it applies to."
+    },
+    {
+      "scene": "type",
+      "why": "For four seconds three boxes sit at the top of an empty picture.",
+      "change": "Keep the fields in the middle while typing and move them up when the answer card comes."
+    }
+  ],
+  "by": "myself"
+}

@@ -1,0 +1,30 @@
+{
+  "does": "It adds an invoice's lines up again, names the rule when the printed total is wrong, and writes the invoice in each country's e-invoice format.",
+  "does_not": "It does not send on the real Peppol network itself; only the voice says so.",
+  "remember": "Two digits of 2,486.56 trading places over a brass balance that then comes level.",
+  "bored": {
+    "scene": "trust",
+    "why": "Seven empty cards wait four seconds before the first tick."
+  },
+  "advert": "One invoice in. Checked e-invoices out.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "trust",
+      "why": "The cards stand empty while the limit is spoken.",
+      "change": "Show the ticks sooner."
+    },
+    {
+      "scene": "formats",
+      "why": "The row of all seven is too small to read.",
+      "change": "Larger cards in the closing row."
+    },
+    {
+      "scene": "date",
+      "why": "The balance has little to do.",
+      "change": "Nothing needed."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "Every number on screen is the same invoice and matches what the built server answered, the fault and its repair can be followed with the sound off, and nothing is measured as wrong; the three weak spots are matters of pace."
+}

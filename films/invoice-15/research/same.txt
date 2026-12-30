@@ -1,0 +1,14 @@
+$ node film/research/same.mjs
+peppol ubl: 200
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>
+  <cbc:PayableAmount currencyID="EUR">2468.56</cbc:PayableAmount>
+xrechnung ubl: 200
+  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID>
+  <cbc:PayableAmount currencyID="EUR">2468.56</cbc:PayableAmount>
+cii: 200
+  <ram:ID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</ram:ID>
+  <ram:ID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</ram:ID>
+the file with its amount due raised: 2468.56 -> 2486.56
+  {"valid":false,"errors":[{"rule":"BR-CO-16","path":"PayableAmount","message":"The file says 2486.56, but its lines add up to 2468.56."}],"warnings":[],"syntax":"cii","profile":"peppol"}
+factur-x: 200
+  %PDF-1.7

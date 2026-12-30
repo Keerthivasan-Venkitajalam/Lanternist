@@ -402,10 +402,12 @@ export class Page {
           own = place ? undefined : getComputedStyle(this.$(l.at as string | Element)),
           // A card is cut out along its own edge. Round a line of text there is a little air, or a lighter frame would stand in the dark.
           card = !!own && (own.boxShadow !== 'none' || Number.parseFloat(own.borderRadius) > 8) && !/, 0\)$|transparent/.test(own.backgroundColor),
-          a = card ? 0 : (l.air ?? 14);
+          // A solid thing has no straight edges: round it the light is a wide, soft pool.
+          solid = !place && 'object' in (this.$(l.at as string | Element) as HTMLElement).dataset,
+          a = card ? 0 : (l.air ?? (solid ? 50 : 14));
         return {
-          round: card ? Number.parseFloat(own!.borderRadius) || 0 : 14,
-          soft: card ? 4 : 26,
+          round: card ? Number.parseFloat(own!.borderRadius) || 0 : solid ? 900 : 14,
+          soft: card ? 4 : solid ? 190 : 26,
           x: b.x - a,
           y: b.y - a,
           w: b.w + 2 * a,
@@ -643,6 +645,7 @@ export class Page {
     how: { seconds?: number; grains?: number; swirl?: number; size?: number; by?: [number, number] } = {},
   ) => {
     const a = this.$(from),
+      olds = typeof from === 'string' ? this.all(from) : [a],
       list = this.all(to),
       k = clamp((t - at) / (how.seconds ?? 2.4)),
       place = (e: Element | Range) => (e instanceof Element ? this.box(e) : this.where(e));
@@ -651,7 +654,9 @@ export class Page {
     if (k > 0 && k < 1) {
       const n = Math.round(Math.min(16000, how.grains ?? 9000)),
         each = Math.floor(n / list.length),
-        out = air.grains(a, each * list.length, place),
+        out = olds.flatMap((e, i) =>
+          air.grains(e, Math.floor(((i + 1) * each * list.length) / olds.length) - Math.floor((i * each * list.length) / olds.length), place),
+        ),
         c = this.sky('front');
       // Every part of the first thing goes to every one of the others.
       list.forEach((e, i) => {
@@ -673,7 +678,7 @@ export class Page {
         e.style.maskImage = dir === 'out' ? `linear-gradient(90deg, transparent ${p0}, #000 ${p1})` : `linear-gradient(90deg, #000 ${p0}, transparent ${p1})`;
       }
     };
-    veil(a, clamp(k / 0.5), 'out');
+    for (const e of olds) veil(e, clamp(k / 0.5), 'out');
     for (const e of list) veil(e, 1 - clamp((k - 0.52) / 0.44), 'in');
     return k;
   };

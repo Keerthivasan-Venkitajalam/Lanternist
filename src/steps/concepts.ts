@@ -322,6 +322,14 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
       f.push(
         fault(c.id, `"${c.object.what}" stands in every second film about software`, 'Take the object from the trade or the place that was drawn for you'),
       );
+    if (/\b(balance|(pair of|weighing|kitchen|jeweller'?s|two-pan) scales?|scales of justice|weighbridge)\b/.test(what))
+      f.push(
+        fault(
+          c.id,
+          `"${c.object.what}" is what everybody thinks of first when something is checked`,
+          'It was understood and remembered, and two of four judges called it the expected picture. What else in the world cannot be cheated? A coin slot, a lock with teeth, a turnstile, a mould: from the trade that was drawn for you',
+        ),
+      );
     if (/^(an? |the )?(loom|scale|bell|toaster)s?$/.test(what))
       f.push(fault(c.id, `"${c.object.what}" is an example from the card`, 'Find the one that belongs to this project alone'));
     if (things.has(what)) f.push(fault(c.id, `The object "${c.object.what}" is taken already`, 'Every concept has its own'));

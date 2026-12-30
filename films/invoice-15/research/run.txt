@@ -1,0 +1,66 @@
+$ node film/research/run.mjs
+version of the running server: 1.5.0
+POST /v1/invoices/ubl -> 200 application/xml; charset=utf-8 9245 bytes
+POST /v1/invoices/cii -> 200 application/xml; charset=utf-8 13074 bytes
+POST /v1/invoices/facturx -> 200 application/pdf 633463 bytes
+POST /v1/invoices/validate -> {
+ "valid": true,
+ "errors": [],
+ "warnings": [],
+ "totals": {
+  "lineExtension": "2091.46",
+  "allowanceTotal": "25.00",
+  "chargeTotal": "12.50",
+  "taxExclusive": "2078.96",
+  "taxTotal": "412.59",
+  "taxInclusive": "2491.55",
+  "prepaid": "100.00",
+  "payable": "2391.55",
+  "vatBreakdown": [
+   {
+    "category": "S",
+    "rate": 21,
+    "taxable": "1919.00",
+    "tax": "402.99"
+   },
+   {
+    "category": "S",
+    "rate": 6,
+    "taxable": "159.96",
+    "tax": "9.60"
+   }
+  ],
+  "lines": [
+   {
+    "id": "1",
+    "net": "1900.00"
+   },
+   {
+    "id": "2",
+    "net": "0.50"
+   },
+   {
+    "id": "3",
+    "net": "159.96"
+   },
+   {
+    "id": "4",
+    "net": "31.00"
+   }
+  ]
+ }
+}
+amount due in the file changed from 2391.55 to 2409.55
+POST /v1/inbound/validate -> {
+ "valid": false,
+ "errors": [
+  {
+   "rule": "BR-CO-16",
+   "path": "PayableAmount",
+   "message": "The file says 2409.55, but its lines add up to 2391.55."
+  }
+ ],
+ "warnings": [],
+ "syntax": "cii",
+ "profile": "peppol"
+}

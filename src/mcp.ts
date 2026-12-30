@@ -89,7 +89,7 @@ export function build(): McpServer {
     {
       title: 'Hand in this step',
       description:
-        'Checks the current step. If it holds, the next card comes back. If not, everything that has to change comes back. In the shots step give scene, after writing film/shots/<scene>.mjs. data also takes "because" (a reason to let something through after four tries) and "back" (the name of an earlier step).',
+        'Checks the current step. If it holds, the next card comes back. If not, everything that has to change comes back. In the shots step give scene, after writing film/shots/<scene>.mjs. data also takes "because" (a reason to let something through, from the third try on, together with "seen") and "back" (the name of an earlier step).',
       inputSchema: {
         project,
         data: z

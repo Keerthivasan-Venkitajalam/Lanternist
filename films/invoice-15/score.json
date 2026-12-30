@@ -1,0 +1,66 @@
+{
+  "chords": [
+    1,
+    7,
+    4,
+    1
+  ],
+  "scenes": {
+    "date": {
+      "play": [
+        "bells"
+      ],
+      "energy": 1
+    },
+    "bill": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "name": {
+      "play": [
+        "bells"
+      ],
+      "energy": 1
+    },
+    "turn": {
+      "play": [
+        "marimba",
+        "bells"
+      ],
+      "energy": 2
+    },
+    "screen": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "type": {
+      "play": [
+        "bells"
+      ],
+      "energy": 1
+    },
+    "formats": {
+      "play": [
+        "marimba",
+        "bells"
+      ],
+      "energy": 3
+    },
+    "trust": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "end": {
+      "play": [
+        "bells"
+      ],
+      "energy": 2
+    }
+  }
+}

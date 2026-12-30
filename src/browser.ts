@@ -229,6 +229,9 @@ export class Theatre {
         return r.end();
       }
       r.writeHead(200, { 'content-type': TYPES[extname(f).toLowerCase()] ?? 'application/octet-stream', 'cache-control': 'no-store' });
+      // What a shot imports is as new as the shot itself.
+      const mark = p.startsWith('/film/') && p.endsWith('.mjs') ? (q.url ?? '').split('?')[1] : undefined;
+      if (mark) return r.end(readFileSync(f, 'utf8').replace(/(\bfrom\s*|\bimport\s*\(?\s*)(['"])(\.{1,2}\/[^'"?]+\.m?js)\2/g, `$1$2$3?${mark}$2`));
       createReadStream(f).pipe(r);
     });
     await new Promise<void>((ok) => this.server!.listen(0, '127.0.0.1', ok));

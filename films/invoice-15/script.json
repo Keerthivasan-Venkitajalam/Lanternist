@@ -1,0 +1,430 @@
+{
+ "title": "Level means passes",
+ "bpm": 96,
+ "silent": "From 1 January 2027 e-invoices begin in Germany. A brewery bill says 18 euros more than its lines. eu-einvoice adds every line again, shows the right sum, then writes the one invoice in each country's format, checked by official validators.",
+ "scenes": [
+  {
+   "id": "date",
+   "beats": 12,
+   "job": "open",
+   "sees": "A level, empty two-pan balance on a deep walnut ground, a large date beside it.",
+   "changes": "The date is stamped on.",
+   "says": [
+    {
+     "at": 0.8,
+     "text": "From New Year, bigger German firms send e-invoices.",
+     "fact": [
+      "germany"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "1 January 2027: e-invoices",
+     "from": 0.6,
+     "to": 7.3,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "stamp",
+     "loud": 1
+    }
+   ]
+  },
+  {
+   "id": "bill",
+   "beats": 20,
+   "link": "but a bill can still be wrong",
+   "job": "break",
+   "sees": "The real invoice of a brewery: its four line amounts as small weights in one pan, the printed total as a tag in the other.",
+   "changes": "The tag lands and the beam tips to its side.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "Jonas pays the bills at a brewery."
+    },
+    {
+     "at": 3.4,
+     "text": "Today's bill looks perfectly fine."
+    },
+    {
+     "at": 6.4,
+     "text": "So he would pay the printed 2486.56 euros.",
+     "say": "So he would pay the printed two thousand four hundred eighty-six euros fifty-six.",
+     "fact": [
+      "catch"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "The total is 18 euros too high",
+     "from": 8.6,
+     "to": 12.3,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 5.2,
+     "sound": "paper",
+     "loud": 1
+    },
+    {
+     "at": 6.6,
+     "sound": "thud",
+     "loud": 1
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "beats": 8,
+   "link": "so something adds it up again",
+   "job": "name",
+   "sees": "The tilted balance, the name stamped above it.",
+   "changes": "The name is stamped.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "eu-einvoice adds up every line again.",
+     "say": "E U e-invoice adds up every line again.",
+     "fact": [
+      "totals"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice adds it all up",
+     "from": 0.6,
+     "to": 4.8,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "stamp",
+     "loud": 1
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "beats": 20,
+   "link": "so the lines are weighed",
+   "job": "turn",
+   "sees": "The four line amounts add into one sum; the tag's digits 86 swap to 68; the beam swings level and the invoice rises off it.",
+   "changes": "Two digits trade places and the beam levels.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Work, books, and the tax on both."
+    },
+    {
+     "at": 5.8,
+     "text": "Its lines add up to 2468.56 euros.",
+     "say": "Its lines add up to two thousand four hundred sixty-eight euros fifty-six.",
+     "fact": [
+      "catch"
+     ]
+    },
+    {
+     "at": 10.5,
+     "text": "Written again, its total is right.",
+     "fact": [
+      "totals",
+      "formats"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "The lines add up to 2468.56",
+     "from": 6,
+     "to": 12.3,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "coin",
+     "loud": 1
+    },
+    {
+     "at": 2,
+     "sound": "coin",
+     "loud": 1
+    },
+    {
+     "at": 3,
+     "sound": "coin",
+     "loud": 1
+    },
+    {
+     "at": 4,
+     "sound": "coin",
+     "loud": 1
+    },
+    {
+     "at": 5.6,
+     "sound": "switch",
+     "loud": 1
+    },
+    {
+     "at": 6.6,
+     "sound": "chime",
+     "loud": 1
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "screen",
+   "beats": 12,
+   "link": "so the app names the rule",
+   "job": "part",
+   "sees": "The real Check a file page of the Studio, close on the problem panel.",
+   "changes": "The view moves in on the sentence with the two totals.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "The file is checked, and the fault is named in plain words.",
+     "fact": [
+      "inbound"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "It names the rule it broke",
+     "from": 0.6,
+     "to": 7.3,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "page",
+     "loud": 1
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "type",
+   "beats": 12,
+   "link": "so the sender can check it while typing",
+   "job": "part",
+   "sees": "The real Studio form with the finished invoice beside it and the line that every rule passes.",
+   "changes": "The view moves to the green line.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Lea, who sends the bill, types it with every rule checked.",
+     "fact": [
+      "studio"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Every rule, checked while you type",
+     "from": 0.6,
+     "to": 7.3,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "key",
+     "loud": 1
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "formats",
+   "beats": 28,
+   "link": "so one invoice can leave in any format",
+   "job": "whole",
+   "sees": "From the level balance the same invoice comes out as sheets, one per format, each with two real lines of its file, passing by large.",
+   "changes": "Sheets rise off the balance one after another.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "And the one invoice leaves in the format each country asks for.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 5.2,
+     "text": "Peppol, Germany, and a PDF that carries its data inside.",
+     "fact": [
+      "pdf"
+     ]
+    },
+    {
+     "at": 10,
+     "text": "Croatia, Romania and Poland have their own.",
+     "fact": [
+      "hr"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "One invoice, each country's format",
+     "from": 0.6,
+     "to": 17,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "whoosh",
+     "loud": 0.6
+    },
+    {
+     "at": 3,
+     "sound": "paper",
+     "loud": 1
+    },
+    {
+     "at": 5,
+     "sound": "paper",
+     "loud": 1
+    },
+    {
+     "at": 7,
+     "sound": "paper",
+     "loud": 1
+    },
+    {
+     "at": 9,
+     "sound": "paper",
+     "loud": 1
+    },
+    {
+     "at": 11,
+     "sound": "paper",
+     "loud": 1
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "beats": 16,
+   "link": "but why believe it",
+   "job": "proof",
+   "sees": "The sheets get a green check one after another, each with the name of who checked.",
+   "changes": "Checks are stamped onto the results.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "It does not send on the real network itself.",
+     "fact": [
+      "nosend"
+     ]
+    },
+    {
+     "at": 4.2,
+     "text": "But official validators check what it writes, in 415 tests.",
+     "fact": [
+      "official",
+      "tests"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "415 tests, against official validators",
+     "from": 4.4,
+     "to": 9.6,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 4.6,
+     "sound": "stamp",
+     "loud": 1
+    },
+    {
+     "at": 5.6,
+     "sound": "stamp",
+     "loud": 1
+    },
+    {
+     "at": 6.6,
+     "sound": "stamp",
+     "loud": 1
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "beats": 16,
+   "link": "so the bill comes out level",
+   "job": "return",
+   "sees": "The balance, level and still, with the name large, one line and the address.",
+   "changes": "The name comes out of light.",
+   "says": [
+    {
+     "at": 1,
+     "text": "Every total gets added up again.",
+     "fact": [
+      "totals"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 0.8,
+     "to": 10,
+     "at": "top",
+     "role": "display"
+    },
+    {
+     "text": "One invoice in. Checked e-invoices out.",
+     "from": 2,
+     "to": 10,
+     "at": "bottom",
+     "role": "line"
+    },
+    {
+     "text": "keerthivasan-venkitajalam.github.io/eu-einvoice",
+     "from": 3,
+     "to": 10,
+     "at": "bottom",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.8,
+     "sound": "chime",
+     "loud": 1
+    }
+   ]
+  }
+ ]
+}

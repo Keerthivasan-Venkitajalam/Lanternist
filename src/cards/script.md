@@ -25,6 +25,10 @@ The words on screen never repeat the voice. (On a page the engine shows the spok
 
 The middle is where films die. Each scene goes deeper into the SAME case instead of opening a new subject. The cause of what broke at the beginning is told right there, not half a minute later.
 
+ONE WORLD. The films people kept were each one place, one thing and one light from the first second to the last: a strip of paper tickets in a white room, a note under a violet lamp, a page hanging in the dark. Everything the program does happens THERE, to that thing. Choose the place now and write it into "sees" of every scene: the same table, the camera nearer or further. A screen of the program stands in that place too. A second half made of cards and windows, with the thing gone, lost every comparison it was in.
+
+A sign is read from the first second: a balance that leans before anything lies on it, a red lamp before anything is wrong, says something false. At the start it is at rest.
+
 The object of the concept is an actor, not a decoration. It stands in the first picture or arrives with the name, the fault cannot get past it, in the turn the real thing goes through it and comes out right, in "whole" everything comes out of it, and on the last page it stands still, beside the name. The voice never explains it ("it is like a loom"): one plain word at most, the eye does the rest.
 
 The second half stays in the same story. What comes out of the object in "whole" is the SAME thing that went in, with the same name and the same figure, or with no figure at all: six cards with six other amounts looked as if one bill became six sums, and all four judges called that half a list. On each card stands what is really written there, two lines of it, large. The real input is seen once as well, three lines, large.

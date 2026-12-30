@@ -1202,9 +1202,24 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           "It only stands there. const at = p.solid(…); p.become(t, '.before', '.after', 1, { by: at([0, 1, 0]) }) or p.spread(t, '.sheet', '.card', 1, { by: at([0, 1, 0]) }). In a real place: p.room(t, views, { thing: w.press, through: w.bill }), and move w.bill through it",
         ),
       );
+    if (thing) {
+      // A film that leaves its thing and its place for a row of screens has become a list, and that is where every judge left it.
+      const i = scenes.indexOf(me),
+        gone = (x?: (typeof scenes)[number]) => !!x && !!s.did?.[x.id] && !s.did[x.id]!.some((y) => y === 'object' || y === 'room'),
+        met = scenes.slice(0, i).some((x) => s.did?.[x.id]?.includes('object')),
+        near = [scenes[i - 1], scenes[i + 1]].find(gone);
+      if (met && gone(me) && near)
+        f.push(
+          fault(
+            me.id,
+            `Neither here nor in "${near.id}", the scene beside it, is the object (${thing.what}) or its place to be seen`,
+            'Two scenes in a row without it are a list, and the story is over. Show this in the same place: the screen stands on the same table, the sheets come out of the same thing (p.room), or the thing stands beside them',
+          ),
+        );
+    }
     if (me.job === 'return' && thing) {
       const has = scenes.filter((x) => s.did?.[x.id]?.includes('object')).length;
-      if (has < scenes.length * 0.4)
+      if (has < scenes.length * 0.5)
         f.push(
           fault(
             me.id,
@@ -1243,12 +1258,16 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
   s.bright[me.id] = [0, 1, 2].map((c) => bright.reduce((a, b) => a + b[c]!, 0) / bright.length);
   const lit = Object.values(s.bright),
     apart = Math.max(...[0, 1, 2].map((c) => Math.max(...lit.map((x) => x[c]!)) - Math.min(...lit.map((x) => x[c]!))));
-  if (lit.length > 3 && apart < 0.12)
+  // One real place in one light is a world. The same flat page again and again is not.
+  const world = scenes.filter((x) => s.did?.[x.id]?.includes('room')).length > lit.length / 2;
+  if (lit.length > 3 && apart < 0.12 && !world)
     f.push(
       fault(
         me.id,
         `${lit.length} scenes, and all of them in the same light`,
-        'Make this one clearly darker or lighter, for a reason: room: { kind: "dark", colour: "#5a1210" } or room: { colour: "#f3efe4" } in the shot, together with its own light',
+        film.look.medium === 'page'
+          ? "Change the light for a reason: p.mood(t, [[0, 'var(--wine)']]) while it is wrong, p.light for one part in the dark. Or set most scenes in one real place with p.room, then the light may stay"
+          : 'Make this one clearly darker or lighter, for a reason: room: { kind: "dark", colour: "#5a1210" } or room: { colour: "#f3efe4" } in the shot, together with its own light',
       ),
     );
   s.views = Object.fromEntries(Object.entries(s.views ?? {}).filter(([k]) => k !== me.id && scenes.some((x) => x.id === k)));
@@ -1310,7 +1329,9 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
   if (!bad) s.tries[`seen-${me.id}`] = takes.length > 1 ? 1 : 0;
   saveState(film, s);
   const not = !seen
-    ? ''
+    ? why
+      ? 'A reason ("because") counts together with "seen": say what these pictures show in the same call.\n'
+      : ''
     : !shownBefore
       ? 'NOT KEPT YET: the file has changed, so these pictures are new. Look at them now, then say what they show.\n'
       : bad

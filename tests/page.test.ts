@@ -1,5 +1,5 @@
 // A shot that is a page: real html, laid out by the browser, photographed and measured.
-import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync, readFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, expect, it } from 'vitest';
@@ -295,4 +295,17 @@ it('stands a real thing in the page: turned by its parts, the same whenever it i
   expect(near.stood).toBeGreaterThan(0.6);
   expect(done.did).toContain('through');
   world('export default () => ({});');
+});
+it('takes what a shot imports as it is now, not as it was', async () => {
+  const other = join(dir, 'film', 'other.mjs'),
+    shot = join(dir, 'film', 'shots', `${first.id}.mjs`),
+    before = readFileSync(shot, 'utf8');
+  writeFileSync(other, "export const word = 'first';");
+  writeFileSync(shot, "import { word } from '../other.mjs';\nexport default { page: { html: `<h2>${word}</h2>`, play() {} } };");
+  await th.load();
+  expect((await at(1)).info.prints!.some((x) => x.text === 'first')).toBe(true);
+  writeFileSync(other, "export const word = 'second';");
+  await th.load();
+  expect((await at(1)).info.prints!.some((x) => x.text === 'second')).toBe(true);
+  writeFileSync(shot, before);
 });
