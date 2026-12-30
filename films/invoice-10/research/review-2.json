@@ -1,0 +1,30 @@
+{
+  "does": "It takes an invoice as data, adds up the totals itself, writes each country's e-invoice file and checks received ones.",
+  "does_not": "It does not deliver on the Peppol network by itself.",
+  "remember": "The 8 and the 6 jumping over each other in the total.",
+  "bored": {
+    "scene": "whole",
+    "why": "the six cards look alike apart from the country name"
+  },
+  "advert": "One invoice, every country's format",
+  "untrue": "none found; the parties and amounts are made up and labelled so",
+  "weakest": [
+    {
+      "scene": "whole",
+      "why": "six similar dark cards",
+      "change": "give each country a distinct picture"
+    },
+    {
+      "scene": "studio",
+      "why": "the screenshot's small text cannot be read",
+      "change": "rebuild the form in large type"
+    },
+    {
+      "scene": "inbound",
+      "why": "the screen behind the card is only texture",
+      "change": "crop closer to the problem box"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The case, the digit swap and the limit read without sound, the numbers agree and nothing measurable is wrong; the disk is nearly full."
+}

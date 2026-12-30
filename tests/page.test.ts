@@ -174,3 +174,33 @@ it('lets things pass in the depth of the room, one in front', async () => {
   expect(high(a, 'first')).toBeGreaterThan(high(a, 'second'));
   expect(high(b, 'second')).toBeGreaterThan(high(b, 'first'));
 });
+it('says how a picture is built, fills the room with a mood, and never shows a sum that is wrong', async () => {
+  put(
+    "p.$('table').style.display = 'none'; p.count(t, '#m', 0, 2, 2468.56, { digits: 2 }); p.mood(t, [[0, null], [1, '#c02020']]);",
+    '<div class="middle"><div class="huge" id="m"></div></div>',
+  );
+  await th.load();
+  const at = (t: number) => th.shoot({ times: [t], width: 640, samples: 1, measure: true });
+  const half = await at(0.9),
+    full = await at(2.5);
+  expect(half.info.shape).toBe('middle');
+  // What is measured is what it says in the end, also on the way.
+  expect(half.info.prints!.some((x) => x.text === '2,468.56')).toBe(true);
+  expect(full.info.did).toEqual(['mood']);
+  expect(full.info.ground).toBe(half.info.ground);
+  put(
+    '',
+    '<div class="sheet" data-hero style="position:absolute;left:60px;top:60px;width:700px;height:900px"></div><h2 class="title" style="position:absolute;left:1100px;top:300px">Words</h2>',
+  );
+  await th.load();
+  expect((await at(1)).info.shape).toBe('beside');
+});
+it('makes a thing out of light, also a logo drawn as svg', async () => {
+  const svg = '<svg id="logo" width="300" height="300" viewBox="0 0 10 10"><circle cx="5" cy="5" r="5" fill="#30c080"/></svg>';
+  put("p.gather(t, '#logo', 0.5, { seconds: 2 });", svg);
+  await th.load();
+  const at = async (t: number) => (await th.shoot({ times: [t], width: 640, samples: 1 })).jpeg;
+  const [none, way, there] = [await at(0.2), await at(1.4), await at(3)];
+  expect(way.length).toBeGreaterThan(none.length * 1.15);
+  expect(there.equals(none)).toBe(false);
+});

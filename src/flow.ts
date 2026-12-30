@@ -1090,14 +1090,49 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
       );
     // Understood by everybody and remembered by nobody: that is a film in which things only stand beside each other.
     s.did = { ...s.did, [me.id]: [...new Set(pages.flatMap((x) => x.info.did ?? []))] };
-    const wonders = scenes.some((x) => (s.did?.[x.id] ?? []).some((y) => y === 'become' || y === 'beam' || y === 'apart')),
-      main = scenes.some((x) => x.job === 'turn') ? me.job === 'turn' : me.job === 'proof';
-    if (!wonders && (main || Object.keys(s.did).length >= scenes.length))
+    const on = pages.find((x) => x.info.covered);
+    if (on)
       f.push(
         fault(
           me.id,
-          'Nothing in this film happens that a slide could not show: things stand beside each other, and nothing becomes anything',
-          "Here the main thing the project does has to happen in front of the eye: p.become(t, '.before', '.after', 1), p.beam(t, '.one', '.many', 1), or p.apart. Read the wonder of your concept again, and build that, large",
+          `${on.info.t.toFixed(1)} s: the sentence of the voice lies over the edge of ${on.info.covered}`,
+          'Leave the lowest 150 pixels free for it, or let the camera hold the thing higher with { lift: -0.06 }',
+        ),
+      );
+    // A film in which a thing stands on one side and words on the other, scene after scene, is a set of slides, however good each one is.
+    const kinds = pages.map((x) => x.info.shape).filter((x) => x !== undefined),
+      kind = kinds.length ? (kinds.some((x) => x !== 'beside') ? kinds.find((x) => x !== 'beside')! : 'beside') : undefined;
+    s.shapes = Object.fromEntries(Object.entries(s.shapes ?? {}).filter(([k]) => k !== me.id && scenes.some((x) => x.id === k)));
+    if (kind) s.shapes[me.id] = kind;
+    const side = Object.entries(s.shapes)
+      .filter(([, x]) => x === 'beside')
+      .map(([k]) => k);
+    if (kind === 'beside' && side.length > Math.max(2, scenes.length * 0.34))
+      f.push(
+        fault(
+          me.id,
+          `A thing on one side, words on the other: that is how ${side.join(', ')} are built`,
+          'Build this one in another way: ONE number or word alone in the middle (class "huge" in a "middle"), the camera inside the real thing so that it fills the picture, or things that pass by (p.parade)',
+        ),
+      );
+    // The last page is the one that stays on the screen when the film is over.
+    const logo = me.job === 'return' ? scout(film.project).marks[0] : undefined;
+    if (logo && !/(logo|icon|mark)[^"'`]*\.(svg|png)|<svg/i.test(readFileSync(film.path(`shots/${me.id}.mjs`), 'utf8')))
+      f.push(
+        fault(
+          me.id,
+          'The project has a logo, and it is not on the last page',
+          `Copy ${logo} to film/assets, put it into <div class="ending"><img class="logo" …>, and let it come together out of light: p.gather(t, '.logo', 0.3)`,
+        ),
+      );
+    // In the main scene, not in a side one: a title that dissolves is an effect, and the film stays what it was.
+    const main = scenes.some((x) => x.job === 'turn') ? me.job === 'turn' : me.job === 'proof';
+    if (main && !s.did[me.id]!.some((y) => y === 'become' || y === 'beam' || y === 'apart'))
+      f.push(
+        fault(
+          me.id,
+          'This is the main scene, and nothing in it happens that a slide could not show: things stand beside each other, and nothing becomes anything',
+          "Here the main thing the project does has to happen in front of the eye: p.become(t, '.before', '.after', 1), p.beam(t, '.one', '.many', 1), or p.apart. The wonder of your concept is to be built here, large, and not in a side scene",
         ),
       );
   }

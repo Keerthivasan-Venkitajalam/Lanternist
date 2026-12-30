@@ -1,7 +1,7 @@
 // The third way to draw: a real page, with real type, sharp and flat. The browser lays it out, a camera moves over it.
 // A shot gives the html once. Before every picture the page is put back as it was, so `play` only says how it is at second t.
 import * as air from './air.ts';
-import { arrive, clamp, ease, mix, smooth } from './time.ts';
+import { arrive, chance, clamp, ease, mix, smooth } from './time.ts';
 
 export interface Rect {
   x: number;
@@ -76,6 +76,15 @@ h1, h2, h3, p, ul, ol, table, figure, pre, dl, dd { margin: 0; padding: 0; font:
 img { display: block; max-width: none; } table { border-collapse: collapse; }
 .air { position: absolute; pointer-events: none; }
 .glass { position: relative; padding: 34px 40px; border-radius: 22px; color: var(--ink); background: linear-gradient(160deg, color-mix(in srgb, var(--c, var(--accent)) 26%, #0b0d14), #0b0d14 62%); border: 2px solid color-mix(in srgb, var(--c, var(--accent)) 46%, transparent); border-top: 5px solid var(--c, var(--accent)); box-shadow: 0 -14px 60px -18px var(--c, var(--accent)), 0 40px 90px rgba(0,0,0,.5); }
+.huge { font: 700 250px/1 var(--head); letter-spacing: -.02em; white-space: nowrap; font-variant-numeric: tabular-nums; }
+.middle { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 34px; text-align: center; }
+.window { position: relative; padding-top: 58px; border-radius: 16px; overflow: hidden; background: #e7e8ec; box-shadow: 0 0 0 1px rgba(255,255,255,.2), 0 50px 130px rgba(0,0,0,.6); }
+.window::before { content: ""; position: absolute; left: 24px; top: 20px; width: 18px; height: 18px; border-radius: 50%; background: #ff5f57; box-shadow: 30px 0 #febc2e, 60px 0 #28c840; }
+.window::after { content: attr(data-title); position: absolute; left: 130px; right: 130px; top: 12px; font: 500 22px/34px var(--body); text-align: center; color: #4a4d57; background: #fff; border-radius: 9px; }
+.ending { position: absolute; inset: 0; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 26px; text-align: center; }
+.ending .logo { height: 250px; margin-bottom: 22px; } .ending .name { font: 700 150px/1 var(--head); letter-spacing: -.03em; } .ending .line { font-size: 46px; } .ending .code { font-size: 36px; color: var(--quiet); }
+.ending ul { display: flex; gap: 34px; margin: 14px 0; padding: 0; list-style: none; font: 600 30px/1.3 var(--body); } .ending li { min-width: 130px; padding-top: 14px; border-top: 5px solid var(--c, var(--accent)); }
+.mood { position: absolute; inset: 0; pointer-events: none; }
 .parade { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; } .parade > * { position: absolute; }
 .marks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }`;
 
@@ -169,6 +178,8 @@ export class Page {
   $ = <T extends HTMLElement = HTMLElement>(what: string | Element): T => {
     const e = typeof what === 'string' ? this.stage.querySelector(what) : what;
     if (!e) throw new Error(`shots/${this.name}.mjs: nothing in the html is "${what}"`);
+    if (!(e instanceof Element))
+      throw new Error(`shots/${this.name}.mjs: this takes one selector or one element, not ${Array.isArray(e) ? 'a list' : typeof e}`);
     return e as T;
   };
   all = (what: string | Element | Element[]): HTMLElement[] => {
@@ -259,8 +270,27 @@ export class Page {
       return a.replace(/\B(?=(\d{3})+(?!\d))/g, how.group ?? ',') + (b ? `.${b}` : '');
     };
     const e = this.$(what);
-    e.textContent = say((how.start ?? 0) + (value - (how.start ?? 0)) * arrive(t, from, to));
-    this.ends.set(e, say(value));
+    const last = say(value),
+      k = clamp((t - from) / Math.max(0.01, to - from));
+    this.ends.set(e, last);
+    // A sum that is stopped halfway is a wrong sum, and somebody will stop there. So the figures settle one after the other, from the left, and what is not settled yet is pale.
+    if (how.start === undefined) {
+      const open = [...last].map((c, i) => [c, i] as const).filter(([c]) => /\d/.test(c)),
+        firm = open.length * k,
+        turn = Math.floor(t * 24);
+      let n = 0;
+      e.replaceChildren(
+        ...[...last].map((c) => {
+          const q = document.createElement('span');
+          const waits = /\d/.test(c) && n++ >= firm;
+          q.textContent = waits ? String(Math.floor(chance(turn + n * 7, 91) * 10)) : c;
+          if (waits) q.style.opacity = '0.16';
+          return q;
+        }),
+      );
+      return;
+    }
+    e.textContent = say(how.start + (value - how.start) * arrive(t, from, to));
   };
   private path(d: string, colour: string, width: number, k: number, fill?: string) {
     const p = document.createElementNS(SVG, 'path');
@@ -644,6 +674,7 @@ export class Page {
     const c = this.sky('back'),
       mid = (b: Rect): [number, number] => [b.x + b.w / 2, b.y + b.h / 2],
       a = Array.isArray(from) ? from : mid(this.box(from));
+    if (!a.every(Number.isFinite)) throw new Error(`shots/${this.name}.mjs: p.beam starts from a selector, an element or [x, y] in pixels of the page`);
     c.globalAlpha = off;
     this.all(to).forEach((e, i) => {
       const s = at + i * (how.every ?? 0.08),
@@ -657,6 +688,46 @@ export class Page {
       air.shine(c, a, [x - dx * f, y - dy * f], k, this.colour(how.colour, e), { width: how.width ?? 5, t, salt: 60 + i * 5 });
     });
     c.globalAlpha = 1;
+  };
+  /** What the room feels like: red while it is wrong, green when it is right. The ground stays the same, light of that colour fills it, and the accent goes with it. [second, colour or null]. */
+  mood = (t: number, keys: [number, string | null][]) => {
+    const list = [...keys].sort((a, b) => a[0] - b[0]),
+      n = list.findLastIndex((x) => x[0] <= t);
+    if (n < 0) return;
+    const now = list[n]!,
+      was = list[n - 1]?.[1],
+      k = n ? ease(t, now[0], now[0] + 0.7) : 1;
+    for (const [c, o] of [[was, 1 - k] as const, [now[1], k] as const]) {
+      if (!c || o <= 0) continue;
+      const [r, g, b] = this.colour(c),
+        e = document.createElement('div');
+      e.className = 'mood';
+      e.style.background = `radial-gradient(ellipse 95% 100% at 50% 44%, rgba(${r * 0.62},${g * 0.62},${b * 0.62},.42), rgba(${r * 0.4},${g * 0.4},${b * 0.4},.2) 78%)`;
+      e.style.opacity = String(o);
+      this.world.before(e);
+    }
+    if (now[1] && k > 0.3) this.stage.style.setProperty('--accent', `rgb(${this.colour(now[1]).join(',')})`);
+    if (now[1]) this.did.add('mood');
+  };
+  /** Light comes together from the whole room and is a thing: a logo, a name, a number. */
+  gather = (t: number, what: string | Element, at: number, how: { seconds?: number; grains?: number; size?: number } = {}) => {
+    const e = this.$(what),
+      k = clamp((t - at) / (how.seconds ?? 1.8));
+    if (k > 0) this.did.add('gather');
+    if (k > 0 && k < 1) {
+      const to = air.grains(e, how.grains ?? 6000, (q) => (q instanceof Element ? this.box(q) : this.where(q)), 17),
+        c = this.box(e),
+        [x, y] = [c.x + c.w / 2, c.y + c.h / 2],
+        from = to.map((g, i) => {
+          const a = chance(i, 71) * 6.283,
+            r = 260 + 900 * chance(i, 72) ** 0.6;
+          return { ...g, x: x + Math.cos(a) * r, y: y + Math.sin(a) * r * 0.7 };
+        });
+      air.fly(this.sky('front'), from, to, k, { swirl: 120, size: how.size ?? 2.4 });
+      air.glow(this.sky('back'), x, y, Math.max(c.w, c.h) * (0.6 + 0.9 * k), this.colour(undefined, e), 0.8 * Math.sin(Math.PI * k));
+    }
+    e.style.opacity = String(ease(k, 0.68, 0.98));
+    return k;
   };
   /** A soft light that comes out of a thing, 0 to 1. */
   glow = (what: string | Element | Element[], k: number, colour?: string) => {
@@ -730,6 +801,42 @@ export class Page {
     if (!d || d.dim < 0.3 || !this.world.contains(e)) return false;
     const b = this.box(e);
     return b.x + b.w / 2 < d.x || b.x + b.w / 2 > d.x + d.w || b.y + b.h / 2 < d.y || b.y + b.h / 2 > d.y + d.h;
+  }
+  /** How the picture is built: one thing alone in the middle, something that fills it, or a thing on one side and words on the other. */
+  private shape(o: DOMRect): string | undefined {
+    const seen = (e: HTMLElement) =>
+        e.checkVisibility({ opacityProperty: true, visibilityProperty: true } as never) && Number(getComputedStyle(e).opacity) > 0.4,
+      size = (e: Element) => {
+        const r = e.getBoundingClientRect(),
+          [x0, x1] = [Math.max(o.left, r.left), Math.min(o.right, r.right)],
+          [y0, y1] = [Math.max(o.top, r.top), Math.min(o.bottom, r.bottom)];
+        return { e, w: Math.max(0, x1 - x0) / o.width, h: Math.max(0, y1 - y0) / o.height, x: ((x0 + x1) / 2 - o.left) / o.width };
+      },
+      things = [...this.stage.querySelectorAll<HTMLElement>('[data-hero], .sheet, .glass, .window, .panel, .huge, img, .ending')]
+        .filter(seen)
+        .map(size)
+        .filter((q) => q.w * q.h > 0.02),
+      big = things.sort((a, b) => b.w * b.h - a.w * a.h)[0];
+    if (!big) return undefined;
+    if (big.w > 0.86 && big.h > 0.86 && !big.e.matches('.ending')) return 'inside';
+    if (Math.abs(big.x - 0.5) < 0.09) return 'middle';
+    return 'beside';
+  }
+  /** The sentence of the voice lies over the edge of a thing. */
+  private covered(o: DOMRect): string | undefined {
+    const v = [...this.stage.querySelectorAll<HTMLElement>('[data-voice]')].find((e) => e.childNodes.length);
+    if (!v) return undefined;
+    const r = document.createRange();
+    r.selectNodeContents(v);
+    const a = r.getBoundingClientRect();
+    for (const e of this.stage.querySelectorAll<HTMLElement>('.sheet, .glass, .window, .panel, [data-hero], img')) {
+      if (e.contains(v) || Number(getComputedStyle(e).opacity) < 0.3 || getComputedStyle(e).visibility === 'hidden') continue;
+      const b = e.getBoundingClientRect(),
+        w = Math.min(a.right, b.right) - Math.max(a.left, b.left),
+        h = Math.min(a.bottom, b.bottom) - Math.max(a.top, b.top);
+      if (w > o.width * 0.02 && h > a.height * 0.12) return e.id ? `#${e.id}` : `.${e.classList[0] ?? e.tagName.toLowerCase()}`;
+    }
+    return undefined;
   }
   /** Every piece of text that can be seen, where it is on the picture, and pictures of the real thing. */
   read() {
@@ -831,6 +938,8 @@ export class Page {
       deep,
       lit: (this.dark?.dim ?? 0) > 0.4,
       did: [...this.did],
+      shape: this.shape(o),
+      covered: this.covered(o),
       frame: h && { x: (h.x - o.x) / o.width, y: (h.y - o.y) / o.height, w: h.width / o.width, h: h.height / o.height },
       hollow: !!h && (h.width < 1 || h.height < 1),
       hero: hero ? +Math.max(hero.w * (hero.h > 0 ? 1 : 0), hero.h * (hero.w > 0 ? 1 : 0)).toFixed(3) : undefined,

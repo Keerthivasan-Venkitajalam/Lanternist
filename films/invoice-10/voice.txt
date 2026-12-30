@@ -1,0 +1,23 @@
+Lea bills a brewery in Gent.
+The page she sends looks perfectly fine.
+
+But Lea typed that total by hand,
+and the lines above it were not added again.
+So it asks eighteen euros more than the work and tax come to.
+
+E U e-invoice takes the invoice as plain data, and adds up every line itself.
+
+Give it the same lines.
+Two digits of her total had changed places.
+
+A file somebody else sent you is checked the same way,
+and it says what is wrong.
+
+There is a studio page, where you watch it build,
+and a missing field is named in plain words.
+
+One invoice, added and checked, becomes each country's file.
+It reads theirs, and sends yours once from the studio,
+but Peppol delivery needs a certified provider.
+
+Lea's page now says exactly what its own lines say.

@@ -1,0 +1,626 @@
+{
+  "film": "eu-einvoice",
+  "seed": 3861610972,
+  "step": "done",
+  "tries": {
+    "concepts": 1,
+    "script": 4,
+    "seen-studio": 0,
+    "seen-return": 1,
+    "seen-inbound": 1,
+    "seen-whole": 1,
+    "seen-break": 1,
+    "seen-open": 1,
+    "seen-name": 0,
+    "seen-turn": 1,
+    "review": 2
+  },
+  "takes": {
+    "open": [
+      {
+        "n": 1,
+        "hash": "dbdc68057988",
+        "hard": 7,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "d665bbf5de16",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "e2065c1700bc",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "break": [
+      {
+        "n": 1,
+        "hash": "00e4fd17b842",
+        "hard": 7,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "cc86f17567b1",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 3,
+        "hash": "59e2d0a2c0e4",
+        "hard": 11,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "d55e1f056774",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "4664f4bcf67a",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "ff146527f2c7",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "turn": [
+      {
+        "n": 1,
+        "hash": "4c5d896d2abf",
+        "hard": 15,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "a3ef2df3c081",
+        "hard": 8,
+        "soft": 3
+      },
+      {
+        "n": 3,
+        "hash": "ca4fe6741f23",
+        "hard": 4,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "a9d2ab95c690",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "inbound": [
+      {
+        "n": 1,
+        "hash": "331367f25a59",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "abc8453e2b47",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "studio": [
+      {
+        "n": 1,
+        "hash": "647f955e5906",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "b9453bdeceee",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "25c38531c1a9",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "return": [
+      {
+        "n": 1,
+        "hash": "6c91c1ba65fd",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "b065d4d0d9b0",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "9b8c7aea1dc0",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "301dc75ba316",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "return": "301dc75ba316",
+    "inbound": "abc8453e2b47",
+    "break": "4664f4bcf67a",
+    "open": "e2065c1700bc",
+    "turn": "a9d2ab95c690",
+    "name": "ff146527f2c7",
+    "studio": "647f955e5906",
+    "whole": "25c38531c1a9"
+  },
+  "results": [
+    {
+      "a": "eighteen",
+      "b": "wrongmonth",
+      "winner": "eighteen",
+      "why": "one person loses money and the lines visibly add up to another total"
+    },
+    {
+      "a": "firstday",
+      "b": "wrongmonth",
+      "winner": "firstday",
+      "why": "a person with a need beats a prop"
+    },
+    {
+      "a": "firstday",
+      "b": "abacus",
+      "winner": "firstday",
+      "why": "a person with a need beats a prop"
+    },
+    {
+      "a": "cardindex",
+      "b": "abacus",
+      "winner": "cardindex",
+      "why": "one thing becoming six shows the main ability"
+    },
+    {
+      "a": "cardindex",
+      "b": "tailor",
+      "winner": "cardindex",
+      "why": "one thing becoming six shows the main ability"
+    },
+    {
+      "a": "surveyor",
+      "b": "tailor",
+      "winner": "tailor",
+      "why": "cutting to measure is nearer the decision"
+    },
+    {
+      "a": "surveyor",
+      "b": "pharmacy",
+      "winner": "pharmacy",
+      "why": "filling to a prescription is nearer the decision"
+    },
+    {
+      "a": "saltworks",
+      "b": "pharmacy",
+      "winner": "pharmacy",
+      "why": "filling to a prescription is nearer the decision"
+    },
+    {
+      "a": "saltworks",
+      "b": "flipbook",
+      "winner": "saltworks",
+      "why": "one number crystallising is a picture"
+    },
+    {
+      "a": "opened",
+      "b": "flipbook",
+      "winner": "opened",
+      "why": "the data under the page is the real product"
+    },
+    {
+      "a": "opened",
+      "b": "xray",
+      "winner": "xray",
+      "why": "the real file unrolling is truer"
+    },
+    {
+      "a": "eighteen",
+      "b": "xray",
+      "winner": "eighteen",
+      "why": "one person loses money and the lines visibly add up to another total"
+    },
+    {
+      "a": "abacus",
+      "b": "eighteen",
+      "winner": "eighteen",
+      "why": "one person loses money and the lines visibly add up to another total"
+    },
+    {
+      "a": "wrongmonth",
+      "b": "cardindex",
+      "winner": "wrongmonth",
+      "why": "somebody loses money"
+    },
+    {
+      "a": "tailor",
+      "b": "firstday",
+      "winner": "firstday",
+      "why": "a person with a need beats a prop"
+    },
+    {
+      "a": "abacus",
+      "b": "surveyor",
+      "winner": "abacus",
+      "why": "beads add up visibly"
+    },
+    {
+      "a": "pharmacy",
+      "b": "cardindex",
+      "winner": "cardindex",
+      "why": "one thing becoming six shows the main ability"
+    },
+    {
+      "a": "tailor",
+      "b": "saltworks",
+      "winner": "tailor",
+      "why": "cutting to measure is nearer the decision"
+    },
+    {
+      "a": "eighteen",
+      "b": "firstday",
+      "winner": "eighteen",
+      "why": "the lines adding up and the digits swapping is a picture nobody forgets"
+    },
+    {
+      "a": "eighteen",
+      "b": "wrongmonth",
+      "winner": "eighteen",
+      "why": "the lines adding up and the digits swapping is a picture nobody forgets"
+    },
+    {
+      "a": "eighteen",
+      "b": "cardindex",
+      "winner": "eighteen",
+      "why": "the lines adding up and the digits swapping is a picture nobody forgets"
+    },
+    {
+      "a": "firstday",
+      "b": "eighteen",
+      "winner": "eighteen",
+      "why": "the lines adding up and the digits swapping is a picture nobody forgets"
+    },
+    {
+      "a": "firstday",
+      "b": "wrongmonth",
+      "winner": "wrongmonth",
+      "why": "money is lost by somebody"
+    },
+    {
+      "a": "firstday",
+      "b": "cardindex",
+      "winner": "firstday",
+      "why": "a person with a need beats a filing box"
+    },
+    {
+      "a": "wrongmonth",
+      "b": "eighteen",
+      "winner": "eighteen",
+      "why": "the lines adding up and the digits swapping is a picture nobody forgets"
+    },
+    {
+      "a": "wrongmonth",
+      "b": "firstday",
+      "winner": "wrongmonth",
+      "why": "money is lost by somebody"
+    },
+    {
+      "a": "wrongmonth",
+      "b": "cardindex",
+      "winner": "wrongmonth",
+      "why": "money is lost by somebody"
+    },
+    {
+      "a": "cardindex",
+      "b": "eighteen",
+      "winner": "eighteen",
+      "why": "the lines adding up and the digits swapping is a picture nobody forgets"
+    },
+    {
+      "a": "cardindex",
+      "b": "firstday",
+      "winner": "firstday",
+      "why": "a person with a need beats a filing box"
+    },
+    {
+      "a": "cardindex",
+      "b": "wrongmonth",
+      "winner": "wrongmonth",
+      "why": "money is lost by somebody"
+    }
+  ],
+  "let": [],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "eighteen",
+  "dealt": [
+    {
+      "row": "music",
+      "not": "song",
+      "but": "canon"
+    },
+    {
+      "row": "words",
+      "not": "set",
+      "but": "fade"
+    }
+  ],
+  "numbers": {
+    "open": [
+      "Rue de la Loi 16, 1000 Brussel",
+      "INV-2026-0042",
+      "Grote Markt 1, 9000 Gent",
+      "2",
+      "950.00",
+      "21 %",
+      "1,900.00",
+      "4",
+      "39.99",
+      "6 %",
+      "159.96",
+      "2,059.96",
+      "VAT 21 %",
+      "399.00"
+    ],
+    "break": [
+      "Rue de la Loi 16, 1000 Brussel",
+      "INV-2026-0042",
+      "Grote Markt 1, 9000 Gent",
+      "2",
+      "950.00",
+      "21 %",
+      "1,900.00",
+      "4",
+      "39.99",
+      "6 %",
+      "159.96",
+      "2,059.96",
+      "VAT 21 %",
+      "399.00"
+    ],
+    "name": [
+      "Rue de la Loi 16, 1000 Brussel",
+      "INV-2026-0042",
+      "Grote Markt 1, 9000 Gent",
+      "2",
+      "950.00",
+      "21 %",
+      "1,900.00",
+      "4",
+      "39.99",
+      "6 %",
+      "159.96",
+      "2,059.96",
+      "VAT 21 %",
+      "399.00"
+    ],
+    "turn": [
+      "Rue de la Loi 16, 1000 Brussel",
+      "INV-2026-0042",
+      "Grote Markt 1, 9000 Gent",
+      "2",
+      "950.00",
+      "21 %",
+      "1,900.00",
+      "4",
+      "39.99",
+      "6 %",
+      "159.96",
+      "2,059.96",
+      "VAT 21 %",
+      "399.00"
+    ],
+    "whole": [
+      "Rue de la Loi 16, 1000 Brussel",
+      "INV-2026-0042",
+      "Grote Markt 1, 9000 Gent",
+      "2",
+      "950.00",
+      "21 %",
+      "1,900.00",
+      "4",
+      "39.99",
+      "6 %",
+      "159.96",
+      "2,059.96",
+      "VAT 21 %",
+      "399.00"
+    ],
+    "return": [
+      "Rue de la Loi 16, 1000 Brussel",
+      "INV-2026-0042",
+      "Grote Markt 1, 9000 Gent",
+      "2",
+      "950.00",
+      "21 %",
+      "1,900.00",
+      "4",
+      "39.99",
+      "6 %",
+      "159.96",
+      "2,059.96",
+      "VAT 21 %",
+      "399.00"
+    ],
+    "inbound": [
+      "1 problem found",
+      "The file says 2486.56, but its lines add up to 2468.56.",
+      "BR-CO-16"
+    ],
+    "studio": [
+      "€2,468.56",
+      "PEPPOL-EN16931-R003"
+    ]
+  },
+  "away": [],
+  "grounds": {
+    "open": "rgb(23, 37, 64)",
+    "break": "rgb(23, 37, 64)",
+    "name": "rgb(23, 37, 64)",
+    "turn": "rgb(23, 37, 64)",
+    "whole": "rgb(23, 37, 64)",
+    "return": "rgb(23, 37, 64)",
+    "inbound": "rgb(23, 37, 64)",
+    "studio": "rgb(23, 37, 64)"
+  },
+  "deep": {
+    "open": false,
+    "break": false,
+    "name": false,
+    "turn": false,
+    "whole": false,
+    "return": true,
+    "inbound": false,
+    "studio": false
+  },
+  "frames": {
+    "return": [
+      0.05298428138097127,
+      0.08841973763925058,
+      0.49636557896931965,
+      0.826369787145544
+    ],
+    "inbound": [
+      0.1520189921061198,
+      0.1259556805645978,
+      0.6934118270874023,
+      0.7723614728009259
+    ],
+    "break": [
+      0.04371570746103923,
+      0.017523052074291088,
+      0.5008551597595214,
+      0.8341367368344907
+    ],
+    "open": [
+      0.21135066350301107,
+      -0.3451467443395544,
+      0.6138720194498698,
+      1.0198004828559029
+    ],
+    "turn": [
+      0.08318052291870118,
+      -0.6716912163628472,
+      0.8246861775716146,
+      1.375355812355324
+    ],
+    "name": [
+      0.03215485016504924,
+      0.16645116452817563,
+      0.4391414324442546,
+      0.7310649730541088
+    ],
+    "studio": [
+      0.17262768745422363,
+      0.12032621878164786,
+      0.653171984354655,
+      0.7269794605396412
+    ],
+    "whole": [
+      0.02178675134976705,
+      0.14550180788393374,
+      0.42384831110636395,
+      0.7074315388997395
+    ]
+  },
+  "lit": {
+    "open": true,
+    "break": true,
+    "name": false,
+    "turn": true,
+    "whole": true,
+    "return": false,
+    "inbound": true,
+    "studio": true
+  },
+  "did": {
+    "open": [],
+    "break": [],
+    "name": [
+      "become"
+    ],
+    "turn": [],
+    "whole": [],
+    "return": [],
+    "inbound": [],
+    "studio": []
+  },
+  "bright": {
+    "return": [
+      0.45220840141610946,
+      0.48806023057373044,
+      0.5355214120370142
+    ],
+    "inbound": [
+      0.45953851216404606,
+      0.4763852351124729,
+      0.5159714960057663
+    ],
+    "break": [
+      0.3703674881989747,
+      0.3888677718772542,
+      0.4289274350944378
+    ],
+    "open": [
+      0.36954333469497186,
+      0.39325879402682196,
+      0.4365721337146271
+    ],
+    "turn": [
+      0.4001372549019608,
+      0.42797965459329923,
+      0.464522637527266
+    ],
+    "name": [
+      0.17936906545025966,
+      0.23055040395790194,
+      0.2899951207334296
+    ],
+    "studio": [
+      0.4602774033223947,
+      0.48944210693536355,
+      0.5373240854211746
+    ],
+    "whole": [
+      0.2512870483841554,
+      0.2834172794117935,
+      0.3353853599310055
+    ]
+  },
+  "views": {},
+  "draft": "f118b96f55ec",
+  "weakest": {},
+  "reviewed": "f118b96f55ec",
+  "known": [
+    "whole: six similar dark cards",
+    "studio: the screenshot's small text cannot be read",
+    "inbound: the screen behind the card is only texture"
+  ]
+}

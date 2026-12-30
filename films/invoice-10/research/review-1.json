@@ -1,0 +1,30 @@
+{
+  "does": "It takes an invoice as data, adds up the totals itself, writes each country's e-invoice file and checks received ones.",
+  "does_not": "It does not deliver on the Peppol network by itself.",
+  "remember": "The 8 and the 6 jumping over each other in the total.",
+  "bored": {
+    "scene": "name",
+    "why": "a block of JSON to read for six seconds"
+  },
+  "advert": "One invoice, every country's format",
+  "untrue": "none found on this pass; the parties are made up and labelled so",
+  "weakest": [
+    {
+      "scene": "whole",
+      "why": "file excerpts are too technical to read and are cut off",
+      "change": "show one plain fact per country"
+    },
+    {
+      "scene": "studio",
+      "why": "the screenshot itself is small",
+      "change": "crop the screenshot closer to the total"
+    },
+    {
+      "scene": "name",
+      "why": "code is hard for a non-developer",
+      "change": "show fewer characters of the code, much larger"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The case, the digit swap and the limit read without sound, every number agrees and nothing measurable is wrong. The disk is nearly full, so another round of renders is a risk."
+}

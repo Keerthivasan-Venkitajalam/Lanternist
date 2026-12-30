@@ -360,6 +360,10 @@ export interface Info {
   hollow?: boolean;
   lit?: boolean;
   did?: string[];
+  /** How a page is built at this second: alone in the middle, filling the picture, or one thing beside words. */
+  shape?: string;
+  /** What the sentence of the voice lies on. */
+  covered?: string;
   frame?: { x: number; y: number; w: number; h: number };
   deep?: boolean;
   triangles: number;
@@ -440,6 +444,8 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     if (r.hollow) info.hollow = true;
     if (r.lit) info.lit = true;
     if (r.did.length) info.did = r.did;
+    if (r.shape) info.shape = r.shape;
+    if (r.covered) info.covered = r.covered;
     if (r.frame) info.frame = r.frame;
     // Words that are there and that nobody can read.
     const on = r.texts.filter((x) => !x.meant && x.x + x.w > 0 && x.x < film.W);

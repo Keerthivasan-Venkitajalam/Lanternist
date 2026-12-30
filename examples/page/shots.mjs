@@ -22,6 +22,18 @@ export default { page: {
   },
 } };
 
+// film/shots/one.mjs: one thing alone in the middle. The room turns red when it is wrong.
+export default { page: {
+  html: () => `<div class="middle"><p class="eyebrow">Warfarin, said the machine</p><div class="huge" id="hour" data-hero>08:00</div></div><h2 class="title fixed low" data-word="0"></h2>`,
+  css: (w) => `${w.css} .low{position:absolute;left:0;right:0;bottom:150px;text-align:center}`,
+  play(t, p, w, kit) {
+    p.mood(t, [[0, null], [1.6, 'var(--accent)']]);
+    p.$('#hour').style.color = t > 1.6 ? 'var(--accent)' : '';
+    p.mark('#hour', kit.ease(t, 2, 2.7), { kind: 'under' });
+    p.camera(t, [[0, { at: '#hour', fill: 0.42 }], [4, { at: '#hour', fill: 0.6 }]]);
+  },
+} };
+
 // film/shots/wonder.mjs: the one picture to remember, and the main thing the project does: the slip falls into light and is four hours of a day.
 // Nothing else moves. The grains have the whole picture, and the words wait until they are there.
 const HOURS = [['08:00', 'Metformin', '500 mg', '#5fd3a6'], ['08:00', 'Atenolol', '50 mg', '#7db8ff'], ['18:00', 'Warfarin', '3 mg', '#e9c46a'], ['22:00', 'Zopiclone', '7.5 mg', '#b79bff']];
@@ -46,9 +58,9 @@ export default { page: {
   },
 } };
 
-// film/shots/end.mjs: the name, written the way the project itself writes: as the last line of the slip.
+// film/shots/end.mjs: the last page. The logo comes together out of light, and the colours are the ones the film has used.
 export default { page: {
-  html: () => `<div class="middle"><div class="sheet last" data-hero><p class="shop">Every pill, its own hour</p><h2 class="display" data-word="0"></h2><p class="where" data-word="1"></p></div></div>`,
-  css: (w) => `:host{--accent:var(--calm)!important} ${w.css} .middle{position:absolute;inset:0;display:grid;place-items:center} .last{position:relative;padding:60px 90px;text-align:center} .last .display{border-top:3px solid #17181c;border-bottom:8px double #17181c;padding:20px 40px;color:#17181c} .where{margin-top:26px;font:500 38px var(--code)}`,
-  play(t, p) { p.camera(t, [[0, { at: '.last', fill: 0.5, nod: 4, yaw: 9 }], [3, { at: '.last', fill: 0.56 }]]); },
+  html: () => `<div class="ending" data-hero><svg class="logo" viewBox="0 0 100 100" width="250" height="250"><rect width="100" height="100" rx="24" fill="#5fd3a6"/><rect x="18" y="38" width="64" height="26" rx="13" fill="#fbfaf6"/><path d="M50 38h19a13 13 0 0 1 0 26H50z" fill="#17323a"/></svg><h1 class="name" data-word="0"></h1><p class="line" data-word="1"></p><ul><li style="--c:#5fd3a6">08:00</li><li style="--c:#e9c46a">18:00</li><li style="--c:#b79bff">22:00</li></ul><p class="code" data-word="2"></p></div>`,
+  css: (w) => w.css,
+  play(t, p) { p.mood(t, [[0, 'var(--calm)']]); p.gather(t, '.logo', 0.2); p.arrive(t, 'li', 1.8, { every: 0.12, y: 24 }); },
 } };

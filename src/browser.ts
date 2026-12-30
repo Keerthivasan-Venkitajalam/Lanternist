@@ -123,6 +123,8 @@ export interface Info {
   lit?: boolean;
   /** What happened in the air of a page: become, beam, parade, apart. */
   did?: string[];
+  shape?: string;
+  covered?: string;
   /** Where the thing of the film stands in the picture, in shares of it. */
   frame?: { x: number; y: number; w: number; h: number };
   deep?: boolean;

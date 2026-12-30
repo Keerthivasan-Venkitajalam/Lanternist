@@ -1,0 +1,390 @@
+{
+  "title": "Eighteen euros",
+  "bpm": 96,
+  "silent": "Lea billed a brewery with a total typed by hand. eu-einvoice adds it up, names missing fields, checks received files, writes every country's format and sends once. The network needs an access point. You can write it in the browser.",
+  "scenes": [
+    {
+      "id": "open",
+      "beats": 12,
+      "job": "open",
+      "sees": "A white A4 invoice from Atelier Lumière to Brouwerij De Kroon on a deep night blue, its total 2,486.56 large at the foot.",
+      "changes": "The camera comes down the sheet to the total.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "Lea bills a brewery in Gent."
+        },
+        {
+          "at": 3.2,
+          "text": "The page she sends looks perfectly fine."
+        }
+      ],
+      "words": [
+        {
+          "text": "Lea's invoice to a brewery",
+          "from": 0.4,
+          "to": 7,
+          "at": "top-left",
+          "role": "title"
+        },
+        {
+          "text": "Illustrative parties and amounts",
+          "from": 0.4,
+          "to": 7,
+          "at": "bottom-right",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.2,
+          "sound": "page",
+          "loud": 0.7
+        }
+      ]
+    },
+    {
+      "id": "break",
+      "beats": 20,
+      "link": "but the total on it was typed by a person",
+      "job": "break",
+      "sees": "Close on the foot of the invoice: the lines of work and tax, and under them the total typed in black, 2,486.56.",
+      "changes": "Each line is ticked through while the typed total stays, until it is marked red.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "But Lea typed that total by hand,"
+        },
+        {
+          "at": 3,
+          "text": "and the lines above it were not added again."
+        },
+        {
+          "at": 7.8,
+          "text": "So it asks eighteen euros more than the work and tax come to.",
+          "fact": [
+            "caught"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Typed by hand. Never added up.",
+          "from": 0.5,
+          "to": 12,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.8,
+          "sound": "key",
+          "loud": 0.6,
+          "times": 6,
+          "every": 0.14
+        },
+        {
+          "at": 8.2,
+          "sound": "wrong",
+          "loud": 0.7
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "beats": 10,
+      "link": "so she gives the same lines to something that adds",
+      "job": "name",
+      "sees": "The name eu-einvoice large above the two lines of the invoice, which arrive as one piece of JSON.",
+      "changes": "The typed page is left behind and the lines stand as data.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "eu-einvoice takes the invoice as plain data, and adds up every line itself.",
+          "say": "E U e-invoice takes the invoice as plain data, and adds up every line itself.",
+          "fact": [
+            "onejson",
+            "totals"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "eu-einvoice adds it up",
+          "from": 0.3,
+          "to": 6,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.3,
+          "sound": "stamp",
+          "loud": 0.6
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "beats": 22,
+      "link": "so the figures leave the lines and add themselves",
+      "job": "turn",
+      "sees": "The invoice with its two lines. The figures of each line lift out, fall into a column in green, a rule draws itself, the sum 2,468.56 writes itself; then in the old typed total the digits 8 and 6 change places.",
+      "changes": "The digits of the typed total swap and turn green.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "Give it the same lines.",
+          "fact": [
+            "onejson"
+          ]
+        },
+        {
+          "at": 10.6,
+          "text": "Two digits of her total had changed places.",
+          "fact": [
+            "caught"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Added by the engine",
+          "from": 2.5,
+          "to": 13.6,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.6,
+          "sound": "whoosh",
+          "loud": 0.5
+        },
+        {
+          "at": 3.2,
+          "sound": "tick",
+          "loud": 0.7,
+          "times": 5,
+          "every": 0.55
+        },
+        {
+          "at": 6.6,
+          "sound": "wood",
+          "loud": 0.8
+        },
+        {
+          "at": 8.8,
+          "sound": "page",
+          "loud": 0.7
+        },
+        {
+          "at": 9.4,
+          "sound": "chime",
+          "loud": 0.7
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "inbound",
+      "beats": 12,
+      "link": "but invoices also arrive from other people",
+      "job": "part",
+      "sees": "The real Studio screen for a received file: 1 problem found, the file says 2486.56, its lines add up to 2468.56.",
+      "changes": "The camera goes from the whole screen close to the problem.",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "A file somebody else sent you is checked the same way,",
+          "fact": [
+            "inbound"
+          ]
+        },
+        {
+          "at": 4.6,
+          "text": "and it says what is wrong.",
+          "fact": [
+            "rules"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Received files are checked too",
+          "from": 0.4,
+          "to": 7.3,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.4,
+          "sound": "paper",
+          "loud": 0.6
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "studio",
+      "beats": 16,
+      "link": "so you can see it at work before it leaves",
+      "job": "proof",
+      "sees": "The real Invoice Studio screen: the form on the left, the finished invoice on the right, Every rule passes, to pay 2,468.56; then one box empties and turns red with its sentence.",
+      "changes": "The camera goes from the form to the total and the green line.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "There is a studio page, where you watch it build,",
+          "fact": [
+            "studio"
+          ]
+        },
+        {
+          "at": 3.8,
+          "text": "and a missing field is named in plain words.",
+          "fact": [
+            "rules"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Write it in your browser",
+          "from": 0.4,
+          "to": 9.4,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.3,
+          "sound": "switch",
+          "loud": 0.6
+        },
+        {
+          "at": 5,
+          "sound": "wrong",
+          "loud": 0.4
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "whole",
+      "beats": 24,
+      "link": "so one description serves every country",
+      "job": "whole",
+      "sees": "The same invoice sheet; from it come, one after the other, six real files: Peppol UBL, XRechnung CII, Factur-X PDF, eRačun, CIUS-RO, KSeF FA(3). Last, the sent file waits before an empty stamp slot for the access point.",
+      "changes": "Each country's file passes through the whole picture.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "One invoice, added and checked, becomes each country's file.",
+          "fact": [
+            "onejson",
+            "totals",
+            "rules"
+          ]
+        },
+        {
+          "at": 5,
+          "text": "It reads theirs, and sends yours once from the studio,",
+          "fact": [
+            "inbound",
+            "send",
+            "studio"
+          ]
+        },
+        {
+          "at": 9.4,
+          "text": "but Peppol delivery needs a certified provider.",
+          "fact": [
+            "nopeppol"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "One invoice, every country's format",
+          "from": 0.3,
+          "to": 9,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "Network needs a certified provider",
+          "from": 9.4,
+          "to": 14.6,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.8,
+          "sound": "page",
+          "loud": 0.6,
+          "times": 6,
+          "every": 1.3
+        },
+        {
+          "at": 9.8,
+          "sound": "wood",
+          "loud": 0.6
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "return",
+      "beats": 12,
+      "link": "so the first page comes back, added up",
+      "job": "return",
+      "sees": "The first invoice again, its total now 2,468.56 in green; beside it the name large, one line and the address.",
+      "changes": "The name arrives beside the corrected page.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "Lea's page now says exactly what its own lines say."
+        }
+      ],
+      "words": [
+        {
+          "text": "eu-einvoice",
+          "from": 1,
+          "to": 7.3,
+          "at": "right",
+          "role": "display"
+        },
+        {
+          "text": "JSON in, checked e-invoice out",
+          "from": 1.8,
+          "to": 7.3,
+          "at": "right",
+          "role": "line"
+        },
+        {
+          "text": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+          "from": 2.6,
+          "to": 7.3,
+          "at": "bottom",
+          "role": "code"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1,
+          "sound": "chime",
+          "loud": 0.6
+        }
+      ]
+    }
+  ]
+}

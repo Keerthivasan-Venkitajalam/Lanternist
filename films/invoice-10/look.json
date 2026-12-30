@@ -1,0 +1,53 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "page",
+  "colours": {
+    "night": "#172540",
+    "paper": "#f6f6f2",
+    "print": "#191b1f",
+    "worked": "#12784c",
+    "wrong": "#c8402f"
+  },
+  "ink": "#f4f5f7",
+  "quiet": "#aab6d0",
+  "accent": "#55d39a",
+  "ground": "#172540",
+  "fonts": {
+    "head": "Bricolage Grotesque",
+    "body": "Hanken Grotesk",
+    "code": "IBM Plex Mono"
+  },
+  "weights": {
+    "head": 700,
+    "body": 450
+  },
+  "light": "window",
+  "room": {
+    "kind": "none",
+    "colour": "#172540"
+  },
+  "materials": [
+    "white paper",
+    "black print",
+    "green ink"
+  ],
+  "hero": "an A4 invoice from Atelier Lumière BV to Brouwerij De Kroon NV: a thin white sheet with its own printed table, two lines, a heavy rule and the total, casting a soft shadow, lying a fraction off straight",
+  "rule": "black ink was typed by a person, green was worked out by the engine",
+  "instruments": [
+    "felt",
+    "marimba"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "major"
+  },
+  "way": {
+    "lens": "long",
+    "clock": "smooth",
+    "camera": "still",
+    "words": "fade",
+    "music": "canon",
+    "size": "real"
+  }
+}

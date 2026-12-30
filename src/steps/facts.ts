@@ -36,6 +36,12 @@ export const FactsSchema = z.object({
       now: z.string().min(12).describe('Why somebody needs it today: what costs them time, money or trust without it'),
       does: z.string().describe('One plain sentence for a stranger: what goes in, what comes out, for whom. Here the category may be named'),
       main: z.string().optional().describe('The id of the ONE fact in `can` the project exists for: without it there would be no project'),
+      trust: z
+        .string()
+        .optional()
+        .describe(
+          'The id of the fact that lets a stranger believe it: checked against an official tool, a measured result, real users, the number of tests. Leave it out only if there is none',
+        ),
       can: z.array(z.string()).min(3).max(8).describe('Ids of the facts that together show everything it is good for, not only the rule above'),
     })
     .describe('What a visitor has to know when the film is over'),
@@ -131,6 +137,17 @@ export function checkFacts(project: string, f: Facts): Fault[] {
     out.push(fault('mechanism.decision', `"${c[0]}" is the name of a category`, 'Say what happens: "when time runs out, visitors take a number"'));
   if (f.whole.main && !f.whole.can.includes(f.whole.main))
     out.push(fault('whole.main', `"${f.whole.main}" is not in whole.can`, 'The id of the ability the project exists for'));
+  if (f.whole.trust && !f.facts.some((x) => x.id === f.whole.trust))
+    out.push(fault('whole.trust', `There is no fact "${f.whole.trust}"`, `Known: ${f.facts.map((x) => x.id).join(', ')}`));
+  if (!f.whole.trust)
+    out.push(
+      fault(
+        'whole.trust',
+        'Nothing says why a stranger should believe it',
+        'Look in the tests, the checks and the README: what was it measured with, by whom, how often?',
+        false,
+      ),
+    );
   for (const i of f.whole.can)
     if (!f.facts.some((x) => x.id === i)) out.push(fault('whole.can', `There is no fact "${i}"`, `Known: ${f.facts.map((x) => x.id).join(', ')}`));
   const n = wordsOf(f.whole.does).length;

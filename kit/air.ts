@@ -48,6 +48,18 @@ export function grains(e: HTMLElement, n: number, box: (e: Element | Range) => R
         c.fillRect(r.x, r.y + r.h - Number.parseFloat(s.borderBottomWidth), r.w, Number.parseFloat(s.borderBottomWidth));
       }
       if (q instanceof HTMLImageElement && q.naturalWidth) c.drawImage(q, r.x, r.y, r.w, r.h);
+    } else if (q instanceof SVGGeometryElement) {
+      // A shape in an svg: where it is filled, looked at on a grid.
+      const s = getComputedStyle(q),
+        r = box(q),
+        v = q.getBBox(),
+        g = 48;
+      if (s.fill === 'none' || !v.width || !v.height) continue;
+      c.fillStyle = s.fill;
+      for (let i = 0; i < g; i++)
+        for (let j = 0; j < g; j++)
+          if (q.isPointInFill(new DOMPoint(v.x + ((i + 0.5) / g) * v.width, v.y + ((j + 0.5) / g) * v.height)))
+            c.fillRect(r.x + (i / g) * r.w, r.y + (j / g) * r.h, r.w / g + 0.5, r.h / g + 0.5);
     } else if (q instanceof Text && q.data.trim()) {
       const s = getComputedStyle(q.parentElement!),
         range = document.createRange();

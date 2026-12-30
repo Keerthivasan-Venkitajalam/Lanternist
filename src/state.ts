@@ -26,6 +26,8 @@ export interface State {
   lit?: Record<string, boolean>;
   /** What happened in the air of a page, scene by scene. */
   did?: Record<string, string[]>;
+  /** How each page is built: middle, inside or beside. */
+  shapes?: Record<string, string>;
   /** Where the thing of the film stands, scene by scene. */
   frames?: Record<string, number[]>;
   /** What was judged before somebody went back to the contest. */

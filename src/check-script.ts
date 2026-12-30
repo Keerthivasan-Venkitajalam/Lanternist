@@ -210,14 +210,15 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
     );
   const whole = s.scenes.filter((x) => x.job === 'whole');
   if (whole.length) {
-    const told = new Set(whole.flatMap((x) => x.says.flatMap((p) => p.fact ?? []))),
+    // What the story has shown already does not have to be said again in a list.
+    const told = new Set(s.scenes.flatMap((x) => x.says.flatMap((p) => p.fact ?? []))),
       left = facts.whole.can.filter((i) => !told.has(i));
     if (left.length > facts.whole.can.length * 0.34)
       f.push(
         fault(
           'script',
-          `The scene "whole" leaves out ${left.join(', ')}`,
-          'A visitor has to know what the project is for. Say all of it, short, and name the facts',
+          `Nobody hears about ${left.join(', ')}`,
+          'A visitor has to know what the project is for. Show it in the story or in the scene "whole", and name the facts',
         ),
       );
     if (part('whole') < 0.07) f.push(fault('script', `What it does gets ${Math.round(part('whole') * 100)} % of the film`, 'At least 8 %'));
@@ -234,17 +235,26 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
       );
     // The second half of a film is where the list used to be. After everything has been named, only the last page is left to show.
     const behind = s.scenes.length - 2 - s.scenes.findLastIndex((x) => x.job === 'whole');
-    if (behind > 1)
+    if (behind > 2)
       f.push(
         fault(
           'script',
           `${behind} more scenes come after the one that names everything it does`,
-          'One at most. What goes deeper into the case belongs before it, where it is still a story. In the last test every judge called the second half a list',
+          'Two at most, one of them why it can be believed. What goes deeper into the case belongs before it, where it is still a story. In the last test every judge called the second half a list',
         ),
       );
-    if (part('whole') > 0.2)
-      f.push(fault('script', `The list of what it does takes ${Math.round(part('whole') * 100)} % of the film`, 'At most 20 %, better 12 %'));
+    if (part('whole') > 0.32)
+      f.push(fault('script', `The list of what it does takes ${Math.round(part('whole') * 100)} % of the film`, 'At most 32 %. More than that is a catalogue'));
   }
+  const trust = facts.whole.trust;
+  if (trust && !s.scenes.some((x) => x.says.some((p) => p.fact?.includes(trust))))
+    f.push(
+      fault(
+        'script',
+        `Nothing in the film says why it can be believed ("${trust}")`,
+        'Give it five seconds and a picture of its own, after what it does and before the last page: the checks go over the real results, one after the other',
+      ),
+    );
   const main = mainOf(facts),
     shows = s.scenes.map((x, i) => ({ x, long: scenes[i]!.seconds })).filter(({ x }) => x.says.some((p) => p.fact?.includes(main))),
     long = shows.reduce((n, q) => n + q.long, 0) / total;

@@ -1,0 +1,967 @@
+{
+  "concepts": [
+    {
+      "id": "eighteen",
+      "source": "case",
+      "person": "Lea Peeters, who does the billing of a small design studio in Brussels",
+      "needs": "to send an invoice the law and the buyer accept",
+      "without": "totals typed by hand in a PDF",
+      "cost": "money and a date: a wrong invoice is disputed, paid late or overpaid by 18 euros",
+      "with": "the engine adds them and writes the structured file",
+      "sentence": "Lea needs to pay and be paid correctly and a total typed by hand stands in the way, because both depend on whether the lines really add up",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the e-invoice"
+        },
+        {
+          "picture": "the two lines",
+          "means": "what was sold"
+        },
+        {
+          "picture": "a column that adds itself",
+          "means": "the engine's own totals"
+        },
+        {
+          "picture": "two digits trading places",
+          "means": "the wrong total 2486.56 against 2468.56"
+        },
+        {
+          "picture": "the page breaking into files",
+          "means": "each country's format"
+        }
+      ],
+      "data": [
+        {
+          "fact": "payable",
+          "sets": "the big number on the page"
+        },
+        {
+          "fact": "caught",
+          "sets": "the wrong digits, 18 euros apart"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the typed lines fall into thousands of grains and come back as the file for each country"
+        },
+        {
+          "fact": "totals",
+          "shown": "the figures leave the lines, drop into a column and the sum writes itself"
+        },
+        {
+          "fact": "rules",
+          "shown": "a missing field turns red with a plain sentence and the rule number"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received file: its total is weighed against its own lines and 86 flips to 68"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page builds itself on the right while the form is filled"
+        },
+        {
+          "fact": "send",
+          "shown": "the file leaves once; a second click moves nothing"
+        }
+      ],
+      "turn": "The received page looks perfect. Its own lines rise and add up, and the total is 18 euros less than printed.",
+      "wonder": "The figures climb out of the lines of an invoice, add themselves up in mid-air, and two digits of the printed total swap places.",
+      "rule": "black ink was typed by a person, green was worked out by the engine",
+      "breaks": "a real file is XML, not a page",
+      "first": "A large total, 2486.56, on a clean invoice page",
+      "limit": "a stamp slot for the network stays empty: a certified access point does that",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "white paper",
+        "green ink"
+      ]
+    },
+    {
+      "id": "wrongmonth",
+      "source": "case",
+      "person": "a bookkeeper at a brewery in Gent",
+      "needs": "to pay what is owed",
+      "without": "pays the printed 2486.56 and trusts the page",
+      "cost": "18 euros paid that nobody owed, and books that will not match",
+      "with": "is told the lines add up to 2468.56",
+      "sentence": "The one who gets the blame needs a payment to match and a swapped pair of digits stands in the way, because both show only when the lines are added again",
+      "maps": [
+        {
+          "picture": "a bank transfer slip",
+          "means": "the payment"
+        },
+        {
+          "picture": "the invoice",
+          "means": "the claim"
+        },
+        {
+          "picture": "the lines",
+          "means": "what was bought"
+        },
+        {
+          "picture": "18 euros left over",
+          "means": "the difference"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "18 coins"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the invoice becomes a new one for every country"
+        },
+        {
+          "fact": "totals",
+          "shown": "the invoice adds up on the bank transfer slip"
+        },
+        {
+          "fact": "rules",
+          "shown": "a bad invoice is stopped at the bank transfer slip"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received invoice is tried on the bank transfer slip"
+        },
+        {
+          "fact": "studio",
+          "shown": "the invoice takes shape on the bank transfer slip as one types"
+        },
+        {
+          "fact": "send",
+          "shown": "the invoice leaves the bank transfer slip once only"
+        }
+      ],
+      "turn": "He pays what the page says; the lines say less.",
+      "wonder": "Eighteen coins fall out of a total.",
+      "rule": "coins are money nobody owed",
+      "breaks": "no real coins move",
+      "first": "A transfer about to be confirmed",
+      "limit": "the bank is not connected",
+      "medium": "page",
+      "odds": 0.25,
+      "materials": [
+        "paper",
+        "brass"
+      ]
+    },
+    {
+      "id": "firstday",
+      "source": "case",
+      "person": "someone on their first day",
+      "needs": "to bill a customer today",
+      "without": "copies last month's PDF and hopes it is still right",
+      "cost": "the customer rejects it and the money comes a month late",
+      "with": "the Studio says what is missing",
+      "sentence": "A new office hand needs to make a lawful invoice and unknown rules stand in the way, because both depend on which country the buyer is in",
+      "maps": [
+        {
+          "picture": "an empty form",
+          "means": "the Studio"
+        },
+        {
+          "picture": "red hints",
+          "means": "rule checks"
+        },
+        {
+          "picture": "a flag on the buyer",
+          "means": "the format"
+        },
+        {
+          "picture": "the finished page",
+          "means": "the invoice"
+        }
+      ],
+      "data": [
+        {
+          "fact": "tests",
+          "sets": "415 ticks"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the sheet splits into a file for each country"
+        },
+        {
+          "fact": "totals",
+          "shown": "a column of figures adds itself"
+        },
+        {
+          "fact": "rules",
+          "shown": "a line that breaks a rule turns red and says why"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received page is laid over its own sum"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page builds itself as the figures are typed"
+        },
+        {
+          "fact": "send",
+          "shown": "the file leaves once, a second click moves nothing"
+        }
+      ],
+      "turn": "The page looks done but one field is missing.",
+      "wonder": "A half-empty page fills itself in.",
+      "rule": "grey means to fill in, red to correct",
+      "breaks": "no real colleague",
+      "first": "A blank form",
+      "limit": "sending needs an access point",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "paper",
+        "graphite"
+      ]
+    },
+    {
+      "id": "abacus",
+      "source": "object",
+      "sentence": "The engine is an abacus, because both reach the total only from the beads that were counted",
+      "maps": [
+        {
+          "picture": "beads",
+          "means": "euros"
+        },
+        {
+          "picture": "rods",
+          "means": "lines"
+        },
+        {
+          "picture": "the frame",
+          "means": "the invoice"
+        },
+        {
+          "picture": "the bottom rod",
+          "means": "to pay"
+        }
+      ],
+      "data": [
+        {
+          "fact": "payable",
+          "sets": "bead count"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the beads becomes a new one for every country"
+        },
+        {
+          "fact": "totals",
+          "shown": "the beads adds up on the rods"
+        },
+        {
+          "fact": "rules",
+          "shown": "a bad beads is stopped at the rods"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received beads is tried on the rods"
+        },
+        {
+          "fact": "studio",
+          "shown": "the beads takes shape on the rods as one types"
+        },
+        {
+          "fact": "send",
+          "shown": "the beads leaves the rods once only"
+        }
+      ],
+      "turn": "A total painted on the frame disagrees with the beads.",
+      "wonder": "Beads slide down and become one number.",
+      "rule": "only beads count",
+      "breaks": "an abacus writes no file",
+      "first": "An abacus with a painted price",
+      "limit": "a broken rod for the network",
+      "medium": "studio",
+      "odds": 0.15,
+      "materials": [
+        "wood",
+        "brass"
+      ]
+    },
+    {
+      "id": "cardindex",
+      "source": "object",
+      "sentence": "The engine is a card index, because both file the same facts under the heading each reader asks for",
+      "maps": [
+        {
+          "picture": "one card",
+          "means": "the JSON"
+        },
+        {
+          "picture": "drawers by country",
+          "means": "formats"
+        },
+        {
+          "picture": "a punched hole",
+          "means": "rule check"
+        },
+        {
+          "picture": "the clerk's rod",
+          "means": "validation"
+        }
+      ],
+      "data": [
+        {
+          "fact": "onejson",
+          "sets": "one card, six drawers"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the card becomes a new one for every country"
+        },
+        {
+          "fact": "totals",
+          "shown": "the card adds up on the drawers"
+        },
+        {
+          "fact": "rules",
+          "shown": "a bad card is stopped at the drawers"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received card is tried on the drawers"
+        },
+        {
+          "fact": "studio",
+          "shown": "the card takes shape on the drawers as one types"
+        },
+        {
+          "fact": "send",
+          "shown": "the card leaves the drawers once only"
+        }
+      ],
+      "turn": "A card looks fine until the rod will not pass.",
+      "wonder": "One card becomes six in six drawers.",
+      "rule": "the rod passes only true cards",
+      "breaks": "files are copies, not moves",
+      "first": "One card",
+      "limit": "one drawer is locked: France",
+      "medium": "studio",
+      "odds": 0.12,
+      "materials": [
+        "oak",
+        "card"
+      ]
+    },
+    {
+      "id": "tailor",
+      "source": "trade",
+      "sentence": "The engine is a tailor, because both add up every measure before they write anything down",
+      "maps": [
+        {
+          "picture": "cloth",
+          "means": "the data"
+        },
+        {
+          "picture": "patterns",
+          "means": "country formats"
+        },
+        {
+          "picture": "chalk marks",
+          "means": "rules"
+        },
+        {
+          "picture": "a finished coat",
+          "means": "the file"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six patterns"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the cloth becomes a new one for every country"
+        },
+        {
+          "fact": "totals",
+          "shown": "the cloth adds up on the patterns"
+        },
+        {
+          "fact": "rules",
+          "shown": "a bad cloth is stopped at the patterns"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received cloth is tried on the patterns"
+        },
+        {
+          "fact": "studio",
+          "shown": "the cloth takes shape on the patterns as one types"
+        },
+        {
+          "fact": "send",
+          "shown": "the cloth leaves the patterns once only"
+        }
+      ],
+      "turn": "The coat looks cut to measure, then one sleeve turns out 18 euros too long against the chalk.",
+      "wonder": "One bolt of cloth becomes six coats.",
+      "rule": "chalk is a rule",
+      "breaks": "invoices are not clothes",
+      "first": "A bolt of cloth",
+      "limit": "no coat for France's platform",
+      "medium": "studio",
+      "odds": 0.06,
+      "materials": [
+        "cloth",
+        "chalk"
+      ]
+    },
+    {
+      "id": "surveyor",
+      "source": "trade",
+      "sentence": "The engine is a surveyor, because both add up only what they measured themselves",
+      "maps": [
+        {
+          "picture": "stakes",
+          "means": "lines"
+        },
+        {
+          "picture": "a chain",
+          "means": "sum"
+        },
+        {
+          "picture": "the old map",
+          "means": "a received file"
+        },
+        {
+          "picture": "the new plan",
+          "means": "the output"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "18 paces"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the stakes becomes a new one for every country"
+        },
+        {
+          "fact": "totals",
+          "shown": "the stakes adds up on the chain"
+        },
+        {
+          "fact": "rules",
+          "shown": "a bad stakes is stopped at the chain"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received stakes is tried on the chain"
+        },
+        {
+          "fact": "studio",
+          "shown": "the stakes takes shape on the chain as one types"
+        },
+        {
+          "fact": "send",
+          "shown": "the stakes leaves the chain once only"
+        }
+      ],
+      "turn": "The old map claims more land than the stakes enclose.",
+      "wonder": "A border snaps inward to the real stakes.",
+      "rule": "measured lines are solid",
+      "breaks": "money is not land",
+      "first": "A map with a boundary",
+      "limit": "unsurveyed land for the network",
+      "medium": "print",
+      "odds": 0.05,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "pharmacy",
+      "source": "place",
+      "sentence": "The engine is a pharmacy with drawers, because both add up each dose and write what the prescription asks for",
+      "maps": [
+        {
+          "picture": "prescription",
+          "means": "JSON"
+        },
+        {
+          "picture": "drawers",
+          "means": "fields"
+        },
+        {
+          "picture": "scales",
+          "means": "totals"
+        },
+        {
+          "picture": "labelled jar",
+          "means": "format"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six jars"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the prescription becomes a new one for every country"
+        },
+        {
+          "fact": "totals",
+          "shown": "the prescription adds up on the scales"
+        },
+        {
+          "fact": "rules",
+          "shown": "a bad prescription is stopped at the scales"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received prescription is tried on the scales"
+        },
+        {
+          "fact": "studio",
+          "shown": "the prescription takes shape on the scales as one types"
+        },
+        {
+          "fact": "send",
+          "shown": "the prescription leaves the scales once only"
+        }
+      ],
+      "turn": "The label says more than the jar weighs.",
+      "wonder": "Drawers open in order and fill one jar.",
+      "rule": "the scale decides",
+      "breaks": "nothing is mixed",
+      "first": "A wall of drawers",
+      "limit": "an empty drawer: France",
+      "medium": "studio",
+      "odds": 0.08,
+      "materials": [
+        "wood",
+        "glass"
+      ]
+    },
+    {
+      "id": "saltworks",
+      "source": "place",
+      "sentence": "The engine is a salt works, because both add up only what is really there",
+      "maps": [
+        {
+          "picture": "brine",
+          "means": "typed numbers"
+        },
+        {
+          "picture": "pans",
+          "means": "lines"
+        },
+        {
+          "picture": "salt",
+          "means": "totals"
+        },
+        {
+          "picture": "rake",
+          "means": "rules"
+        }
+      ],
+      "data": [
+        {
+          "fact": "payable",
+          "sets": "the heap"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the brine becomes a new one for every country"
+        },
+        {
+          "fact": "totals",
+          "shown": "the brine adds up on the pans"
+        },
+        {
+          "fact": "rules",
+          "shown": "a bad brine is stopped at the pans"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received brine is tried on the pans"
+        },
+        {
+          "fact": "studio",
+          "shown": "the brine takes shape on the pans as one types"
+        },
+        {
+          "fact": "send",
+          "shown": "the brine leaves the pans once only"
+        }
+      ],
+      "turn": "A bright pan holds less salt than claimed.",
+      "wonder": "A wide white sheet crystallises into one number.",
+      "rule": "only dry salt counts",
+      "breaks": "no chemistry involved",
+      "first": "A still pan",
+      "limit": "clouds: untested channels",
+      "medium": "print",
+      "odds": 0.03,
+      "materials": [
+        "salt",
+        "paper"
+      ]
+    },
+    {
+      "id": "flipbook",
+      "source": "genre",
+      "sentence": "The invoice is a flip book, because both only make sense when every page follows from the last",
+      "maps": [
+        {
+          "picture": "pages",
+          "means": "steps"
+        },
+        {
+          "picture": "thumb",
+          "means": "typing"
+        },
+        {
+          "picture": "last page",
+          "means": "total"
+        },
+        {
+          "picture": "a torn page",
+          "means": "an error"
+        }
+      ],
+      "data": [
+        {
+          "fact": "tests",
+          "sets": "415 pages"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the pages becomes a new one for every country"
+        },
+        {
+          "fact": "totals",
+          "shown": "the pages adds up on the thumb"
+        },
+        {
+          "fact": "rules",
+          "shown": "a bad pages is stopped at the thumb"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received pages is tried on the thumb"
+        },
+        {
+          "fact": "studio",
+          "shown": "the pages takes shape on the thumb as one types"
+        },
+        {
+          "fact": "send",
+          "shown": "the pages leaves the thumb once only"
+        }
+      ],
+      "turn": "The sum seems to grow smoothly, then the last page jumps to a number the pages never reached.",
+      "wonder": "Riffled pages make the sum move.",
+      "rule": "motion is the sum",
+      "breaks": "data is not animation",
+      "first": "A thumb on a book",
+      "limit": "missing last chapter: sending",
+      "medium": "print",
+      "odds": 0.07,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "opened",
+      "source": "artefact",
+      "sentence": "The invoice is a page with its data folded inside, because both are written from the same lines",
+      "maps": [
+        {
+          "picture": "the visible page",
+          "means": "PDF"
+        },
+        {
+          "picture": "the file beneath",
+          "means": "CII XML"
+        },
+        {
+          "picture": "the lines",
+          "means": "JSON"
+        },
+        {
+          "picture": "tags",
+          "means": "fields a machine reads"
+        }
+      ],
+      "data": [
+        {
+          "fact": "payable",
+          "sets": "the figure in both layers"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the sheet splits into a file for each country"
+        },
+        {
+          "fact": "totals",
+          "shown": "a column of figures adds itself"
+        },
+        {
+          "fact": "rules",
+          "shown": "a line that breaks a rule turns red and says why"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received page is laid over its own sum"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page builds itself as the figures are typed"
+        },
+        {
+          "fact": "send",
+          "shown": "the file leaves once, a second click moves nothing"
+        }
+      ],
+      "turn": "The page says one thing, the data under it another.",
+      "wonder": "A page lifts and the XML comes out from under it.",
+      "rule": "what a machine reads is in monospace",
+      "breaks": "a real PDF has no lid",
+      "first": "A PDF page",
+      "limit": "the network sheet is blank",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "paper",
+        "glass"
+      ]
+    },
+    {
+      "id": "xray",
+      "source": "artefact",
+      "sentence": "The engine's own UBL file is the invoice taken apart, because both list the lines that add up to the total",
+      "maps": [
+        {
+          "picture": "the XML tags",
+          "means": "the fields"
+        },
+        {
+          "picture": "the lines",
+          "means": "what was sold"
+        },
+        {
+          "picture": "the printed invoice",
+          "means": "what people read"
+        },
+        {
+          "picture": "the total tag",
+          "means": "to pay"
+        }
+      ],
+      "data": [
+        {
+          "fact": "payable",
+          "sets": "the total tag"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the invoice unfolds into the XML of each country"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines add up into the total tag"
+        },
+        {
+          "fact": "rules",
+          "shown": "a wrong tag turns red"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received file is read tag by tag"
+        },
+        {
+          "fact": "studio",
+          "shown": "the tags fill as one types"
+        },
+        {
+          "fact": "send",
+          "shown": "the lines leave as one file"
+        }
+      ],
+      "turn": "The printed invoice and the tags seem to say the same, until the lines are added.",
+      "wonder": "A printed invoice unrolls into its own long file, line by line.",
+      "rule": "tags are monospace, words are serif",
+      "breaks": "nobody reads XML by hand",
+      "first": "A printed invoice",
+      "limit": "the last tag, the network, stays open",
+      "medium": "page",
+      "odds": 0.09,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    }
+  ],
+  "out": [
+    {
+      "id": "sewing",
+      "source": "genre",
+      "sentence": "The invoice is a sewing-pattern envelope, because both give one set of pieces in many sizes",
+      "maps": [
+        {
+          "picture": "tissue pieces",
+          "means": "fields"
+        },
+        {
+          "picture": "sizes",
+          "means": "countries"
+        },
+        {
+          "picture": "notches",
+          "means": "rules that must meet"
+        },
+        {
+          "picture": "envelope",
+          "means": "the invoice"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six sizes"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the tissue pieces becomes a new one for every country"
+        },
+        {
+          "fact": "totals",
+          "shown": "the tissue pieces adds up on the envelope"
+        },
+        {
+          "fact": "rules",
+          "shown": "a bad tissue pieces is stopped at the envelope"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received tissue pieces is tried on the envelope"
+        },
+        {
+          "fact": "studio",
+          "shown": "the tissue pieces takes shape on the envelope as one types"
+        },
+        {
+          "fact": "send",
+          "shown": "the tissue pieces leaves the envelope once only"
+        }
+      ],
+      "turn": "The pieces seem to fit, then two notches miss each other and the seam will not close.",
+      "wonder": "One tissue sheet unfolds into six.",
+      "rule": "notches must meet",
+      "breaks": "no garment",
+      "first": "A pattern envelope",
+      "limit": "one size missing: France",
+      "medium": "print",
+      "odds": 0.05,
+      "materials": [
+        "tissue",
+        "ink"
+      ]
+    },
+    {
+      "id": "chess",
+      "source": "object",
+      "sentence": "The engine is a chessboard, because both allow only legal moves",
+      "maps": [
+        {
+          "picture": "pieces",
+          "means": "fields"
+        },
+        {
+          "picture": "moves",
+          "means": "rules"
+        },
+        {
+          "picture": "board",
+          "means": "format"
+        },
+        {
+          "picture": "checkmate",
+          "means": "accepted"
+        }
+      ],
+      "data": [
+        {
+          "fact": "tests",
+          "sets": "415 moves"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onejson",
+          "shown": "the pieces becomes a new one for every country"
+        },
+        {
+          "fact": "totals",
+          "shown": "the pieces adds up on the board"
+        },
+        {
+          "fact": "rules",
+          "shown": "a bad pieces is stopped at the board"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received pieces is tried on the board"
+        },
+        {
+          "fact": "studio",
+          "shown": "the pieces takes shape on the board as one types"
+        },
+        {
+          "fact": "send",
+          "shown": "the pieces leaves the board once only"
+        }
+      ],
+      "turn": "The move looks fine, then the piece is put back by itself because a rule forbids it.",
+      "wonder": "A piece is put back by itself.",
+      "rule": "illegal moves snap back",
+      "breaks": "no opponent",
+      "first": "A board mid-game",
+      "limit": "one square covered",
+      "medium": "studio",
+      "odds": 0.1,
+      "materials": [
+        "stone",
+        "wood"
+      ]
+    }
+  ]
+}
