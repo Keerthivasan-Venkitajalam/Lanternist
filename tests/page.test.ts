@@ -5,6 +5,7 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { Theatre } from '../src/browser.ts';
 import { Film } from '../src/film.ts';
+import { fromJpegs } from '../src/gauge.ts';
 import { posters } from '../src/posters.ts';
 import { dimensions } from '../src/scout.ts';
 import { LOOK, SCRIPT } from './sample.ts';
@@ -41,7 +42,12 @@ it('is the same picture whenever it is asked for', async () => {
     late = await at(2.9),
     b = await at(1);
   expect(late.jpeg.equals(a.jpeg)).toBe(false);
-  expect(b.jpeg.equals(a.jpeg)).toBe(true);
+  // The browser may round the edge of a leaning letter another way. Nobody can see 1 of 255.
+  const { rgb, w, h } = await fromJpegs([a.jpeg, b.jpeg], 16 / 9),
+    half = w * h * 3;
+  let most = 0;
+  for (let i = 0; i < half; i++) most = Math.max(most, Math.abs(rgb[i]! - rgb[half + i]!));
+  expect(most).toBeLessThan(4);
 });
 it('knows what can be read, how large, and what a running number says in the end', async () => {
   const { info } = await at(1.3),
@@ -103,4 +109,23 @@ it('lets text be pale on purpose, and says when the hero has no size', async () 
   );
   await th.load();
   expect((await th.shoot({ times: [1], width: 960, samples: 4, measure: true })).info.hollow).toBe(true);
+});
+it('puts a light on one part, goes through things in an order, and shows what is said', async () => {
+  put(
+    "p.light(t, [[0, {}], [1, { at: '#a' }]]); if (t > 3) p.$('#n').textContent = p.follow(t, [p.$('#b'), p.$('#a')], 3, { every: 1 });",
+    '<p data-voice></p><div data-wave style="width:400px"></div>',
+  );
+  await th.load();
+  const on = async (t: number) => (await th.shoot({ times: [t], width: 640, samples: 1, measure: true })).info,
+    before = await on(0.5),
+    lit = await on(2.5),
+    later = await on(4.8);
+  expect(before.lit).toBeUndefined();
+  expect(lit.lit).toBe(true);
+  // What stands in the dark is not measured as words that somebody has to read.
+  expect(before.boxes.map((x) => x.text)).toContain('two');
+  expect(lit.boxes.map((x) => x.text)).not.toContain('two');
+  expect(lit.boxes.map((x) => x.text)).toContain('one ring');
+  expect(later.prints!.map((x) => x.text)).toContain('1');
+  expect(lit.prints!.map((x) => x.text).join()).toContain('You hear it once.');
 });

@@ -50,13 +50,13 @@ export interface Dealt {
   but: string;
 }
 /** Three habits to leave behind this time, each with something to do instead. A ban alone only leads to the next habit. */
-export function deal(seed: number, before: (Partial<Way> | undefined)[], print = false): Dealt[] {
+export function deal(seed: number, before: (Partial<Way> | undefined)[], print: boolean | 'page' = false): Dealt[] {
   let q = seed >>> 0;
   const next = (n: number) => {
     q = (Math.imul(q ^ (q >>> 15), 0x2c1b3c6d) + 0x9e3779b9) >>> 0;
     return (q >>> 8) % n;
   };
-  const free = (print ? ['clock', 'words', 'music'] : ['picture', 'lens', 'clock', 'words', 'music']) as Row[],
+  const free = (print === 'page' ? ['words', 'music'] : print ? ['clock', 'words', 'music'] : ['picture', 'lens', 'clock', 'words', 'music']) as Row[],
     last = before.slice(-6).map(wayOf),
     worn = free
       .map((row) => {

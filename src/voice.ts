@@ -2,7 +2,7 @@
 import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
-import type { Film } from './film.ts';
+import type { Film, Script } from './film.ts';
 import { again, ffmpeg } from './gauge.ts';
 import { wav } from './sound.ts';
 import { fault, quantile, speech, type Fault } from './words.ts';
@@ -224,6 +224,16 @@ export async function layVoice(film: Film, file?: string): Promise<VoiceResult> 
   if (end > long - 0.3) faults.push(fault('voice', 'The last phrase is cut off', 'Give the last scene more beats'));
   mkdirSync(film.path('build'), { recursive: true });
   writeFileSync(film.path('build', 'voice.wav'), wav(out, 1));
+  // How loud it is, thirty times a second: a line of the voice in the picture is the real one.
+  const step = RATE / 30,
+    loud = Array.from({ length: Math.ceil(out.length / step) }, (_, i) => {
+      let e = 0;
+      const a = Math.round(i * step);
+      for (let j = a; j < a + step && j < out.length; j += 4) e += out[j]! ** 2;
+      return Math.sqrt(e / (step / 4));
+    }),
+    top = Math.max(0.001, quantile(loud, 0.98));
+  film.write('build/voice-times.json', JSON.stringify({ phrases: placed, loud: loud.map((x) => +Math.min(1, x / top).toFixed(2)) }));
   const clock = (t: number, c = '.') => new Date(Math.max(0, t) * 1000).toISOString().slice(11, 23).replace('.', c),
     show = placed.map((p, i) => ({ ...p, end: Math.min(p.end + 0.6, (placed[i + 1]?.at ?? long) - 0.08) }));
   film.write('film.vtt', `WEBVTT\n${show.map((c) => `\n${clock(c.at)} --> ${clock(c.end)}\n${c.text}\n`).join('')}`);
@@ -231,3 +241,21 @@ export async function layVoice(film: Film, file?: string): Promise<VoiceResult> 
   return { phrases: placed, faults, how: file ? 'a recording' : 'the voice of this computer, for timing only' };
 }
 void readFileSync;
+/** What a scene says, for the picture: with the times of the real voice when there is one, or as long as a person needs. */
+export function said(film: Film, id: string, start: number, seconds: number, says: Script['scenes'][number]['says']) {
+  let real: { phrases: VoiceResult['phrases']; loud: number[] } | undefined;
+  if (film.has('build/voice-times.json'))
+    try {
+      real = film.read('build/voice-times.json');
+    } catch {}
+  const lines = says.map((p) => {
+    const r = real?.phrases.find((q) => q.scene === id && q.text === p.text && Math.abs(q.at - start - p.at) < 0.1);
+    return { text: p.text, from: p.at, to: r ? r.end - start : p.at + speech(p.say ?? p.text) };
+  });
+  // A voice from before the script was changed is not this one.
+  const same =
+    !!real &&
+    real.phrases.filter((q) => q.scene === id).length === says.length &&
+    says.every((p) => real!.phrases.some((q) => q.scene === id && q.text === p.text));
+  return { lines, ...(same && says.length ? { loud: real!.loud.slice(Math.round(start * 30), Math.round((start + seconds) * 30)) } : {}) };
+}

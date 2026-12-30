@@ -10,6 +10,7 @@ import { chromium, type Browser, type CDPSession, type Page } from 'playwright-c
 import FONTS from './fonts.json' with { type: 'json' };
 import { browsers, noBrowser } from './tools.ts';
 import { ASPECT, forStage, type Film } from './film.ts';
+import { said } from './voice.ts';
 
 const TYPES: Record<string, string> = {
   '.html': 'text/html',
@@ -118,6 +119,8 @@ export interface Info {
   faint?: [number, number];
   /** The thing marked data-hero has no size of its own. */
   hollow?: boolean;
+  /** A light stands on one part of the page. */
+  lit?: boolean;
   deep?: boolean;
   triangles: number;
 }
@@ -259,7 +262,7 @@ export class Theatre {
     this.problems = [];
     const f = this.film,
       look = f.look,
-      scenes = f.scenes().map(({ id, start, seconds, words }) => ({ id, start, seconds, words: words ?? [] }));
+      scenes = f.scenes().map(({ id, start, seconds, words, says }) => ({ id, start, seconds, words: words ?? [], said: said(f, id, start, seconds, says) }));
     const missing = scenes.filter((s) => !f.has(`shots/${s.id}.mjs`)).map((s) => s.id);
     if (!f.has('world.mjs')) throw new Error('film/world.mjs is not there yet');
     const there = scenes.filter((s) => !missing.includes(s.id));

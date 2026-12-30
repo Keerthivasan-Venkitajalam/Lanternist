@@ -332,7 +332,7 @@ const dealt = (film: Film, s: State) => {
       past()
         .filter((x) => x.film !== s.film)
         .map((x) => x.way),
-      /print|paper|draw|page/i.test(chosen(film, s).medium),
+      /page/i.test(chosen(film, s).medium) ? 'page' : /print|paper|draw/i.test(chosen(film, s).medium),
     );
     saveState(film, s);
   }
@@ -390,14 +390,14 @@ function card(film: Film, s: State): string {
 The whole job, for the scene "whole": ${f.whole.does} It can: ${f.whole.can.join(', ')}\n\n## Facts you may use\n${[...f.facts, ...f.limits].map((x) => `${x.id}: ${x.says} ("${x.quote.slice(0, 140)}")`).join('\n')}\nAddress: ${f.address}\n${realCard(film)}\nNoises: ${Object.keys(NOISES).join(', ')}\n\nSubmit the whole of script.json as data.`;
       }
       case 'world':
-        return `${worldCard}\n## Needed by the script\n${film.script.scenes.map((x) => `${x.id}: ${x.sees}`).join('\n')}\nHero: ${film.look.hero}\nColours: ${JSON.stringify(film.look.colours)}\nMedium: ${film.look.medium}\n${realCard(film)}\n${madeCard}\n\n## A complete small example\n${beginning('world.mjs')}`;
+        return `${worldCard}\n## Needed by the script\n${film.script.scenes.map((x) => `${x.id}: ${x.sees}`).join('\n')}\nHero: ${film.look.hero}\nColours: ${JSON.stringify(film.look.colours)}\nMedium: ${film.look.medium}\n${realCard(film)}\n${film.look.medium === 'page' ? '' : `${madeCard}\n`}\n## A complete small example\n${beginning(film.look.medium === 'page' ? 'page/world.mjs' : 'world.mjs')}`;
       case 'shots': {
         const open = film.script.scenes.filter((x) => !kept(film, s, x.id)),
           n = open[0];
         if (!n)
           return `${shotsCard}\n## Every scene is kept\nTo change one, change its file and submit { "scene": "its id", "seen": "what the pictures show now" }. When nothing is left to change, submit { "finished": true }.`;
         const t = film.scenes().find((x) => x.id === n.id)!;
-        return `${shotsCard}\n## Next: film/shots/${n.id}.mjs (${film.script.scenes.length - open.length} of ${film.script.scenes.length} are done)\n${JSON.stringify({ job: n.job, seconds: +t.seconds.toFixed(2), sees: n.sees, changes: n.changes, says: n.says.map((p) => ({ at: p.at, text: p.text })), words: n.words, cues: n.cues })}${s.weakest?.[n.id] ? `\nFrom the review: ${s.weakest[n.id]}` : ''}\nMedium: ${film.look.medium}. In the world: ${worldNames(film)}\n\nSubmit { "scene": "${n.id}" } when the file is there. Quicker: write two to four scenes, then hand them in together: { "scenes": { "${n.id}": "", "another": "" } }. All scenes with their words and times are in film/script.json.${open.length === film.script.scenes.length ? `\n\n## A complete example of a shot\n${beginning('shot.mjs')}` : ''}`;
+        return `${shotsCard}\n## Next: film/shots/${n.id}.mjs (${film.script.scenes.length - open.length} of ${film.script.scenes.length} are done)\n${JSON.stringify({ job: n.job, seconds: +t.seconds.toFixed(2), sees: n.sees, changes: n.changes, says: n.says.map((p) => ({ at: p.at, text: p.text })), words: n.words, cues: n.cues })}${s.weakest?.[n.id] ? `\nFrom the review: ${s.weakest[n.id]}` : ''}\nMedium: ${film.look.medium}. In the world: ${worldNames(film)}\n\nSubmit { "scene": "${n.id}" } when the file is there. Quicker: write two to four scenes, then hand them in together: { "scenes": { "${n.id}": "", "another": "" } }. All scenes with their words and times are in film/script.json.${open.length === film.script.scenes.length ? `\n\n${film.look.medium === 'page' ? `## Three complete scenes of one film. Look at how the thing goes on from scene to scene, how the light moves, and that the left column keeps its places\n${beginning('page/shots.mjs')}` : `## A complete example of a shot\n${beginning('shot.mjs')}`}` : ''}`;
       }
       case 'sound':
         return `${soundCard}\n## Scenes\n${film
@@ -1024,6 +1024,16 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           me.id,
           `${like.join(', ')} all stand on the same ground, ${g}`,
           'It looks like slides. Another ground for this scene, with a reason: dark while it is wrong, light when it is right, or the page itself so large that it fills the picture',
+        ),
+      );
+    s.lit = { ...s.lit, [me.id]: pages.some((x) => x.info.lit) };
+    if (Object.keys(s.lit).length > 2 && Object.values(s.lit).filter(Boolean).length < 2)
+      f.push(
+        fault(
+          me.id,
+          'So far the light never moves. Every page stands in the same even light, and that is what looks cheap',
+          "p.light(t, [[0, {}], [2, { at: '.row' }]]) puts the light on one part and lets the rest step back; p.follow goes through things one by one",
+          Object.keys(s.lit).length > 3,
         ),
       );
     if (Object.keys(s.deep).length > 3 && !Object.values(s.deep).some(Boolean))

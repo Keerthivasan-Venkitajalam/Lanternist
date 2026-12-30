@@ -4,7 +4,7 @@ import { along, useWay, between, extent, full, type Full, type Path } from './ca
 import { PRESSES } from './press.ts';
 import { Ink, type C2 } from './ink.ts';
 import { makeKit, type Kit } from './kit.ts';
-import { Page, type PageShot } from './page.ts';
+import { Page, type PageShot, type Rect, type Said } from './page.ts';
 import { LIGHTS, Studio, type Finish, type Light, type Room } from './studio.ts';
 import { clamp, ease } from './time.ts';
 import { Type, type Box, type Inks, type Role, type Slot } from './type.ts';
@@ -18,7 +18,7 @@ interface Shot {
   camera?: Path | ((w: World, kit: Kit) => Path);
   breath?: number;
   /** How it begins: a cut, a dissolve, up from black, or the camera travels on from the shot before. */
-  enter?: 'cut' | 'dissolve' | 'black' | 'travel';
+  enter?: 'cut' | 'dissolve' | 'black' | 'travel' | 'carry';
   enterSeconds?: number;
   play?: (t: number, w: World, kit: Kit, live: { light: Light; length: number }) => void;
   /** A flat page of html instead of a room: sharp type, real tables, lines that are drawn over them. */
@@ -41,6 +41,7 @@ export interface Scene {
   start: number;
   seconds: number;
   words?: Text[];
+  said?: Said;
 }
 export interface Look {
   inks: Inks;
@@ -342,6 +343,7 @@ export interface Info {
   ground?: string;
   faint?: [number, number];
   hollow?: boolean;
+  lit?: boolean;
   deep?: boolean;
   triangles: number;
 }
@@ -349,13 +351,18 @@ export interface Info {
 function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }; info: Info } {
   const w = ask.width,
     h = Math.round((w * 1080) / film.W / 2) * 2,
-    T = RATE[film.look.way.clock] ? posed(ask.times[0]!) : ask.times[0]!,
+    // A page is glass and light, not paper dolls: it always moves smoothly.
+    T = ask.times[0]!,
     s = sceneAt(T),
     t = T - s.start,
     shot = shots.get(s.id)!,
     i = film.scenes.indexOf(s),
     before = film.scenes[i - 1],
-    k = shot.enter === 'dissolve' && before && pages.has(before.id) ? ease(t, 0, shot.enterSeconds ?? 0.6) : 1;
+    follows = !!before && pages.has(before.id),
+    // From page to page the thing they share goes on from where it was. Nobody has to ask for it.
+    carried = follows && !ask.measure && (shot.enter ?? 'carry') === 'carry',
+    long = shot.enterSeconds ?? (carried ? 0.9 : 0.6),
+    k = follows && (carried || shot.enter === 'dissolve') ? ease(t, 0, carried ? long * 0.4 : long) : 1;
   studio.renderer.domElement.style.display = 'none';
   const show = (x: Scene, at: number, opacity: number, z: number) => {
     const p = pages.get(x.id)!;
@@ -372,11 +379,17 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
       e.style.opacity = words ? String(ease(at, q.from, q.from + 0.35) * (q.to > x.seconds - 0.3 ? 1 : 1 - ease(at, q.to - 0.3, q.to))) : '0';
     }
     shots.get(x.id)!.page!.play?.(at, p, world, kit, x.seconds);
+    p.rest(at);
+    if (x.said) p.speak(at, x.said);
     return p;
   };
   for (const p of pages.values()) p.host.style.display = 'none';
-  if (k < 1) show(before!, before!.seconds + t, 1, 1);
+  let from: Rect | undefined;
+  if (carried && t < long) from = show(before!, before!.seconds - 0.01, 1, 1).hero();
+  else if (k < 1) show(before!, before!.seconds + t, 1, 1);
+  if (k >= 1 && before) pages.get(before.id)?.host.style.setProperty('display', 'none');
   const p = show(s, t, k, 2);
+  if (from) p.carry(from, ease(t, 0, long));
   Object.assign(glass, { width: w, height: h });
   glass.style.display = 'block';
   glass.style.zIndex = '3';
@@ -408,6 +421,7 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     if (r.ground) info.ground = r.ground;
     info.deep = r.deep;
     if (r.hollow) info.hollow = true;
+    if (r.lit) info.lit = true;
     // Words that are there and that nobody can read.
     const on = r.texts.filter((x) => !x.meant && x.x + x.w > 0 && x.x < film.W);
     info.faint = [on.filter((x) => x.k < 0.42).length, on.length];

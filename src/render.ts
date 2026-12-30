@@ -47,6 +47,10 @@ const digest = (film: Film, id: string, before: string | null, q: Quality, frame
   const s = film.script,
     me = s.scenes.find((x) => x.id === id)!;
   h.update(JSON.stringify([s.bpm, me.beats, me.words, q, frames]));
+  if (film.look.medium === 'page') {
+    h.update(JSON.stringify(me.says));
+    add('build/voice-times.json');
+  }
   h.update(readFileSync(`${home}/stage.js`));
   return h.digest('hex').slice(0, 16);
 };
@@ -125,7 +129,7 @@ export async function filmScenes(film: Film, q: Quality, tell: (share: number, w
         a = Math.round(j.s.start * q.fps),
         n = frames(j),
         last = j.s.start + j.s.seconds - 1e-4;
-      const poses = POSES[wayOf(film.look.way).clock] ?? 0;
+      const poses = film.look.medium === 'page' ? 0 : (POSES[wayOf(film.look.way).clock] ?? 0);
       // A draft on the processor alone: a third of the pictures, each shown three times. Enough to judge, and it gets done.
       const hold = th.soft && q.samples <= DRAFT.samples ? 3 : 1;
       let pose = -1,

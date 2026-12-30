@@ -22,4 +22,5 @@ await build({
 });
 copyFonts();
 cpSync('examples/kit', 'dist/example', { recursive: true });
+cpSync('examples/page', 'dist/example/page', { recursive: true });
 chmodSync('dist/cli.mjs', 0o755);

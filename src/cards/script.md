@@ -20,7 +20,7 @@ How it sounds: said across a table to a stranger. Short sentences of four to sev
 
 Leave room. Two thirds of the film at most is spoken. After something surprising: a second or two of nothing but the picture. Some sentences follow at once, others wait.
 
-The words on screen never repeat the voice. They are a label, a unit, a quotation, an address. Eleven words at most. Most people watch without sound: read only the words on screen, in order. They have to say what is wrong today, what this is, and what it does, in plain words of three to seven a scene. Labels and code do not count. One headline a scene, large ("title" or "display"), in one place; small words scattered in corners look like slides.
+The words on screen never repeat the voice. (On a page the engine shows the spoken sentence by itself, where the scene has a `data-voice`; those are not "words".) They are a label, a unit, a quotation, an address. Eleven words at most. Most people watch without sound: read only the words on screen, in order. They have to say what is wrong today, what this is, and what it does, in plain words of three to seven a scene. Labels and code do not count. One headline a scene, large ("title" or "display"), in one place; small words scattered in corners look like slides.
 
 The middle is where films die. Each scene goes deeper into the SAME case instead of opening a new subject. The cause of what broke at the beginning is told right there, not half a minute later.
 

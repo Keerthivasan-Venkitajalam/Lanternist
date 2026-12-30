@@ -1,6 +1,6 @@
 // The third way to draw: a real page, with real type, sharp and flat. The browser lays it out, a camera moves over it.
 // A shot gives the html once. Before every picture the page is put back as it was, so `play` only says how it is at second t.
-import { arrive, clamp, ease, smooth } from './time.ts';
+import { arrive, clamp, ease, mix, smooth } from './time.ts';
 
 export interface Rect {
   x: number;
@@ -21,6 +21,20 @@ export interface PageView {
   nod?: number;
   yaw?: number;
 }
+/** Where the light stands. Everything outside of it steps back. */
+export interface PageLight {
+  /** A selector, or a place in the page. Without it, the whole page is lit. */
+  at?: string | Element | Rect;
+  /** How dark the rest becomes, 0 to 0.8. */
+  dim?: number;
+  /** Room around the thing. */
+  air?: number;
+}
+/** What is said in a scene: the sentences with their seconds, and how loud the voice is, thirty times a second from the start of the scene. */
+export interface Said {
+  lines: { text: string; from: number; to: number }[];
+  loud?: number[];
+}
 export interface PageShot {
   html: string | ((w: Record<string, unknown>, kit: unknown) => string);
   css?: string | ((w: Record<string, unknown>, kit: unknown) => string);
@@ -29,6 +43,10 @@ export interface PageShot {
 type Kept = [Element, [string, string][], ChildNode[]] | [CharacterData, string];
 
 const SVG = 'http://www.w3.org/2000/svg',
+  // Without a trace of grain a dark ground falls into bands, and every colour looks like a slide.
+  GRAIN = `data:image/svg+xml,${encodeURIComponent(
+    `<svg xmlns="http://www.w3.org/2000/svg" width="320" height="320"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency=".82" numOctaves="2" seed="4" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 .5 0 0 0 0 .5 0 0 0 0 .5 0 0 0 .9 -.36"/></filter><rect width="320" height="320" filter="url(#g)" opacity=".2"/></svg>`,
+  )}`,
   BASE = `
 :host { all: initial; }
 *, *::before, *::after { box-sizing: border-box; animation: none !important; transition: none !important; caret-color: transparent; }
@@ -37,6 +55,20 @@ const SVG = 'http://www.w3.org/2000/svg',
 h1, h2, h3, p, ul, ol, table, figure, pre, dl, dd { margin: 0; padding: 0; font: inherit; } ul, ol { list-style: none; }
 .display, .title { font-family: var(--head); font-weight: var(--head-weight); text-wrap: balance; }
 .display { font-size: 150px; line-height: .98; letter-spacing: -.02em; } .title { font-size: 92px; line-height: 1.05; letter-spacing: -.015em; }
+.stage { isolation: isolate; }
+.stage::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 75% 85% at 58% 38%, rgba(255,255,255,.13), rgba(255,255,255,0) 70%); }
+.stage::after { content: ""; position: absolute; inset: 0; z-index: 50; pointer-events: none; background: radial-gradient(ellipse 78% 82% at 50% 48%, rgba(0,0,0,0) 62%, rgba(0,0,0,.26)), url("${GRAIN}"); }
+.stage.plain::before, .stage.plain::after { display: none; }
+.sheet { background: #fbfaf6; color: #17181c; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,.22), 0 18px 40px rgba(0,0,0,.2), 0 60px 120px rgba(0,0,0,.28); }
+.sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(108deg, rgba(255,255,255,.16), rgba(255,255,255,0) 34%, rgba(10,12,30,.13)); }
+.eyebrow { font: 600 28px/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
+.panel { padding: 30px 36px; border-radius: 18px; border: 2px solid color-mix(in srgb, currentColor 18%, transparent); background: color-mix(in srgb, currentColor 6%, transparent); box-shadow: 0 30px 70px rgba(0,0,0,.22); }
+.chip { display: inline-block; padding: 6px 18px; border-radius: 99px; font: 600 30px/1.3 var(--body); border: 2px solid currentColor; background: color-mix(in srgb, currentColor 14%, transparent); }
+.left, .right { position: absolute; top: 90px; bottom: 90px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
+.left { left: 5.2%; width: 34%; } .right { left: 44%; right: 5.2%; }
+[data-voice] { font: 500 44px/1.3 var(--head); min-height: 2.6em; text-wrap: balance; } [data-voice]:not(:empty) { border-left: 5px solid var(--accent); padding-left: 24px; }
+[data-wave] { display: block; height: 90px; color: var(--accent); } [data-wave] svg { display: block; width: 100%; height: 100%; }
+.beam { position: absolute; pointer-events: none; border-radius: 14px; }
 .line { font-size: 48px; } .small { font-size: 34px; color: var(--quiet); } code, pre, .code { font-family: var(--code); }
 img { display: block; max-width: none; } table { border-collapse: collapse; }
 .marks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }`;
@@ -51,6 +83,10 @@ export class Page {
   readonly homes = new Map<number, HTMLElement>();
   private world: HTMLElement;
   private marks: SVGSVGElement;
+  /** What the light leaves out, in the page, and how dark it is there. */
+  private dark?: { x: number; y: number; w: number; h: number; dim: number };
+  private looked = false;
+  private leans = false;
   constructor(
     readonly name: string,
     html: string,
@@ -102,6 +138,8 @@ export class Page {
   /** As it was built. */
   reset() {
     this.ends.clear();
+    this.dark = undefined;
+    this.looked = this.leans = false;
     for (const k of this.kept) {
       if (k.length === 2) {
         if (k[0].data !== k[1]) k[0].data = k[1];
@@ -283,6 +321,151 @@ export class Page {
     const p = this.path(d, how.colour ?? 'var(--accent)', how.width ?? 6, Math.min(1, k), how.fill);
     if (how.fill) p.setAttribute('fill-opacity', String(0.22 * clamp(k)));
   };
+  /** The light over the page: [[0, {}], [2, { at: '#total', dim: 0.6 }], [5, {}]]. It moves to each place at its second. What stands in it is bright, the rest steps back. */
+  light = (t: number, keys: [number, PageLight][], over = 0.7) => {
+    const whole = { x: -400, y: -400, w: this.W + 800, h: 1880, dim: 0 },
+      of = (l: PageLight) => {
+        if (l.at === undefined) return whole;
+        const b = typeof l.at === 'object' && 'w' in l.at ? l.at : this.box(l.at as string | Element),
+          a = l.air ?? 14;
+        return { x: b.x - a, y: b.y - a, w: b.w + 2 * a, h: b.h + 2 * a, dim: Math.min(0.8, l.dim ?? 0.74) };
+      },
+      list = [...keys].sort((a, b) => a[0] - b[0]),
+      n = list.findLastIndex((k) => k[0] <= t);
+    if (n < 0) return;
+    const b = of(list[n]![1]),
+      a = n ? of(list[n - 1]![1]) : b,
+      k = ease(t, list[n]![0], list[n]![0] + over),
+      // From everywhere to one place the edge does not have to travel in from outside the picture.
+      from = a.dim ? a : { ...b, x: b.x - 160, y: b.y - 160, w: b.w + 320, h: b.h + 320, dim: 0 },
+      to = b.dim ? b : { ...a, x: a.x - 160, y: a.y - 160, w: a.w + 320, h: a.h + 320, dim: 0 },
+      r = { x: mix(from.x, to.x, k), y: mix(from.y, to.y, k), w: mix(from.w, to.w, k), h: mix(from.h, to.h, k), dim: mix(from.dim, to.dim, k) };
+    if (r.dim < 0.004) return;
+    this.dark = r;
+    const e = document.createElement('div');
+    e.className = 'beam';
+    e.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;box-shadow:0 0 60px 5000px rgba(6,8,20,${r.dim.toFixed(3)})`;
+    this.world.insertBefore(e, this.marks);
+  };
+  /** Goes through things in an order, one after the other: a reader, a check, a queue. The light follows, a line is drawn from each to the next, and it says which one it is at, counted from 0 (-1 before the first). */
+  follow = (
+    t: number,
+    what: string | Element[],
+    from: number,
+    how: { every?: number; colour?: string; dim?: number; line?: boolean; width?: number; side?: 'left' | 'middle' } = {},
+  ) => {
+    const list = this.all(what),
+      every = how.every ?? 0.5,
+      at = Math.min(list.length - 1, Math.floor((t - from) / every)),
+      c = how.colour ?? 'var(--accent)';
+    if (at < 0) return -1;
+    if (how.dim !== 0)
+      this.light(
+        t,
+        [[from - 0.8, {}], ...list.slice(0, at + 1).map((e, i): [number, PageLight] => [from + i * every, { at: e, air: 12, dim: how.dim ?? 0.72 }])],
+        Math.min(0.7, every * 0.5),
+      );
+    for (const [i, e] of list.slice(0, at + 1).entries())
+      this.mark(e, 1, { colour: c, width: i === at ? 5 : 2, air: 8, round: 6, fill: i === at ? c : undefined });
+    if (how.line !== false && at > 0) {
+      const k = ease(t, from + at * every, from + (at + 0.55) * every),
+        points = list.slice(0, at + 1).map((e): [number, number] => {
+          const b = this.box(e);
+          return [how.side === 'middle' ? b.x + b.w / 2 : b.x - 10, b.y + b.h / 2];
+        }),
+        long = points.map((p, i) => (i ? Math.hypot(p[0] - points[i - 1]![0], p[1] - points[i - 1]![1]) : 0)),
+        sum = long.reduce((a, b) => a + b, 0) || 1;
+      this.trace(points, (sum - long.at(-1)! * (1 - k)) / sum, { colour: c, width: how.width ?? 5, bend: 0.1, dots: 8 });
+    }
+    return at;
+  };
+  /** A bar of light goes over a thing from top to bottom, between two seconds. What it has passed is there: `reveal` names those parts. */
+  scan = (t: number, what: string | Element, from: number, to: number, how: { reveal?: string; colour?: string } = {}) => {
+    const b = this.box(what),
+      k = clamp((t - from) / (to - from)),
+      y = b.y + b.h * k;
+    if (how.reveal)
+      for (const e of this.all(how.reveal)) {
+        const r = this.box(e);
+        e.style.opacity = String(t < from ? 0 : smooth(clamp((y - r.y - r.h / 2) / 60 + (k >= 1 ? 1 : 0))));
+      }
+    if (k <= 0 || k >= 1) return k;
+    const e = document.createElement('div'),
+      c = how.colour ?? 'var(--accent)';
+    e.className = 'beam';
+    e.style.cssText = `left:${b.x}px;top:${y - 170}px;width:${b.w}px;height:170px;border-radius:0;border-bottom:4px solid ${c};background:linear-gradient(transparent, color-mix(in srgb, ${c} 34%, transparent));clip-path:inset(${Math.max(0, b.y - y + 170)}px 0 0 0)`;
+    this.world.insertBefore(e, this.marks);
+    return k;
+  };
+  /** The sentence that is being said, its words lit one by one, and the line of the voice. The engine calls it for every page. */
+  speak(t: number, said: Said) {
+    const now = said.lines.findLast((l) => t >= l.from - 0.05 && t < l.to + 1.1);
+    for (const e of this.stage.querySelectorAll<HTMLElement>('[data-voice]')) {
+      if (!now) {
+        e.replaceChildren();
+        continue;
+      }
+      const words = now.text.split(/\s+/),
+        all = words.reduce((a, w) => a + w.length + 2, 0);
+      let sum = 0;
+      e.replaceChildren(
+        ...words.map((w) => {
+          const q = document.createElement('span'),
+            at = now.from + ((now.to - now.from) * sum) / all;
+          sum += w.length + 2;
+          q.textContent = `${w} `;
+          q.style.opacity = String(0.34 + 0.66 * ease(t, at - 0.06, at + 0.14));
+          return q;
+        }),
+      );
+    }
+    for (const e of this.stage.querySelectorAll<HTMLElement>('[data-wave]')) {
+      const n = Number(e.dataset.wave) || 56,
+        svg = document.createElementNS(SVG, 'svg');
+      svg.setAttribute('viewBox', `0 0 ${n * 10} 100`);
+      svg.setAttribute('preserveAspectRatio', 'none');
+      for (let i = 0; i < n; i++) {
+        const s = t - (n - i) * 0.055,
+          speaks = said.lines.some((l) => s >= l.from && s <= l.to),
+          loud = said.loud ? (said.loud[Math.round(s * 30)] ?? 0) : speaks ? 0.3 + 0.7 * Math.abs(Math.sin(s * 9.1) * Math.sin(s * 23.7 + 1)) : 0,
+          h = 4 + 92 * clamp(loud),
+          r = document.createElementNS(SVG, 'rect');
+        r.setAttribute('x', String(i * 10 + 2.5));
+        r.setAttribute('y', String(50 - h / 2));
+        r.setAttribute('width', '5');
+        r.setAttribute('height', String(h));
+        r.setAttribute('rx', '2.5');
+        r.setAttribute('fill', 'currentColor');
+        r.setAttribute('opacity', String(0.35 + 0.65 * (i / n)));
+        svg.append(r);
+      }
+      e.replaceChildren(svg);
+    }
+  }
+  /** Where the hero stands in the picture now, for the scene that comes after. */
+  hero() {
+    const e = this.stage.querySelector('[data-hero]'),
+      o = this.host.getBoundingClientRect(),
+      k = o.width / this.W || 1,
+      r = e?.getBoundingClientRect();
+    return r && r.width > 40 && r.height > 20 ? { x: (r.x - o.x) / k, y: (r.y - o.y) / k, w: r.width / k, h: r.height / k } : undefined;
+  }
+  /** The page comes in where the last scene left the hero, and goes to its own place from there. */
+  carry(from: Rect, k: number) {
+    const to = this.hero();
+    if (!to) return;
+    const s0 = Math.sqrt((from.w * from.h) / (to.w * to.h));
+    if (s0 < 0.15 || s0 > 7) return;
+    const s = Math.exp(Math.log(s0) * (1 - k)),
+      c = (r: Rect) => [r.x + r.w / 2, r.y + r.h / 2] as const,
+      [ax, ay] = c(from),
+      [bx, by] = c(to);
+    this.world.style.transform = `translate(${mix(ax, bx, k) - s * bx}px, ${mix(ay, by, k) - s * by}px) scale(${s}) ${this.world.style.transform}`;
+  }
+  /** A camera that nobody told anything still breathes a little. */
+  rest(t: number) {
+    if (!this.looked) this.camera(t, [[0, {}]]);
+  }
   /** The camera over the page: [[0, {}], [3, { at: '#total', fill: 0.6 }]]. It rests at each view and moves softly between them. */
   camera = (t: number, keys: [number, PageView][]) => {
     const view = (v: PageView) => {
@@ -293,6 +476,7 @@ export class Page {
       },
       list = [...keys].sort((a, b) => a[0] - b[0]);
     if (!list.length) return;
+    this.looked = true;
     const n = Math.max(
         0,
         list.findLastIndex((k) => k[0] <= t),
@@ -308,8 +492,18 @@ export class Page {
       j = Math.abs(b.s / a.s - 1) > 0.02 ? (1 / a.s - 1 / Math.exp(m(Math.log(a.s), Math.log(b.s)))) / (1 / a.s - 1 / b.s) : k,
       x = a.x + (b.x - a.x) * j,
       y = a.y + (b.y - a.y) * j;
-    this.world.style.transform = `translate(${this.W * (0.5 + m(a.side, b.side))}px, ${1080 * (0.5 + m(a.lift, b.lift))}px) ${a.nod || b.nod || a.yaw || b.yaw ? `perspective(2600px) rotateX(${m(a.nod, b.nod)}deg) rotateY(${m(a.yaw, b.yaw)}deg) ` : ''}rotate(${m(a.roll, b.roll)}deg) scale(${s}) translate(${-x}px, ${-y}px)`;
+    const nod = m(a.nod, b.nod),
+      yaw = m(a.yaw, b.yaw);
+    this.leans = Math.abs(nod) > 5 || Math.abs(yaw) > 5;
+    this.world.style.transform = `translate(${this.W * (0.5 + m(a.side, b.side))}px, ${1080 * (0.5 + m(a.lift, b.lift))}px) perspective(2600px) rotateX(${(nod + 0.5 * Math.sin(t * 0.43)).toFixed(3)}deg) rotateY(${(yaw + 0.9 * Math.sin(t * 0.31 + 0.6)).toFixed(3)}deg) rotate(${m(a.roll, b.roll)}deg) scale(${s}) translate(${-x}px, ${-y}px)`;
   };
+  /** Outside the light, where nobody is meant to read now. */
+  private shaded(e: Element) {
+    const d = this.dark;
+    if (!d || d.dim < 0.3 || !this.world.contains(e)) return false;
+    const b = this.box(e);
+    return b.x + b.w / 2 < d.x || b.x + b.w / 2 > d.x + d.w || b.y + b.h / 2 < d.y || b.y + b.h / 2 > d.y + d.h;
+  }
   /** Every piece of text that can be seen, where it is on the picture, and pictures of the real thing. */
   read() {
     const o = this.host.getBoundingClientRect(),
@@ -373,7 +567,7 @@ export class Page {
         k: v,
         head: Number.parseFloat(c.fontSize) * zoom >= 60,
         // Pale because that is the fault the film is showing.
-        meant: !!e.closest('[data-faint]'),
+        meant: !!e.closest('[data-faint], [data-voice]') || this.shaded(e),
       });
     }
     for (const i of this.stage.querySelectorAll('img')) {
@@ -402,14 +596,13 @@ export class Page {
       if (c) seenAt.set(c, (seenAt.get(c) ?? 0) + 1);
     }
     const ground = [...seenAt].sort((a, b) => b[1] - a[1])[0]?.[0],
-      deep = [this.world, ...this.world.querySelectorAll<HTMLElement>('[style*="3d"], [style*="perspective"]')].some((e) =>
-        /rotate[XY]\(-?(?!0deg)|matrix3d/.test(e.style.transform),
-      );
+      deep = this.leans || !!this.world.querySelector('[style*="3d("]');
     return {
       texts,
       photos,
       ground,
       deep,
+      lit: !!this.dark,
       hollow: !!h && (h.width < 1 || h.height < 1),
       hero: hero ? +Math.max(hero.w * (hero.h > 0 ? 1 : 0), hero.h * (hero.w > 0 ? 1 : 0)).toFixed(3) : undefined,
     };

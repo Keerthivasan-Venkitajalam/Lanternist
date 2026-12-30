@@ -22,6 +22,8 @@ export interface State {
   takes: Record<string, Take[]>;
   kept: Record<string, string>;
   results: Result[];
+  /** Scenes of pages in which a light stands on one part. */
+  lit?: Record<string, boolean>;
   /** What was judged before somebody went back to the contest. */
   judged?: Result[];
   concept?: string;
