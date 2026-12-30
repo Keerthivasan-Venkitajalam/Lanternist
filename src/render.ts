@@ -126,13 +126,15 @@ export async function filmScenes(film: Film, q: Quality, tell: (share: number, w
         n = frames(j),
         last = j.s.start + j.s.seconds - 1e-4;
       const poses = POSES[wayOf(film.look.way).clock] ?? 0;
+      // A draft on the processor alone: a third of the pictures, each shown three times. Enough to judge, and it gets done.
+      const hold = th.soft && q.samples <= DRAFT.samples ? 3 : 1;
       let pose = -1,
         jpeg: Buffer = Buffer.alloc(0);
       for (let i = 0; i < n; i++) {
         const t = Math.max(j.s.start, (a + i) / q.fps),
           now = Math.floor((t - j.s.start) * poses + 0.01);
         // Between two poses nothing changes, so the picture is only needed once.
-        if (!poses || now !== pose) {
+        if (hold > 1 ? i % hold === 0 : !poses || now !== pose) {
           pose = now;
           ({ jpeg } = await th.shoot({
             times: Array.from({ length: q.moments }, (_, k) => Math.min(last, t + (k / q.moments) * (0.5 / q.fps))),
