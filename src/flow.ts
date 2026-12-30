@@ -1692,6 +1692,8 @@ export async function status(project: string, wait = 30): Promise<Answer> {
     );
   const numbers = `Busy ${Math.round(m.busy * 100)} %, calm ${Math.round(m.flat * 100)} %, ${m.hues} families of colour, longest standstill ${m.still.toFixed(1)} s, ${a.loud} LUFS, peak ${a.peak} dB.`;
   film.write(`build/measured-${j.quality}.json`, { ...m, ...a, flashes: fl, faults: f });
+  // A film that holds needs its scenes no more, and they are the largest thing in the folder.
+  if (j.quality === 'final' && !f.some((x) => x.hard)) rmSync(film.path('build', 'scenes'), { recursive: true, force: true });
   if (j.quality === 'final')
     return (fl.length ? refuse : ok)(
       `${f.some((x) => x.hard) ? 'The film is written, but it measures worse than the draft in one place. Repair what is marked ✗ and render the final once more; finished scenes are kept' : 'Finished'}:\n${j.files!.join('\n')}\n${film.path('WHY.md')}\n\n${numbers}${f.length ? `\n${show(f)}` : ''}\n\nThis is the end. Tell the person, short: where the film is and where the pictures are, in one sentence what the film shows, and what was let through (film/WHY.md). Show the pictures if you can. If they want a person's voice instead of the computer's: film/voice.txt is the text to record, and the recording goes in with submit { "back": "sound" }.`,

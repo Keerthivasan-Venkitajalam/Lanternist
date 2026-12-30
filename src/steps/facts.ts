@@ -72,9 +72,42 @@ export function inProject(project: string, file: string): string | null {
 }
 /** The numbers of a text, as numbers: "1,000" and "98.0 %" are 1000 and 98. Names like PDF/UA-1 have none. */
 export const numbers = (s: string) => (s.match(/(?<![\w./-])\d[\d,]*(?:\.\d+)?(?![\w/-]|\.\d)/g) ?? []).map((x) => Number(x.replaceAll(',', '')));
-const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
-/** Small numbers that are written as words. */
-export const spelled = (s: string) => wordsOf(s).flatMap((w) => (WORDS.includes(w.toLowerCase()) ? [WORDS.indexOf(w.toLowerCase())] : []));
+const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve thirteen fourteen fifteen sixteen seventeen eighteen nineteen'.split(' '),
+  TENS = '- - twenty thirty forty fifty sixty seventy eighty ninety'.split(' '),
+  LARGE: Record<string, number> = { thousand: 1e3, million: 1e6, billion: 1e9 };
+/** Numbers that are written as words: "twelve", "four hundred and fifteen", "two thousand". */
+export function spelled(s: string) {
+  const out: number[] = [];
+  // The part above a thousand, the part below it, and how large the next word may still be.
+  let [high, low, room] = [0, 0, 0];
+  const end = () => {
+    if (room) out.push(high + low);
+    [high, low, room] = [0, 0, 0];
+  };
+  for (const w of s.toLowerCase().match(/[a-z]+|[^a-z\s-]+/g) ?? []) {
+    const one = WORDS.indexOf(w),
+      ten = TENS.indexOf(w);
+    if (one >= 0) {
+      // "nineteen forty" and "one two three" are not one number.
+      if (room && (room <= one || !one)) end();
+      low += one;
+      room = 1;
+    } else if (ten > 1) {
+      if (room && room < 100) end();
+      low += ten * 10;
+      room = 10;
+    } else if (w === 'hundred' && room && low < 100) {
+      low *= 100;
+      room = 100;
+    } else if (LARGE[w] && room) {
+      high += low * LARGE[w];
+      low = 0;
+      room = 1000;
+    } else if (w !== 'and' || room < 100) end();
+  }
+  end();
+  return out;
+}
 const CATEGORY = /\b(tool|platform|framework|library|app|application|service|engine|system|solution|software|server|proxy|plugin|extension|sdk|api|cli)\b/i;
 export function checkFacts(project: string, f: Facts): Fault[] {
   const out: Fault[] = [],

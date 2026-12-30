@@ -11,7 +11,7 @@ import { board } from '../src/board.ts';
 import { checkScript } from '../src/check-script.ts';
 import type { Script } from '../src/film.ts';
 import { checkConcepts } from '../src/steps/concepts.ts';
-import { checkFacts } from '../src/steps/facts.ts';
+import { checkFacts, spelled } from '../src/steps/facts.ts';
 import { CONCEPTS, FACTS, LOOK, PROJECT, SCRIPT } from './sample.ts';
 
 beforeAll(() => {
@@ -385,4 +385,12 @@ it('asks again for a file that did not get across, and only then', async () => {
   await expect(th.load()).rejects.toThrow(/a\.mjs/);
   expect(Date.now() - t).toBeLessThan(9000);
   await th.close();
+});
+
+it('reads numbers that are written as words', () => {
+  expect(spelled('It has four hundred and fifteen tests')).toEqual([415]);
+  expect(spelled('one of twenty-three, two or three')).toEqual([1, 23, 2, 3]);
+  expect(spelled('two thousand four hundred sixty-eight euros')).toEqual([2468]);
+  expect(spelled('one, two, three')).toEqual([1, 2, 3]);
+  expect(spelled('nineteen forty, and a hundred or a million')).toEqual([19, 40]);
 });

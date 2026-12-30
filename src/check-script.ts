@@ -271,7 +271,9 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
     f.push(
       fault(
         'script',
-        `What the project exists for ("${main}") is told in ${Math.round(long * 100)} % of the film`,
+        long < 0.25
+          ? `What the project exists for ("${main}") is told in ${Math.floor(long * 100)} % of the film`
+          : `What the project exists for ("${main}") is told only in side scenes, and in none with the job turn, proof or part`,
         'At least 25 %, and in the scene that solves the case. A film about a clever side ability was remembered and not published. Name this fact at the sentences that show it',
       ),
     );
