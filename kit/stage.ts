@@ -186,13 +186,8 @@ async function load(f: Film) {
       try {
         return await import(`${f.base}${p}?${f.stamp}${n ? `.${n}` : ''}`);
       } catch (e) {
-        const there =
-          /Failed to fetch dynamically/.test((e as Error).message) &&
-          (await fetch(`${f.base}${p}`, { method: 'HEAD' }).then(
-            (r) => r.ok,
-            () => true,
-          ));
-        if (!there || n > 2) throw e;
+        // Windows can say for a moment that a file it has just written is not there. So a 404 is not believed at once either.
+        if (!/Failed to fetch dynamically/.test((e as Error).message) || n > 4) throw e;
         await new Promise((ok) => setTimeout(ok, 150 * (n + 1)));
       }
   };
@@ -364,6 +359,8 @@ export interface Info {
   shape?: string;
   /** What the sentence of the voice lies on. */
   covered?: string;
+  /** White boxes on the picture. */
+  whites?: number;
   frame?: { x: number; y: number; w: number; h: number };
   deep?: boolean;
   triangles: number;
@@ -383,7 +380,9 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     // From page to page the thing they share goes on from where it was. Nobody has to ask for it.
     carried = follows && !ask.measure && (shot.enter ?? 'carry') === 'carry',
     long = shot.enterSeconds ?? (carried ? 0.9 : 0.6),
-    k = follows && (carried || shot.enter === 'dissolve') ? ease(t, 0, carried ? long * 0.4 : long) : 1;
+    // First the old things go, then the new ones come. Laid over each other, two pages are a muddle, and every judge said so.
+    half = Math.min(0.24, long / 2),
+    changes = follows && !ask.measure && (carried || shot.enter === 'dissolve') && t < half * 2.4;
   studio.renderer.domElement.style.display = 'none';
   const show = (x: Scene, at: number, opacity: number, z: number) => {
     const p = pages.get(x.id)!;
@@ -407,10 +406,11 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
   for (const p of pages.values()) p.host.style.display = 'none';
   let from: Rect | undefined;
   if (carried && t < long) from = show(before!, before!.seconds - 0.01, 1, 1).hero();
-  else if (k < 1) show(before!, before!.seconds + t, 1, 1);
-  if (k >= 1 && before) pages.get(before.id)?.host.style.setProperty('display', 'none');
-  const p = show(s, t, k, 2);
-  if (from) p.carry(from, ease(t, 0, long));
+  if (changes && t < half) show(before!, before!.seconds + t, 1, 3).veil(1 - ease(t, 0, half));
+  else if (before) pages.get(before.id)?.host.style.setProperty('display', 'none');
+  const p = show(s, t, 1, 2);
+  if (from) p.carry(from, ease(t, half * 0.8, long));
+  if (changes) p.veil(ease(t, half, half * 2.4));
   Object.assign(glass, { width: w, height: h });
   glass.style.display = 'block';
   glass.style.zIndex = '3';
@@ -446,6 +446,7 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     if (r.did.length) info.did = r.did;
     if (r.shape) info.shape = r.shape;
     if (r.covered) info.covered = r.covered;
+    if (r.whites) info.whites = r.whites;
     if (r.frame) info.frame = r.frame;
     // Words that are there and that nobody can read.
     const on = r.texts.filter((x) => !x.meant && x.x + x.w > 0 && x.x < film.W);

@@ -600,6 +600,68 @@ export const FILMS = [
     ],
   },
   {
+    id: 'invoice-10',
+    engine: 10,
+    name: 'eu-einvoice, eighteen euros',
+    about: 'Writes and checks invoices for Europe. Made by Claude Sonnet with the engine, from one sentence',
+    day: '30 Dec',
+    verdict: 'lost',
+    paper: 'buff',
+    blind: 10,
+    lesson: 'A good story that is over halfway. Then it is slides again.',
+    slides: [
+      [
+        18,
+        'Eighteen euros too much',
+        'Lea typed the total by hand, and two figures changed places. Everybody understood that without sound, and two judges called it the more original idea.',
+        'Kept: one person, one mistake, one number.',
+      ],
+      [
+        33,
+        'The big moment, played small',
+        'The figures were meant to climb out of the page and add themselves up in mid-air. They slide across in small type. The one big effect went into a side scene.',
+        'The main scene has to have the picture people remember.',
+      ],
+      [
+        61,
+        'An almost empty box',
+        'This is the main point of the project, a file for every country. The film shows a frame with one line of code in it.',
+        'Show the real thing, large, or leave it out.',
+      ],
+    ],
+  },
+  {
+    id: 'invoice-11',
+    engine: 11,
+    name: 'eu-einvoice, paid',
+    about: 'Writes and checks invoices for Europe. Made by Claude Sonnet with the engine, from one sentence',
+    day: '30 Dec',
+    verdict: 'lost',
+    paper: 'buff',
+    blind: 11,
+    lesson: 'More votes than the other film, and three of four judges still would not publish it.',
+    slides: [
+      [
+        15,
+        'Paid. €18 too much.',
+        'A brewery pays the total that is printed at the bottom, and two of its figures have changed places. All four judges understood it without sound.',
+        'Kept: a mistake that costs somebody money.',
+      ],
+      [
+        42,
+        'Six white cards',
+        'One page was meant to fan out into six files. What came is a grid of white boxes on a green wall, and every judge said slides.',
+        'White is for the real paper. Everything else is made of light.',
+      ],
+      [
+        73,
+        'Two scenes at once',
+        'One scene fades into the next, and for half a second text lies on text. All four judges named it.',
+        'Now the old things go first, and then the new ones come.',
+      ],
+    ],
+  },
+  {
     id: 'plain-invoice',
     name: 'eu-einvoice, without the engine',
     about: 'The same model, the same project, no lanternist',
@@ -658,12 +720,12 @@ export const STEPS = [
 ];
 // How four judges voted, engine to plain film. From docs/blind-*.
 export const VOTES = [
-  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4]],
-  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0]],
-  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0]],
-  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0]],
-  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0]],
-  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0]],
+  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4]],
+  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2]],
+  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2]],
+  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4]],
+  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1]],
 ];
 // The pictures that went with the films and the posts: file, repository, what is on it.
 export const STILLS = [
@@ -675,7 +737,19 @@ export const STILLS = [
   ['project-root', 'critwall', 'You only see the front: a web page taken apart into its layers.'],
 ];
 // One column for each round of the vote.
-export const ROUNDS = ['Invoice 1', 'Invoice 2', 'Invoice 3', 'Invoice 4', 'ClearTag 1', 'ClearTag 2', 'ClearTag 3', 'ClearTag 4', 'Invoice 5'];
+export const ROUNDS = [
+  'Invoice 1',
+  'Invoice 2',
+  'Invoice 3',
+  'Invoice 4',
+  'ClearTag 1',
+  'ClearTag 2',
+  'ClearTag 3',
+  'ClearTag 4',
+  'Invoice 5',
+  'Invoice 6',
+  'Invoice 7',
+];
 // The film that stands in the gate first.
 export const FIRST = 'critwall';
 // What the server really answered on the way to the newest film, word for word.

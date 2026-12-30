@@ -204,3 +204,34 @@ it('makes a thing out of light, also a logo drawn as svg', async () => {
   expect(way.length).toBeGreaterThan(none.length * 1.15);
   expect(there.equals(none)).toBe(false);
 });
+it('makes many out of one in a single call, brings each to the front, and lets somebody check them', async () => {
+  const cards =
+    '<div class="sheet one" style="position:absolute;left:600px;top:200px;width:600px;height:600px">whole</div><div class="parade">' +
+    ['uno', 'due', 'tre'].map((x) => `<div class="glass c" style="width:400px;height:500px">${x}</div>`).join('') +
+    '</div>';
+  put("p.$('table').style.display = 'none'; const i = p.spread(t, '.one', '.c', 0, { every: 1 }); p.$('#n').textContent = String(i);", cards);
+  await th.load();
+  const at = async (t: number) => (await th.shoot({ times: [t], width: 640, samples: 1, measure: true })).info;
+  expect((await at(0)).prints!.some((x) => x.text === 'whole')).toBe(true);
+  const says = (await at(5)).prints!;
+  expect(says.some((x) => x.text === 'whole')).toBe(false);
+  expect(says.find((x) => x.text === 'due')!.high).toBeGreaterThan(says.find((x) => x.text === 'uno')!.high);
+  expect((await at(8)).did).toContain('spread');
+  put(
+    "p.$('table').style.display = 'none'; p.$('#n').textContent = String(p.approve(t, '.c', 0, { seconds: 2 }));",
+    `<div style="display:flex;gap:60px">${'<div class="glass c" style="width:300px;height:300px"></div>'.repeat(3)}</div>`,
+  );
+  await th.load();
+  const n = async (t: number) => (await at(t)).prints!.filter((x) => /^[0-3]$/.test(x.text)).map((x) => x.text);
+  expect([await n(0), await n(1.1), await n(2.4)]).toEqual([['0'], ['2'], ['3']]);
+});
+it('counts white boxes, which is what a slide is made of', async () => {
+  put(
+    "p.$('table').style.display = 'none';",
+    '<div class="stage-like">' +
+      [0, 1, 2].map((i) => `<div style="position:absolute;left:${100 + i * 600}px;top:100px;width:500px;height:400px;background:#fff"></div>`).join('') +
+      '</div>',
+  );
+  await th.load();
+  expect((await th.shoot({ times: [1], width: 640, samples: 1, measure: true })).info.whites).toBe(3);
+});

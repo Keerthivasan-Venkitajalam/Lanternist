@@ -34,17 +34,20 @@ export default { page: {
   },
 } };
 
-// film/shots/wonder.mjs: the one picture to remember, and the main thing the project does: the slip falls into light and is four hours of a day.
-// Nothing else moves. The grains have the whole picture, and the words wait until they are there.
-const HOURS = [['08:00', 'Metformin', '500 mg', '#5fd3a6'], ['08:00', 'Atenolol', '50 mg', '#7db8ff'], ['18:00', 'Warfarin', '3 mg', '#e9c46a'], ['22:00', 'Zopiclone', '7.5 mg', '#b79bff']];
+// film/shots/wonder.mjs: the great shot, and the main thing the project does: the slip falls into light and is four hours of a day.
+// Every hour comes to the front with what is really in it. Nothing else moves, the camera least of all.
+const HOURS = [['08:00', 'Metformin', '#5fd3a6', ['dose     500 mg', 'with     breakfast', 'left     42', 'next     31 Dec']], ['08:00', 'Atenolol', '#7db8ff', ['dose     50 mg', 'with     water', 'left     18', 'next     31 Dec']], ['18:00', 'Warfarin', '#e9c46a', ['dose     3 mg', 'never    in the morning', 'left     11', 'next     today']], ['22:00', 'Zopiclone', '#b79bff', ['dose     7.5 mg', 'with     nothing', 'left     6', 'next     today']]];
 export default { page: {
-  html: (w) => `${w.slip}${HOURS.map(([h, n, d, c], i) => `<div class="glass hour h${i}" style="--c:${c};left:${100 + i * 440}px"><b>${h}</b><h3>${n}</h3><p>${d}</p></div>`).join('')}<h2 class="title fixed low" data-word="0"></h2>`,
-  css: (w) => `:host{--accent:var(--calm)!important} ${w.css} .slip{left:510px;top:110px} .hour{position:absolute;top:360px;width:400px} .hour b{font:600 116px/1 var(--head);color:var(--c)} .hour h3{font:600 48px/1.2 var(--body);margin-top:16px} .hour p{font-size:38px;color:var(--quiet)} .low{position:absolute;left:0;right:0;bottom:120px;text-align:center}`,
-  play(t, p) {
-    p.become(t, '.slip', '.hour', 0.8, { seconds: 2.8 });
-    p.beam(t, [960, -80], '.hour', 3.6, { every: 0.2 });
-    p.camera(t, [[0, {}], [3.6, { nod: 4, yaw: -7 }], [7.4, { at: '.h2', fill: 0.62 }]]);
-  },
+  html: (w) => `${w.slip}<div class="parade">${HOURS.map(([h, n, c, l]) => `<div class="glass hour" style="--c:${c}"><b>${h}</b><h3>${n}</h3><pre class="code">${l.join('\n')}</pre></div>`).join('')}</div><h2 class="title fixed top" data-word="0"></h2>`,
+  css: (w) => `:host{--accent:var(--calm)!important} ${w.css} .slip{left:510px;top:150px} .hour{width:600px;height:620px;box-sizing:border-box} .hour b{font:600 150px/1 var(--head);color:var(--c)} .hour h3{font:600 60px/1.2 var(--body);margin:18px 0 34px} .hour pre{font-size:34px;line-height:1.6;margin:0;color:var(--quiet)} .top{position:absolute;left:0;right:0;top:56px;text-align:center}`,
+  play(t, p) { p.spread(t, '.slip', '.hour', 0.8, { every: 1.4 }); },
+} };
+
+// film/shots/trust.mjs: why somebody should believe it. The same cards, and the thread of light that runs on under them.
+export default { page: {
+  html: (w) => `<div class="row">${['#5fd3a6', '#7db8ff', '#e9c46a', '#b79bff'].map((c, i) => `<div class="glass one" style="--c:${c}"><h3>${['Metformin', 'Atenolol', 'Warfarin', 'Zopiclone'][i]}</h3></div>`).join('')}</div><h2 class="title fixed top" data-word="0"></h2>`,
+  css: (w) => `${w.css} .row{position:absolute;left:120px;right:120px;top:330px;display:flex;justify-content:space-between} .one{width:380px;height:420px;box-sizing:border-box} .one h3{font:600 48px/1.2 var(--body)} .top{position:absolute;left:0;right:0;top:90px;text-align:center}`,
+  play(t, p) { p.mood(t, [[0, null], [2.8, 'var(--calm)']]); p.approve(t, '.one', 0.8); },
 } };
 
 // film/shots/after.mjs: the same slip on the same ground, solved. Only the accent has changed. It is gone over, and comes apart.

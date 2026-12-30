@@ -1,0 +1,28 @@
+In Belgium, business invoices already travel as files.
+A brewery has just received one.
+
+The bookkeeper looks at the bottom line.
+It is printed, so it looks settled.
+So they pay eighteen euros too much.
+
+E U e-invoice writes e-invoices, and checks them.
+
+Same file, before anyone pays.
+Two digits had changed places.
+
+You write one simple kind of invoice.
+And out comes the file each country asks for.
+
+This is the real screen for received files.
+It shows the invoice, and what is wrong with it.
+
+Type a mistake and it tells you at once.
+The page beside the form follows every key.
+It even works as one file with no network.
+Sending is only a rehearsal until you connect a certified access point.
+
+415 tests check the files it writes.
+They use the official rules, not only its own.
+
+Now the brewery pays what it owes.
+And its own invoices go out as files too.

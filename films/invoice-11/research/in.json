@@ -1,0 +1,71 @@
+{
+  "number": "INV-2026-0042",
+  "issueDate": "2026-12-28",
+  "dueDate": "2027-01-27",
+  "currency": "EUR",
+  "buyerReference": "PO-77881",
+  "seller": {
+    "name": "Atelier Lumière BV",
+    "tradingName": "Lumière Studio",
+    "vatId": "BE0123456749",
+    "companyId": "0123456749",
+    "companyIdScheme": "0208",
+    "legalForm": "RPR Brussel",
+    "endpoint": {
+      "scheme": "0208",
+      "id": "0123456749"
+    },
+    "address": {
+      "street": "Rue de la Loi 16",
+      "city": "Brussel",
+      "postalCode": "1000",
+      "country": "BE"
+    },
+    "contact": {
+      "name": "Lea Peeters",
+      "email": "billing@lumiere.example"
+    }
+  },
+  "buyer": {
+    "name": "Brouwerij De Kroon NV",
+    "vatId": "BE0765432146",
+    "companyId": "0765432146",
+    "companyIdScheme": "0208",
+    "endpoint": {
+      "scheme": "0208",
+      "id": "0765432146"
+    },
+    "address": {
+      "street": "Grote Markt 1",
+      "city": "Gent",
+      "postalCode": "9000",
+      "country": "BE"
+    }
+  },
+  "payment": {
+    "meansCode": "30",
+    "iban": "BE68 5390 0754 7034",
+    "terms": "Within 30 days"
+  },
+  "lines": [
+    {
+      "name": "Brand identity workshop",
+      "quantity": 2,
+      "unitCode": "DAY",
+      "unitPrice": 950,
+      "vat": {
+        "category": "S",
+        "rate": 21
+      }
+    },
+    {
+      "name": "Design books",
+      "quantity": 4,
+      "unitPrice": 39.99,
+      "vat": {
+        "category": "S",
+        "rate": 6
+      }
+    }
+  ]
+}

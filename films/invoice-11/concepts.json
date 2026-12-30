@@ -1,0 +1,1145 @@
+{
+  "concepts": [
+    {
+      "id": "transposed",
+      "source": "case",
+      "person": "a bookkeeper at a brewery",
+      "needs": "to pay exactly what the brewery owes",
+      "without": "pays the printed total, 18 euros too much",
+      "cost": "18 euros of the brewery money, and a book that will not close",
+      "with": "sees before paying that the lines add up to less",
+      "sentence": "Somebody who trusts what is written needs to pay the right amount, because the file states 2486.56 and only the lines, added again, say 2468.56.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "two digits, 8 and 6, trade places in a huge total as the lines above it are added again, then that one corrected page fans out into six country files",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    },
+    {
+      "id": "firstday",
+      "source": "case",
+      "person": "a new office assistant",
+      "needs": "to send the customer an invoice the law accepts",
+      "without": "sends a plain PDF that is turned back",
+      "cost": "the invoice is not paid until it is sent again",
+      "with": "types it once and picks the country",
+      "sentence": "A person on their first day needs to send an invoice the law accepts, because every country asks for its own file and they know none of them.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "one invoice page fans out into six country files at once",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    },
+    {
+      "id": "oldhand",
+      "source": "case",
+      "person": "an accountant",
+      "needs": "to catch a slip before the money leaves",
+      "without": "signs a sum with two swapped digits",
+      "cost": "money paid that was never owed",
+      "with": "the sum is made again from the lines",
+      "sentence": "Somebody who has added invoices by hand for twenty years needs a second pair of eyes, because a swapped digit looks exactly like a right one.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "one invoice page fans out into six country files at once",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    },
+    {
+      "id": "phone",
+      "source": "case",
+      "person": "a shop owner",
+      "needs": "to check a file before paying it",
+      "without": "sees only rows of tags and trusts it",
+      "cost": "pays a total the lines do not support",
+      "with": "sees a page and one problem found",
+      "sentence": "Somebody who reads it on an old phone needs to know a received file is right, because the XML shows nothing a person can check.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "one invoice page fans out into six country files at once",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    },
+    {
+      "id": "cutopen",
+      "source": "artefact",
+      "sentence": "The invoice file is a page cut open into layers, because both hold a claim on top and the lines that must justify it underneath.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "one invoice page fans out into six country files at once",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    },
+    {
+      "id": "sixfold",
+      "source": "artefact",
+      "sentence": "One invoice is a folded sheet with six faces, because both show lines and a total that must add up again on every face.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "one invoice page fans out into six country files at once",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    },
+    {
+      "id": "pattern",
+      "source": "object",
+      "sentence": "The invoice is a sewing pattern, because both are cut into different garments from one set of lines, added up again before the total is believed.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "one invoice page fans out into six country files at once",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    },
+    {
+      "id": "shoe",
+      "source": "object",
+      "sentence": "The invoice is a shoe last, because both hold one shape of lines that every total must add up to again.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "one invoice page fans out into six country files at once",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    },
+    {
+      "id": "glass",
+      "source": "trade",
+      "sentence": "The engine is a glassblower, because both make many vessels from one gather and reject the one that does not ring true.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "one invoice page fans out into six country files at once",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    },
+    {
+      "id": "keeper",
+      "source": "trade",
+      "sentence": "The check is a lighthouse keeper, because both count again what the log already says.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "one invoice page fans out into six country files at once",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "studio",
+      "odds": 0.04,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    },
+    {
+      "id": "ferry",
+      "source": "place",
+      "sentence": "A file is cargo at a ferry landing, because both are let through only after the lines add up again, not the total the file states.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "one invoice page fans out into six country files at once",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "studio",
+      "odds": 0.07,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    },
+    {
+      "id": "mill",
+      "source": "place",
+      "sentence": "The engine is a paper mill, because both work the lines into sheets and add the total up again before it leaves.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "one invoice page fans out into six country files at once",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "print",
+      "odds": 0.05,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    },
+    {
+      "id": "poster",
+      "source": "genre",
+      "sentence": "The warning is a railway safety poster, because both say add it again before you cross.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "one invoice page fans out into six country files at once",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "print",
+      "odds": 0.03,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    },
+    {
+      "id": "stars",
+      "source": "genre",
+      "sentence": "The invoice is a star chart, because both let a reader add the lines up again instead of believing the total.",
+      "maps": [
+        {
+          "picture": "the invoice page",
+          "means": "the one JSON invoice"
+        },
+        {
+          "picture": "each line amount",
+          "means": "an invoice line"
+        },
+        {
+          "picture": "the sum rising from the lines",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the red ring",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "six copies of the page",
+          "means": "the six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals on the page, 2486.56 and 2468.56"
+        },
+        {
+          "fact": "formats",
+          "sets": "six copies"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one page fans into six labelled files"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a file that arrives is opened back into the same page"
+        },
+        {
+          "fact": "live",
+          "shown": "the red mark appears on the line as it is typed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page stands beside its form and follows each key"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines rise and add themselves into the sum"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page works with its network wire cut"
+        },
+        {
+          "fact": "send",
+          "shown": "the page travels along a line and reports sent, delivered"
+        }
+      ],
+      "turn": "The total looks settled because it is printed; the lines add up to another figure and the right one then goes out in every country format",
+      "wonder": "one invoice page fans out into six country files at once",
+      "rule": "a figure the engine added itself is solid black; a figure only claimed is grey",
+      "breaks": "real files are XML, not pages",
+      "first": "a bill and the total 2486.56",
+      "limit": "the send line stops at a gate marked sandbox",
+      "medium": "print",
+      "odds": 0.03,
+      "materials": [
+        "white paper",
+        "black type",
+        "one red mark"
+      ]
+    }
+  ],
+  "out": []
+}

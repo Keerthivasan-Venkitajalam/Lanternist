@@ -1099,6 +1099,15 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           'Leave the lowest 150 pixels free for it, or let the camera hold the thing higher with { lift: -0.06 }',
         ),
       );
+    const white = Math.max(0, ...pages.map((x) => x.info.whites ?? 0));
+    if (white > 2)
+      f.push(
+        fault(
+          me.id,
+          `${white} white boxes on a coloured wall`,
+          'That is what a slide looks like. White is the real paper or the real screen, one of them in a picture. Everything else is a dark card with a lit edge (class "glass", its colour in --c) or stands in the room without a box',
+        ),
+      );
     // A film in which a thing stands on one side and words on the other, scene after scene, is a set of slides, however good each one is.
     const kinds = pages.map((x) => x.info.shape).filter((x) => x !== undefined),
       kind = kinds.length ? (kinds.some((x) => x !== 'beside') ? kinds.find((x) => x !== 'beside')! : 'beside') : undefined;
@@ -1127,12 +1136,12 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
       );
     // In the main scene, not in a side one: a title that dissolves is an effect, and the film stays what it was.
     const main = scenes.some((x) => x.job === 'turn') ? me.job === 'turn' : me.job === 'proof';
-    if (main && !s.did[me.id]!.some((y) => y === 'become' || y === 'beam' || y === 'apart'))
+    if (main && !s.did[me.id]!.some((y) => y === 'become' || y === 'spread' || y === 'beam' || y === 'apart'))
       f.push(
         fault(
           me.id,
           'This is the main scene, and nothing in it happens that a slide could not show: things stand beside each other, and nothing becomes anything',
-          "Here the main thing the project does has to happen in front of the eye: p.become(t, '.before', '.after', 1), p.beam(t, '.one', '.many', 1), or p.apart. The wonder of your concept is to be built here, large, and not in a side scene",
+          "Here the main thing the project does has to happen in front of the eye: p.become(t, '.before', '.after', 1), p.spread(t, '.one', '.many', 1), or p.apart. The wonder of your concept is to be built here, large, and not in a side scene",
         ),
       );
   }

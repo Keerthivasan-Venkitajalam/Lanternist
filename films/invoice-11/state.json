@@ -1,0 +1,611 @@
+{
+  "film": "eu-einvoice",
+  "seed": 2769003896,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 1,
+    "look": 1,
+    "script": 0,
+    "seen-name": 0,
+    "seen-sum": 1,
+    "seen-date": 1,
+    "seen-pay": 1,
+    "seen-real": 1,
+    "seen-fan": 0,
+    "seen-tests": 0,
+    "seen-whole": 1,
+    "seen-end": 1,
+    "sound": 0,
+    "review": 3
+  },
+  "takes": {
+    "date": [
+      {
+        "n": 1,
+        "hash": "a1f54c3a1ec7",
+        "hard": 5,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "15c73fa6e0a2",
+        "hard": 4,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "eab16f1c0d97",
+        "hard": 23,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "22308c14f8a3",
+        "hard": 7,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "518fbac900e3",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "pay": [
+      {
+        "n": 1,
+        "hash": "c86a30946556",
+        "hard": 7,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "279b996e0243",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "1f63fe1ef2cc",
+        "hard": 7,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "13f1392a5291",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "2ef9f67674c6",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "08dd6b4b1130",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "5fa598fa4341",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "sum": [
+      {
+        "n": 1,
+        "hash": "0abfc3f68a82",
+        "hard": 15,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "3d45366eff4c",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "39536bea0a6a",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "3ea6d5e083e1",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "fan": [
+      {
+        "n": 1,
+        "hash": "d33f49252074",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "real": [
+      {
+        "n": 1,
+        "hash": "16e1b0956578",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "586365047924",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "41e54afb6a00",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "d1d3c8f34a4a",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "tests": [
+      {
+        "n": 1,
+        "hash": "fdde82cffa9b",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "4de9bbfd599d",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "6cf89df684aa",
+        "hard": 11,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "7c5e826a86c4",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "sum": "3ea6d5e083e1",
+    "date": "518fbac900e3",
+    "pay": "08dd6b4b1130",
+    "real": "586365047924",
+    "whole": "d1d3c8f34a4a",
+    "end": "7c5e826a86c4",
+    "name": "5fa598fa4341",
+    "fan": "d33f49252074",
+    "tests": "fdde82cffa9b"
+  },
+  "results": [
+    {
+      "a": "transposed",
+      "b": "firstday",
+      "winner": "transposed",
+      "why": "It costs a person 18 euros and both the fault and the fix are seen on one page."
+    },
+    {
+      "a": "oldhand",
+      "b": "firstday",
+      "winner": "oldhand",
+      "why": "The swapped digit is what a tired eye misses, so the need is felt."
+    },
+    {
+      "a": "oldhand",
+      "b": "phone",
+      "winner": "oldhand",
+      "why": "The swapped digit is what a tired eye misses, so the need is felt."
+    },
+    {
+      "a": "cutopen",
+      "b": "phone",
+      "winner": "phone",
+      "why": "A received file nobody can read is a need the check answers."
+    },
+    {
+      "a": "cutopen",
+      "b": "sixfold",
+      "winner": "sixfold",
+      "why": "Six faces show the main ability in one object."
+    },
+    {
+      "a": "pattern",
+      "b": "sixfold",
+      "winner": "sixfold",
+      "why": "Six faces show the main ability in one object."
+    },
+    {
+      "a": "pattern",
+      "b": "shoe",
+      "winner": "pattern",
+      "why": "It stays closer to the real lines and page."
+    },
+    {
+      "a": "glass",
+      "b": "shoe",
+      "winner": "glass",
+      "why": "It stays closer to the real lines and page."
+    },
+    {
+      "a": "glass",
+      "b": "keeper",
+      "winner": "glass",
+      "why": "It stays closer to the real lines and page."
+    },
+    {
+      "a": "ferry",
+      "b": "keeper",
+      "winner": "ferry",
+      "why": "It stays closer to the real lines and page."
+    },
+    {
+      "a": "ferry",
+      "b": "mill",
+      "winner": "mill",
+      "why": "It stays closer to the real lines and page."
+    },
+    {
+      "a": "poster",
+      "b": "mill",
+      "winner": "mill",
+      "why": "It stays closer to the real lines and page."
+    },
+    {
+      "a": "poster",
+      "b": "stars",
+      "winner": "stars",
+      "why": "It stays closer to the real lines and page."
+    },
+    {
+      "a": "transposed",
+      "b": "stars",
+      "winner": "transposed",
+      "why": "It costs a person 18 euros and both the fault and the fix are seen on one page."
+    },
+    {
+      "a": "phone",
+      "b": "transposed",
+      "winner": "transposed",
+      "why": "It costs a person 18 euros and both the fault and the fix are seen on one page."
+    },
+    {
+      "a": "firstday",
+      "b": "cutopen",
+      "winner": "firstday",
+      "why": "The first-day sender has a need everybody knows and it ends in the six files."
+    },
+    {
+      "a": "sixfold",
+      "b": "oldhand",
+      "winner": "oldhand",
+      "why": "The swapped digit is what a tired eye misses, so the need is felt."
+    },
+    {
+      "a": "phone",
+      "b": "pattern",
+      "winner": "phone",
+      "why": "A received file nobody can read is a need the check answers."
+    },
+    {
+      "a": "shoe",
+      "b": "cutopen",
+      "winner": "cutopen",
+      "why": "Layers put the lines under the claim they must justify."
+    },
+    {
+      "a": "sixfold",
+      "b": "glass",
+      "winner": "sixfold",
+      "why": "Six faces show the main ability in one object."
+    },
+    {
+      "a": "keeper",
+      "b": "pattern",
+      "winner": "pattern",
+      "why": "It stays closer to the real lines and page."
+    }
+  ],
+  "let": [],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "transposed",
+  "dealt": [
+    {
+      "row": "music",
+      "not": "song",
+      "but": "canon"
+    },
+    {
+      "row": "words",
+      "not": "set",
+      "but": "stamped"
+    }
+  ],
+  "numbers": {
+    "date": [
+      "1 January 2027",
+      "Atelier Lumière BVRue de la Loi 16, Brussel",
+      "Brand identity workshop, 2 days",
+      "Design books, 4 pieces",
+      "VAT 21 % on €1,900.00",
+      "VAT 6 % on €159.96",
+      "Account BE68 5390 0754 7034 · pay by 27 January 2027",
+      "InvoiceINV-2026-0042",
+      "21 %",
+      "€1,900.00",
+      "6 %",
+      "€159.96",
+      "€2,059.96",
+      "€399.00"
+    ],
+    "pay": [
+      "The file says €2,486.56",
+      "Paid. €18 too much.",
+      "€2,059.96",
+      "VAT 21 %",
+      "€399.00",
+      "VAT 6 %",
+      "€9.60",
+      "€2,486.56"
+    ],
+    "name": [
+      "Atelier Lumière BVRue de la Loi 16, Brussel",
+      "InvoiceINV-2026-0042",
+      "Brand identity workshop, 2 days",
+      "21 %",
+      "€1,900.00",
+      "Design books, 4 pieces",
+      "6 %",
+      "€159.96",
+      "€2,059.96",
+      "VAT 21 % on €1,900.00",
+      "€399.00",
+      "VAT 6 % on €159.96",
+      "€9.60",
+      "€2,486.56"
+    ],
+    "sum": [
+      "The lines add up to €2,468.56",
+      "BR-CO-16",
+      "€1,900.00",
+      "€159.96",
+      "VAT 21 %",
+      "€399.00",
+      "VAT 6 %",
+      "€9.60",
+      "added so far €0.00",
+      "€2,4",
+      "8",
+      "6",
+      ".56",
+      "added so far €2,059.96"
+    ],
+    "fan": [
+      "INV-2026-0042",
+      "€1,900.00",
+      "€159.96",
+      "€2,468.56",
+      "BIS Billing 3.0",
+      "XRechnung 3.0",
+      "EN 16931 (CII)",
+      "CIUS-HR 2025",
+      "CIUS-RO 1.0.1",
+      "FA (3)"
+    ],
+    "real": [
+      "1 problem found",
+      "The file says 2486.56, but its lines add up to 2468.56.",
+      "BR-CO-16 · written as CII"
+    ],
+    "whole": [
+      "BE012345674",
+      "BE0123456749",
+      "Invoice INV-2026-0042",
+      "€2,468.56",
+      "studio-demo.html · one file, about 1 MB",
+      "INV-2026-0042€2,468.56"
+    ],
+    "tests": [
+      "415 tests",
+      "415 tests check the files it writes."
+    ],
+    "end": [
+      "Atelier Lumière BVRue de la Loi 16, Brussel",
+      "InvoiceINV-2026-0042",
+      "Brand identity workshop, 2 days",
+      "21 %",
+      "€1,900.00",
+      "Design books, 4 pieces",
+      "6 %",
+      "€159.96",
+      "€2,059.96",
+      "VAT 21 % on €1,900.00",
+      "€399.00",
+      "VAT 6 % on €159.96",
+      "€9.60",
+      "€2,468.56 ✓"
+    ]
+  },
+  "away": [],
+  "grounds": {
+    "date": "rgb(20, 57, 47)",
+    "pay": "rgb(20, 57, 47)",
+    "name": "rgb(20, 57, 47)",
+    "sum": "rgb(20, 57, 47)",
+    "fan": "rgb(20, 57, 47)",
+    "real": "rgb(20, 57, 47)",
+    "whole": "rgb(20, 57, 47)",
+    "tests": "rgb(20, 57, 47)",
+    "end": "rgb(20, 57, 47)"
+  },
+  "deep": {
+    "date": false,
+    "pay": false,
+    "name": true,
+    "sum": false,
+    "fan": false,
+    "real": false,
+    "whole": false,
+    "tests": false,
+    "end": false
+  },
+  "frames": {
+    "real": [
+      0.07793920040130616,
+      0.09761807477032697,
+      0.6316834131876627,
+      0.7568495008680556
+    ],
+    "end": [
+      0.13015477657318114,
+      0.1530011777524595,
+      0.7376845041910808,
+      0.8542036833586516
+    ],
+    "sum": [
+      0.13025031089782715,
+      0.12957447193287036,
+      0.7374944686889648,
+      0.7460277416087963
+    ],
+    "fan": [
+      0.02501903971036275,
+      0.16692687140570747,
+      0.9488016764322916,
+      0.7129893550166377
+    ],
+    "tests": [
+      0.46322383880615237,
+      0.06598468356662326,
+      0.5057442982991537,
+      0.8792456732855902
+    ],
+    "pay": [
+      0.10723513762156169,
+      0.18383594089084201,
+      0.7832682291666667,
+      0.6792327880859375
+    ]
+  },
+  "lit": {
+    "date": true,
+    "pay": true,
+    "name": true,
+    "sum": true,
+    "fan": false,
+    "real": false,
+    "whole": false,
+    "tests": false,
+    "end": true
+  },
+  "did": {
+    "date": [],
+    "pay": [
+      "mood"
+    ],
+    "name": [],
+    "sum": [
+      "mood"
+    ],
+    "fan": [
+      "become",
+      "mood"
+    ],
+    "real": [],
+    "whole": [],
+    "tests": [],
+    "end": [
+      "mood",
+      "gather"
+    ]
+  },
+  "shapes": {
+    "real": "middle",
+    "whole": "middle",
+    "end": "middle",
+    "date": "beside",
+    "sum": "middle",
+    "name": "beside",
+    "fan": "middle",
+    "tests": "beside",
+    "pay": "middle"
+  },
+  "bright": {
+    "real": [
+      0.4931446532316232,
+      0.5592923815359345,
+      0.5388089937363634
+    ],
+    "whole": [
+      0.3246565109839871,
+      0.42691900417573364,
+      0.39527286446989995
+    ],
+    "end": [
+      0.2607008555736901,
+      0.38310258941541164,
+      0.3384348334241414
+    ],
+    "date": [
+      0.32818711419751073,
+      0.4160900054466168,
+      0.3931022149600813
+    ],
+    "sum": [
+      0.4107116353485846,
+      0.46507215640885397,
+      0.4544831041212663
+    ],
+    "name": [
+      0.2754493237109695,
+      0.33434624636890803,
+      0.3305584150326893
+    ],
+    "fan": [
+      0.5243813770877667,
+      0.59122828159045,
+      0.579727532679696
+    ],
+    "tests": [
+      0.4551176697529584,
+      0.5363410266884232,
+      0.5074323710966219
+    ],
+    "pay": [
+      0.5470491557734055,
+      0.5813664215686384,
+      0.5614255741648678
+    ]
+  },
+  "views": {},
+  "draft": "dcebee805ee3",
+  "weakest": {},
+  "reviewed": "dcebee805ee3",
+  "known": [
+    "fan: the six cards carry names rather than the files themselves",
+    "tests: rows of names are read rather than seen",
+    "name: the same sheet again beside words"
+  ]
+}

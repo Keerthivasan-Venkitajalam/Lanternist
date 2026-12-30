@@ -1,0 +1,30 @@
+{
+  "does": "It writes e-invoices in six country formats and checks received ones by adding the lines up again.",
+  "does_not": "It does not send on the real Peppol network; sending is a sandbox rehearsal.",
+  "remember": "The 8 and the 6 of the big total trading places.",
+  "bored": {
+    "scene": "tests",
+    "why": "Six rows of names with ticks."
+  },
+  "advert": "One simple input, six country formats",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "fan",
+      "why": "the six cards carry names rather than the files themselves",
+      "change": "show each file in turn"
+    },
+    {
+      "scene": "tests",
+      "why": "rows of names are read rather than seen",
+      "change": "checks over the real files"
+    },
+    {
+      "scene": "name",
+      "why": "the same sheet again beside words",
+      "change": "let the name act on the sheet"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "Every figure and claim matches the engine's own output or the README, the case is followed from the fault to the fix, and nothing measurable is wrong; the three weak points are matters of liveliness, not of truth."
+}

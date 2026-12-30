@@ -208,7 +208,16 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
     f.push(
       fault('script', `${mid.length} scenes with the job "part"`, 'Three, four at most. Put together what belongs together, and leave out what is only true'),
     );
-  const whole = s.scenes.filter((x) => x.job === 'whole');
+  const whole = s.scenes.filter((x) => x.job === 'whole'),
+    heads = whole.flatMap((x) => x.words.filter((w) => ['title', 'display'].includes(w.role ?? 'line')));
+  if (heads.length > 2)
+    f.push(
+      fault(
+        'script',
+        `${heads.length} headlines in the scene "whole": ${heads.map((w) => `"${w.text}"`).join(', ')}`,
+        'One headline, one shot. The kinds of result come out of the one thing and pass by, large (p.spread). An ability that does not fit into that shot is shown in the story, or said by the voice and not drawn',
+      ),
+    );
   if (whole.length) {
     // What the story has shown already does not have to be said again in a list.
     const told = new Set(s.scenes.flatMap((x) => x.says.flatMap((p) => p.fact ?? []))),

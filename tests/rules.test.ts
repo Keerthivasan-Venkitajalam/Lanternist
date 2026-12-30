@@ -365,6 +365,11 @@ it('asks again for a file that did not get across, and only then', async () => {
   await page.route('**/shots/a.mjs?*', (r) => (lost++ < 2 ? r.abort('connectionreset') : r.fallback()));
   await expect(th.load()).resolves.toMatchObject({ missing: [] });
   expect(lost).toBe(3);
+  // Also when the server itself says, twice, that there is no such file.
+  await page.unrouteAll();
+  lost = 0;
+  await page.route('**/shots/a.mjs*', (r) => (lost++ < 3 ? r.fulfill({ status: 404, body: '' }) : r.fallback()));
+  await expect(th.load()).resolves.toMatchObject({ missing: [] });
   await page.unrouteAll();
   f.write('shots/a.mjs', 'export default { camera: [[0, { at: [0, 0, 0], wide: 2 }]]');
   const t = Date.now();

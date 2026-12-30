@@ -67,6 +67,20 @@ const FIRST = [
   'pins on a turning cylinder',
   'numbered tags swing on hooks',
 ];
+const WONDERS = [
+  'Fourteen jumps of the needle melt together into one ring of red wax',
+  'Forty letters fold themselves into a single envelope under the lamp',
+  'The water of fourteen locks drains into one still basin',
+  'Sparks rain on black sand and leave one glass bead',
+  'Every shadow hand on the linen closes into the same fist',
+  'All the tiny doors of the lobby swing shut as one',
+  'A long paper strip shrinks to a stamp',
+  'Two giant springs stop trembling and freeze into a gate',
+  'Pins crowd on the cylinder until a lone note is left',
+  'Numbered tags fall off their hooks and pile up as coins',
+  'Smoke rings drift, merge, and hang there as a crown',
+  'Feathers settle on the scale and turn to lead',
+];
 const PEOPLE = [
   ['a night porter', 'has to know how many guests waited at the desk', 'lamp oil and a guest book'],
   ['a baker alone in the shop', 'must hear who came in while the oven roared', 'flour, a glass door, morning sun'],
@@ -80,7 +94,7 @@ const WORLDS = THINGS.map((t, i) => ({
   carries: ['one', 'gap', 'forty'].map((fact) => ({ fact, shown: `the button goes down and a stroke of ${fact} lands on the paper` })),
   data: [{ fact: 'signals', sets: 'how often it shakes' }],
   turn: 'One press looks like one signal, then the needle jumps fourteen times and the paper fills',
-  wonder: 'Fourteen jumps of the needle melt together into one ring of red wax',
+  wonder: WONDERS[i]!,
   rule: 'red is counted, grey is not',
   breaks: 'metal gets tired',
   first: `${t}: ${FIRST[i]}`,
@@ -96,6 +110,11 @@ export const CONCEPTS = [
     source: 'case',
     sentence: `${person} ${needs}, and the bell lies`,
     first: first!,
+    wonder: [
+      'A whole night of ringing lights up as three windows',
+      'Flour on the counter blows away and shows who came in',
+      'The ledger bleeds red until one line dries black',
+    ][i]!,
     person,
     needs,
     without: 'the book shows fourteen strokes for a single guest',

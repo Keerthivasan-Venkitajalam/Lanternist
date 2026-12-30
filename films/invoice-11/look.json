@@ -1,0 +1,55 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "page",
+  "colours": {
+    "ledger": "#14392f",
+    "sheet": "#fbfbf7",
+    "black": "#161a19",
+    "pencil": "#8a9290",
+    "redink": "#c8321e",
+    "passed": "#2f9e62"
+  },
+  "ink": "#f4f6f1",
+  "quiet": "#a9c7bb",
+  "accent": "#ff7a5c",
+  "ground": "#14392f",
+  "fonts": {
+    "head": "Archivo",
+    "body": "Hanken Grotesk",
+    "code": "IBM Plex Mono"
+  },
+  "weights": {
+    "head": 800,
+    "body": 450
+  },
+  "light": "window",
+  "room": {
+    "kind": "none",
+    "colour": "#14392f"
+  },
+  "materials": [
+    "white invoice sheet",
+    "black printed figures",
+    "one red ring",
+    "bottle-green ledger ground"
+  ],
+  "hero": "One A4 invoice sheet, white, with a soft shadow and a slightly lifted lower right corner; its two line amounts and the large total at the foot.",
+  "rule": "A figure the engine added itself is solid black; a figure only claimed by a file is grey. Red rings what is wrong, green marks what passed.",
+  "instruments": [
+    "felt",
+    "marimba"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "dorian"
+  },
+  "way": {
+    "lens": "long",
+    "clock": "smooth",
+    "camera": "still",
+    "words": "stamped",
+    "music": "canon",
+    "size": "real"
+  }
+}

@@ -57,8 +57,8 @@ h1, h2, h3, p, ul, ol, table, figure, pre, dl, dd { margin: 0; padding: 0; font:
 .display, .title { font-family: var(--head); font-weight: var(--head-weight); text-wrap: balance; }
 .display { font-size: 150px; line-height: .98; letter-spacing: -.02em; } .title { font-size: 92px; line-height: 1.05; letter-spacing: -.015em; }
 .stage { isolation: isolate; }
-.stage::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 75% 85% at 58% 38%, rgba(255,255,255,.13), rgba(255,255,255,0) 70%); }
-.stage::after { content: ""; position: absolute; inset: 0; z-index: 50; pointer-events: none; background: radial-gradient(ellipse 78% 82% at 50% 48%, rgba(0,0,0,0) 62%, rgba(0,0,0,.26)), url("${GRAIN}"); }
+.stage::before { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; background: radial-gradient(ellipse 75% 85% at 58% 38%, rgba(255,255,255,.075), rgba(255,255,255,0) 70%); }
+.stage::after { content: ""; position: absolute; inset: 0; z-index: 50; pointer-events: none; background: radial-gradient(ellipse 78% 82% at 50% 48%, rgba(0,0,0,0) 48%, rgba(0,0,0,.42)), url("${GRAIN}"); }
 .stage.plain::before, .stage.plain::after { display: none; }
 .sheet { background: #fbfaf6; color: #17181c; border-radius: 4px; box-shadow: 0 2px 4px rgba(0,0,0,.22), 0 18px 40px rgba(0,0,0,.2), 0 60px 120px rgba(0,0,0,.28); }
 .sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(108deg, rgba(255,255,255,.16), rgba(255,255,255,0) 34%, rgba(10,12,30,.13)); }
@@ -510,7 +510,7 @@ export class Page {
     const now = said.lines.findLast((l) => t >= l.from - 0.05 && t < l.to + 1.1);
     for (const e of this.stage.querySelectorAll<HTMLElement>('[data-voice]')) {
       // The line at their side belongs to words that begin at the left.
-      if (getComputedStyle(e).textAlign === 'center') Object.assign(e.style, { borderLeft: '0', paddingLeft: '0' });
+      if (!/^(start|left|justify)/.test(getComputedStyle(e).textAlign)) Object.assign(e.style, { borderLeft: '0', paddingLeft: '0' });
       if (!now) {
         e.replaceChildren();
         continue;
@@ -763,6 +763,149 @@ export class Page {
     });
     return Math.round(now);
   };
+  /**
+   * One thing becomes many, the whole shot in one call: `from` falls into light, the light flies apart and is a row of cards on one thread of light,
+   * then every card comes to the front, large, one after the other, and at the end they all stand together again.
+   * The cards stand in a `<div class="parade">`. Gives back the index in front, or -1 while all are to be seen.
+   */
+  spread = (
+    t: number,
+    from: string | Element,
+    what: string | Element[],
+    at: number,
+    how: { every?: number; beams?: boolean; seconds?: number; low?: number } = {},
+  ) => {
+    const list = this.all(what),
+      n = list.length,
+      every = how.every ?? 1.5,
+      seconds = how.seconds ?? 2.4,
+      a1 = at + seconds + 1.1,
+      a2 = a1 + n * every,
+      step = (this.W - 150) / n,
+      low = how.low ?? 60,
+      j = clamp((t - a1) / every, 0, n - 1),
+      f = Math.floor(j),
+      now = f + smooth(clamp((j - f - 0.66) / 0.34)),
+      near = every > 0 ? ease(t, a1 - 0.6, a1 + 0.15) * (1 - ease(t, a2 - 0.1, a2 + 0.8)) : 0;
+    this.did.add('spread');
+    list.forEach((e, i) => {
+      const [w, h] = [e.offsetWidth || 1, e.offsetHeight || 1],
+        d = i - now,
+        far = Math.min(3, Math.abs(d)),
+        small = Math.min(1, (step * 0.92) / w, 620 / h),
+        large = Math.min(1.25, 800 / h, 1150 / w),
+        fit = large * (1 - 0.34 * Math.min(1, far)) * (1 - 0.12 * Math.max(0, far - 1));
+      this.put(e, {
+        x:
+          mix((i - (n - 1) / 2) * step, Math.sign(d) * (w * large * 0.92) * Math.min(far, 1) + Math.sign(d) * w * large * 0.62 * Math.max(0, far - 1), near) -
+          w / 2,
+        y: low - h / 2,
+        yaw: mix(-(i - (n - 1) / 2) * 3, -24 * clamp(d, -1, 1), near),
+        scale: mix(small, fit, near),
+        fade: 1 - near * Math.min(0.92, 0.4 * far),
+        blur: near * Math.min(4, 2.2 * far),
+      });
+      e.style.zIndex = String(50 - Math.round(near * far * 10));
+    });
+    const k = this.become(t, from, list, at, { seconds, grains: 13000, swirl: 260, size: 3 });
+    if (k >= 0.7 && near < 1) this.thread(t, list, ease(t, at + seconds * 0.8, at + seconds + 0.7), 1 - near);
+    return near > 0.5 ? Math.round(now) : -1;
+  };
+  /** One thread of light under a row of things. It runs from the first to the last, takes the colour of each on the way, and hangs a little between them. Gives back where its end is. */
+  private thread(t: number, list: HTMLElement[], k: number, o = 1, one?: air.Rgb): number {
+    const c = this.sky('back'),
+      b = list.map((e) => this.box(e)),
+      low = Math.max(...b.map((x) => x.y + x.h)) + 46,
+      x0 = b[0]!.x - 90,
+      x1 = b.at(-1)!.x + b.at(-1)!.w + 90,
+      end = mix(x0, x1, k),
+      step = (x1 - x0) / list.length,
+      y = (x: number) => low + 9 * Math.sin(((x - x0) / step) * Math.PI * 2 + t * 0.7) * Math.sin(t * 0.5 + x * 0.003);
+    if (k <= 0 || o <= 0) return x0;
+    const g = c.createLinearGradient(x0, 0, x1, 0);
+    for (const [i, e] of list.entries()) {
+      const mid = b[i]!.x + b[i]!.w / 2;
+      g.addColorStop((mid - x0) / (x1 - x0), `rgb(${(one && end > mid ? one : this.colour(undefined, e)).join(',')})`);
+    }
+    c.save();
+    c.globalCompositeOperation = 'lighter';
+    c.globalAlpha = o;
+    c.lineCap = 'round';
+    c.beginPath();
+    for (let x = x0; x <= end; x += 14) c.lineTo(x, y(x));
+    c.lineTo(end, y(end));
+    for (const [w, a] of [
+      [44, 0.05],
+      [20, 0.1],
+      [7, 0.5],
+      [2.4, 0.95],
+    ] as const) {
+      c.lineWidth = w;
+      c.globalAlpha = o * a;
+      c.strokeStyle = w < 3 ? '#fff' : g;
+      c.stroke();
+    }
+    c.globalAlpha = o;
+    if (k < 1) air.glow(c, end, y(end), 130, one ?? [255, 255, 255], 0.9);
+    c.restore();
+    return end;
+  }
+  /** Somebody checks them all: the thread of light runs on under the row, and what it has reached is lit from below and gets its tick, drawn in one stroke. Gives back how many. */
+  approve = (t: number, what: string | Element | Element[], at: number, how: { seconds?: number; colour?: string } = {}) => {
+    const list = this.all(what),
+      seconds = how.seconds ?? 2.6,
+      rgb = this.colour(how.colour ?? '#37d67a'),
+      paint = `rgb(${rgb.join(',')})`,
+      k = clamp((t - at) / seconds);
+    if (t <= at) return 0;
+    this.did.add('approve');
+    const b = list.map((e) => this.box(e)),
+      x0 = b[0]!.x - 90,
+      x1 = b.at(-1)!.x + b.at(-1)!.w + 90,
+      c = this.sky('back');
+    this.thread(t, list, k, 1, rgb);
+    let passed = 0;
+    b.forEach((q, i) => {
+      const mid = q.x + q.w / 2,
+        was = at + (seconds * (mid - x0)) / (x1 - x0);
+      if (t < was) return;
+      passed++;
+      const r = Math.min(q.w * 0.3, q.h * 0.24),
+        y = q.y + q.h * 0.62,
+        tick = document.createElementNS(SVG, 'path');
+      air.glow(c, mid, q.y + q.h, q.w * (0.7 + 0.5 * Math.exp(-(t - was) * 3)), rgb, 0.8 * ease(t, was, was + 0.25));
+      list[i]!.style.setProperty('--c', paint);
+      tick.setAttribute('d', `M${mid - r} ${y}L${mid - r * 0.28} ${y + r * 0.72}L${mid + r} ${y - r * 0.72}`);
+      tick.setAttribute('pathLength', '1');
+      tick.setAttribute('stroke-dasharray', `${ease(t, was + 0.05, was + 0.5)} 2`);
+      tick.setAttribute('fill', 'none');
+      tick.setAttribute('stroke', paint);
+      tick.setAttribute('stroke-width', String(r * 0.26));
+      tick.setAttribute('stroke-linecap', 'round');
+      tick.setAttribute('stroke-linejoin', 'round');
+      this.marks.append(tick);
+    });
+    return passed;
+  };
+  /** Between two scenes: what stands in the room goes or comes, the room stays. Two pictures never lie over each other. */
+  veil(o: number) {
+    for (const e of this.stage.children as unknown as Iterable<HTMLElement>)
+      if (!e.classList.contains('air') && !e.classList.contains('mood')) e.style.opacity = String(o * Number(getComputedStyle(e).opacity));
+  }
+  /** White boxes on a coloured wall, however well they are set: that is what a slide looks like. */
+  private whites(o: DOMRect): number {
+    const found: Element[] = [];
+    for (const e of this.stage.querySelectorAll<HTMLElement>('*')) {
+      if (e.closest('.window') || found.some((x) => x.contains(e))) continue;
+      const s = getComputedStyle(e),
+        r = e.getBoundingClientRect(),
+        part = (r.width * r.height) / (o.width * o.height),
+        [, R, G, B, A] = /(\d+)[, ]+(\d+)[, ]+(\d+)(?:[, /]+([\d.]+))?/.exec(s.backgroundColor) ?? [0, 0, 0, 0, 0];
+      if (part < 0.012 || part > 0.8 || s.visibility === 'hidden' || Number(s.opacity) < 0.4 || (A !== undefined && Number(A) < 0.5)) continue;
+      if (Number(R) * 0.3 + Number(G) * 0.59 + Number(B) * 0.11 > 200) found.push(e);
+    }
+    return found.length;
+  }
   /** The camera over the page: [[0, {}], [3, { at: '#total', fill: 0.6 }]]. It rests at each view and moves softly between them. */
   camera = (t: number, keys: [number, PageView][]) => {
     const view = (v: PageView) => {
@@ -940,6 +1083,7 @@ export class Page {
       did: [...this.did],
       shape: this.shape(o),
       covered: this.covered(o),
+      whites: this.whites(o),
       frame: h && { x: (h.x - o.x) / o.width, y: (h.y - o.y) / o.height, w: h.width / o.width, h: h.height / o.height },
       hollow: !!h && (h.width < 1 || h.height < 1),
       hero: hero ? +Math.max(hero.w * (hero.h > 0 ? 1 : 0), hero.h * (hero.w > 0 ? 1 : 0)).toFixed(3) : undefined,

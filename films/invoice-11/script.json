@@ -1,0 +1,517 @@
+{
+  "title": "Add it up again",
+  "bpm": 96,
+  "silent": "German e-invoices are coming on 1 January 2027. A file said 2486.56 and it was paid, 18 euros too much. eu-einvoice adds the lines up again and finds 2468.56. It writes and checks e-invoices: it writes one invoice into six country formats, checks received invoices, checks as you type, works offline, only rehearses sending, and passes 415 tests.",
+  "scenes": [
+    {
+      "id": "date",
+      "beats": 12,
+      "job": "open",
+      "sees": "On a bottle-green ground a very large date, 1 January 2027. A white invoice sheet from Atelier Lumière slides in beside it, its total 2486.56 printed large in grey.",
+      "changes": "The invoice arrives under the date.",
+      "says": [
+        {
+          "at": 0.3,
+          "text": "In Belgium, business invoices already travel as files.",
+          "fact": [
+            "belgium"
+          ]
+        },
+        {
+          "at": 4.6,
+          "text": "A brewery has just received one."
+        }
+      ],
+      "words": [
+        {
+          "text": "1 January 2027",
+          "from": 0.3,
+          "to": 7.5,
+          "at": "left",
+          "role": "display"
+        },
+        {
+          "text": "Larger German firms follow",
+          "from": 1.4,
+          "to": 7.5,
+          "at": "bottom-left",
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.3,
+          "sound": "stamp",
+          "loud": 1
+        },
+        {
+          "at": 3.2,
+          "sound": "page",
+          "loud": 1
+        }
+      ]
+    },
+    {
+      "id": "pay",
+      "beats": 16,
+      "link": "but the total printed on it is wrong",
+      "job": "break",
+      "sees": "The same invoice, large. The camera goes close to the total 2486.56 in grey. A PAID stamp comes down on it.",
+      "changes": "The wrong total is stamped paid.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "The bookkeeper looks at the bottom line."
+        },
+        {
+          "at": 3.2,
+          "text": "It is printed, so it looks settled."
+        },
+        {
+          "at": 6.2,
+          "text": "So they pay eighteen euros too much.",
+          "fact": [
+            "caught"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "The file says €2,486.56",
+          "from": 0.6,
+          "to": 5.8,
+          "at": "top-left",
+          "role": "title"
+        },
+        {
+          "text": "Paid. €18 too much.",
+          "from": 6.4,
+          "to": 10,
+          "at": "top-left",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 6,
+          "sound": "stamp",
+          "loud": 1.2
+        },
+        {
+          "at": 6.6,
+          "sound": "wrong",
+          "loud": 0.8
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "beats": 8,
+      "link": "so take the same file to eu-einvoice",
+      "job": "name",
+      "sees": "The stamp is gone. The same sheet stands clean and upright; the name eu-einvoice is large beside it.",
+      "changes": "The name appears beside the sheet.",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "eu-einvoice writes e-invoices, and checks them.",
+          "say": "E U e-invoice writes e-invoices, and checks them.",
+          "fact": [
+            "formats",
+            "inbound"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "eu-einvoice writes and checks e-invoices",
+          "from": 0.4,
+          "to": 5,
+          "at": "left",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.4,
+          "sound": "key",
+          "loud": 1
+        }
+      ]
+    },
+    {
+      "id": "sum",
+      "beats": 16,
+      "link": "so it believes the lines, not the total",
+      "job": "proof",
+      "sees": "The same moment again. The two line amounts 1900.00 and 159.96 and the two VAT amounts 399.00 and 9.60 lift off the sheet and stack into a sum. The sum lands on 2468.56 in solid black beside the grey 2486.56. The digits 8 and 6 trade places. A red ring and BR-CO-16 mark the grey one.",
+      "changes": "The lines add themselves and the digits 6 and 8 swap.",
+      "says": [
+        {
+          "at": 0.3,
+          "text": "Same file, before anyone pays."
+        },
+        {
+          "at": 6.8,
+          "text": "Two digits had changed places.",
+          "fact": [
+            "caught"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "The lines add up to €2,468.56",
+          "from": 5.2,
+          "to": 10,
+          "at": "top-left",
+          "role": "title"
+        },
+        {
+          "text": "BR-CO-16",
+          "from": 6.4,
+          "to": 10,
+          "at": "bottom-left",
+          "role": "code"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2,
+          "sound": "tick",
+          "loud": 0.8,
+          "times": 4,
+          "every": 0.5
+        },
+        {
+          "at": 4.6,
+          "sound": "thud",
+          "loud": 1
+        },
+        {
+          "at": 5.6,
+          "sound": "switch",
+          "loud": 1
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "fan",
+      "beats": 20,
+      "link": "but checking is half of what it does",
+      "job": "turn",
+      "sees": "The corrected sheet in the middle. It fans out into six white files, one behind another then side by side, each labelled Peppol, XRechnung, Factur-X, eRačun, CIUS-RO, KSeF, each with its own real content.",
+      "changes": "One sheet becomes six files.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "You write one simple kind of invoice.",
+          "fact": [
+            "formats"
+          ]
+        },
+        {
+          "at": 5.6,
+          "text": "And out comes the file each country asks for.",
+          "fact": [
+            "formats"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "One kind of input. Six country formats.",
+          "from": 2.6,
+          "to": 12.5,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.2,
+          "sound": "whoosh",
+          "loud": 1
+        },
+        {
+          "at": 2.8,
+          "sound": "paper",
+          "loud": 0.9,
+          "times": 6,
+          "every": 0.28
+        },
+        {
+          "at": 5,
+          "sound": "chime",
+          "loud": 1
+        }
+      ]
+    },
+    {
+      "id": "real",
+      "beats": 12,
+      "link": "so here is that bill in the real program",
+      "job": "proof",
+      "sees": "The real screenshot of Check a file, large; the camera goes close to the box: 1 problem found, amount to pay.",
+      "changes": "The camera moves in on the problem box.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "This is the real screen for received files.",
+          "fact": [
+            "inbound"
+          ]
+        },
+        {
+          "at": 3.8,
+          "text": "It shows the invoice, and what is wrong with it.",
+          "fact": [
+            "inbound"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "It checks invoices you receive",
+          "from": 0.4,
+          "to": 7.5,
+          "at": "top-left",
+          "role": "title",
+          "wash": true
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.6,
+          "sound": "whoosh",
+          "loud": 0.6
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "whole",
+      "beats": 36,
+      "link": "so the same page does the rest",
+      "job": "whole",
+      "sees": "The invoice sheet stays the hero, four moments one after the other, each filling the picture: a field is mistyped and a red mark appears on it at once, then turns green; the sheet stands beside its form and follows each key; the sheet with a cut network wire, still working; the sheet travels along a line to a gate marked sandbox.",
+      "changes": "The sheet is corrected as typed, follows the form, loses its wire, then travels to the gate.",
+      "says": [
+        {
+          "at": 0.3,
+          "text": "Type a mistake and it tells you at once.",
+          "fact": [
+            "live"
+          ]
+        },
+        {
+          "at": 5.8,
+          "text": "The page beside the form follows every key.",
+          "fact": [
+            "studio"
+          ]
+        },
+        {
+          "at": 11,
+          "text": "It even works as one file with no network.",
+          "fact": [
+            "offline"
+          ]
+        },
+        {
+          "at": 16,
+          "text": "Sending is only a rehearsal until you connect a certified access point.",
+          "fact": [
+            "network"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Every rule checked as you type",
+          "from": 0.3,
+          "to": 5.4,
+          "at": "top-left",
+          "role": "title"
+        },
+        {
+          "text": "You see what your customer sees",
+          "from": 5.7,
+          "to": 10.6,
+          "at": "top-left",
+          "role": "title"
+        },
+        {
+          "text": "Works offline, from one file",
+          "from": 10.9,
+          "to": 15.6,
+          "at": "top-left",
+          "role": "title"
+        },
+        {
+          "text": "Send: sandbox only, for now",
+          "from": 16,
+          "to": 22.4,
+          "at": "top-left",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1,
+          "sound": "key",
+          "loud": 0.8,
+          "times": 5,
+          "every": 0.18
+        },
+        {
+          "at": 2.2,
+          "sound": "wrong",
+          "loud": 0.7
+        },
+        {
+          "at": 3.8,
+          "sound": "chime",
+          "loud": 0.6
+        },
+        {
+          "at": 6,
+          "sound": "key",
+          "loud": 0.7,
+          "times": 8,
+          "every": 0.3
+        },
+        {
+          "at": 12,
+          "sound": "switch",
+          "loud": 1
+        },
+        {
+          "at": 17,
+          "sound": "whoosh",
+          "loud": 0.7
+        },
+        {
+          "at": 19.5,
+          "sound": "wood",
+          "loud": 1
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "beats": 12,
+      "link": "but do not take its own word for it",
+      "job": "proof",
+      "sees": "A stack of the real result files; checks land on them one after another, each naming who checked: OASIS schema, CEN rules, OpenPeppol, KoSIT, Mustang. A large 415.",
+      "changes": "Each checker marks the files green.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "415 tests check the files it writes.",
+          "fact": [
+            "tests"
+          ]
+        },
+        {
+          "at": 4,
+          "text": "They use the official rules, not only its own.",
+          "fact": [
+            "tests"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "415 tests",
+          "from": 0.4,
+          "to": 7.5,
+          "at": "left",
+          "role": "display"
+        },
+        {
+          "text": "against the official validators",
+          "from": 1.6,
+          "to": 7.5,
+          "at": "bottom-left",
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.4,
+          "sound": "tick",
+          "loud": 0.8,
+          "times": 5,
+          "every": 0.5
+        },
+        {
+          "at": 4.4,
+          "sound": "chime",
+          "loud": 0.6
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "end",
+      "beats": 16,
+      "link": "so the brewery pays what it owes",
+      "job": "return",
+      "sees": "The first sheet again, total now solid black 2468.56 with a green mark. Then it gives way to the name eu-einvoice set large as the header of an invoice, one line, the address.",
+      "changes": "The grey total is now black and passed; the name takes the page.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "Now the brewery pays what it owes.",
+          "fact": [
+            "caught"
+          ]
+        },
+        {
+          "at": 3.4,
+          "text": "And its own invoices go out as files too.",
+          "fact": [
+            "formats"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "eu-einvoice",
+          "from": 3,
+          "to": 10,
+          "at": "centre",
+          "role": "display"
+        },
+        {
+          "text": "One simple input, six country formats",
+          "from": 3.6,
+          "to": 10,
+          "at": "bottom",
+          "role": "line"
+        },
+        {
+          "text": "keerthivasan-venkitajalam.github.io/eu-einvoice",
+          "from": 4,
+          "to": 10,
+          "at": "bottom",
+          "role": "code"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1,
+          "sound": "stamp",
+          "loud": 0.8
+        },
+        {
+          "at": 3,
+          "sound": "chime",
+          "loud": 1
+        }
+      ]
+    }
+  ]
+}

@@ -1,0 +1,79 @@
+{
+  "chords": [
+    1,
+    6,
+    4,
+    5
+  ],
+  "scenes": {
+    "date": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "pay": {
+      "play": [
+        "felt"
+      ],
+      "energy": 2,
+      "chords": [
+        6,
+        4,
+        6,
+        4
+      ]
+    },
+    "name": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "sum": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 2
+    },
+    "fan": {
+      "play": [
+        "felt",
+        "marimba"
+      ],
+      "energy": 3
+    },
+    "real": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "whole": {
+      "play": [
+        "felt",
+        "marimba"
+      ],
+      "energy": 2
+    },
+    "tests": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "end": {
+      "play": [
+        "felt",
+        "marimba"
+      ],
+      "energy": 2,
+      "chords": [
+        4,
+        5,
+        1,
+        1
+      ]
+    }
+  }
+}

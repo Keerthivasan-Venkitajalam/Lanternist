@@ -1,0 +1,2 @@
+$ node film/research/vat.mjs  (seller VAT number mistyped as BE0123456748)
+[{"rule":"BE-VAT","path":"seller.vatId","message":"This Belgian VAT number fails its check digits."}]

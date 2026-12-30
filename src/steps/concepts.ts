@@ -266,7 +266,8 @@ export interface Past {
 export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Fault[] {
   const f: Fault[] = [],
     ids = new Set([...facts.facts, ...facts.limits].map((x) => x.id)),
-    used = new Set<string>();
+    used = new Set<string>(),
+    made: Concept[] = [];
   const by: Record<string, number> = {};
   for (const c of list) by[c.source] = (by[c.source] ?? 0) + 1;
   for (const k of ['object', 'trade', 'place', 'genre', 'artefact'])
@@ -296,6 +297,16 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
             ),
           );
       }
+    const twin = made.find((x) => alike(x.wonder, c.wonder) > 0.72);
+    if (twin)
+      f.push(
+        fault(
+          c.id,
+          `Its wonder is the one of "${twin.id}"`,
+          'Another idea has another picture. What happens in THIS world that nobody has seen, and that could not happen in the others?',
+        ),
+      );
+    else made.push(c);
     if (used.has(c.id)) f.push(fault(c.id, 'Two concepts have this id', 'Give each its own'));
     used.add(c.id);
     const all = plain(`${c.sentence} ${c.first}`),

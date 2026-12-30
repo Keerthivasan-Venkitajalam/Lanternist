@@ -112,6 +112,24 @@ export function checkLook(l: LookFile, before: Past[], name: string, dealt: Deal
     serif = ['Fraunces', 'Newsreader', 'Instrument Serif', 'Literata', 'Spectral', 'Young Serif'].includes(l.fonts.head);
   if (lum(l.ground) > 0.7 && g.h > 25 && g.h < 60 && g.c < 0.2 && a.h < 32 && a.c > 0.3 && serif)
     f.push(fault('look', 'Cream paper, a serif and a rust accent: every model does this first', 'Change at least two of the three'));
+  if (l.medium === 'page' && lum(l.ground) < 0.25 && lum(l.ground) > 0.013) {
+    const n = Number.parseInt(l.ground.slice(1), 16),
+      cut = Math.sqrt(0.008 / lum(l.ground)),
+      deep = [n >> 16, (n >> 8) & 255, n & 255]
+        .map((v) =>
+          Math.round(v * cut)
+            .toString(16)
+            .padStart(2, '0'),
+        )
+        .join('');
+    f.push(
+      fault(
+        'look: ground',
+        `${l.ground} is a painted wall, not a dark room`,
+        `Light, beams and glowing cards need the dark. The same colour at night: #${deep}`,
+      ),
+    );
+  }
   if (l.medium === 'page' && l.fonts.head === l.fonts.body)
     f.push(
       fault(
