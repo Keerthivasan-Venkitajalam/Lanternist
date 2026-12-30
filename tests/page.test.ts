@@ -67,3 +67,22 @@ it('says what is wrong with a selector, a script and a picture that is not there
   put('', '<img src="assets/none.png">');
   await expect(th.load()).rejects.toThrow(/none\.png is not there/);
 });
+it('tells the ground, what is faded, and whether the page is seen from an angle', async () => {
+  put("p.put('td', { fade: 0.2 });");
+  await th.load();
+  const flat = (await at(1)).info;
+  expect(flat.ground).toBe('rgb(255, 255, 255)');
+  expect(flat.faint![0]).toBe(2);
+  expect(flat.deep).toBe(false);
+  put("p.camera(t, [[0, { nod: 40, yaw: -15 }]]); p.lift('td', 1);");
+  await th.load();
+  const deep = await at(1);
+  expect(deep.info.deep).toBe(true);
+  expect(deep.jpeg.length).toBeGreaterThan(1000);
+  if (process.env.SHOW) writeFileSync(process.env.SHOW, deep.jpeg);
+});
+it('measures letters in an svg at the size its viewBox gives them, and keeps the ink of the look', async () => {
+  put('', '<svg width="800" height="400" viewBox="0 0 200 100"><text x="10" y="50" font-size="20">Riverside</text></svg>');
+  await th.load();
+  expect((await at(1)).info.prints!.find((x) => x.text === 'Riverside')!.high).toBeCloseTo(80 / 1080, 2);
+});

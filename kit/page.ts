@@ -17,6 +17,9 @@ export interface PageView {
   side?: number;
   lift?: number;
   roll?: number;
+  /** Degrees. The page leans back (nod) or turns its side to us (yaw), as a sheet on a table does. */
+  nod?: number;
+  yaw?: number;
 }
 export interface PageShot {
   html: string | ((w: Record<string, unknown>, kit: unknown) => string);
@@ -30,7 +33,7 @@ const SVG = 'http://www.w3.org/2000/svg',
 :host { all: initial; }
 *, *::before, *::after { box-sizing: border-box; animation: none !important; transition: none !important; caret-color: transparent; }
 .stage { position: absolute; inset: 0; overflow: hidden; background: var(--ground); color: var(--ink); font: var(--body-weight) 40px/1.35 var(--body); }
-.world { position: absolute; inset: 0; transform-origin: 0 0; }
+.world { position: absolute; inset: 0; transform-origin: 0 0; transform-style: preserve-3d; }
 h1, h2, h3, p, ul, ol, table, figure, pre, dl, dd { margin: 0; padding: 0; font: inherit; } ul, ol { list-style: none; }
 .display, .title { font-family: var(--head); font-weight: var(--head-weight); text-wrap: balance; }
 .display { font-size: 150px; line-height: .98; letter-spacing: -.02em; } .title { font-size: 92px; line-height: 1.05; letter-spacing: -.015em; }
@@ -134,9 +137,14 @@ export class Page {
     return { x: (r.x - o.x) / k, y: (r.y - o.y) / k, w: r.width / k, h: r.height / k };
   };
   /** Moves, scales, turns, fades or blurs. x and y in pixels of a picture that is 1080 high, turn in degrees. */
-  put = (what: string | Element | Element[], how: { x?: number; y?: number; scale?: number; turn?: number; fade?: number; blur?: number }) => {
+  put = (
+    what: string | Element | Element[],
+    how: { x?: number; y?: number; z?: number; nod?: number; yaw?: number; scale?: number; turn?: number; fade?: number; blur?: number },
+  ) => {
     for (const e of this.all(what)) {
-      e.style.transform = `translate(${how.x ?? 0}px, ${how.y ?? 0}px) rotate(${how.turn ?? 0}deg) scale(${how.scale ?? 1})`;
+      const deep = how.z || how.nod || how.yaw;
+      if (deep) for (let q = e.parentElement; q && q !== this.stage; q = q.parentElement) q.style.transformStyle = 'preserve-3d';
+      e.style.transform = `translate${deep ? `3d(${how.x ?? 0}px, ${how.y ?? 0}px, ${how.z ?? 0}px) rotateX(${how.nod ?? 0}deg) rotateY(${how.yaw ?? 0}deg)` : `(${how.x ?? 0}px, ${how.y ?? 0}px)`} rotate(${how.turn ?? 0}deg) scale(${how.scale ?? 1})`;
       if (getComputedStyle(e).display === 'inline') e.style.display = 'inline-block';
       if (how.fade !== undefined) e.style.opacity = String(clamp(how.fade));
       if (how.blur) e.style.filter = `blur(${how.blur}px)`;
@@ -154,6 +162,15 @@ export class Page {
         k = arrive(t, a, a + (how.seconds ?? 0.7)),
         s = how.scale ?? 1;
       this.put(e, { x: (how.x ?? 0) * (1 - k), y: (how.y ?? 40) * (1 - k), scale: s + (1 - s) * k, fade: ease(t, a, a + (how.seconds ?? 0.7) * 0.6) });
+    });
+  };
+  /** Lifts things off the page, one above the other, each with its own shadow. Give the camera a nod or a yaw, or nobody sees it. */
+  lift = (what: string | Element | Element[], k: number, how: { high?: number; step?: number } = {}) => {
+    if (k <= 0) return;
+    this.all(what).forEach((e, i) => {
+      const z = k * ((how.high ?? 90) + i * (how.step ?? 0));
+      this.put(e, { z });
+      e.style.boxShadow = `0 ${(z * 0.25).toFixed(1)}px ${(z * 0.5).toFixed(1)}px rgba(0, 0, 0, ${(0.28 * clamp(k)).toFixed(3)})`;
     });
   };
   leave = (t: number, what: string | Element | Element[], from: number, seconds = 0.4) => {
@@ -272,7 +289,7 @@ export class Page {
         const b = v.at === undefined ? { x: 0, y: 0, w: this.W, h: 1080 } : typeof v.at === 'string' ? this.box(v.at) : v.at,
           f = v.fill ?? (v.at === undefined ? 1 : 0.6),
           s = Math.min((this.W * f) / Math.max(1, b.w), (1080 * f) / Math.max(1, b.h));
-        return { x: b.x + b.w / 2, y: b.y + b.h / 2, s, side: v.side ?? 0, lift: v.lift ?? 0, roll: v.roll ?? 0 };
+        return { x: b.x + b.w / 2, y: b.y + b.h / 2, s, side: v.side ?? 0, lift: v.lift ?? 0, roll: v.roll ?? 0, nod: v.nod ?? 0, yaw: v.yaw ?? 0 };
       },
       list = [...keys].sort((a, b) => a[0] - b[0]);
     if (!list.length) return;
@@ -291,7 +308,7 @@ export class Page {
       j = Math.abs(b.s / a.s - 1) > 0.02 ? (1 / a.s - 1 / Math.exp(m(Math.log(a.s), Math.log(b.s)))) / (1 / a.s - 1 / b.s) : k,
       x = a.x + (b.x - a.x) * j,
       y = a.y + (b.y - a.y) * j;
-    this.world.style.transform = `translate(${this.W * (0.5 + m(a.side, b.side))}px, ${1080 * (0.5 + m(a.lift, b.lift))}px) rotate(${m(a.roll, b.roll)}deg) scale(${s}) translate(${-x}px, ${-y}px)`;
+    this.world.style.transform = `translate(${this.W * (0.5 + m(a.side, b.side))}px, ${1080 * (0.5 + m(a.lift, b.lift))}px) ${a.nod || b.nod || a.yaw || b.yaw ? `perspective(2600px) rotateX(${m(a.nod, b.nod)}deg) rotateY(${m(a.yaw, b.yaw)}deg) ` : ''}rotate(${m(a.roll, b.roll)}deg) scale(${s}) translate(${-x}px, ${-y}px)`;
   };
   /** Every piece of text that can be seen, where it is on the picture, and pictures of the real thing. */
   read() {
@@ -333,7 +350,13 @@ export class Page {
       }
       const c = getComputedStyle(list[0]!.parentElement!),
         // The scale of the camera and of everything around it.
-        zoom = e instanceof HTMLElement && e.offsetWidth ? e.getBoundingClientRect().width / e.offsetWidth / k : 1;
+        zoom =
+          e instanceof HTMLElement && e.offsetWidth
+            ? e.getBoundingClientRect().width / e.offsetWidth / k
+            : // Letters in an svg are as large as its viewBox makes them.
+              e instanceof SVGGraphicsElement
+              ? Math.hypot(e.getScreenCTM()?.a ?? k, e.getScreenCTM()?.b ?? 0) / k
+              : 1;
       const trim = Math.max(0, (air - size * zoom * k * 0.86) / 2);
       y0 += trim;
       y1 -= trim;
@@ -362,6 +385,24 @@ export class Page {
         w: Math.max(0, Math.min(h.right, o.right) - Math.max(h.left, o.left)) / o.width,
         h: Math.max(0, Math.min(h.bottom, o.bottom) - Math.max(h.top, o.top)) / o.height,
       };
-    return { texts, photos, hero: hero ? +Math.max(hero.w * (hero.h > 0 ? 1 : 0), hero.h * (hero.w > 0 ? 1 : 0)).toFixed(3) : undefined };
+    // The colour most of the edge of the picture has: what somebody would call the background.
+    const root = this.host.shadowRoot!,
+      seenAt = new Map<string, number>();
+    for (const [x, y] of [0.02, 0.27, 0.5, 0.73, 0.98].flatMap((v) => [
+      [v, 0.02],
+      [v, 0.98],
+      [0.02, v],
+      [0.98, v],
+    ]) as [number, number][]) {
+      let e: Element | null | undefined = root.elementsFromPoint(o.left + x * o.width, o.top + y * o.height).find((q) => this.stage.contains(q));
+      while (e && /^(transparent|rgba\(.*, 0\))$/.test(getComputedStyle(e).backgroundColor)) e = e.parentElement;
+      const c = e ? getComputedStyle(e).backgroundColor : '';
+      if (c) seenAt.set(c, (seenAt.get(c) ?? 0) + 1);
+    }
+    const ground = [...seenAt].sort((a, b) => b[1] - a[1])[0]?.[0],
+      deep = [this.world, ...this.world.querySelectorAll<HTMLElement>('[style*="3d"], [style*="perspective"]')].some((e) =>
+        /rotate[XY]\(-?(?!0deg)|matrix3d/.test(e.style.transform),
+      );
+    return { texts, photos, ground, deep, hero: hero ? +Math.max(hero.w * (hero.h > 0 ? 1 : 0), hero.h * (hero.w > 0 ? 1 : 0)).toFixed(3) : undefined };
   }
 }

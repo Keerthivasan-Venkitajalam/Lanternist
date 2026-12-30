@@ -1,0 +1,71 @@
+$ node film/research/capture.mjs   (the built extension in .output/chrome-mv3, run in headless Edge)
+
+## surgery-letter-scan.pdf, opened: summary
+0/8
+checks passed
+surgery-letter-scan.pdf
+
+1 page · not tagged
+
+7 failed
+1 warning
+6 to review
+
+This page is a scan: a picture, with no text for a screen reader. ClearTag can read it on this computer and add tags.
+English
+Spanish
+French
+German
+Portuguese
+Italian
+Hindi
+Tamil
+Another language…
+Read the text
+
+## screen reader, after text recognition
+Read aloud
+Stop
+24 items in reading order. Select one to see it on the page; Shift-click several to group them.
+Text
+Riverside Day Surgery
+Heading level 1
+Before your operation
+Text
+Your operation is on Thursday 14 January. Please read all of this letter.
+Heading level 2
+Food and drink
+Table, 4 rows, 2 columns
+Row
+Header (column)
+What
+Header (column)
+Stop at
+Row
+Cell
+Food
+Cell
+Midnight on Wednesday
+Row
+Cell
+Milk
+Cell
+Midnight on Wednesday
+Row
+Cell
+Water
+Cell
+6 in the morning on Thursday
+Heading level 2
+Your medicines
+List, 3 items
+Item
+• Stop blood thinners on Monday 11 January
+Item
+• Take blood pressure tablets as usual
+Item
+• Bring all your medicines with you
+Text
+If these times are missed, your operation will be cancelled.
+Text
+Questions? Ring the ward on 555 0142.

@@ -1,0 +1,436 @@
+$ node film/research/capture.mjs   (the built extension in .output/chrome-mv3, run in headless Edge)
+
+## untagged-rich.pdf, opened: summary
+2/13
+checks passed
+untagged-rich.pdf
+
+3 pages · not tagged
+
+10 failed
+1 warning
+5 to review
+
+No tags yet. ClearTag can add them from the layout, on this computer.
+Add tags automatically
+
+## checks
+FAILED
+10
+
+Document is tagged
+Can fix
+
+There is no structure tree: screen readers get no headings, lists, tables or reading order.
+
+ClearTag can add tags on this computer from the layout: headings from type size and weight, lists, figures, links and form fields, with headers, footers and decorations marked as artifacts. Review the result. Re-exporting from the source with tagging on is still the best fix.
+
+PDF/UA 01
+WCAG 1.3.1
+
+Marked as a tagged PDF
+
+MarkInfo /Marked is missing.
+
+Readers use this flag to decide whether to trust the tags.
+
+PDF/UA 01
+
+Document has a title
+Can fix
+
+No title. Readers show the file name instead.
+
+A title tells people which document they are in (WCAG 2.4.2). PDF/UA requires it in the XMP metadata (dc:title).
+
+PDF/UA 06-003
+WCAG 2.4.2
+
+XMP metadata stream
+Can fix
+
+The document has no XMP metadata.
+
+PDF/UA keeps the title and conformance in XMP metadata.
+
+PDF/UA 06-001
+
+Window shows the title, not the file name
+Can fix
+
+DisplayDocTitle is missing.
+
+Screen readers announce the window title when the document opens.
+
+PDF/UA 07-001
+WCAG 2.4.2
+
+Document language is set
+Can fix
+
+No document language. Screen readers may read it with the wrong pronunciation.
+
+Set the main language (for example en-US). Passages in other languages need their own Lang on their tags.
+
+PDF/UA 11
+WCAG 3.1.1
+
+Tab order follows the structure
+Can fix
+
+2 pages with links or fields do not set tab order to structure order.
+
+Keyboard users move between links and fields in the order of the tags only when /Tabs is /S.
+
+PDF/UA 28
+WCAG 2.4.3
+p. 1
+p. 3
+
+Links have a description
+Can fix
+
+1 of 1 links have no description (/Contents).
+
+PDF/UA requires an alternative description on link annotations.
+
+PDF/UA 28
+WCAG 2.4.4
+WCAG 4.1.2
+p. 1
+
+Form fields have names
+Can fix
+
+1 of 1 fields have no name (tooltip): text field “email_address”.
+
+Without a tooltip (/TU), a screen reader announces only “edit text” or “check box”, and people must guess what goes in it.
+
+PDF/UA 28
+WCAG 4.1.2
+WCAG 3.3.2
+WCAG 1.3.1
+p. 3
+
+Fonts are embedded
+
+Not embedded: Helvetica, Helvetica-Bold.
+
+Embedded fonts make the text look and read the same on every computer.
+
+PDF/UA 31
+WCAG 1.4.5
+WARNINGS
+1
+
+Declares PDF/UA conformance
+Can fix
+
+The metadata does not declare PDF/UA.
+
+Declare it only when the document really conforms: ClearTag offers this once no automated check fails.
+
+PDF/UA 06-002
+NEEDS A PERSON
+5
+
+Reading order makes sense
+
+Needs a person to judge.
+
+Listen to the reading order (Reading order tab): is it the order a sighted reader would follow?
+
+PDF/UA 09
+WCAG 1.3.2
+
+Alternative text is accurate
+
+Needs a person to judge.
+
+Read each alt text with the image beside it: does it give the same information?
+
+PDF/UA 13
+WCAG 1.1.1
+
+Color is not the only signal
+
+Needs a person to judge.
+
+Information shown by color (red = overdue) must also be in text or shape.
+
+PDF/UA 04
+WCAG 1.4.1
+
+Headers, footers and page numbers are artifacts
+
+Needs a person to judge.
+
+Running headers and page numbers should not be read on every page.
+
+PDF/UA 18
+WCAG 1.3.1
+
+Link text says where it goes
+
+Needs a person to judge.
+
+Avoid "click here"; the link text alone should make sense.
+
+PDF/UA 28
+WCAG 2.4.4
+PASSED
+2
+
+## screen reader, before
+This PDF has no tags, so a screen reader has no headings, lists or tables to announce: it reads whatever text it finds, in the order it was drawn. The Export tab can rebuild a readable HTML version from the layout.
+
+## after automatic tagging: summary
+15/23
+checks passed
+untagged-rich.pdf
+
+3 pages · tagged
+
+7 failed
+1 warning
+5 to review
+
+Fixed copy: 10 → 7 failed checks. 2 changes applied.
+
+## status
+
+
+## screen reader, after
+Read aloud
+Stop
+42 items in reading order. Select one to see it on the page; Shift-click several to group them.
+Heading level 1
+Annual Report
+Heading level 2
+1. Summary
+Text
+The city completed forty projects this year, on time and within budget. Spending on parks rose, while energy costs fell for the second year.
+Heading level 3
+Highlights
+List, 3 items
+Item
+• New library branch opened in March
+Item
+• Bus routes extended to the east side
+Item
+• Online permits for all building work
+Graphic
+No alternative text: a screen reader says only “graphic”, or skips it
+Text
+Figure 1: Spending by department, 2026.
+Text
+Read the full budget at budget.example.org before the council meeting.
+Link
+budget.example.org
+Heading level 2
+2. Projects
+Text
+Projects were chosen in three steps:
+List, 3 items
+Item
+1. Residents proposed ideas online.
+Item
+2. A panel scored each idea for cost and reach.
+Item
+3. The council voted on the final list.
+Heading level 3
+2.1 Parks
+Text
+Six parks were renovated, with new play areas and lighting.
+Table, 4 rows, 3 columns
+Row
+Header (column)
+Park
+Header (column)
+Work done
+Header (column)
+Cost
+Row
+Cell
+Riverside
+Cell
+New play area
+Cell
+$120,000
+Row
+Cell
+Hill Street
+Cell
+Lighting
+Cell
+$45,000
+Row
+Cell
+Oak Grove
+Cell
+Paths and benches
+Cell
+$80,000
+Text
+All work finished before the summer.
+Heading level 2
+3. Feedback
+Text
+Tell us what you think of this report.
+Text field
+No name: a screen reader says only “text field”
+Text
+Your email
+
+## fix pane
+TAGS
+
+Tags added automatically: 6 headings, 8 paragraphs, 2 lists (6 items), 1 table, 1 figure, 1 link, 1 form field. 13 decorations marked as artifacts, including 6 running headers, footers or page numbers. Check them in the Screen reader tab.
+
+Remove them and start over
+DOCUMENT
+Title
+What the document is, as it should appear in the window title.
+Language
+English – en
+English (US) – en-US
+English (UK) – en-GB
+Spanish – es
+French – fr
+German – de
+Italian – it
+Portuguese (Brazil) – pt-BR
+Dutch – nl
+Chinese (Simplified) – zh-CN
+Chinese (Traditional) – zh-TW
+Japanese – ja
+Korean – ko
+Hindi – hi
+Tamil – ta
+Arabic – ar
+Russian – ru
+Polish – pl
+Swedish – sv
+Turkish – tr
+Vietnamese – vi
+The main language of the text. Detected from the text: English.
+AUTOMATIC FIXES
+Write XMP metadata
+The document has no XMP metadata.
+Show the title in the window
+DisplayDocTitle is missing.
+ALTERNATIVE TEXT (1)
+
+Describe what each image shows or why it is there. Leave empty to skip.
+
+Figure
+Show page 1
+FORM FIELD NAMES (1)
+
+What a screen reader says for each field. Filled in from the label next to it; check each one.
+
+Text field “email_address”
+Show page 3
+CONFORMANCE
+Declare PDF/UA-1 in the metadata
+Not offered: 1 failure can only be fixed at the source (fonts are embedded).
+Apply fixes and check again
+
+Fixes change tags and metadata only. Pages look exactly the same.
+
+## after fixes: summary
+20/23
+checks passed
+untagged-rich.pdf
+
+3 pages · tagged · en · “Annual Report”
+
+2 failed
+1 warning
+5 to review
+
+Fixed copy: 10 → 2 failed checks. 6 changes applied.
+
+## checks after
+FAILED
+2
+
+Figures have alternative text
+Can fix
+
+1 of 1 figures have no alternative text.
+
+Describe what each image shows or means. Purely decorative images should be artifacts instead.
+
+PDF/UA 13-004
+WCAG 1.1.1
+p. 1
+
+Fonts are embedded
+
+Not embedded: Helvetica, Helvetica-Bold.
+
+Embedded fonts make the text look and read the same on every computer.
+
+PDF/UA 31
+WCAG 1.4.5
+WARNINGS
+1
+
+Declares PDF/UA conformance
+Can fix
+
+The metadata does not declare PDF/UA.
+
+Declare it only when the document really conforms: ClearTag offers this once no automated check fails.
+
+PDF/UA 06-002
+NEEDS A PERSON
+5
+
+Reading order makes sense
+
+Needs a person to judge.
+
+Listen to the reading order (Reading order tab): is it the order a sighted reader would follow?
+
+PDF/UA 09
+WCAG 1.3.2
+
+Alternative text is accurate
+
+Needs a person to judge.
+
+Read each alt text with the image beside it: does it give the same information?
+
+PDF/UA 13
+WCAG 1.1.1
+
+Color is not the only signal
+
+Needs a person to judge.
+
+Information shown by color (red = overdue) must also be in text or shape.
+
+PDF/UA 04
+WCAG 1.4.1
+
+Headers, footers and page numbers are artifacts
+
+Needs a person to judge.
+
+Running headers and page numbers should not be read on every page.
+
+PDF/UA 18
+WCAG 1.3.1
+
+Link text says where it goes
+
+Needs a person to judge.
+
+Avoid "click here"; the link text alone should make sense.
+
+PDF/UA 28
+WCAG 2.4.4
+PASSED
+20

@@ -1,0 +1,54 @@
+{
+  "aspect": "16:9",
+  "fps": 24,
+  "medium": "page",
+  "colours": {
+    "scrubs": "#0e433f",
+    "ward": "#cfe6dc",
+    "sheet": "#fdfdfa",
+    "ink": "#14201f",
+    "label": "#ffcf33",
+    "drawn": "#8b9593"
+  },
+  "ink": "#f3f8f4",
+  "quiet": "#a9cbc2",
+  "accent": "#ffcf33",
+  "ground": "#0e433f",
+  "fonts": {
+    "head": "Jost",
+    "body": "Atkinson Hyperlegible Next",
+    "code": "Atkinson Hyperlegible Mono"
+  },
+  "weights": {
+    "head": 600,
+    "body": 500
+  },
+  "light": "overcast",
+  "room": {
+    "kind": "none",
+    "colour": "#0e433f"
+  },
+  "way": {
+    "lens": "parallel",
+    "clock": "twelves",
+    "camera": "still",
+    "words": "wiped",
+    "music": "answer",
+    "size": "real"
+  },
+  "materials": [
+    "the printed hospital letter",
+    "the screen of the tool",
+    "plain type"
+  ],
+  "hero": "one A4 hospital letter, flat and sharp: a small surgery name, a large bold title, two paragraphs, a ruled table of stop times, three bullets, and a phone number at the foot.",
+  "rule": "A line that is only drawn is plain grey type. A line the file has a name for gets a yellow medicine-label box with its name, and only named lines are read in order.",
+  "instruments": [
+    "reed",
+    "marimba"
+  ],
+  "key": {
+    "root": "F",
+    "mode": "major"
+  }
+}

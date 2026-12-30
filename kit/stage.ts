@@ -204,6 +204,8 @@ async function load(f: Film) {
         say(q.html),
         say(q.css),
         {
+          // The film's own names first: a colour called "ink" does not take the place of the ink.
+          ...Object.fromEntries(Object.entries(colours).map(([k, v]) => [`--${k}`, v])),
           '--ground': inks.ground,
           '--ink': inks.ink,
           '--quiet': inks.quiet,
@@ -213,7 +215,6 @@ async function load(f: Film) {
           '--code': `"${inks.fonts.code}"`,
           '--head-weight': String(inks.weights?.head ?? 600),
           '--body-weight': String(inks.weights?.body ?? 450),
-          ...Object.fromEntries(Object.entries(colours).map(([k, v]) => [`--${k}`, v])),
         },
         f.W,
         f.base,
@@ -337,6 +338,10 @@ export interface Info {
   prints?: { text: string; high: number; cut?: number }[];
   photos?: { file: string; sharp: number }[];
   hero?: number;
+  /** Of a page: the colour behind it, how many of its texts are faded away, and whether it is seen from an angle. */
+  ground?: string;
+  faint?: [number, number];
+  deep?: boolean;
   triangles: number;
 }
 /** A page is not drawn here: it is laid out and stands in the window, and the browser is photographed from outside. */
@@ -399,6 +404,11 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     }));
     if (r.photos.length) info.photos = r.photos;
     if (r.hero !== undefined) info.hero = r.hero;
+    if (r.ground) info.ground = r.ground;
+    info.deep = r.deep;
+    // Words that are there and that nobody can read.
+    const on = r.texts.filter((x) => x.x + x.w > 0 && x.x < film.W);
+    info.faint = [on.filter((x) => x.k < 0.42).length, on.length];
     for (const x of r.texts)
       if (x.size > 23 && x.x >= 0 && x.y >= 0 && x.x + x.w <= film.W && x.y + x.h <= 1080)
         info.boxes.push({ text: x.text, role: x.head ? 'display' : 'page', x: x.x, y: x.y, w: x.w, h: x.h, size: x.size, ink: x.ink, k: x.k });

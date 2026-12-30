@@ -93,6 +93,16 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
     f.push(fault('script', `Somebody talks for ${Math.round(talk * 100)} % of the film`, 'At most 65 %. Cut sentences that the picture already says'));
   if (talk < 0.3)
     f.push(fault('script', `Somebody talks for only ${Math.round(talk * 100)} % of the film`, 'Shorten scenes, or say what cannot be seen', false));
+  // Eighteen sentences of five words are no voice, they are captions read aloud.
+  const full = said.filter((x) => wordsOf(x.text).length > 8).length;
+  if (said.length > 7 && full < 2)
+    f.push(
+      fault(
+        'script',
+        `The voice is clipped: ${full} of ${said.length} sentences have more than eight words`,
+        'Speak as people do: a few short sentences, then one of nine to fourteen words that joins two thoughts with "so", "but", "because" or "until"',
+      ),
+    );
   const big = gaps.filter((g) => g >= 1.2).length;
   if (said.length > 5 && big < 3)
     f.push(fault('script', `There are ${big} pauses of more than a second`, 'At least 3. After something surprising, let the picture work alone'));

@@ -42,6 +42,9 @@ export interface State {
   views?: Record<string, NonNullable<Info['view']>>;
   /** What the last review found weak and nobody changed. It goes into WHY.md. */
   known?: string[];
+  /** The ground of each scene made of a page, and whether it was seen from an angle. */
+  grounds?: Record<string, string>;
+  deep?: Record<string, boolean>;
 }
 const whole = (s: State | null): s is State =>
   !!s && typeof s === 'object' && STEPS.includes(s.step) && ['tries', 'takes', 'kept', 'results', 'let'].every((k) => typeof (s as never)[k] === 'object');

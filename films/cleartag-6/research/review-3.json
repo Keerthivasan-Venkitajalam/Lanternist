@@ -1,0 +1,30 @@
+{
+  "does": "ClearTag adds tags to a PDF on your own computer, so a screen reader hears the title first and the table of stop times as a table, not loose lines in drawing order.",
+  "does_not": "It does not replace a person listening: passing the automated checks is not the same as accessible, and one check (fonts not embedded) still fails.",
+  "remember": "The list counting up to line 19, where the title of the hospital letter finally arrives.",
+  "bored": {
+    "scene": "checks",
+    "why": "Small panel text after the story has paid off."
+  },
+  "advert": "Reads scans. Fixes folders. Stays local.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "whole",
+      "why": "The read list and scan are very faint in the second half.",
+      "change": "Keep them a little brighter if there is room."
+    },
+    {
+      "scene": "checks",
+      "why": "Panel text is small for a phone.",
+      "change": "Set the two ringed findings as large type."
+    },
+    {
+      "scene": "return",
+      "why": "Grey bars stand for the lower half of the letter.",
+      "change": "Show the whole named letter."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "It reads with the sound off: a letter, its lines heard in drawing order with the title nineteenth, the names added, the same letter heard from the title, one remaining failure said plainly. The screens come from real runs of the built extension."
+}

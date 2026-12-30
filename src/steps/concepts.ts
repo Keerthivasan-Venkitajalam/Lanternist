@@ -276,17 +276,20 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
   for (const [i, c] of list.entries()) {
     const real = c.source === 'case';
     if (real)
-      for (const k of ['person', 'needs', 'without', 'cost', 'with'] as const)
-        if (wordsOf(c[k] ?? '').length < (k === 'person' ? 2 : 5))
+      for (const k of ['person', 'needs', 'without', 'cost', 'with'] as const) {
+        const n = wordsOf(c[k] ?? '').length,
+          least = k === 'person' ? 2 : 5;
+        if (n < least)
           f.push(
             fault(
               c.id,
-              `"${k}" is not told`,
+              n ? `"${k}" has ${n} word${n > 1 ? 's' : ''}, it needs at least ${least}` : `"${k}" is not told`,
               k === 'cost'
                 ? 'What does this person lose? Nobody loses anything over an annual report: then take another document, another hour, another person'
                 : 'A case is one person, what they need, how it goes without, what that costs them, and the same moment with it',
             ),
           );
+      }
     if (used.has(c.id)) f.push(fault(c.id, 'Two concepts have this id', 'Give each its own'));
     used.add(c.id);
     const all = plain(`${c.sentence} ${c.first}`),

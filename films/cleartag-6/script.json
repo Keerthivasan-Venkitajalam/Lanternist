@@ -1,0 +1,408 @@
+{
+  "title": "Line nineteen",
+  "bpm": 96,
+  "silent": "A letter before an operation is listened to, not seen. Without tags it is heard as drawn. ClearTag names every line. The real result: title first, then times. Type size and spacing decide. It says what is left. It reads scans, fixes folders, stays local. ClearTag checks, tags and fixes PDFs on your computer.",
+  "scenes": [
+    {
+      "id": "open",
+      "beats": 8,
+      "job": "open",
+      "sees": "The hospital letter, whole and flat, on the dark green ground: surgery name, large title, times table, medicines, phone number. A small line says the letter is made up.",
+      "changes": "The camera settles on the title.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "A letter arrives before your operation."
+        }
+      ],
+      "words": [
+        {
+          "text": "You can't see it. You listen.",
+          "from": 0.8,
+          "to": 4.8,
+          "at": "top-left",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.3,
+          "sound": "paper",
+          "loud": 1,
+          "times": 1,
+          "every": 0.4
+        }
+      ]
+    },
+    {
+      "id": "break",
+      "beats": 24,
+      "link": "but the computer reads it in the order the file drew it",
+      "job": "break",
+      "sees": "The same letter on the left, all grey. On the right, lines appear one by one in drawing order: phone number, cancellation, the medicine lines, loose table words, and the title last with the number 19.",
+      "changes": "Each line lights grey on the letter as it lands in the list; the title arrives last.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "Questions? Ring the ward.",
+          "fact": [
+            "untagged"
+          ]
+        },
+        {
+          "at": 3.2,
+          "text": "Your operation will be cancelled."
+        },
+        {
+          "at": 6.2,
+          "text": "Stop blood thinners on Monday."
+        },
+        {
+          "at": 9.6,
+          "text": "The title? Line nineteen, of nineteen."
+        }
+      ],
+      "words": [
+        {
+          "text": "No tags: heard as drawn",
+          "from": 0.3,
+          "to": 14.6,
+          "at": "top-left",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.3,
+          "sound": "tick",
+          "loud": 0.6,
+          "times": 8,
+          "every": 0.9
+        },
+        {
+          "at": 9.6,
+          "sound": "wrong",
+          "loud": 0.7,
+          "times": 1,
+          "every": 0.4
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "beats": 10,
+      "link": "so ClearTag writes into the file what each line is",
+      "job": "name",
+      "sees": "The letter again; yellow name boxes land on its lines from top to bottom: heading, text, table, list.",
+      "changes": "Grey lines turn into named lines, and no letter of type moves.",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "ClearTag tags the page for you.",
+          "say": "Clear Tag tags the page for you.",
+          "fact": [
+            "autotag"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "ClearTag names every line",
+          "from": 0.6,
+          "to": 6,
+          "at": "top-left",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.8,
+          "sound": "stamp",
+          "loud": 0.6,
+          "times": 6,
+          "every": 0.55
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "beats": 22,
+      "link": "so the same letter is now heard from the top",
+      "job": "proof",
+      "sees": "The real ClearTag window, after tagging: the letter with numbered boxes and the screen reader list: Heading level 1, Before your operation; Table, 4 rows, 2 columns.",
+      "changes": "The view moves from the whole window into the list.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "Heading one: Before your operation.",
+          "fact": [
+            "autotag"
+          ]
+        },
+        {
+          "at": 3.9,
+          "text": "Table: what to stop, and when."
+        },
+        {
+          "at": 7.2,
+          "text": "Water gets its own time."
+        }
+      ],
+      "words": [
+        {
+          "text": "Real result: title first, then times",
+          "from": 0.4,
+          "to": 13.4,
+          "at": "top-left",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.4,
+          "sound": "chime",
+          "loud": 0.7,
+          "times": 1,
+          "every": 0.4
+        },
+        {
+          "at": 3.9,
+          "sound": "tick",
+          "loud": 0.5,
+          "times": 1,
+          "every": 0.4
+        },
+        {
+          "at": 7.2,
+          "sound": "tick",
+          "loud": 0.5,
+          "times": 1,
+          "every": 0.4
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "how",
+      "beats": 14,
+      "link": "so how does it know a heading from a line",
+      "job": "part",
+      "sees": "The letter close up: the large bold title, a row of the table lined up, one bullet. A small label beside each says what gave it away.",
+      "changes": "The labels size, rows, bullet appear one after the other.",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "Big and bold? That's a heading.",
+          "fact": [
+            "autotag"
+          ]
+        },
+        {
+          "at": 3.3,
+          "text": "Lined up in rows? A table."
+        },
+        {
+          "at": 6,
+          "text": "The page itself looks the same.",
+          "fact": [
+            "autotag"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Type size, weight and spacing decide",
+          "from": 0.3,
+          "to": 8.4,
+          "at": "top-left",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.5,
+          "sound": "key",
+          "loud": 1,
+          "times": 1,
+          "every": 0.4
+        },
+        {
+          "at": 3.3,
+          "sound": "key",
+          "loud": 1,
+          "times": 1,
+          "every": 0.4
+        },
+        {
+          "at": 6,
+          "sound": "key",
+          "loud": 1,
+          "times": 1,
+          "every": 0.4
+        }
+      ]
+    },
+    {
+      "id": "checks",
+      "beats": 14,
+      "link": "so it checks the file again and says what is left",
+      "job": "proof",
+      "sees": "The real ClearTag checks panel for this letter: 15 of 17 checks passed, one failed: fonts are not embedded; five need a person.",
+      "changes": "The view goes from the ring to the line 'Needs a person'.",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "It fixes what it can, then rechecks.",
+          "fact": [
+            "fixes"
+          ]
+        },
+        {
+          "at": 4,
+          "text": "Passing checks isn't enough. A person listens.",
+          "fact": [
+            "person"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "What is left, it says plainly",
+          "from": 0.3,
+          "to": 8.4,
+          "at": "top-left",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.5,
+          "sound": "switch",
+          "loud": 0.6,
+          "times": 1,
+          "every": 0.4
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "whole",
+      "beats": 22,
+      "link": "but a letter is often only a photograph of a page",
+      "job": "whole",
+      "sees": "The grey scanned copy of the same letter, and beside it the real list ClearTag read from it. Then short labels for what else it does.",
+      "changes": "The grey scan gets read; then the abilities appear, one line each.",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "It tags scans of the letter too.",
+          "fact": [
+            "ocr",
+            "autotag"
+          ]
+        },
+        {
+          "at": 3.6,
+          "text": "Shows what a screen reader says.",
+          "fact": [
+            "reader"
+          ]
+        },
+        {
+          "at": 6.6,
+          "text": "Fixes titles, headings, links.",
+          "fact": [
+            "fixes"
+          ]
+        },
+        {
+          "at": 9.4,
+          "text": "Does whole folders. Nothing is uploaded.",
+          "fact": [
+            "batch",
+            "local"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Reads scans. Fixes folders. Stays local.",
+          "from": 0.4,
+          "to": 12.2,
+          "at": "top-left",
+          "role": "title"
+        },
+        {
+          "text": "Screen reader view, fixes, WCAG report",
+          "from": 5,
+          "to": 12.2,
+          "at": "bottom-left",
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.5,
+          "sound": "page",
+          "loud": 1,
+          "times": 1,
+          "every": 0.4
+        },
+        {
+          "at": 4.2,
+          "sound": "page",
+          "loud": 0.6,
+          "times": 3,
+          "every": 0.25
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "return",
+      "beats": 12,
+      "link": "so the letter is heard the way it is read",
+      "job": "return",
+      "sees": "The first letter again, now with its yellow names, beside the ClearTag logo, the name large, one line and the address.",
+      "changes": "The boxes settle; the name arrives.",
+      "says": [
+        {
+          "at": 0.8,
+          "text": "Now the letter starts at the top."
+        }
+      ],
+      "words": [
+        {
+          "text": "ClearTag",
+          "from": 0.6,
+          "to": 7.5,
+          "at": "right",
+          "role": "display"
+        },
+        {
+          "text": "Check, tag and fix PDFs on your computer",
+          "from": 1.4,
+          "to": 7.5,
+          "at": "right",
+          "role": "line"
+        },
+        {
+          "text": "keerthivasan-venkitajalam.github.io/cleartag",
+          "from": 2.2,
+          "to": 7.5,
+          "at": "bottom-right",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.6,
+          "sound": "chime",
+          "loud": 0.8,
+          "times": 1,
+          "every": 0.4
+        }
+      ]
+    }
+  ]
+}

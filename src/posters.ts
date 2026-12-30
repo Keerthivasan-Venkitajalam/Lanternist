@@ -14,7 +14,8 @@ async function best(film: Film, th: Theatre): Promise<{ t: number; shown: Pictur
       return { t, shown: await th.shoot({ times: [t], width: 640, samples: 24, measure: true }) };
     }
   }
-  const like = { turn: 0.25, proof: 0.15, break: 0.1, open: 0.1, name: 0.05 } as Record<string, number>,
+  // What it does, not what is wrong without it.
+  const like = { turn: 0.35, proof: 0.3, how: 0.2, return: 0.2, name: 0.1, open: 0, break: 0 } as Record<string, number>,
     list: { t: number; shown: Picture; job: number }[] = [];
   for (const s of film.scenes().filter((x) => x.job in like))
     for (const k of [0.55, 0.85]) {

@@ -1,0 +1,20 @@
+$ python film/research/make-letter.py   (the order in which the letter draws its lines)
+1. Questions? Ring the ward on 555 0142.
+2. If these times are missed, your operation will be cancelled.
+3. • Stop blood thinners on Monday 11 January
+4. • Take blood pressure tablets as usual
+5. • Bring all your medicines with you
+6. Your medicines
+7. What
+8. Stop at
+9. Food
+10. Midnight on Wednesday
+11. Milk
+12. Midnight on Wednesday
+13. Water
+14. 6 in the morning on Thursday
+15. Food and drink
+16. Your operation is on Thursday 14 January.
+17. Please read all of this letter.
+18. Riverside Day Surgery
+19. Before your operation

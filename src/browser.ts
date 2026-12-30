@@ -113,6 +113,10 @@ export interface Info {
   photos?: { file: string; sharp: number }[];
   /** How large the hero stands in the picture. */
   hero?: number;
+  /** Of a page: the colour behind it, how many of its texts are faded away, and whether it is seen from an angle. */
+  ground?: string;
+  faint?: [number, number];
+  deep?: boolean;
   triangles: number;
 }
 interface Drawn {

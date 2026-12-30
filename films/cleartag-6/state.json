@@ -1,0 +1,387 @@
+{
+  "film": "cleartag",
+  "seed": 3081739171,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 2,
+    "look": 1,
+    "script": 1,
+    "seen-open": 1,
+    "seen-break": 1,
+    "seen-name": 0,
+    "seen-checks": 1,
+    "seen-turn": 1,
+    "seen-how": 1,
+    "seen-whole": 1,
+    "seen-return": 0,
+    "review": 3
+  },
+  "takes": {
+    "open": [
+      {
+        "n": 1,
+        "hash": "c889bf717251",
+        "hard": 17,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "928e0ed8db27",
+        "hard": 13,
+        "soft": 0
+      }
+    ],
+    "break": [
+      {
+        "n": 1,
+        "hash": "916c81749b4f",
+        "hard": 6,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "3b30d07b71b0",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "4cde8724ea31",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "510b607c4def",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "72537765653d",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "98644f7cc2f0",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "2192a6c5d309",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "turn": [
+      {
+        "n": 1,
+        "hash": "dd809f7f27b6",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "0a16beeee21f",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "24270e2f0872",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "how": [
+      {
+        "n": 1,
+        "hash": "37d055217adb",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "031a8aa0e452",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "checks": [
+      {
+        "n": 1,
+        "hash": "fc0729f7b0e4",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "74c3300a724b",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "45219456310a",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "45014de7a45e",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "3734a279cc14",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "36a8ddf7f8b9",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "c37fa77d4e71",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "return": [
+      {
+        "n": 1,
+        "hash": "70eab7ca199c",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "open": "928e0ed8db27",
+    "break": "98644f7cc2f0",
+    "turn": "24270e2f0872",
+    "how": "031a8aa0e452",
+    "whole": "c37fa77d4e71",
+    "name": "2192a6c5d309",
+    "return": "70eab7ca199c",
+    "checks": "45219456310a"
+  },
+  "results": [
+    {
+      "a": "letter",
+      "b": "termsheet",
+      "winner": "letter",
+      "why": "A missed hour and a cancelled operation are felt, and the same page is heard before and after with real output."
+    },
+    {
+      "a": "exam",
+      "b": "termsheet",
+      "winner": "exam",
+      "why": "A student losing minutes is felt more than a picture of an object."
+    },
+    {
+      "a": "exam",
+      "b": "sieve",
+      "winner": "exam",
+      "why": "A student losing minutes is felt more than a picture of an object."
+    },
+    {
+      "a": "cards",
+      "b": "sieve",
+      "winner": "sieve",
+      "why": "The sieve shows size deciding, which is the real rule."
+    },
+    {
+      "a": "cards",
+      "b": "tailor",
+      "winner": "tailor",
+      "why": "The inside-out coat shows the unchanged outside, which is the surprise."
+    },
+    {
+      "a": "observatory",
+      "b": "tailor",
+      "winner": "tailor",
+      "why": "The inside-out coat shows the unchanged outside, which is the surprise."
+    },
+    {
+      "a": "observatory",
+      "b": "form",
+      "winner": "observatory",
+      "why": "Drawing lines between stars is a turn that can be seen without sound."
+    },
+    {
+      "a": "auction",
+      "b": "form",
+      "winner": "form",
+      "why": "Real failed checks struck out are true parts of the product."
+    },
+    {
+      "a": "auction",
+      "b": "letter",
+      "winner": "letter",
+      "why": "A missed hour and a cancelled operation are felt, and the same page is heard before and after with real output."
+    },
+    {
+      "a": "sieve",
+      "b": "letter",
+      "winner": "letter",
+      "why": "A missed hour and a cancelled operation are felt, and the same page is heard before and after with real output."
+    },
+    {
+      "a": "termsheet",
+      "b": "cards",
+      "winner": "termsheet",
+      "why": "A person with rent at stake matters more than a heap of cards."
+    },
+    {
+      "a": "tailor",
+      "b": "exam",
+      "winner": "exam",
+      "why": "A student losing minutes is felt more than a picture of an object."
+    },
+    {
+      "a": "sieve",
+      "b": "observatory",
+      "winner": "sieve",
+      "why": "The sieve shows size deciding, which is the real rule."
+    },
+    {
+      "a": "form",
+      "b": "cards",
+      "winner": "form",
+      "why": "Real failed checks struck out are true parts of the product."
+    }
+  ],
+  "let": [],
+  "concept": "letter",
+  "dealt": [
+    {
+      "row": "music",
+      "not": "song",
+      "but": "answer"
+    },
+    {
+      "row": "clock",
+      "not": "smooth",
+      "but": "twelves"
+    },
+    {
+      "row": "words",
+      "not": "set",
+      "but": "wiped"
+    }
+  ],
+  "numbers": {
+    "open": [
+      "Your operation is on Thursday 14 January.",
+      "6 in the morning on Thursday"
+    ],
+    "break": [
+      "• Stop blood thinners on Monday 11 January",
+      "6 in the morning on Thursday",
+      "Your operation is on Thursday 14 January.",
+      "Questions? Ring the ward on 555 0142.",
+      "1",
+      "2",
+      "3",
+      "Stop blood thinners on Monday 11 January",
+      "15",
+      "18",
+      "19"
+    ],
+    "name": [
+      "6 in the morning on Thursday",
+      "Your operation is on Thursday 14 January.",
+      "Heading 1",
+      "Table, 4 rows",
+      "• Stop blood thinners on Monday 11 January",
+      "List, 3 items",
+      "Questions? Ring the ward on 555 0142."
+    ],
+    "turn": [
+      "Heading level 1",
+      "Your operation is on Thursday 14 January.",
+      "Heading level 2",
+      "Table, 4 rows, 2 columns",
+      "Water: 6 in the morning on Thursday"
+    ],
+    "how": [
+      "• Stop blood thinners on Monday 11 January",
+      "6 in the morning on Thursday",
+      "Your operation is on Thursday 14 January."
+    ],
+    "checks": [],
+    "whole": [
+      "Heading level 1",
+      "Heading level 2",
+      "Table, 4 rows, 2 columns",
+      "List, 3 items"
+    ],
+    "return": [
+      "Your operation is on Thursday 14 January."
+    ]
+  },
+  "away": [],
+  "bright": {
+    "open": [
+      0.4943661378899889,
+      0.6037474582422452,
+      0.5883833514885146
+    ],
+    "name": [
+      0.5109753426829992,
+      0.6074169843861149,
+      0.5601759372728189
+    ],
+    "return": [
+      0.4182738857114139,
+      0.5419572326612888,
+      0.5205050608203164
+    ],
+    "break": [
+      0.4687625158855733,
+      0.5812633669205353,
+      0.5543408678282347
+    ],
+    "turn": [
+      0.26030440949523276,
+      0.4205175880534943,
+      0.4047700503810507
+    ],
+    "how": [
+      0.45863134304619296,
+      0.5592504765792236,
+      0.4931190994913646
+    ],
+    "whole": [
+      0.14042331608567907,
+      0.32552857207668157,
+      0.3083015500179434
+    ],
+    "checks": [
+      0.48528839869264623,
+      0.5939751951704637,
+      0.5808375090773497
+    ]
+  },
+  "views": {},
+  "draft": "46d84ef2d06f",
+  "weakest": {},
+  "reviewed": "46d84ef2d06f",
+  "known": [
+    "whole: The read list and scan are very faint in the second half.",
+    "checks: Panel text is small for a phone.",
+    "return: Grey bars stand for the lower half of the letter."
+  ]
+}

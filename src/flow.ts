@@ -50,9 +50,15 @@ const show = (f: Fault[], most = 24) =>
 const hard = (f: Fault[]) => f.filter((x) => x.hard);
 /** Zod says what is wrong in its own language. This says it in ours. */
 const shape = (e: z.ZodError) =>
-  e.issues
+  [
+    ...new Set(
+      e.issues.map(
+        (i) =>
+          `✗ ${i.path.join('.') || 'data'}: ${i.code === 'too_small' && i.origin === 'string' ? `too short, it needs at least ${i.minimum} letters. Say it so that a stranger understands it` : i.message}`,
+      ),
+    ),
+  ]
     .slice(0, 14)
-    .map((i) => `✗ ${i.path.join('.') || 'data'}: ${i.message}`)
     .join('\n');
 const open = (given: string) => {
   const project = pathOf(given);
@@ -529,6 +535,17 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
     s = loadState(film),
     why = typeof data.because === 'string' ? data.because : undefined;
   if (data.back) return back(film, s, String(data.back));
+  // The real thing is often made later than the first step, and its numbers need evidence too.
+  if (Array.isArray(data.more_facts) && s.step !== 'facts') {
+    const was = facts(film),
+      all = { ...was, facts: [...was.facts.filter((x) => !(data.more_facts as { id?: string }[]).some((y) => y?.id === x.id)), ...data.more_facts] },
+      p = FactsSchema.safeParse(all);
+    if (!p.success) return refuse(shape(p.error));
+    const f = hard(checkFacts(film.project, p.data));
+    if (f.length) return refuse(show(f));
+    film.write('facts.json', p.data);
+    return ok(`${data.more_facts.length} more facts, every quotation was found. Go on with "${s.step}".`);
+  }
   scene ??= typeof data.scene === 'string' ? data.scene : undefined;
   if (s.step === 'shots' && data.finished && film.script.scenes.every((x) => kept(film, s, x.id)))
     return go(film, s, s.draft ? 'review' : 'sound', 'All scenes are done.');
@@ -776,7 +793,7 @@ async function world(film: Film, s: State, data: Data): Promise<Answer> {
   mkdirSync(join(dir, 'shots'), { recursive: true });
   copyFileSync(film.path('world.mjs'), join(dir, 'world.mjs'));
   if (film.has('look.json')) copyFileSync(film.path('look.json'), join(dir, 'look.json'));
-  const trial = new Film(film.project, 'film/build/trial');
+  const trial = new Film(film.project, `${basename(film.dir)}/build/trial`);
   const many = 12;
   trial.write('script.json', {
     title: 'trial',
@@ -971,6 +988,41 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
         ),
       );
     s.away.push(me.id);
+  }
+  // What the judges of our films said about pages: slides, one colour from beginning to end, and words faded until nobody can read them.
+  const pages = pictures.filter((x) => x.info.faint);
+  if (pages.length) {
+    const pale = pages.filter((x) => x.info.faint![0] > 3 && x.info.faint![0] > x.info.faint![1] * 0.4);
+    if (pale.length > pages.length / 3)
+      f.push(
+        fault(
+          me.id,
+          `In ${pale.length} of ${pages.length} pictures most of the text is faded: ${pale.map((x) => `${x.info.faint![0]} of ${x.info.faint![1]}`).join(', ')}`,
+          'Half gone looks broken. Take away what is not needed now, move closer to what is, or draw the rest as plain bars',
+        ),
+      );
+    const g = pages[Math.floor(pages.length / 2)]!.info.ground,
+      rgb = (x: string) => (x.match(/[\d.]+/g) ?? []).slice(0, 3).map(Number);
+    s.grounds = { ...s.grounds, ...(g ? { [me.id]: g } : {}) };
+    s.deep = { ...s.deep, [me.id]: pages.some((x) => x.info.deep) };
+    const all = Object.entries(s.grounds).filter(([k]) => scenes.some((x) => x.id === k)),
+      like = all.filter(([, x]) => Math.max(...rgb(x).map((v, i) => Math.abs(v - rgb(g ?? x)[i]!))) < 40).map(([k]) => k);
+    if (like.length > 3 && like.length > all.length * 0.67)
+      f.push(
+        fault(
+          me.id,
+          `${like.join(', ')} all stand on the same ground, ${g}`,
+          'It looks like slides. Another ground for this scene, with a reason: dark while it is wrong, light when it is right, or the page itself so large that it fills the picture',
+        ),
+      );
+    if (Object.keys(s.deep).length > 3 && !Object.values(s.deep).some(Boolean))
+      f.push(
+        fault(
+          me.id,
+          'So far every page lies flat in front of the camera',
+          "Once in the film, where the inside is shown: let the camera lean ({ nod: 38, yaw: -18 }) and lift the parts off the page with p.lift('.row', kit.ease(t, 1, 3), { step: 30 })",
+        ),
+      );
   }
   // The same light in every scene is the first thing that looks cheap.
   s.bright = Object.fromEntries(Object.entries(s.bright ?? {}).filter(([k]) => k !== me.id && scenes.some((x) => x.id === k)));

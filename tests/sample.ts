@@ -159,7 +159,7 @@ export const SCRIPT = {
       [
         [0.6, 'The wire hears fourteen.', ['signals']],
         [4.6, 'Brass keeps shaking.', ['shakes']],
-        [6.2, 'So one guest becomes a crowd.'],
+        [6.2, 'So one guest at the desk becomes a crowd on paper.'],
       ],
       [['one press, fourteen signals', 1.5, 5]],
     ),
@@ -182,7 +182,7 @@ export const SCRIPT = {
       [
         [0.8, 'Now slowly: one ring.', ['one']],
         [5, 'Eighty milliseconds decide.', ['gap']],
-        [8.8, 'It cannot tell you who rang.', ['who']],
+        [8.8, 'It cannot tell you who rang, only that somebody did.', ['who']],
       ],
       [['the metal has to be still', 5, 7.6]],
     ),

@@ -93,6 +93,8 @@ export interface One {
   /** The mean colour. */
   tone: number[];
   busy: number;
+  /** Where most of the small detail is. */
+  crowd: string;
   flat: number;
   edge: number;
   hues: number[];
@@ -155,11 +157,17 @@ export function each(f: Frames): { one: One[]; change: number[] } {
       }
     let busy = 0,
       flat = 0;
-    for (const t of tiles) {
+    const nine = new Array<number>(9).fill(0);
+    tiles.forEach((t, i) => {
       const s = t / (TILE * TILE);
-      if (s > 0.15) busy++;
+      if (s > 0.15) {
+        busy++;
+        nine[Math.floor((Math.floor(i / tw) / th) * 3) * 3 + Math.floor(((i % tw) / tw) * 3)]!++;
+      }
       if (s < 0.01) flat++;
-    }
+    });
+    const most = nine.indexOf(Math.max(...nine)),
+      crowd = `${['top', 'middle', 'bottom'][Math.floor(most / 3)]} ${['left', 'centre', 'right'][most % 3]}`;
     const at = (q: number) => {
       let c = 0;
       for (let i = 0; i < 256; i++) {
@@ -172,6 +180,7 @@ export function each(f: Frames): { one: One[]; change: number[] } {
       luma: sum / px,
       tone,
       busy: busy / tiles.length,
+      crowd,
       flat: flat / tiles.length,
       edge: edges / ((w - 1) * (h - 1)),
       hues,
@@ -265,7 +274,23 @@ export function judgeStill(where: string, x: One, flatInk = false): Fault[] {
   const f: Fault[] = [],
     p = (v: number) => `${Math.round(v * 100)} %`;
   if (x.edge < 0.004) f.push(fault(where, 'The picture is empty', 'Is the thing in front of the camera, and is it lit?'));
-  if (x.busy > 0.42) f.push(fault(where, `${p(x.busy)} of it is full of small detail`, 'Move closer to one thing, or take things away'));
+  if (x.busy > 0.42)
+    f.push(
+      fault(
+        where,
+        `${p(x.busy)} of it is full of small detail, most of it ${x.crowd}`,
+        'At most 42 % in one picture. Move closer to one thing, or take things away there',
+      ),
+    );
+  else if (x.busy > 0.32)
+    f.push(
+      fault(
+        where,
+        `${p(x.busy)} of it is full of small detail, most of it ${x.crowd}`,
+        'Allowed here, but the usual picture of the whole film may have 30 %, and that is measured on the draft',
+        false,
+      ),
+    );
   if (x.high - x.low < 0.22 && x.edge >= 0.004)
     f.push(fault(where, 'It is flat: nothing is really dark or really light', 'A stronger key light from the side, less sky, or a darker ground', false));
   if (!flatInk && x.luma > 0.93) f.push(fault(where, 'It is burnt out', 'Less exposure'));

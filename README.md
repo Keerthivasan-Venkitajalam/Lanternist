@@ -81,17 +81,17 @@ It draws in three ways: a **studio** with solid things in real light, a **print*
 
 It is measured against the same model without lanternist: same project, same request. Judges who do not know which is which look at both films, in both orders.
 
-| Votes for lanternist, of four | Round 1 | 2 | 3 | 4 | 5 |
-|---|--:|--:|--:|--:|--:|
-| The more original idea | 4 | 4 | 4 | 4 | **0** |
-| Remembered tomorrow | 4 | 4 | 3 | 4 | **0** |
-| Understood with the sound off | 1 | 0 | 3 | 4 | **0** |
-| Looks more finished | 0 | 0 | 0 | 0 | **0** |
-| Would publish it | 0 | 0 | 1 | 1 | **0** |
+| Votes for lanternist, of four | Round 1 | 2 | 3 | 4 | 5 | 6 |
+|---|--:|--:|--:|--:|--:|--:|
+| The more original idea | 4 | 4 | 4 | 4 | 0 | 0 |
+| Remembered tomorrow | 4 | 4 | 3 | 4 | 0 | 1 |
+| Understood with the sound off | 1 | 0 | 3 | 4 | 0 | 2 |
+| Looks more finished | 0 | 0 | 0 | 0 | 0 | 0 |
+| Would publish it | 0 | 0 | 1 | 1 | 0 | 0 |
 
-Rounds 1 to 4 are films about an invoice checker, round 5 about a PDF tool. So: its ideas are remembered, but its films do not look more finished than what the same model makes alone, and on the second project it lost everything. The flat, sharp way of drawing and the rule that somebody must have something to lose came out of round 5. They have not been judged yet.
+Rounds 1 to 4 are films about an invoice checker, 5 and 6 about a PDF tool. So: on the invoice checker its ideas were remembered, but in six rounds nobody found its films more finished than what the same model makes alone. On the PDF tool it lost everything in round 5 and got 4 of 24 votes in round 6. What the judges criticised there is a check now, and those checks have not been judged yet.
 
-Every comparison is in the repository, the lost ones first: [1](docs/blind-1/README.md), [2](docs/blind-2/README.md), [3](docs/blind-3/README.md), [4](docs/blind-4/README.md), [5](docs/blind-5/README.md). The judges are language models that see stills and read the words, which is weaker than people watching. [Every film that was made on the way, also the flops, is on the website](https://keerthivasan-venkitajalam.github.io/Lanternist/), step by step.
+Every comparison is in the repository, the lost ones first: [1](docs/blind-1/README.md), [2](docs/blind-2/README.md), [3](docs/blind-3/README.md), [4](docs/blind-4/README.md), [5](docs/blind-5/README.md), [6](docs/blind-6/README.md). The judges are language models that see stills and read the words, which is weaker than people watching. [Every film that was made on the way, also the flops, is on the website](https://keerthivasan-venkitajalam.github.io/Lanternist/), step by step.
 
 Four films came first and were made by hand with an agent. [The engine is how they were made](docs/craft.md), turned into an MCP server.
 

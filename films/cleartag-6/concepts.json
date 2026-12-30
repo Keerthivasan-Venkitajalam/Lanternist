@@ -1,0 +1,1004 @@
+{
+  "concepts": [
+    {
+      "id": "letter",
+      "source": "case",
+      "person": "a patient who listens to letters, with an operation on Thursday",
+      "needs": "to know when to stop eating and which tablets to stop",
+      "without": "hears nineteen loose lines in drawing order, the title last",
+      "cost": "Misses the hour to stop eating, and the operation is cancelled.",
+      "with": "hears the title, then a table of what to stop and when, then the medicines",
+      "sentence": "A patient who hears letters needs the times in a hospital letter before an operation, and the page that looks finished is heard phone number first and title last, because nobody wrote into the file which line is the heading and which is the table, which type size, weight and spacing can decide.",
+      "maps": [
+        {
+          "picture": "the hospital letter, flat and sharp",
+          "means": "the PDF the patient is sent"
+        },
+        {
+          "picture": "a numbered list of lines appearing beside it",
+          "means": "the order the file draws and a reader hears it"
+        },
+        {
+          "picture": "coloured boxes landing on the lines of the same letter",
+          "means": "the tags read off type size, weight and spacing"
+        },
+        {
+          "picture": "the table read row by row",
+          "means": "food, milk and water with their times"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "the same letter gets boxes and is heard title first"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a grey scan of a letter gets the same boxes"
+        },
+        {
+          "fact": "reader",
+          "shown": "the voice says Heading level 1, Before your operation"
+        },
+        {
+          "fact": "fixes",
+          "shown": "title and language appear in the window bar"
+        },
+        {
+          "fact": "batch",
+          "shown": "a stack of the clinic letters is sorted and fixed at once"
+        },
+        {
+          "fact": "local",
+          "shown": "a small line: nothing left this computer"
+        }
+      ],
+      "turn": "The letter looks perfect, then we hear it: a phone number first, a threat second, the title nineteenth.",
+      "rule": "Grey type is drawn; blue boxes are known. Only boxed lines are read in order.",
+      "breaks": "A real screen reader may also guess at an untagged page; we show the drawn order.",
+      "first": "The letter, whole, with the words Before your operation.",
+      "limit": "The last card says a person still has to listen: passing checks is not the same as accessible.",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "the letter",
+        "the tool window",
+        "plain type"
+      ]
+    },
+    {
+      "id": "termsheet",
+      "source": "case",
+      "person": "a tenant",
+      "needs": "the new rent and its date",
+      "without": "Hears a run of loose numbers and cannot tell which is the rent and which is the date.",
+      "cost": "Pays the old rent, falls into arrears and gets a warning letter about the flat.",
+      "with": "Hears a table: each charge in its own row with the date it starts.",
+      "sentence": "A tenant who listens to letters needs the date on a rent notice, and the table of new charges is heard as loose figures, because the file does not say which figure belongs to which row.",
+      "maps": [
+        {
+          "picture": "a rent notice",
+          "means": "the PDF"
+        },
+        {
+          "picture": "figures drifting loose from their labels",
+          "means": "untagged text"
+        },
+        {
+          "picture": "rows locking together",
+          "means": "table tags"
+        },
+        {
+          "picture": "a date circled",
+          "means": "what the tenant needs"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "the figures drifting loose lock into rows"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a photographed rent notice gets the same rows locking"
+        },
+        {
+          "fact": "reader",
+          "shown": "the locked rows are read with their labels"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the date circled on the rent notice is named in the title"
+        },
+        {
+          "fact": "batch",
+          "shown": "a pile of rent notices, rows locking on each one"
+        },
+        {
+          "fact": "local",
+          "shown": "the rent notice never leaves the tenant table"
+        }
+      ],
+      "turn": "The columns look aligned to the eye, then they come apart into loose figures when read aloud.",
+      "rule": "Loose figures float; tagged figures sit in rows.",
+      "breaks": "Real figures do not float.",
+      "first": "The rent notice.",
+      "limit": "Scanned handwriting stays unread.",
+      "medium": "page",
+      "odds": 0.25,
+      "materials": [
+        "a letter",
+        "type"
+      ]
+    },
+    {
+      "id": "exam",
+      "source": "case",
+      "person": "a student",
+      "needs": "to answer in an hour",
+      "without": "Hears page numbers and the second column before question three, with the clock running.",
+      "cost": "Loses ten minutes of a sixty minute exam and leaves a question blank.",
+      "with": "Jumps from heading to heading straight to question three.",
+      "sentence": "A student who listens to exam papers needs question three, and hears the page numbers and the second column first, because the file has no reading order, which the layout can give.",
+      "maps": [
+        {
+          "picture": "an exam paper in two columns",
+          "means": "the PDF"
+        },
+        {
+          "picture": "a clock running",
+          "means": "the exam time"
+        },
+        {
+          "picture": "a red path jumping the columns",
+          "means": "drawing order"
+        },
+        {
+          "picture": "a blue path down the columns",
+          "means": "tagged order"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "path straightens"
+        },
+        {
+          "fact": "ocr",
+          "shown": "scan of an old paper"
+        },
+        {
+          "fact": "reader",
+          "shown": "voice reads Question 3"
+        },
+        {
+          "fact": "fixes",
+          "shown": "title set, on screen"
+        },
+        {
+          "fact": "batch",
+          "shown": "all the term papers at once"
+        },
+        {
+          "fact": "local",
+          "shown": "stays on the school computer"
+        }
+      ],
+      "turn": "The paper looks tidy in two columns, then the red path jumps across them while we follow it.",
+      "rule": "Red path is drawn, blue path is read.",
+      "breaks": "The path is not seen by users.",
+      "first": "The paper and a clock.",
+      "limit": "Two columns drawn line by line straight across still fail.",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "paper",
+        "lines"
+      ]
+    },
+    {
+      "id": "sieve",
+      "source": "object",
+      "sentence": "An auto tagger is a set of sieves, because both sort by size, and here type size and weight decide what each line is.",
+      "maps": [
+        {
+          "picture": "large words caught by the top sieve",
+          "means": "headings"
+        },
+        {
+          "picture": "middle words",
+          "means": "paragraphs"
+        },
+        {
+          "picture": "small words",
+          "means": "footers thrown out as artifacts"
+        },
+        {
+          "picture": "the tray below",
+          "means": "the tag tree"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "words fall into place"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a photo of a page becomes words first"
+        },
+        {
+          "fact": "reader",
+          "shown": "the trays are called out"
+        },
+        {
+          "fact": "fixes",
+          "shown": "labels put on the trays"
+        },
+        {
+          "fact": "batch",
+          "shown": "sacks of pages sieved"
+        },
+        {
+          "fact": "local",
+          "shown": "in a closed box"
+        }
+      ],
+      "turn": "Every word looks equally black, then the sieves shake and only size sorts them into different trays.",
+      "rule": "Size decides the shelf.",
+      "breaks": "Sieves cannot read tables.",
+      "first": "Words poured onto a sieve.",
+      "limit": "Handwriting clogs it.",
+      "medium": "studio",
+      "odds": 0.15,
+      "materials": [
+        "steel mesh",
+        "paper words"
+      ]
+    },
+    {
+      "id": "cards",
+      "source": "object",
+      "sentence": "A tagged page is a card index, because type size and weight give each line its tab: heading, paragraph, list item or figure.",
+      "maps": [
+        {
+          "picture": "a drawer of cards",
+          "means": "the document"
+        },
+        {
+          "picture": "coloured tabs",
+          "means": "headings"
+        },
+        {
+          "picture": "a card pulled",
+          "means": "jumping to Food and drink"
+        },
+        {
+          "picture": "loose heap",
+          "means": "untagged file"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "tabs grow, on screen"
+        },
+        {
+          "fact": "ocr",
+          "shown": "photographs get typed cards"
+        },
+        {
+          "fact": "reader",
+          "shown": "a card is read out"
+        },
+        {
+          "fact": "fixes",
+          "shown": "labels fixed"
+        },
+        {
+          "fact": "batch",
+          "shown": "many drawers"
+        },
+        {
+          "fact": "local",
+          "shown": "the drawer stays in the room"
+        }
+      ],
+      "turn": "The heap of cards looks complete, then a hand cannot find one card in it until the tabs grow.",
+      "rule": "Tabbed cards can be reached.",
+      "breaks": "Order is not all.",
+      "first": "A heap of cards.",
+      "limit": "No tab can describe a picture without a person.",
+      "medium": "studio",
+      "odds": 0.2,
+      "materials": [
+        "card",
+        "wood"
+      ]
+    },
+    {
+      "id": "tailor",
+      "source": "trade",
+      "sentence": "ClearTag is a tailor sewing name labels inside a garment, because both add what you need without changing how it looks outside.",
+      "maps": [
+        {
+          "picture": "a coat",
+          "means": "the page"
+        },
+        {
+          "picture": "labels stitched in the lining",
+          "means": "tags"
+        },
+        {
+          "picture": "the outside unchanged",
+          "means": "no drawn byte changes"
+        },
+        {
+          "picture": "a tape measure",
+          "means": "type size and weight"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "labels stitched into the lining of the coat"
+        },
+        {
+          "fact": "ocr",
+          "shown": "the tape measure reads a creased coat first"
+        },
+        {
+          "fact": "reader",
+          "shown": "the labels in the lining are read out"
+        },
+        {
+          "fact": "fixes",
+          "shown": "a loose label stitched again inside the coat"
+        },
+        {
+          "fact": "batch",
+          "shown": "a rail of coats each getting labels in the lining"
+        },
+        {
+          "fact": "local",
+          "shown": "the coat never leaves the tailor table"
+        }
+      ],
+      "turn": "The coat looks finished from outside, then turned inside out it has no name labels at all.",
+      "rule": "Nothing on the outside moves.",
+      "breaks": "Coats are not read.",
+      "first": "A coat turned inside out.",
+      "limit": "The tailor will not guess what a brooch means.",
+      "medium": "studio",
+      "odds": 0.07,
+      "materials": [
+        "wool",
+        "thread",
+        "labels"
+      ]
+    },
+    {
+      "id": "observatory",
+      "source": "place",
+      "sentence": "Untagged text is a sky of stars without constellations, because nothing says which belong together until lines are drawn.",
+      "maps": [
+        {
+          "picture": "stars",
+          "means": "words"
+        },
+        {
+          "picture": "constellation lines",
+          "means": "tags"
+        },
+        {
+          "picture": "names",
+          "means": "headings and tables"
+        },
+        {
+          "picture": "cloudy plate",
+          "means": "scan"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "constellation lines joining the stars"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a cloudy plate is developed into stars"
+        },
+        {
+          "fact": "reader",
+          "shown": "the names of the joined stars are called"
+        },
+        {
+          "fact": "fixes",
+          "shown": "a wrong line is redrawn between the stars"
+        },
+        {
+          "fact": "batch",
+          "shown": "many cloudy plates developed and joined"
+        },
+        {
+          "fact": "local",
+          "shown": "the cloudy plate stays in one observatory drawer"
+        }
+      ],
+      "turn": "The sky looks full and readable, then a finger cannot find any figure until lines are drawn between stars.",
+      "rule": "Joined points are read.",
+      "breaks": "Constellations are arbitrary; tags are not.",
+      "first": "A black sky of letters.",
+      "limit": "Faint stars stay unnamed.",
+      "medium": "print",
+      "odds": 0.08,
+      "materials": [
+        "dark blue paper",
+        "white ink"
+      ]
+    },
+    {
+      "id": "form",
+      "source": "artefact",
+      "sentence": "The list of failed checks is a shopping list, because each heading, list and figure that type size and weight decide strikes one line.",
+      "maps": [
+        {
+          "picture": "the list of 7 failures",
+          "means": "checks"
+        },
+        {
+          "picture": "a line struck",
+          "means": "a fix"
+        },
+        {
+          "picture": "one left",
+          "means": "fonts not embedded"
+        },
+        {
+          "picture": "the letter beside",
+          "means": "the file"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "two lines of the list of 7 failures struck"
+        },
+        {
+          "fact": "ocr",
+          "shown": "the letter beside the list is scanned and lines struck"
+        },
+        {
+          "fact": "reader",
+          "shown": "the list of 7 failures is read out"
+        },
+        {
+          "fact": "fixes",
+          "shown": "a line struck for each fix on the list"
+        },
+        {
+          "fact": "batch",
+          "shown": "the list of 7 failures repeated for many letters beside"
+        },
+        {
+          "fact": "local",
+          "shown": "the letter beside the list stays on the computer"
+        }
+      ],
+      "turn": "Seven lines look like the end of it, then six are struck and one stubbornly stays.",
+      "rule": "Struck means fixed.",
+      "breaks": "A score is not a person.",
+      "first": "Seven lines.",
+      "limit": "The last line stays.",
+      "medium": "page",
+      "odds": 0.4,
+      "materials": [
+        "type",
+        "rule"
+      ]
+    },
+    {
+      "id": "auction",
+      "source": "genre",
+      "sentence": "A tag tree is an auction catalogue, because every lot needs its number and heading before anyone can bid, which type size and weight already say.",
+      "maps": [
+        {
+          "picture": "numbered lots",
+          "means": "lines of the page"
+        },
+        {
+          "picture": "a section title",
+          "means": "a heading"
+        },
+        {
+          "picture": "the auctioneer voice",
+          "means": "the screen reader"
+        },
+        {
+          "picture": "a crate of unlisted goods",
+          "means": "a scan"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "numbered lots get their section title"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a crate of unlisted goods gets numbered lots"
+        },
+        {
+          "fact": "reader",
+          "shown": "the auctioneer voice calls numbered lots"
+        },
+        {
+          "fact": "fixes",
+          "shown": "a wrong section title is corrected"
+        },
+        {
+          "fact": "batch",
+          "shown": "many numbered lots listed at once"
+        },
+        {
+          "fact": "local",
+          "shown": "the crate of unlisted goods stays in the room"
+        }
+      ],
+      "turn": "The saleroom looks ordered, then the lots are called in the order unpacked and the bidder misses theirs.",
+      "rule": "A part with a leader line can be spoken.",
+      "breaks": "A plate is for eyes.",
+      "first": "An open catalogue with blank lot numbers.",
+      "limit": "Unnamed parts stay blank for a person.",
+      "medium": "print",
+      "odds": 0.05,
+      "materials": [
+        "cream paper",
+        "black ink"
+      ]
+    }
+  ],
+  "out": [
+    {
+      "id": "referee",
+      "source": "trade",
+      "sentence": "A checker is a referee, because both call each fault by its rule number.",
+      "maps": [
+        {
+          "picture": "a whistle",
+          "means": "a failed check"
+        },
+        {
+          "picture": "a rule book",
+          "means": "PDF/UA"
+        },
+        {
+          "picture": "a card raised",
+          "means": "failure"
+        },
+        {
+          "picture": "the replay",
+          "means": "screen reader view"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "the replay is redrawn with each line marked"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a blurry replay is sharpened before the whistle"
+        },
+        {
+          "fact": "reader",
+          "shown": "the replay is called out line by line"
+        },
+        {
+          "fact": "fixes",
+          "shown": "a raised card is lowered after the correction"
+        },
+        {
+          "fact": "batch",
+          "shown": "a rule book page for every match of the season"
+        },
+        {
+          "fact": "local",
+          "shown": "the rule book stays in the replay room"
+        }
+      ],
+      "turn": "The goal looks good on the pitch, then the replay shows the fault and the card is raised with its number.",
+      "rule": "Every call shows its number.",
+      "breaks": "A referee does not fix.",
+      "first": "A card raised over a page.",
+      "limit": "Some calls need a person.",
+      "medium": "print",
+      "odds": 0.12,
+      "materials": [
+        "ink",
+        "cut paper"
+      ]
+    },
+    {
+      "id": "midwife",
+      "source": "trade",
+      "sentence": "A scan is a child not yet named, and OCR with tagging is the midwife, because both bring into words what was only a shape.",
+      "maps": [
+        {
+          "picture": "a shape under cloth",
+          "means": "a scan"
+        },
+        {
+          "picture": "first cry",
+          "means": "first word read"
+        },
+        {
+          "picture": "name band",
+          "means": "tags"
+        },
+        {
+          "picture": "record",
+          "means": "report"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "bands tied, on screen"
+        },
+        {
+          "fact": "ocr",
+          "shown": "the cloth lifted"
+        },
+        {
+          "fact": "reader",
+          "shown": "the cry is the voice"
+        },
+        {
+          "fact": "fixes",
+          "shown": "record filled"
+        },
+        {
+          "fact": "batch",
+          "shown": "a ward of them"
+        },
+        {
+          "fact": "local",
+          "shown": "in the room, on screen"
+        }
+      ],
+      "turn": "The cloth looks as if it holds words, then lifted it is only a shape until the first word is read.",
+      "rule": "Grey is picture, black is text.",
+      "breaks": "Too sentimental.",
+      "first": "A grey scan.",
+      "limit": "Handwriting stays silent.",
+      "medium": "print",
+      "odds": 0.02,
+      "materials": [
+        "cut paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "tower",
+      "source": "place",
+      "sentence": "Reading order is a peal of bells, because both are only right when each rings in its turn.",
+      "maps": [
+        {
+          "picture": "bells",
+          "means": "lines of the page"
+        },
+        {
+          "picture": "ropes",
+          "means": "tags"
+        },
+        {
+          "picture": "a wrong peal",
+          "means": "drawing order"
+        },
+        {
+          "picture": "a tune",
+          "means": "tagged order"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "ropes retied to the order of the page"
+        },
+        {
+          "fact": "ocr",
+          "shown": "new bells cast from a picture of bells"
+        },
+        {
+          "fact": "reader",
+          "shown": "the peal is the voice"
+        },
+        {
+          "fact": "fixes",
+          "shown": "bells tuned, on screen"
+        },
+        {
+          "fact": "batch",
+          "shown": "many towers, on screen"
+        },
+        {
+          "fact": "local",
+          "shown": "inside one tower"
+        }
+      ],
+      "turn": "All the bells sound right one at a time, then rung in drawing order the tune is nonsense.",
+      "rule": "Bells light in the order rung.",
+      "breaks": "Bells have no words.",
+      "first": "A tower cut open.",
+      "limit": "A cracked bell needs a founder.",
+      "medium": "studio",
+      "odds": 0.03,
+      "materials": [
+        "bronze",
+        "rope"
+      ]
+    },
+    {
+      "id": "botanical",
+      "source": "genre",
+      "sentence": "A tagged page is a botanical plate, because both name every part without redrawing the plant.",
+      "maps": [
+        {
+          "picture": "a plant",
+          "means": "the page"
+        },
+        {
+          "picture": "lettered leader lines",
+          "means": "tags"
+        },
+        {
+          "picture": "the key",
+          "means": "screen reader list"
+        },
+        {
+          "picture": "a pressed specimen",
+          "means": "a scan"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "leaders appear"
+        },
+        {
+          "fact": "ocr",
+          "shown": "specimen drawn from the press"
+        },
+        {
+          "fact": "reader",
+          "shown": "the key is read"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the title lettered"
+        },
+        {
+          "fact": "batch",
+          "shown": "a herbarium, on screen"
+        },
+        {
+          "fact": "local",
+          "shown": "kept in one cabinet"
+        }
+      ],
+      "turn": "The plant looks complete as a picture, then asked for a part it cannot say which is the leaf.",
+      "rule": "A part with a leader line can be spoken.",
+      "breaks": "A plate is for eyes.",
+      "first": "A letter drawn as a plant plate.",
+      "limit": "Unnamed parts stay blank for a person.",
+      "medium": "print",
+      "odds": 0.05,
+      "materials": [
+        "cream paper",
+        "black ink"
+      ]
+    },
+    {
+      "id": "anatomy",
+      "source": "artefact",
+      "sentence": "The page cut into its two layers is a film transparency over a print, because what you see is one sheet and what a machine reads is another that was never made.",
+      "maps": [
+        {
+          "picture": "the printed letter",
+          "means": "drawing"
+        },
+        {
+          "picture": "an empty clear sheet",
+          "means": "missing tags"
+        },
+        {
+          "picture": "boxes written on the clear sheet",
+          "means": "auto tags"
+        },
+        {
+          "picture": "the print unmoved",
+          "means": "no byte changes"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "ten red marks on the first state"
+        },
+        {
+          "fact": "after",
+          "sets": "two marks left at the end"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "autotag",
+          "shown": "clear sheet fills"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a scan gains words on the sheet"
+        },
+        {
+          "fact": "reader",
+          "shown": "the sheet is read aloud"
+        },
+        {
+          "fact": "fixes",
+          "shown": "title written on the tab"
+        },
+        {
+          "fact": "batch",
+          "shown": "a stack of sheets"
+        },
+        {
+          "fact": "local",
+          "shown": "stays on the desk computer"
+        }
+      ],
+      "turn": "Both sheets look identical on the desk, then only the clear sheet is missing and the letter falls silent.",
+      "rule": "Only the upper sheet speaks.",
+      "breaks": "PDFs are not layers physically.",
+      "first": "The letter, lifting into two.",
+      "limit": "The sheet cannot say what a chart means.",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "page",
+        "clear sheet",
+        "type"
+      ]
+    }
+  ]
+}

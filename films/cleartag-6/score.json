@@ -1,0 +1,68 @@
+{
+  "chords": [
+    1,
+    4,
+    6,
+    5
+  ],
+  "scenes": {
+    "open": {
+      "play": [
+        "reed"
+      ],
+      "energy": 1
+    },
+    "break": {
+      "play": [
+        "reed"
+      ],
+      "energy": 2,
+      "chords": [
+        6,
+        4
+      ]
+    },
+    "name": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "turn": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 2
+    },
+    "how": {
+      "play": [
+        "marimba",
+        "reed"
+      ],
+      "energy": 1
+    },
+    "checks": {
+      "play": [
+        "reed"
+      ],
+      "energy": 0
+    },
+    "whole": {
+      "play": [
+        "marimba",
+        "reed"
+      ],
+      "energy": 3
+    },
+    "return": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1,
+      "chords": [
+        4,
+        1
+      ]
+    }
+  }
+}

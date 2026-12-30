@@ -1,0 +1,75 @@
+1
+00:00:00,600 --> 00:00:03,300
+A letter arrives before your operation.
+
+2
+00:00:05,400 --> 00:00:08,119
+Questions? Ring the ward.
+
+3
+00:00:08,200 --> 00:00:10,570
+Your operation will be cancelled.
+
+4
+00:00:11,200 --> 00:00:13,490
+Stop blood thinners on Monday.
+
+5
+00:00:14,600 --> 00:00:18,750
+The title? Line nineteen, of nineteen.
+
+6
+00:00:20,500 --> 00:00:23,050
+ClearTag tags the page for you.
+
+7
+00:00:26,850 --> 00:00:29,780
+Heading one: Before your operation.
+
+8
+00:00:30,150 --> 00:00:33,320
+Table: what to stop, and when.
+
+9
+00:00:33,450 --> 00:00:35,500
+Water gets its own time.
+
+10
+00:00:40,500 --> 00:00:43,220
+Big and bold? That's a heading.
+
+11
+00:00:43,300 --> 00:00:45,920
+Lined up in rows? A table.
+
+12
+00:00:46,000 --> 00:00:48,340
+The page itself looks the same.
+
+13
+00:00:49,250 --> 00:00:52,530
+It fixes what it can, then rechecks.
+
+14
+00:00:52,750 --> 00:00:56,870
+Passing checks isn't enough. A person listens.
+
+15
+00:00:58,000 --> 00:01:00,340
+It tags scans of the letter too.
+
+16
+00:01:01,100 --> 00:01:03,580
+Shows what a screen reader says.
+
+17
+00:01:04,099 --> 00:01:06,820
+Fixes titles, headings, links.
+
+18
+00:01:06,900 --> 00:01:10,660
+Does whole folders. Nothing is uploaded.
+
+19
+00:01:12,050 --> 00:01:14,309
+Now the letter starts at the top.

@@ -1,0 +1,137 @@
+{
+  "product": "ClearTag",
+  "address": "keerthivasan-venkitajalam.github.io/cleartag",
+  "mechanism": {
+    "input": "an untagged PDF, such as a city's annual report",
+    "decision": "Type size, weight and spacing on the page decide what each line is: a heading, a paragraph, a list item, a figure. That is written into the file as tags, and no drawn pixel changes.",
+    "at": "src/core/autotag.ts:744",
+    "output": "the same page, which a screen reader now announces as headings, lists and figures",
+    "usual": "accessibility tools are desktop programs, plug-ins or services you upload files to",
+    "surprise": "the page looks exactly the same, and the file never leaves the computer",
+    "verb": "tags"
+  },
+  "whole": {
+    "now": "US state and local governments must make web documents meet WCAG 2.1 AA from April 26, 2027, and most PDFs fail.",
+    "does": "Check, tag and fix PDF accessibility on your own computer.",
+    "main": "autotag",
+    "can": [
+      "autotag",
+      "ocr",
+      "reader",
+      "fixes",
+      "batch",
+      "local"
+    ]
+  },
+  "facts": [
+    {
+      "id": "untagged",
+      "says": "In an untagged PDF a screen reader has no headings, lists or tables to announce.",
+      "file": "film/research/run.txt",
+      "quote": "This PDF has no tags, so a screen reader has no headings, lists or tables to announce"
+    },
+    {
+      "id": "autotag",
+      "says": "ClearTag tags untagged PDFs automatically, on the computer, without changing what is drawn.",
+      "file": "README.md",
+      "quote": "Every drawing operation is wrapped in a marked-content sequence without changing a byte of what it draws, so pages look exactly the same"
+    },
+    {
+      "id": "before",
+      "says": "The sample annual report fails 10 checks as opened.",
+      "number": "10",
+      "file": "film/research/run.txt",
+      "quote": "Fixed copy: 10 → 7 failed checks. 2 changes applied."
+    },
+    {
+      "id": "after",
+      "says": "After tagging and the offered fixes it fails 2: a chart without a description and fonts not embedded.",
+      "number": "2",
+      "file": "film/research/run.txt",
+      "quote": "Fixed copy: 10 → 2 failed checks. 6 changes applied."
+    },
+    {
+      "id": "corpus",
+      "says": "On 80 real untagged PDFs every file came out with all content tagged or marked as an artifact.",
+      "number": "80",
+      "file": "README.md",
+      "quote": "On 80 real untagged PDFs (papers, theses, slides, forms, a 352-page textbook), every file came out with all content tagged or marked as an artifact"
+    },
+    {
+      "id": "ocr",
+      "says": "It reads scanned pages on the computer.",
+      "file": "README.md",
+      "quote": "**Reads scanned pages** (OCR), on the computer."
+    },
+    {
+      "id": "reader",
+      "says": "It shows what a screen reader announces and can read it aloud.",
+      "file": "README.md",
+      "quote": "Lists what a screen reader announces, element by element"
+    },
+    {
+      "id": "fixes",
+      "says": "It fixes title, language, headings, tables, links and form field names in place.",
+      "file": "README.md",
+      "quote": "**Fixes in place** what can be fixed without touching the drawn page"
+    },
+    {
+      "id": "batch",
+      "says": "A folder of PDFs can be sorted by effort and fixed in one go.",
+      "file": "README.md",
+      "quote": "Drop a folder's worth of PDFs to sort them by effort"
+    },
+    {
+      "id": "local",
+      "says": "Nothing is uploaded.",
+      "file": "README.md",
+      "quote": "in a browser extension and a website. Nothing is uploaded."
+    },
+    {
+      "id": "deadline",
+      "says": "The ADA Title II date for larger entities is April 26, 2027.",
+      "number": "2027",
+      "file": "README.md",
+      "quote": "by **April 26, 2027** for entities serving 50,000 people or more"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "film/assets/before-reader.png",
+      "shows": "An annual report on the left, and ClearTag saying this PDF has no tags so a screen reader has no headings, lists or tables; 2 of 13 checks pass."
+    },
+    {
+      "file": "film/assets/after-reader.png",
+      "shows": "The same page with numbered boxes on every part, and the list a screen reader says: Heading level 1 Annual Report, List, 3 items."
+    },
+    {
+      "file": "film/assets/after-checks.png",
+      "shows": "20 of 23 checks pass; the two failures left are named: the chart has no description, fonts are not embedded."
+    },
+    {
+      "file": "film/assets/scan-after.png",
+      "shows": "A grey scanned page, read and tagged: headings and text in boxes, the chart marked as a graphic."
+    }
+  ],
+  "limits": [
+    {
+      "id": "person",
+      "says": "Passing every automated check does not make a document accessible.",
+      "file": "README.md",
+      "quote": "Passing every automated check does not make a document accessible or legally compliant."
+    },
+    {
+      "id": "alt",
+      "says": "It never writes alt text for you in Fix all; a person has to.",
+      "file": "README.md",
+      "quote": "It never writes alt text or declares PDF/UA conformance: those need a person."
+    },
+    {
+      "id": "hand",
+      "says": "It does not read handwriting.",
+      "file": "README.md",
+      "quote": "two columns drawn line by line straight across the page, handwriting"
+    }
+  ],
+  "scene": "A city clerk has to publish the annual report. On screen it looks finished. A blind resident opens it and hears no headings and no list. One button, and the same page announces Heading level 1, Annual Report, List, 3 items."
+}

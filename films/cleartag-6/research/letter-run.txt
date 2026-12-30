@@ -1,0 +1,161 @@
+$ node film/research/capture.mjs   (the built extension in .output/chrome-mv3, run in headless Edge)
+
+## surgery-letter.pdf (made up for the film), opened: summary
+2/10
+checks passed
+surgery-letter.pdf
+
+1 page · not tagged
+
+7 failed
+1 warning
+5 to review
+
+No tags yet. ClearTag can add them from the layout, on this computer.
+Add tags automatically
+
+## after automatic tagging: summary
+11/17
+checks passed
+surgery-letter.pdf
+
+1 page · tagged
+
+5 failed
+1 warning
+5 to review
+
+Fixed copy: 7 → 5 failed checks. 3 changes applied.
+
+## screen reader, after
+Read aloud
+Stop
+24 items in reading order. Select one to see it on the page; Shift-click several to group them.
+Text
+Riverside Day Surgery
+Heading level 1
+Before your operation
+Text
+Your operation is on Thursday 14 January. Please read all of this letter.
+Heading level 2
+Food and drink
+Table, 4 rows, 2 columns
+Row
+Header (column)
+What
+Header (column)
+Stop at
+Row
+Cell
+Food
+Cell
+Midnight on Wednesday
+Row
+Cell
+Milk
+Cell
+Midnight on Wednesday
+Row
+Cell
+Water
+Cell
+6 in the morning on Thursday
+Heading level 1
+Your medicines
+List, 3 items
+Item
+• Stop blood thinners on Monday 11 January
+Item
+• Take blood pressure tablets as usual
+Item
+• Bring all your medicines with you
+Text
+If these times are missed, your operation will be cancelled.
+Text
+Questions? Ring the ward on 555 0142.
+
+## after fixes: summary
+15/17
+checks passed
+surgery-letter.pdf
+
+1 page · tagged · en · “Before your operation”
+
+1 failed
+1 warning
+5 to review
+
+Fixed copy: 7 → 1 failed checks. 6 changes applied.
+
+## checks after
+FAILED
+1
+
+Fonts are embedded
+
+Not embedded: Helvetica, Helvetica-Bold.
+
+Embedded fonts make the text look and read the same on every computer.
+
+PDF/UA 31
+WCAG 1.4.5
+WARNINGS
+1
+
+Declares PDF/UA conformance
+Can fix
+
+The metadata does not declare PDF/UA.
+
+Declare it only when the document really conforms: ClearTag offers this once no automated check fails.
+
+PDF/UA 06-002
+NEEDS A PERSON
+5
+
+Reading order makes sense
+
+Needs a person to judge.
+
+Listen to the reading order (Reading order tab): is it the order a sighted reader would follow?
+
+PDF/UA 09
+WCAG 1.3.2
+
+Alternative text is accurate
+
+Needs a person to judge.
+
+Read each alt text with the image beside it: does it give the same information?
+
+PDF/UA 13
+WCAG 1.1.1
+
+Color is not the only signal
+
+Needs a person to judge.
+
+Information shown by color (red = overdue) must also be in text or shape.
+
+PDF/UA 04
+WCAG 1.4.1
+
+Headers, footers and page numbers are artifacts
+
+Needs a person to judge.
+
+Running headers and page numbers should not be read on every page.
+
+PDF/UA 18
+WCAG 1.3.1
+
+Link text says where it goes
+
+Needs a person to judge.
+
+Avoid "click here"; the link text alone should make sense.
+
+PDF/UA 28
+WCAG 2.4.4
+PASSED
+15
