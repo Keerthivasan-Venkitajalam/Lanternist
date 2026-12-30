@@ -28,6 +28,8 @@ export interface State {
   did?: Record<string, string[]>;
   /** How each page is built: middle, inside or beside. */
   shapes?: Record<string, string>;
+  /** Scenes with a headline above, a thing in the middle and a sentence below. */
+  plans?: Record<string, boolean>;
   /** Where the thing of the film stands, scene by scene. */
   frames?: Record<string, number[]>;
   /** What was judged before somebody went back to the contest. */

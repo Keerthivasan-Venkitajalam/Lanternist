@@ -235,3 +235,20 @@ it('counts white boxes, which is what a slide is made of', async () => {
   await th.load();
   expect((await th.shoot({ times: [1], width: 640, samples: 1, measure: true })).info.whites).toBe(3);
 });
+it('builds an object from solids, says where its points are, and sends the grains through it', async () => {
+  const solids =
+    '[{ lathe: [[14,-190],[92,-120],[108,20],[190,170]] }, { box: [300, 20, 40], at: [0, -200, 0], turn: 8 }, { rod: [[0,-150,0],[0,160,0]] }, { plate: [[0,-60],[50,40],[-50,40]], deep: 20 }]';
+  put(
+    `const at = p.object(t, ${solids}, { at: [960, 500], yaw: 0, nod: 0, draw: kit.ease(t, 0, 1) }); const [x, y] = at([0, 100, 0]); p.$('#n').textContent = Math.round(x) + ' ' + Math.round(y); p.become(t, '#a', '#b', 2, { by: [x, y], seconds: 2 });`,
+  );
+  await th.load();
+  const at = (t: number) => th.shoot({ times: [t], width: 640, samples: 1, measure: true });
+  const [none, there, way] = [await at(0), await at(1.5), await at(3)];
+  expect(there.info.prints!.some((x) => x.text === '960 600')).toBe(true);
+  expect(there.info.did).toEqual(['object']);
+  expect(there.jpeg.equals(none.jpeg)).toBe(false);
+  expect(way.info.did).toContain('become');
+  put('p.object(t, [{ ball: 3 }], { at: [0, 0] });');
+  await th.load();
+  await expect(at(1)).rejects.toThrow(/lathe, box, plate or rod/);
+});

@@ -310,6 +310,15 @@ describe('a script', () => {
     expect(ask({ carries: CONCEPTS[0]!.carries.slice(1) })).toContain('how one would look');
     expect(ask({ carries: CONCEPTS[0]!.carries.map((x) => ({ ...x, shown: 'a calendar turns its leaf' })) })).toContain('no word of these');
   });
+  it('wants one object that is not the page itself, and not the one everybody takes', () => {
+    const ask = (...what: string[]) =>
+      JSON.stringify(checkConcepts(what.map((w, i) => ({ ...CONCEPTS[i]!, object: { ...CONCEPTS[i]!.object, what: w } })) as never, FACTS as never, []));
+    expect(ask('an old clock')).not.toMatch(/of its own|every second film|from the card|taken already/);
+    expect(ask('the invoice page')).toContain('not an object of its own');
+    expect(ask('a set of gears')).toContain('every second film');
+    expect(ask('a loom')).toContain('an example from the card');
+    expect(ask('an old clock', 'an old clock')).toContain('taken already');
+  });
   it('shows a picture large enough to read, or says so', async () => {
     const { Theatre } = await import('../src/browser.ts'),
       f = new Film(mkdtempSync(join(tmpdir(), 'lanternist-p-')));

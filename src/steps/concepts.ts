@@ -37,6 +37,16 @@ const Card = z.object({
     .describe(
       'The ONE picture nobody has seen before and everybody could draw tomorrow: what becomes what, and by what. It has to be the main thing the project does, happening in front of the eye',
     ),
+  object: z
+    .object({
+      what: z
+        .string()
+        .min(3)
+        .describe('ONE physical thing somebody could put on a table, that is not part of the project: a loom, a scale, a bell. Never a page, a file, a screen'),
+      does: z.string().min(16).describe('What it does to the thing of the case, in front of the eye: the same as the decision of the mechanism'),
+      why: z.string().min(16).describe('Why it is this object and not any other'),
+    })
+    .describe('The object the film is remembered by. For a "case" too: it stands for the project'),
   rule: z.string().describe('One visual rule that carries meaning without words, for example solid = it ran, dots = only imagined'),
   breaks: z.string().describe('Where the comparison stops being true'),
   first: z.string().describe('The first picture, so that somebody could draw it'),
@@ -267,7 +277,8 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
   const f: Fault[] = [],
     ids = new Set([...facts.facts, ...facts.limits].map((x) => x.id)),
     used = new Set<string>(),
-    made: Concept[] = [];
+    made: Concept[] = [],
+    things = new Set<string>();
   const by: Record<string, number> = {};
   for (const c of list) by[c.source] = (by[c.source] ?? 0) + 1;
   for (const k of ['object', 'trade', 'place', 'genre', 'artefact'])
@@ -297,6 +308,23 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
             ),
           );
       }
+    const what = plain(c.object.what);
+    if (/\b(page|paper|document|invoice|file|screen|card|form|table|list|website|window|browser|code|sheet|letter)s?\b/.test(what))
+      f.push(
+        fault(
+          c.id,
+          `"${c.object.what}" is the thing the project works on, not an object of its own`,
+          'What stands between before and after, and does in the world of things what the project does? It weighs, sorts, weaves, strikes, locks, tunes',
+        ),
+      );
+    if (/\b(prism|gear|cog|light ?bulb|magnifying glass|rocket|puzzle|shield|robot|brain|bridge|key|funnel|conveyor)s?\b/.test(what))
+      f.push(
+        fault(c.id, `"${c.object.what}" stands in every second film about software`, 'Take the object from the trade or the place that was drawn for you'),
+      );
+    if (/^(an? |the )?(loom|scale|bell)s?$/.test(what))
+      f.push(fault(c.id, `"${c.object.what}" is an example from the card`, 'Find the one that belongs to this project alone'));
+    if (things.has(what)) f.push(fault(c.id, `The object "${c.object.what}" is taken already`, 'Every concept has its own'));
+    things.add(what);
     const twin = made.find((x) => alike(x.wonder, c.wonder) > 0.72);
     if (twin)
       f.push(

@@ -11,7 +11,7 @@ Order of jobs:
 - "turn" or "proof": the SAME case, solved in front of the camera by what the project exists for: the real thing goes in, the real result comes out, both large enough to read. The wonder of the concept happens here, and nothing else happens beside it: four to eight seconds, large, with a second of silence in the voice. (to 50 %)
 - "part": at most two or three scenes that go deeper into this same case: why it broke, how it is caught, one number each. (to 75 %)
 - "whole": and that is not all. ONE shot, one headline: everything it makes, reads or supports comes out of the one thing the film is about, and passes by, large, each with its real content (p.spread in a page). Never a row of topics with a headline each ("Works offline", "Checks as you type"): in five of seven comparisons that was the worst fault, and the story was dead by then. An ability that does not fit into this shot belongs into the story: it is what happens to the SAME person, in the turn or in a "part". What fits nowhere is said by the voice and not drawn. The person of the story is still there. After this a stranger could tell a friend what the project does. (15 to 30 %) Behind it stands the reason to believe it, and then the end.
-- What it does not do: one plain sentence of the voice, where it fits, with the id of the limit as its fact. Never a scene of its own: it stops the story, and every judge named it the worst fault.
+- What it does not do: one plain sentence of the voice, in the scene that says why it can be believed and before that reason, never in the turn or while everything it can do is shown, with the id of the limit as its fact. Never a scene of its own: it stops the story, and every judge named it the worst fault.
 - "proof" of trust: `whole.trust` gets five seconds and a picture of its own near the end. The checks go over the real results one after the other, and each says who checked.
 - "proof": the real thing. If there are pictures of it, show those: its page, its window, its result. Otherwise real output or data, large enough to read. A line of code proves nothing to a stranger. (20 % or more; also set "proof": true on other scenes that show it)
 - "return": the first picture again, changed by what happened. Then the logo of the project, large, out of light, the name ("display"), one line that says what it is, the address. Nothing else. It has to look like the last page of something expensive. Best is the name written in the project's own way of marking things: a program that prints boarding passes shows its name as the destination on one, a chess engine as the last move of a game.
@@ -24,6 +24,12 @@ Leave room. Two thirds of the film at most is spoken. After something surprising
 The words on screen never repeat the voice. (On a page the engine shows the spoken sentence by itself, where the scene has a `data-voice`; those are not "words".) They are a label, a unit, a quotation, an address. Eleven words at most. Most people watch without sound: read only the words on screen, in order. They have to say what is wrong today, what this is, and what it does, in plain words of three to seven a scene. Labels and code do not count. One headline a scene, large ("title" or "display"), in one place; small words scattered in corners look like slides.
 
 The middle is where films die. Each scene goes deeper into the SAME case instead of opening a new subject. The cause of what broke at the beginning is told right there, not half a minute later.
+
+The object of the concept is an actor, not a decoration. It stands in the first picture or arrives with the name, the fault cannot get past it, in the turn the real thing goes through it and comes out right, in "whole" everything comes out of it, and on the last page it stands still, beside the name. The voice never explains it ("it is like a loom"): one plain word at most, the eye does the rest.
+
+The person has a trade and a first name in the first two sentences, and is there again in the last two. "She" alone is nobody.
+
+The last sentence is the one people take home: at most eight words, true for the whole project, not the name and not a feature.
 
 One truth. A thing that is shown twice has the same number, name and date both times. In one film a file had 10 faults on one screen and showed 1 left, and 2 left on the next: nobody believed either.
 

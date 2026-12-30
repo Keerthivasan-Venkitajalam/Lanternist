@@ -1,0 +1,29 @@
+{
+  "does": "Takes an invoice as data, works out the totals and writes the e-invoice file a country asks for, and catches a received file whose total does not match its lines.",
+  "does_not": "It does not send on the real Peppol network.",
+  "remember": "The amounts jumping off the invoice into a column that adds up to the green total.",
+  "bored": {
+    "scene": "studio",
+    "why": "A full screen of small interface text; only the lit box reads."
+  },
+  "advert": "Each country gets its own format.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "whole",
+      "why": "The last line of the Polish card, wersjaSchemy 1-0E, is cut off at the card's lower edge",
+      "change": "Fewer lines on the cards"
+    },
+    {
+      "scene": "break",
+      "why": "For about a second the screen is empty while the invoice is away",
+      "change": "Send it out and back faster"
+    },
+    {
+      "scene": "studio",
+      "why": "The screenshot text is small and the lit box comes late",
+      "change": "Light the line earlier and for longer"
+    }
+  ],
+  "by": "myself"
+}

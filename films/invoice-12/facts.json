@@ -1,0 +1,130 @@
+{
+  "product": "eu-einvoice",
+  "address": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+  "mechanism": {
+    "input": "one invoice as JSON: who, to whom, the lines, the VAT rate",
+    "decision": "the engine works out every total itself and checks the business rules of the format asked for",
+    "at": "src/calc.ts:45",
+    "output": "the e-invoice file that country's format needs: UBL, CII, Factur-X PDF or KSeF XML",
+    "usual": "a PDF with totals someone typed",
+    "surprise": "a received file whose amount to pay was changed is caught, because its lines do not add up to it",
+    "verb": "adds up"
+  },
+  "whole": {
+    "now": "e-invoicing between businesses is becoming law country by country, with several dates on 1 January 2027",
+    "does": "One JSON invoice goes in and a checked e-invoice comes out, in the format the buyer's country asks for.",
+    "main": "json",
+    "trust": "tests",
+    "can": [
+      "json",
+      "formats",
+      "totals",
+      "check",
+      "typing",
+      "nosrv"
+    ]
+  },
+  "facts": [
+    {
+      "id": "json",
+      "says": "You send one JSON invoice and get validated EN 16931 e-invoices back",
+      "file": "README.md",
+      "quote": "JSON in, validated **EN 16931** e-invoices out, in every format below:"
+    },
+    {
+      "id": "formats",
+      "says": "Peppol, XRechnung, Factur-X/ZUGFeRD, Croatian eRačun, Romanian CIUS-RO and Polish KSeF",
+      "file": "README.md",
+      "quote": "Peppol BIS, XRechnung, Factur-X/ZUGFeRD, Croatia's eRačun, Romania's CIUS-RO and Poland's KSeF FA(3), checked against the official validators"
+    },
+    {
+      "id": "tests",
+      "says": "415 tests check the output against the official validators' own artefacts",
+      "number": "415",
+      "file": "README.md",
+      "quote": "The test suite (415 tests) checks generated invoices against the official artefacts, not just against itself"
+    },
+    {
+      "id": "germany",
+      "says": "In Germany, issuing e-invoices starts 1 January 2027 above 800,000 euros turnover",
+      "number": "800000",
+      "file": "README.md",
+      "quote": "Issuing from 1 January 2027 above €800,000 turnover in the year before"
+    },
+    {
+      "id": "poland",
+      "says": "Poland's KSeF reaches the smallest firms from 1 January 2027",
+      "number": "2027",
+      "file": "README.md",
+      "quote": "From [1 January 2027](https://ksef.podatki.gov.pl/etapy-wdrozenia-ksef/) also for the smallest firms"
+    },
+    {
+      "id": "slovakia",
+      "says": "Slovakia: domestic invoices over Peppol from 1 January 2027",
+      "number": "2027",
+      "file": "README.md",
+      "quote": "Domestic invoices over Peppol [from 1 January 2027]"
+    },
+    {
+      "id": "totals",
+      "says": "The engine computes every total and the VAT breakdown with exact decimal arithmetic",
+      "file": "README.md",
+      "quote": "the engine computes every total and the VAT breakdown with exact decimal arithmetic"
+    },
+    {
+      "id": "check",
+      "says": "A received file whose amount due does not match its lines is caught",
+      "number": "2486.56",
+      "file": "film/research/tampered.txt",
+      "quote": "The file says 2486.56, but its lines add up to 2468.56."
+    },
+    {
+      "id": "typing",
+      "says": "In the Studio every rule is checked while you type",
+      "file": "README.md",
+      "quote": "**Every rule is checked while you type.**"
+    },
+    {
+      "id": "nosrv",
+      "says": "The Studio also runs as one file with the engine inside, with no server",
+      "file": "README.md",
+      "quote": "the same Studio with the engine compiled into the page"
+    },
+    {
+      "id": "belgium",
+      "says": "Belgium requires structured invoices between businesses since 1 January 2026",
+      "number": "2026",
+      "file": "README.md",
+      "quote": "Structured invoices between businesses [since 1 January 2026]"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "film/assets/studio-light.png",
+      "shows": "Invoice Studio: a form on the left, the finished invoice on the right, To pay €2,468.56 and 'Every rule passes. This invoice is ready.'"
+    },
+    {
+      "file": "film/assets/studio-check-light.png",
+      "shows": "A received invoice checked: 1 problem found, the file says 2486.56 but its lines add up to 2468.56"
+    },
+    {
+      "file": "film/assets/studio-croatia.png",
+      "shows": "A Croatian invoice: typing words lists matching product codes"
+    }
+  ],
+  "limits": [
+    {
+      "id": "sandbox",
+      "says": "It does not send on the real Peppol network; only a sandbox ships",
+      "file": "README.md",
+      "quote": "Only a sandbox ships."
+    },
+    {
+      "id": "france",
+      "says": "France's platform connection and French rules are not implemented",
+      "file": "README.md",
+      "quote": "French invoices must travel through an accredited platform"
+    }
+  ],
+  "scene": "A maker's desk at the end of the year: an invoice that has to leave before the new rules start."
+}

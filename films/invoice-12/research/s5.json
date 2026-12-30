@@ -1,0 +1,10 @@
+{"data":{"aspect":"16:9","fps":30,"medium":"page",
+"colours":{"night":"#0b1526","sheet":"#f7f8f6","ink":"#131a26","ledger":"#c9d3de","red":"#e5484d","green":"#1f9d63"},
+"ink":"#eef2f7","quiet":"#9aa8bd","accent":"#e5484d","ground":"#0b1526",
+"fonts":{"head":"Bricolage Grotesque","body":"Atkinson Hyperlegible Next","code":"IBM Plex Mono"},"weights":{"head":700,"body":450},
+"light":"studio","room":{"kind":"none","colour":"#0b1526"},
+"way":{"lens":"long","clock":"smooth","camera":"still","words":"stamped","music":"pulse","size":"real"},
+"materials":["white invoice paper","black and grey ink","a dark desk blue"],
+"hero":"One A4 invoice at its true proportions, the one the maker sends: a ruled table of two lines, a large total bottom right, a slightly curled lower corner and a soft shadow, a faint fold across the middle",
+"rule":"a total is only printed black once the lines have reached it; a claimed total that the lines do not reach stands red",
+"instruments":["marimba","felt"],"key":{"root":"D","mode":"dorian"}}}

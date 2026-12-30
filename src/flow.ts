@@ -328,7 +328,7 @@ function pairs(list: Match[], all: Concept[]) {
   const by = new Map(all.map((c) => [c.id, c])),
     tell1 = (id: string) => {
       const c = by.get(id)!;
-      return `${c.sentence} First picture: ${c.first} The turn: ${c.turn} The wonder: ${c.wonder}`;
+      return `${c.sentence} First picture: ${c.first} The turn: ${c.turn} The wonder: ${c.wonder} The object: ${c.object?.what}. ${c.object?.does}`;
     };
   return list.map((m, i) => `${i + 1}. a = "${m.a}": ${tell1(m.a)}\n   b = "${m.b}": ${tell1(m.b)}`).join('\n\n');
 }
@@ -389,7 +389,7 @@ function card(film: Film, s: State): string {
               .join('; ')}`,
         ).join(
           '\n',
-        )}\n\n## Dealt to you\nThe films before went one way too often. In this one:\n${d.map((x) => `- ${x.row}: not "${x.not}". Instead "${x.but}"`).join('\n')}\nAnother one is fine too, if it fits the concept better. To keep the old one: "kept_because": { "${d[0]?.row ?? 'lens'}": "what in the concept needs it" }.\n\n## The concept\n${c.sentence}\nThe picture everybody will remember: ${c.wonder}\nRule: ${c.rule}\nMaterials: ${c.materials.join(', ')}. Medium: ${c.medium}\n\n## In the box\nLights: ${Object.keys(LIGHTS_SEED).join(', ')}\nInstruments: ${Object.entries(
+        )}\n\n## Dealt to you\nThe films before went one way too often. In this one:\n${d.map((x) => `- ${x.row}: not "${x.not}". Instead "${x.but}"`).join('\n')}\nAnother one is fine too, if it fits the concept better. To keep the old one: "kept_because": { "${d[0]?.row ?? 'lens'}": "what in the concept needs it" }.\n\n## The concept\n${c.sentence}\nThe picture everybody will remember: ${c.wonder}\n${c.object ? `The object: ${c.object.what}. ${c.object.does}\n` : ''}Rule: ${c.rule}\nMaterials: ${c.materials.join(', ')}. Medium: ${c.medium}\n\n## In the box\nLights: ${Object.keys(LIGHTS_SEED).join(', ')}\nInstruments: ${Object.entries(
           INSTRUMENTS,
         )
           .map(([k, v]) => `${k} (${v.says})`)
@@ -400,7 +400,7 @@ function card(film: Film, s: State): string {
       case 'script': {
         const c = chosen(film, s),
           f = facts(film);
-        return `${scriptCard}\n## The concept\n${c.sentence}\nThe wonder, which is the main scene of the film: ${c.wonder}\n${c.source === 'case' ? `Who: ${c.person}. Needs: ${c.needs}\nWithout: ${c.without}\nWith: ${c.with}\nThe job "break" is the moment without, large and long enough to hurt. The first "proof" is the SAME moment with it.\n` : ''}What means what: ${c.maps.map((m) => `${m.picture} = ${m.means}`).join('; ')}\nNumbers: ${c.data.map((d) => `${d.fact} sets ${d.sets}`).join('; ')}\nTurn: ${c.turn}\nFirst picture: ${c.first}\nLimit in the picture: ${c.limit}\nReal case: ${f.scene}\nWhy today: ${f.whole.now}\nHow the abilities look in this world:\n${c.carries.map((x) => `- ${x.fact}: ${x.shown}`).join('\n')}\nWhat the project exists for, and what the film is about: ${mainOf(f)}
+        return `${scriptCard}\n## The concept\n${c.sentence}\nThe wonder, which is the main scene of the film: ${c.wonder}\n${c.object ? `The object, an actor from beginning to end: ${c.object.what}. ${c.object.does}\n` : ''}${c.source === 'case' ? `Who: ${c.person}. Needs: ${c.needs}\nWithout: ${c.without}\nWith: ${c.with}\nThe job "break" is the moment without, large and long enough to hurt. The first "proof" is the SAME moment with it.\n` : ''}What means what: ${c.maps.map((m) => `${m.picture} = ${m.means}`).join('; ')}\nNumbers: ${c.data.map((d) => `${d.fact} sets ${d.sets}`).join('; ')}\nTurn: ${c.turn}\nFirst picture: ${c.first}\nLimit in the picture: ${c.limit}\nReal case: ${f.scene}\nWhy today: ${f.whole.now}\nHow the abilities look in this world:\n${c.carries.map((x) => `- ${x.fact}: ${x.shown}`).join('\n')}\nWhat the project exists for, and what the film is about: ${mainOf(f)}
 The whole job, for the scene "whole": ${f.whole.does} It can: ${f.whole.can.join(', ')}\n\n## Facts you may use\n${[...f.facts, ...f.limits].map((x) => `${x.id}: ${x.says} ("${x.quote.slice(0, 140)}")`).join('\n')}\nAddress: ${f.address}\n${realCard(film)}\nNoises: ${Object.keys(NOISES).join(', ')}\n\nSubmit the whole of script.json as data.`;
       }
       case 'world':
@@ -956,7 +956,7 @@ async function several(film: Film, s: State, scene: string | undefined, data: Da
   const later = asked.slice(4).map(([k]) => k),
     open = ids.filter((x) => !kept(film, s, x));
   return (bad ? refuse : ok)(
-    `${said.join('\n\n')}\n\n${later.length ? `Four scenes at a time. Not looked at yet: ${later.join(', ')}. ` : ''}Still open: ${open.join(', ')}. Hand in what you changed together, and with it what the pictures of the good ones show: { "scenes": { "id": "", "other": "what its pictures show" } }`,
+    `${said.join('\n\n')}\n\n${later.length ? `Four scenes at a time. Not looked at yet: ${later.join(', ')}. ` : ''}Still open: ${open.length ? open.join(', ') : 'none'}. Hand in what you changed together, and with it what the pictures of the good ones show: { "scenes": { "id": "", "other": "what its pictures show" } }`,
     pictures,
   );
 }
@@ -1124,6 +1124,28 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           'Build this one in another way: ONE number or word alone in the middle (class "huge" in a "middle"), the camera inside the real thing so that it fills the picture, or things that pass by (p.parade)',
         ),
       );
+    s.plans = Object.fromEntries(Object.entries(s.plans ?? {}).filter(([k]) => k !== me.id && scenes.some((x) => x.id === k)));
+    s.plans[me.id] = pages.some((x) => x.info.plan);
+    const slides = Object.entries(s.plans)
+      .filter(([, x]) => x)
+      .map(([k]) => k);
+    if (s.plans[me.id] && slides.length > Math.max(2, scenes.length * 0.34))
+      f.push(
+        fault(
+          me.id,
+          `Headline above, thing in the middle, sentence below: that is the plan of ${slides.join(', ')}`,
+          'Leave the headline out here and let the thing fill the picture, or leave the data-voice out and let the headline say it',
+        ),
+      );
+    const small = pages.flatMap((x) => x.info.photos ?? []).find((x) => (x.wide ?? 0) > 0.55 && x.sharp < 1.9 && !/(icon|logo|mark)/i.test(x.file));
+    if (small)
+      f.push(
+        fault(
+          me.id,
+          `${small.file} is a picture of a whole window: its letters are about ${Math.round(14 * small.sharp)} pixels high here`,
+          'Nobody reads that. Build the two or three fields that matter in html with their real words, 40 pixels and more, in a <div class="window">, and let something happen in them',
+        ),
+      );
     // The last page is the one that stays on the screen when the film is over.
     const logo = me.job === 'return' ? scout(film.project).marks[0] : undefined;
     if (logo && !/(logo|icon|mark)[^"'`]*\.(svg|png)|<svg/i.test(readFileSync(film.path(`shots/${me.id}.mjs`), 'utf8')))
@@ -1135,7 +1157,24 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
         ),
       );
     // In the main scene, not in a side one: a title that dissolves is an effect, and the film stays what it was.
-    const main = scenes.some((x) => x.job === 'turn') ? me.job === 'turn' : me.job === 'proof';
+    const main = scenes.some((x) => x.job === 'turn') ? me.job === 'turn' : me.job === 'proof',
+      thing = chosen(film, s).object;
+    if (main && thing && !s.did[me.id]!.includes('object'))
+      f.push(
+        fault(
+          me.id,
+          `The object of the film (${thing.what}) is not in the main scene`,
+          `${thing.does}. Build it with p.object, and let the real thing go through it: p.become(t, '.before', '.after', 1, { by: at([0, 0, 0]) })`,
+        ),
+      );
+    if (me.job === 'return' && thing && !s.did[me.id]!.includes('object'))
+      f.push(
+        fault(
+          me.id,
+          `The object (${thing.what}) is not on the last page`,
+          'It stands there, still and lit, beside or above the name. The logo of the project may stand on it, in it or under it',
+        ),
+      );
     if (main && !s.did[me.id]!.some((y) => y === 'become' || y === 'spread' || y === 'beam' || y === 'apart'))
       f.push(
         fault(

@@ -1,0 +1,30 @@
+{
+  "does": "Takes an invoice as data, adds up the totals itself and writes the e-invoice file the buyer's country asks for; it also catches a file whose total does not match its lines.",
+  "does_not": "It does not send on the real Peppol network.",
+  "remember": "The amounts leaving the invoice to stand in a column that adds up to the total.",
+  "bored": {
+    "scene": "studio",
+    "why": "Small interface text; only the lit box reads."
+  },
+  "advert": "Each country gets its own format.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "studio",
+      "why": "The screenshot text is small",
+      "change": "A larger screenshot of the Studio, taken from the running page"
+    },
+    {
+      "scene": "break",
+      "why": "A short moment with the invoice gone and an empty screen",
+      "change": "Show where it is sent to"
+    },
+    {
+      "scene": "whole",
+      "why": "The six cards carry identifiers a stranger cannot read",
+      "change": "One plain line on each card"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The story reads without sound, the numbers agree everywhere and nothing measurable is wrong."
+}

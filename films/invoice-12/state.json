@@ -1,0 +1,689 @@
+{
+  "film": "eu-einvoice",
+  "seed": 1134548794,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 1,
+    "look": 1,
+    "script": 0,
+    "seen-open": 1,
+    "seen-break": 0,
+    "seen-turn": 1,
+    "seen-name": 1,
+    "seen-whole": 0,
+    "seen-trust": 0,
+    "seen-studio": 0,
+    "seen-return": 1,
+    "seen-part": 1,
+    "sound": 1,
+    "review": 2
+  },
+  "takes": {
+    "open": [
+      {
+        "n": 1,
+        "hash": "71b269437ba6",
+        "hard": 7,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "9c223a719973",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "aa2a1fa25671",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "break": [
+      {
+        "n": 1,
+        "hash": "c5c1793082c4",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "aaa32530f35a",
+        "hard": 13,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "0b883167e47c",
+        "hard": 7,
+        "soft": 2
+      },
+      {
+        "n": 3,
+        "hash": "410ae1861422",
+        "hard": 19,
+        "soft": 2
+      },
+      {
+        "n": 4,
+        "hash": "ce0ccb498eee",
+        "hard": 23,
+        "soft": 2
+      },
+      {
+        "n": 5,
+        "hash": "db31837e1833",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "turn": [
+      {
+        "n": 1,
+        "hash": "d6ab5c17a4b1",
+        "hard": 23,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "66bfbc1ed730",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "e6fb5819e559",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "part": [
+      {
+        "n": 1,
+        "hash": "f9b8dfb28315",
+        "hard": 14,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "319b3cc8e002",
+        "hard": 9,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "19a0df682a8f",
+        "hard": 8,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "4fd01efc53af",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "49fa0ae7abad",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "studio": [
+      {
+        "n": 1,
+        "hash": "af4e0c6b342f",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "trust": [
+      {
+        "n": 1,
+        "hash": "d3c2451f26bd",
+        "hard": 0,
+        "soft": 3
+      }
+    ],
+    "return": [
+      {
+        "n": 1,
+        "hash": "a083731c5576",
+        "hard": 6,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "f900564ae73c",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "open": "aa2a1fa25671",
+    "turn": "e6fb5819e559",
+    "name": "db31837e1833",
+    "part": "4fd01efc53af",
+    "trust": "d3c2451f26bd",
+    "return": "f900564ae73c",
+    "whole": "49fa0ae7abad",
+    "break": "c5c1793082c4",
+    "studio": "af4e0c6b342f"
+  },
+  "results": [
+    {
+      "a": "prism",
+      "b": "owner",
+      "winner": "owner",
+      "why": "a named person loses a month of pay, while the prism only splits cards"
+    },
+    {
+      "a": "swapped",
+      "b": "owner",
+      "winner": "owner",
+      "why": "the owner needs the file the law asks for, which is the main thing, while the swapped digits are a side check"
+    },
+    {
+      "a": "swapped",
+      "b": "newhire",
+      "winner": "swapped",
+      "why": "eighteen euros leaving the till is felt, a first week is not"
+    },
+    {
+      "a": "switchboard",
+      "b": "newhire",
+      "winner": "newhire",
+      "why": "the three documents from one form are the product itself"
+    },
+    {
+      "a": "switchboard",
+      "b": "customs",
+      "winner": "customs",
+      "why": "counting a parcel contents shows the computed total truthfully"
+    },
+    {
+      "a": "falconer",
+      "b": "customs",
+      "winner": "customs",
+      "why": "the counted parcel is a mechanism, birds are a mood"
+    },
+    {
+      "a": "falconer",
+      "b": "pressed",
+      "winner": "falconer",
+      "why": "one note into six birds is a picture one can draw"
+    },
+    {
+      "a": "bakery",
+      "b": "pressed",
+      "winner": "bakery",
+      "why": "the ticket added from the tray is the real mechanism"
+    },
+    {
+      "a": "bakery",
+      "b": "starchart",
+      "winner": "bakery",
+      "why": "a bakery ticket can be followed with the sound off"
+    },
+    {
+      "a": "spirit",
+      "b": "starchart",
+      "winner": "spirit",
+      "why": "the tilt forces the surprise"
+    },
+    {
+      "a": "spirit",
+      "b": "loom",
+      "winner": "loom",
+      "why": "one thread into six cloths shows the main ability"
+    },
+    {
+      "a": "takeapart",
+      "b": "loom",
+      "winner": "takeapart",
+      "why": "real layers of a real Factur-X file beat a metaphor of thread"
+    },
+    {
+      "a": "takeapart",
+      "b": "printshop",
+      "winner": "printshop",
+      "why": "one block pulling six sheets shows the main ability and the wheel shows totals"
+    },
+    {
+      "a": "prism",
+      "b": "printshop",
+      "winner": "printshop",
+      "why": "setting type once and pulling editions is a truer mechanism than light"
+    },
+    {
+      "a": "newhire",
+      "b": "prism",
+      "winner": "prism",
+      "why": "one block opening into six invoices is the more memorable picture"
+    },
+    {
+      "a": "owner",
+      "b": "switchboard",
+      "winner": "owner",
+      "why": "somebody waits for money"
+    },
+    {
+      "a": "customs",
+      "b": "swapped",
+      "winner": "swapped",
+      "why": "the brewery money is at stake and the lines adding up are literal"
+    },
+    {
+      "a": "newhire",
+      "b": "falconer",
+      "winner": "newhire",
+      "why": "real documents beat birds"
+    },
+    {
+      "a": "pressed",
+      "b": "switchboard",
+      "winner": "switchboard",
+      "why": "cords and lamps carry checks and formats"
+    },
+    {
+      "a": "customs",
+      "b": "bakery",
+      "winner": "customs",
+      "why": "repacking for a border shows both formats and totals"
+    },
+    {
+      "a": "starchart",
+      "b": "falconer",
+      "winner": "falconer",
+      "why": "the flock is easier to remember than dots"
+    },
+    {
+      "a": "owner",
+      "b": "printshop",
+      "winner": "owner",
+      "why": "a person waiting for money beats a press that nobody is waiting at"
+    },
+    {
+      "a": "owner",
+      "b": "swapped",
+      "winner": "owner",
+      "why": "writing and sending the invoice is the main ability, checking a received one is not"
+    },
+    {
+      "a": "owner",
+      "b": "takeapart",
+      "winner": "owner",
+      "why": "the owner has something to lose"
+    },
+    {
+      "a": "printshop",
+      "b": "owner",
+      "winner": "owner",
+      "why": "the owner is felt, the print shop is only explained"
+    },
+    {
+      "a": "printshop",
+      "b": "swapped",
+      "winner": "printshop",
+      "why": "the six editions from one block show what the project exists for"
+    },
+    {
+      "a": "printshop",
+      "b": "takeapart",
+      "winner": "printshop",
+      "why": "the press shows every format while the peeling shows one"
+    },
+    {
+      "a": "swapped",
+      "b": "owner",
+      "winner": "owner",
+      "why": "the deadline and the unpaid month matter more than 18 euros"
+    },
+    {
+      "a": "swapped",
+      "b": "printshop",
+      "winner": "swapped",
+      "why": "a stranger sees two swapped digits at once"
+    },
+    {
+      "a": "swapped",
+      "b": "takeapart",
+      "winner": "swapped",
+      "why": "eighteen euros is a fault a stranger feels"
+    },
+    {
+      "a": "takeapart",
+      "b": "owner",
+      "winner": "owner",
+      "why": "a maker who cannot get paid is a story"
+    },
+    {
+      "a": "takeapart",
+      "b": "printshop",
+      "winner": "printshop",
+      "why": "one block into six sheets is easier to draw"
+    },
+    {
+      "a": "takeapart",
+      "b": "swapped",
+      "winner": "swapped",
+      "why": "the fault is visible and costs money"
+    }
+  ],
+  "let": [],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "owner",
+  "dealt": [
+    {
+      "row": "words",
+      "not": "set",
+      "but": "stamped"
+    },
+    {
+      "row": "music",
+      "not": "song",
+      "but": "pulse"
+    }
+  ],
+  "numbers": {
+    "open": [
+      "1 January 2027",
+      "Rue de la Loi 16, 1000 Brussel",
+      "INV-2026-0042",
+      "2",
+      "€950.00",
+      "21 %",
+      "€1,900.00",
+      "4",
+      "€39.99",
+      "6 %",
+      "€159.96",
+      "€2,468.56",
+      "INV-2026-0042.pdf"
+    ],
+    "break": [
+      "Rue de la Loi 16, 1000 Brussel",
+      "INV-2026-0042",
+      "2",
+      "€950.00",
+      "21 %",
+      "€1,900.00",
+      "4",
+      "€39.99",
+      "6 %",
+      "€159.96",
+      "€2,468.56",
+      "INV-2026-0042.pdf"
+    ],
+    "name": [
+      "Rue de la Loi 16, 1000 Brussel",
+      "INV-2026-0042",
+      "2",
+      "€950.00",
+      "21 %",
+      "€1,900.00",
+      "4",
+      "€39.99",
+      "6 %",
+      "€159.96",
+      "€2,468.56",
+      "INV-2026-0042.pdf",
+      "{ \"lines\": [ { \"name\": \"Brand identity workshop\", \"quantity\": 2, \"unitPrice\": 950, \"vat\": "
+    ],
+    "turn": [
+      "2 × 950.00 · VAT 21 %",
+      "1,900.00",
+      "4 × 39.99 · VAT 6 %",
+      "159.96",
+      "VAT 21 %",
+      "399.00",
+      "VAT 6 %",
+      "9.60",
+      "€2,468.56",
+      "2468.56"
+    ],
+    "part": [
+      "BR-CO-16",
+      "Rue de la Loi 16, 1000 Brussel",
+      "INV-2026-0042",
+      "2",
+      "€950.00",
+      "21 %",
+      "€1,900.00",
+      "4",
+      "€39.99",
+      "6 %",
+      "€159.96",
+      "€2,486.56",
+      "1,900.00",
+      "159.96"
+    ],
+    "whole": [
+      "<Invoice> ID INV-2026-0042 CustomizationID peppol.eu billing:3.0",
+      "<Invoice> ID RE-2026-1001 CustomizationID xeinkauf.de xrechnung_3.0",
+      "<rsm:CrossIndustry Invoice> ID FX-2026-0001 guideline en16931:2017",
+      "<Invoice> ID 14-P1-1 CustomizationID mfin.gov.hr cius-2025",
+      "<Invoice> ID FCJ-2026-0153 CustomizationID mfinante.ro CIUS-RO:1.0.1",
+      "KSeF FA(3)",
+      "<Faktura> KodFormularza FA (3) schema 1-0E"
+    ],
+    "studio": [],
+    "trust": [
+      "415 tests against official rules",
+      "KSeF FA(3)",
+      "415 tests hold its files to the official rules."
+    ],
+    "return": [
+      "Rue de la Loi 16, 1000 Brussel",
+      "INV-2026-0042",
+      "2",
+      "€950.00",
+      "21 %",
+      "€1,900.00",
+      "4",
+      "€39.99",
+      "6 %",
+      "€159.96",
+      "€2,468.56",
+      "INV-2026-0042.xml",
+      "1 January",
+      "2027"
+    ]
+  },
+  "away": [],
+  "grounds": {
+    "open": "rgb(11, 21, 38)",
+    "break": "rgb(11, 21, 38)",
+    "name": "rgb(11, 21, 38)",
+    "turn": "rgb(11, 21, 38)",
+    "part": "rgb(11, 21, 38)",
+    "whole": "rgb(11, 21, 38)",
+    "studio": "rgb(11, 21, 38)",
+    "trust": "rgb(11, 21, 38)",
+    "return": "rgb(11, 21, 38)"
+  },
+  "deep": {
+    "open": false,
+    "break": false,
+    "name": false,
+    "turn": false,
+    "part": false,
+    "whole": true,
+    "studio": false,
+    "trust": false,
+    "return": false
+  },
+  "frames": {
+    "open": [
+      0.04394337733586629,
+      0.24877921210394965,
+      0.5446587244669596,
+      0.5959585684317129
+    ],
+    "name": [
+      0.22717240651448567,
+      0.21135869909215857,
+      0.5439409891764323,
+      0.5964102851019966
+    ],
+    "turn": [
+      0.030315407117207847,
+      0.26545138888888886,
+      0.443331241607666,
+      0.46907145182291665
+    ],
+    "part": [
+      0.4209460258483887,
+      0.2192325168185764,
+      0.5462197621663412,
+      0.5993313824688947
+    ],
+    "trust": [
+      0.025938206911087038,
+      0.30351604885525174,
+      0.9430514017740885,
+      0.4117640459979022
+    ],
+    "return": [
+      0.15170888900756835,
+      0.181496740270544,
+      0.5478103637695313,
+      0.5999134205005787
+    ],
+    "whole": [
+      0.34180870056152346,
+      0.32188791345666956,
+      0.316253662109375,
+      0.3562084339283131
+    ],
+    "break": [
+      0.10524629751841227,
+      0.16977902165165654,
+      0.5568777720133463,
+      0.6245822482638889
+    ],
+    "studio": [
+      -0.007580241064230601,
+      0.17140049404568142,
+      1.0113898595174153,
+      0.6857567681206598
+    ]
+  },
+  "lit": {
+    "open": true,
+    "break": true,
+    "name": true,
+    "turn": true,
+    "part": false,
+    "whole": false,
+    "studio": true,
+    "trust": false,
+    "return": false
+  },
+  "did": {
+    "open": [
+      "mood"
+    ],
+    "break": [
+      "mood"
+    ],
+    "name": [
+      "become"
+    ],
+    "turn": [
+      "mood",
+      "become"
+    ],
+    "part": [
+      "mood"
+    ],
+    "whole": [
+      "spread",
+      "become"
+    ],
+    "studio": [
+      "mood"
+    ],
+    "trust": [
+      "approve",
+      "mood"
+    ],
+    "return": [
+      "mood",
+      "gather"
+    ]
+  },
+  "shapes": {
+    "open": "beside",
+    "name": "middle",
+    "turn": "beside",
+    "part": "beside",
+    "trust": "middle",
+    "return": "middle",
+    "whole": "middle",
+    "break": "middle",
+    "studio": "middle"
+  },
+  "bright": {
+    "open": [
+      0.37314651416122807,
+      0.37294009849309046,
+      0.40555115286855825
+    ],
+    "name": [
+      0.18136601307187805,
+      0.21529709059550703,
+      0.26961943990559595
+    ],
+    "turn": [
+      0.24748011982572693,
+      0.29596715005447966,
+      0.3204029933732636
+    ],
+    "part": [
+      0.3856138003812763,
+      0.37785164760346485,
+      0.4090204361837628
+    ],
+    "trust": [
+      0.1132440654502563,
+      0.19382249682279232,
+      0.2249652664306501
+    ],
+    "return": [
+      0.2087718318808877,
+      0.29708546659405244,
+      0.3003590459332106
+    ],
+    "whole": [
+      0.11822225626360881,
+      0.1567677809549803,
+      0.21795641566810875
+    ],
+    "break": [
+      0.3251512005265094,
+      0.3216928218046494,
+      0.35786336919027595
+    ],
+    "studio": [
+      0.5354068740921585,
+      0.5399937704248189,
+      0.5618750340412831
+    ]
+  },
+  "views": {},
+  "draft": "b21dd27ad56f",
+  "weakest": {},
+  "reviewed": "b21dd27ad56f",
+  "known": [
+    "studio: The screenshot text is small",
+    "break: A short moment with the invoice gone and an empty screen",
+    "whole: The six cards carry identifiers a stranger cannot read"
+  ]
+}

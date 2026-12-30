@@ -347,7 +347,7 @@ export interface Info {
   subject?: { x: number; y: number; w: number; h: number; inside: number };
   view?: { yaw: number; pitch: number; wide: number; at: [number, number, number]; set: string };
   prints?: { text: string; high: number; cut?: number }[];
-  photos?: { file: string; sharp: number }[];
+  photos?: { file: string; sharp: number; wide?: number }[];
   hero?: number;
   /** Of a page: the colour behind it, how many of its texts are faded away, and whether it is seen from an angle. */
   ground?: string;
@@ -361,6 +361,8 @@ export interface Info {
   covered?: string;
   /** White boxes on the picture. */
   whites?: number;
+  /** Headline, thing, sentence: the plan of a slide. */
+  plan?: boolean;
   frame?: { x: number; y: number; w: number; h: number };
   deep?: boolean;
   triangles: number;
@@ -447,6 +449,7 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     if (r.shape) info.shape = r.shape;
     if (r.covered) info.covered = r.covered;
     if (r.whites) info.whites = r.whites;
+    if (r.plan) info.plan = true;
     if (r.frame) info.frame = r.frame;
     // Words that are there and that nobody can read.
     const on = r.texts.filter((x) => !x.meant && x.x + x.w > 0 && x.x < film.W);

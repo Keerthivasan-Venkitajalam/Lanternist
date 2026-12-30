@@ -1,0 +1,3 @@
+$ POST /v1/invoices/facturx < invoice.json
+HTTP 200
+631271 bytes, starts %PDF-1.7

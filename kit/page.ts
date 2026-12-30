@@ -1,6 +1,7 @@
 // The third way to draw: a real page, with real type, sharp and flat. The browser lays it out, a camera moves over it.
 // A shot gives the html once. Before every picture the page is put back as it was, so `play` only says how it is at second t.
 import * as air from './air.ts';
+import { glass, type Part } from './glass.ts';
 import { arrive, chance, clamp, ease, mix, smooth } from './time.ts';
 
 export interface Rect {
@@ -613,7 +614,7 @@ export class Page {
     from: string | Element,
     to: string | Element | Element[],
     at: number,
-    how: { seconds?: number; grains?: number; swirl?: number; size?: number } = {},
+    how: { seconds?: number; grains?: number; swirl?: number; size?: number; by?: [number, number] } = {},
   ) => {
     const a = this.$(from),
       list = this.all(to),
@@ -632,7 +633,7 @@ export class Page {
           out.filter((_, j) => j % list.length === i),
           air.grains(e, each, place, 7 + i),
           k,
-          { swirl: how.swirl ?? 150, size: how.size ?? 2.6 },
+          { swirl: how.swirl ?? 150, size: how.size ?? 2.6, by: how.by },
         );
       });
     }
@@ -773,7 +774,7 @@ export class Page {
     from: string | Element,
     what: string | Element[],
     at: number,
-    how: { every?: number; beams?: boolean; seconds?: number; low?: number } = {},
+    how: { every?: number; beams?: boolean; seconds?: number; low?: number; by?: [number, number] } = {},
   ) => {
     const list = this.all(what),
       n = list.length,
@@ -782,7 +783,7 @@ export class Page {
       a1 = at + seconds + 1.1,
       a2 = a1 + n * every,
       step = (this.W - 150) / n,
-      low = how.low ?? 60,
+      low = how.low ?? (how.by ? 210 : 60),
       j = clamp((t - a1) / every, 0, n - 1),
       f = Math.floor(j),
       now = f + smooth(clamp((j - f - 0.66) / 0.34)),
@@ -807,7 +808,7 @@ export class Page {
       });
       e.style.zIndex = String(50 - Math.round(near * far * 10));
     });
-    const k = this.become(t, from, list, at, { seconds, grains: 13000, swirl: 260, size: 3 });
+    const k = this.become(t, from, list, at, { seconds, grains: 13000, swirl: 260, size: 3, by: how.by });
     if (k >= 0.7 && near < 1) this.thread(t, list, ease(t, at + seconds * 0.8, at + seconds + 0.7), 1 - near);
     return near > 0.5 ? Math.round(now) : -1;
   };
@@ -906,6 +907,27 @@ export class Page {
     }
     return found.length;
   }
+  /**
+   * The one object of the film, of glass and light, built from solids. It stands behind the html.
+   * Gives back a function: where a point [x, y, z] of it is on the page, for the grains, a beam, a word.
+   */
+  object = (
+    _t: number,
+    parts: (Omit<Part, 'colour'> & { colour?: string })[],
+    how: { at: [number, number]; size?: number; yaw?: number; nod?: number; colour?: string; draw?: number; lit?: number; front?: boolean },
+  ) => {
+    if (!Array.isArray(parts) || !parts.length)
+      throw new Error(`shots/${this.name}.mjs: p.object needs a list of solids, for example [{ box: [300, 40, 200] }]`);
+    for (const q of parts)
+      if (!q.lathe && !q.box && !q.plate && !q.rod)
+        throw new Error(`shots/${this.name}.mjs: a solid of p.object is one of lathe, box, plate or rod. This one has ${Object.keys(q).join(', ')}`);
+    if ((how.draw ?? 1) > 0.3) this.did.add('object');
+    return glass(
+      this.sky(how.front ? 'front' : 'back'),
+      parts.map((q) => ({ ...q, colour: q.colour ? this.colour(q.colour) : undefined })),
+      { ...how, colour: this.colour(how.colour) },
+    );
+  };
   /** The camera over the page: [[0, {}], [3, { at: '#total', fill: 0.6 }]]. It rests at each view and moves softly between them. */
   camera = (t: number, keys: [number, PageView][]) => {
     const view = (v: PageView) => {
@@ -986,7 +1008,7 @@ export class Page {
     const o = this.host.getBoundingClientRect(),
       k = o.width / this.W || 1,
       texts: { text: string; x: number; y: number; w: number; h: number; size: number; ink: string; k: number; head: boolean; meant: boolean }[] = [],
-      photos: { file: string; sharp: number }[] = [],
+      photos: { file: string; sharp: number; wide: number }[] = [],
       seen = (e: Element) => {
         let v = 1;
         for (let q: Element | null = e; q && q !== this.stage; q = q.parentElement) {
@@ -1051,7 +1073,7 @@ export class Page {
       const b = i.getBoundingClientRect(),
         src = i.getAttribute('src') ?? '';
       if (b.width && !/\.svg/.test(src) && seen(i) > 0.5 && b.right > o.left && b.left < o.right && b.bottom > o.top && b.top < o.bottom)
-        photos.push({ file: src.replace(/^.*assets\//, '').replace(/\?.*/, ''), sharp: b.width / k / i.naturalWidth });
+        photos.push({ file: src.replace(/^.*assets\//, '').replace(/\?.*/, ''), sharp: b.width / k / i.naturalWidth, wide: b.width / o.width });
     }
     const h = this.stage.querySelector('[data-hero]')?.getBoundingClientRect(),
       hero = h && {
@@ -1084,6 +1106,10 @@ export class Page {
       shape: this.shape(o),
       covered: this.covered(o),
       whites: this.whites(o),
+      // A headline above and a sentence below, with something in between.
+      plan:
+        texts.some((q) => q.head && q.k > 0.5 && !q.meant && q.y < 260 && q.y + q.h < 420) &&
+        [...this.stage.querySelectorAll('[data-voice]')].some((e) => e.childNodes.length && e.getBoundingClientRect().y - o.y > o.height * 0.72),
       frame: h && { x: (h.x - o.x) / o.width, y: (h.y - o.y) / o.height, w: h.width / o.width, h: h.height / o.height },
       hollow: !!h && (h.width < 1 || h.height < 1),
       hero: hero ? +Math.max(hero.w * (hero.h > 0 ? 1 : 0), hero.h * (hero.w > 0 ? 1 : 0)).toFixed(3) : undefined,

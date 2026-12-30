@@ -1,0 +1,28 @@
+In Belgium, a PDF no longer counts.
+More countries move on the first of January.
+
+She typed the totals and sent a PDF.
+Her customer wants data, not a picture of it,
+so it comes back, and the rent waits.
+
+eu-einvoice turns those lines into the file.
+
+She writes the lines once.
+It works out every total itself,
+and the file passes its rules.
+
+Now change that file to ask for more.
+Its lines never reach that number,
+so it gets caught before anyone pays.
+
+And it writes other countries’ files too,
+whichever the buyer’s country asks for.
+It will not send on the real Peppol network yet.
+
+This is the Studio, checking as you type.
+It even runs as one file, with no server.
+
+415 tests hold its files to the official rules.
+
+Same lines, and now the file checks out.
+eu-einvoice.

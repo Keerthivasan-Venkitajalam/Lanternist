@@ -1,0 +1,1020 @@
+{
+  "concepts": [
+    {
+      "id": "prism",
+      "source": "artefact",
+      "sentence": "One invoice file is white light and the engine is a prism, because both split one thing into every colour a reader needs while the sum inside stays the same",
+      "maps": [
+        {
+          "picture": "a short text block of data",
+          "means": "the JSON invoice"
+        },
+        {
+          "picture": "a glass edge across the page",
+          "means": "the engine"
+        },
+        {
+          "picture": "six fanned documents",
+          "means": "the country formats"
+        },
+        {
+          "picture": "the same total on each",
+          "means": "totals computed once"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six sheets in the fan"
+        },
+        {
+          "fact": "check",
+          "sets": "18 euros between two figures"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "the data block slides into the edge"
+        },
+        {
+          "fact": "formats",
+          "shown": "six documents fan out from it"
+        },
+        {
+          "fact": "totals",
+          "shown": "the total is added up at the edge, not copied in"
+        },
+        {
+          "fact": "check",
+          "shown": "a returning sheet shows a different total and turns red"
+        },
+        {
+          "fact": "typing",
+          "shown": "each typed letter ripples through all six"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "the whole fan folds into one single page"
+        }
+      ],
+      "turn": "all six look right; one that came back says 2486.56 and its lines say 2468.56",
+      "wonder": "one short block of text opens into six finished invoices like a hand of cards",
+      "rule": "black text is what you typed, blue is what the engine added",
+      "breaks": "light does not check rules",
+      "first": "a small block of JSON alone on a white page",
+      "limit": "sandbox written on the last sheet",
+      "medium": "page",
+      "odds": 0.12,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "owner",
+      "source": "case",
+      "person": "a small design studio owner in Belgium",
+      "needs": "to be paid on time",
+      "without": "she sends a PDF with totals she typed and it comes back",
+      "cost": "the money for a month of work arrives late and the rent waits",
+      "with": "the same lines leave as a checked e-invoice that the customer accepts",
+      "sentence": "A small maker needs to be paid and cannot, because the customer only takes a file whose total the machine can add up from the lines of the invoice, with every rule checked",
+      "maps": [
+        {
+          "picture": "an invoice as PDF",
+          "means": "what the maker always sent"
+        },
+        {
+          "picture": "a rejection note",
+          "means": "the new rule"
+        },
+        {
+          "picture": "the lines of the invoice",
+          "means": "the input"
+        },
+        {
+          "picture": "the XML invoice",
+          "means": "what arrives"
+        }
+      ],
+      "data": [
+        {
+          "fact": "germany",
+          "sets": "the date 1 January 2027 on the calendar page"
+        },
+        {
+          "fact": "check",
+          "sets": "the 18 euros she would have overpaid"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "the lines of the invoice go in once as data"
+        },
+        {
+          "fact": "formats",
+          "shown": "the XML invoice leaves in the form each country asks"
+        },
+        {
+          "fact": "totals",
+          "shown": "the total is added up from the lines of the invoice"
+        },
+        {
+          "fact": "check",
+          "shown": "a rejection note meets a supplier invoice whose lines do not reach its total"
+        },
+        {
+          "fact": "typing",
+          "shown": "a rule names the empty field in the lines of the invoice"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "the lines of the invoice are checked with no server"
+        }
+      ],
+      "turn": "the supplier file looks perfect and asks for 18 euros too much",
+      "wonder": "the lines of an invoice jump out of the page and stand in a column that adds itself to a different number than the one printed",
+      "rule": "a total is only black once the lines reach it",
+      "breaks": "she does not send on the real network herself",
+      "first": "a calendar leaf reading 1 January 2027 over an invoice",
+      "limit": "an access point is named as the missing last step",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "swapped",
+      "source": "case",
+      "person": "the person who opens the post in a small brewery",
+      "needs": "to pay what was really bought",
+      "without": "she trusts the printed total and pays it without adding",
+      "cost": "eighteen euros of the brewery money is paid for nothing that was bought",
+      "with": "the lines are added first and the wrong total is caught",
+      "sentence": "A bookkeeper who opens the mail needs to pay the right amount, because two swapped digits hide in a file nobody can read",
+      "maps": [
+        {
+          "picture": "a received XML file",
+          "means": "the supplier invoice"
+        },
+        {
+          "picture": "two digits trading places",
+          "means": "the tampering"
+        },
+        {
+          "picture": "lines stacking like a till roll",
+          "means": "the recomputation"
+        },
+        {
+          "picture": "the true figure stamped over",
+          "means": "BR-CO-16"
+        }
+      ],
+      "data": [
+        {
+          "fact": "check",
+          "sets": "the digits 8 and 6 swapping"
+        },
+        {
+          "fact": "formats",
+          "sets": "three kinds of file named on the incoming sheet"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "the received XML file opens from data into a readable invoice"
+        },
+        {
+          "fact": "formats",
+          "shown": "three kinds of received XML file are read the same way"
+        },
+        {
+          "fact": "totals",
+          "shown": "lines stacking like a till roll give the total"
+        },
+        {
+          "fact": "check",
+          "shown": "two digits trading places are thrown off"
+        },
+        {
+          "fact": "typing",
+          "shown": "each received XML file line is checked as it appears"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "the received XML file is read on a laptop alone"
+        }
+      ],
+      "turn": "a tidy invoice, one problem: the amount is 18 euros more than its lines",
+      "wonder": "the digits of the amount come loose, the lines rise into a sum underneath, and the wrong two digits fall off the page",
+      "rule": "what is computed is large and black, what is claimed is grey",
+      "breaks": "only totals the file states can be compared",
+      "first": "an invoice with one large figure, 2,486.56",
+      "limit": "French platform named as not covered",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "paper",
+        "ink",
+        "grey XML"
+      ]
+    },
+    {
+      "id": "newhire",
+      "source": "case",
+      "person": "a new office clerk",
+      "needs": "to invoice Germany, Poland and Romania on day one",
+      "without": "three portals and three thick rule books to learn by Friday",
+      "cost": "the sale waits unpaid and the first week ends with three rejected invoices",
+      "with": "one form filled once and three files that leave from it",
+      "sentence": "A new clerk on the first day needs to invoice three countries, because each country wants a different file for the same sale",
+      "maps": [
+        {
+          "picture": "one order note",
+          "means": "the JSON"
+        },
+        {
+          "picture": "three country flags as words",
+          "means": "buyers"
+        },
+        {
+          "picture": "three different files",
+          "means": "formats"
+        },
+        {
+          "picture": "a finger hovering over send",
+          "means": "the checks"
+        }
+      ],
+      "data": [
+        {
+          "fact": "poland",
+          "sets": "a date on the Polish file"
+        },
+        {
+          "fact": "slovakia",
+          "sets": "a date on the Slovak file"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "one order note is typed once"
+        },
+        {
+          "fact": "formats",
+          "shown": "three different files leave from one order note"
+        },
+        {
+          "fact": "totals",
+          "shown": "the three different files each show the total by themselves"
+        },
+        {
+          "fact": "check",
+          "shown": "a finger hovering over send stops at a wrong incoming file"
+        },
+        {
+          "fact": "typing",
+          "shown": "a finger hovering over send sees red hints as fields are filled"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "one order note turns into files on the office machine alone"
+        }
+      ],
+      "turn": "she thinks one PDF serves all three; none accepts it",
+      "wonder": "one filled form tears into three differently written documents that each fit their own slot",
+      "rule": "each country has its own paper shape",
+      "breaks": "she cannot send to France from here",
+      "first": "an order note and three empty slots",
+      "limit": "the France slot stays empty",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "paper",
+        "card"
+      ]
+    },
+    {
+      "id": "switchboard",
+      "source": "object",
+      "sentence": "The engine is a switchboard, because both check the rules of the format a call asks for and add up every unit itself before connecting it",
+      "maps": [
+        {
+          "picture": "an incoming cord",
+          "means": "the JSON"
+        },
+        {
+          "picture": "labelled sockets",
+          "means": "formats"
+        },
+        {
+          "picture": "a lamp per socket",
+          "means": "rule checks"
+        },
+        {
+          "picture": "a dead socket",
+          "means": "the Peppol network not connected"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six sockets"
+        },
+        {
+          "fact": "tests",
+          "sets": "415 tiny rivets"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "one cord comes in"
+        },
+        {
+          "fact": "formats",
+          "shown": "the operator plugs it into six sockets"
+        },
+        {
+          "fact": "totals",
+          "shown": "a counter beside the board adds the call units"
+        },
+        {
+          "fact": "check",
+          "shown": "a wrong incoming plug sparks"
+        },
+        {
+          "fact": "typing",
+          "shown": "lamps light as digits are dialled"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "a portable board in a suitcase"
+        }
+      ],
+      "turn": "a plug that fits still sparks when its total is wrong",
+      "wonder": "one cord splitting into six cords that light six lamps",
+      "rule": "a lit lamp means the rule passed",
+      "breaks": "a switchboard does not rewrite the call",
+      "first": "a dark board with one loose cord",
+      "limit": "the seventh socket is taped over",
+      "medium": "studio",
+      "odds": 0.08,
+      "materials": [
+        "brass",
+        "bakelite",
+        "cloth cord"
+      ]
+    },
+    {
+      "id": "customs",
+      "source": "trade",
+      "sentence": "The engine is a customs officer who repacks, because both open every parcel and count the contents before stamping it for a border",
+      "maps": [
+        {
+          "picture": "a parcel of invoice lines",
+          "means": "the JSON"
+        },
+        {
+          "picture": "a counting table",
+          "means": "computation"
+        },
+        {
+          "picture": "border stamps",
+          "means": "formats"
+        },
+        {
+          "picture": "a parcel sent back",
+          "means": "an inbound mismatch"
+        }
+      ],
+      "data": [
+        {
+          "fact": "germany",
+          "sets": "a date on the German stamp"
+        },
+        {
+          "fact": "check",
+          "sets": "weights 2486.56 and 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "one parcel arrives open"
+        },
+        {
+          "fact": "formats",
+          "shown": "it is repacked in the box each border takes"
+        },
+        {
+          "fact": "totals",
+          "shown": "contents are counted, the label is written after"
+        },
+        {
+          "fact": "check",
+          "shown": "an incoming label lies about the weight and is torn off"
+        },
+        {
+          "fact": "typing",
+          "shown": "the officer points at a gap while packing"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "a folding table that works anywhere"
+        }
+      ],
+      "turn": "the label says one sum, the counted contents another",
+      "wonder": "items counted out of a box pile into a number that rewrites the label",
+      "rule": "the label is always written last",
+      "breaks": "customs does not deliver the parcel",
+      "first": "a sealed box with a number on it",
+      "limit": "the truck to the network is missing",
+      "medium": "studio",
+      "odds": 0.12,
+      "materials": [
+        "cardboard",
+        "ink stamp",
+        "wood"
+      ]
+    },
+    {
+      "id": "falconer",
+      "source": "trade",
+      "sentence": "The engine is a falconer releasing one bird per country, because both send only what has been checked at the glove",
+      "maps": [
+        {
+          "picture": "a folded note",
+          "means": "the invoice"
+        },
+        {
+          "picture": "birds of different kinds",
+          "means": "formats"
+        },
+        {
+          "picture": "a glove",
+          "means": "the rule check"
+        },
+        {
+          "picture": "a bird that returns",
+          "means": "inbound file"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six birds"
+        },
+        {
+          "fact": "tests",
+          "sets": "415 practice flights"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "one note is copied"
+        },
+        {
+          "fact": "formats",
+          "shown": "a different bird for each land"
+        },
+        {
+          "fact": "totals",
+          "shown": "the note is weighed before flight"
+        },
+        {
+          "fact": "check",
+          "shown": "a returning bird carries a heavier note than its lines"
+        },
+        {
+          "fact": "typing",
+          "shown": "the falcon refuses until the note is right"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "it can be done in any field"
+        }
+      ],
+      "turn": "we believe every returning bird brings a true note, until one lands and its note asks for more than its lines add up to",
+      "wonder": "one folded note unfolds into a flock of six paper birds",
+      "rule": "only hooded birds wait for a fix",
+      "breaks": "birds are not a network; nothing really flies here",
+      "first": "a single folded note on a glove",
+      "limit": "one bird stays tethered",
+      "medium": "print",
+      "odds": 0.02,
+      "materials": [
+        "cut paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "pressed",
+      "source": "object",
+      "sentence": "The formats are a pressed-flower book, because both label each page by counting every petal themselves and check the rules of that page format",
+      "maps": [
+        {
+          "picture": "one fresh flower",
+          "means": "the data"
+        },
+        {
+          "picture": "labelled leaves",
+          "means": "formats"
+        },
+        {
+          "picture": "a petal count",
+          "means": "totals"
+        },
+        {
+          "picture": "a false label",
+          "means": "tampering"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six leaves"
+        },
+        {
+          "fact": "check",
+          "sets": "a petal count off"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "a stem is laid once"
+        },
+        {
+          "fact": "formats",
+          "shown": "it prints itself on six leaves"
+        },
+        {
+          "fact": "totals",
+          "shown": "petals are counted and written under"
+        },
+        {
+          "fact": "check",
+          "shown": "a label claims one petal too many"
+        },
+        {
+          "fact": "typing",
+          "shown": "the pencil note appears as you place it"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "the book goes in a bag"
+        }
+      ],
+      "turn": "we believe the label under the flower is right, until we count the petals and the label claims one more",
+      "wonder": "one flower pressed once appears on six labelled pages at once",
+      "rule": "the label is written from the count",
+      "breaks": "a flower has no legal rules",
+      "first": "one stem on blank paper",
+      "limit": "a blank page for France",
+      "medium": "print",
+      "odds": 0.03,
+      "materials": [
+        "pressed paper",
+        "handwritten label"
+      ]
+    },
+    {
+      "id": "bakery",
+      "source": "place",
+      "sentence": "The invoice is a tray in a bakery window, because both price each item and add the ticket from what is really there",
+      "maps": [
+        {
+          "picture": "loaves",
+          "means": "invoice lines"
+        },
+        {
+          "picture": "price cards",
+          "means": "unit prices"
+        },
+        {
+          "picture": "a paper ticket",
+          "means": "the total"
+        },
+        {
+          "picture": "six kinds of bags",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "check",
+          "sets": "18 euros as one loaf"
+        },
+        {
+          "fact": "formats",
+          "sets": "six bags"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "one tray is loaded"
+        },
+        {
+          "fact": "formats",
+          "shown": "the order leaves in six kinds of bags"
+        },
+        {
+          "fact": "totals",
+          "shown": "the till adds the tray itself"
+        },
+        {
+          "fact": "check",
+          "shown": "a delivered ticket charges a loaf that is not there"
+        },
+        {
+          "fact": "typing",
+          "shown": "a price card flips red when blank"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "a market stall with no mains"
+        }
+      ],
+      "turn": "the ticket is one loaf richer than the tray",
+      "wonder": "items on a tray throw their prices upward where they fuse into the ticket",
+      "rule": "nothing on the ticket that is not on the tray",
+      "breaks": "VAT rates are not loaves",
+      "first": "an empty tray and a long ticket",
+      "limit": "one bag has no address",
+      "medium": "studio",
+      "odds": 0.06,
+      "materials": [
+        "bread",
+        "kraft paper",
+        "chalk"
+      ]
+    },
+    {
+      "id": "starchart",
+      "source": "genre",
+      "sentence": "The six formats are a star chart, because both add up the same stars themselves and draw them by the rules of the format each people asks for",
+      "maps": [
+        {
+          "picture": "dots",
+          "means": "the invoice lines"
+        },
+        {
+          "picture": "drawn figures",
+          "means": "formats"
+        },
+        {
+          "picture": "a tally in the margin",
+          "means": "totals"
+        },
+        {
+          "picture": "a false star",
+          "means": "tampering"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six figures"
+        },
+        {
+          "fact": "tests",
+          "sets": "415 faint reference stars"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "one set of dots"
+        },
+        {
+          "fact": "formats",
+          "shown": "six figures traced over the same dots"
+        },
+        {
+          "fact": "totals",
+          "shown": "magnitudes summed in the margin"
+        },
+        {
+          "fact": "check",
+          "shown": "one dot that is not in the data drops out"
+        },
+        {
+          "fact": "typing",
+          "shown": "lines draw as each dot is placed"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "the chart is printed on one sheet"
+        }
+      ],
+      "turn": "we believe the received chart is the same sky, until one extra star is seen that no line of data holds",
+      "wonder": "the same dots joined six different ways, one after another",
+      "rule": "stars stay, lines change",
+      "breaks": "constellations are arbitrary; format rules are not",
+      "first": "dots on dark blue paper",
+      "limit": "an uncharted region marked",
+      "medium": "print",
+      "odds": 0.02,
+      "materials": [
+        "dark paper",
+        "white ink"
+      ]
+    },
+    {
+      "id": "spirit",
+      "source": "object",
+      "sentence": "The engine is a spirit level across the invoice, because both add up every side themselves and check whether the total is even",
+      "maps": [
+        {
+          "picture": "two pans of figures",
+          "means": "claimed and computed"
+        },
+        {
+          "picture": "a bubble",
+          "means": "the rule"
+        },
+        {
+          "picture": "a tilted page",
+          "means": "mismatch"
+        },
+        {
+          "picture": "six levels",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "check",
+          "sets": "a tilt of 18 euros"
+        },
+        {
+          "fact": "tests",
+          "sets": "415 marks on the glass"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "lines load one side"
+        },
+        {
+          "fact": "formats",
+          "shown": "each format has its own level"
+        },
+        {
+          "fact": "totals",
+          "shown": "the computed side fills itself"
+        },
+        {
+          "fact": "check",
+          "shown": "18 euros tips the bubble out"
+        },
+        {
+          "fact": "typing",
+          "shown": "the bubble moves as you type"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "a pocket tool"
+        }
+      ],
+      "turn": "we believe the received page is level, until the bubble runs to one side because its total was raised by eighteen euros",
+      "wonder": "the page itself tilts until the wrong digit slides off",
+      "rule": "level means the rule passes",
+      "breaks": "most rules are not about weight",
+      "first": "a perfectly level invoice",
+      "limit": "one level is missing for France",
+      "medium": "studio",
+      "odds": 0.07,
+      "materials": [
+        "brass",
+        "glass",
+        "paper"
+      ]
+    },
+    {
+      "id": "loom",
+      "source": "genre",
+      "sentence": "The engine is a tapestry loom, because both take one thread of data and weave it into whichever pattern the country asks for",
+      "maps": [
+        {
+          "picture": "a thread",
+          "means": "the data"
+        },
+        {
+          "picture": "warp",
+          "means": "the rules"
+        },
+        {
+          "picture": "six cloths",
+          "means": "formats"
+        },
+        {
+          "picture": "a pulled stitch",
+          "means": "tampering"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six cloths"
+        },
+        {
+          "fact": "check",
+          "sets": "one row unravelled"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "one spool of thread"
+        },
+        {
+          "fact": "formats",
+          "shown": "six cloths from one spool"
+        },
+        {
+          "fact": "totals",
+          "shown": "stitch counts give the total"
+        },
+        {
+          "fact": "check",
+          "shown": "a wrong stitch unravels"
+        },
+        {
+          "fact": "typing",
+          "shown": "a snag shows as you weave"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "a hand loom on a lap"
+        }
+      ],
+      "turn": "we believe the finished cloth is whole, until one row is pulled and we see two threads were crossed by someone",
+      "wonder": "a single line of text is drawn like thread into six woven documents",
+      "rule": "threads are never cut",
+      "breaks": "weaving is slow, the engine is not",
+      "first": "a single thread of letters",
+      "limit": "one loom stands empty",
+      "medium": "print",
+      "odds": 0.04,
+      "materials": [
+        "thread",
+        "paper"
+      ]
+    },
+    {
+      "id": "takeapart",
+      "source": "artefact",
+      "sentence": "The finished e-invoice is a page with a page of data behind it, because both are written from one total the engine works out itself and checks by the rules of the format",
+      "maps": [
+        {
+          "picture": "the invoice sheet",
+          "means": "Factur-X PDF"
+        },
+        {
+          "picture": "a second sheet of XML",
+          "means": "the attached data"
+        },
+        {
+          "picture": "lines joining figures",
+          "means": "same value"
+        },
+        {
+          "picture": "a mismatch line",
+          "means": "BR-CO-16"
+        }
+      ],
+      "data": [
+        {
+          "fact": "json",
+          "sets": "one data block"
+        },
+        {
+          "fact": "check",
+          "sets": "2486.56 against 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "data comes first, sheet grows from it"
+        },
+        {
+          "fact": "formats",
+          "shown": "the back sheet changes language per country"
+        },
+        {
+          "fact": "totals",
+          "shown": "the sum is drawn from the lines to both sheets"
+        },
+        {
+          "fact": "check",
+          "shown": "a received pair where the figure differs splits apart"
+        },
+        {
+          "fact": "typing",
+          "shown": "fields highlight as typed"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "the pair lives in one file"
+        }
+      ],
+      "turn": "the sheet and its hidden data look alike until the lines are added",
+      "wonder": "the invoice peels in two and the data beneath lights figure by figure",
+      "rule": "what is under must equal what is above",
+      "breaks": "only Factur-X has both layers",
+      "first": "an ordinary invoice that begins to peel",
+      "limit": "the network arrow ends at a sandbox box",
+      "medium": "page",
+      "odds": 0.09,
+      "materials": [
+        "paper",
+        "monospace data"
+      ]
+    },
+    {
+      "id": "printshop",
+      "source": "place",
+      "sentence": "The engine is a print shop, because one set type block is checked against the rules of the format and pulled into every edition, with the total added by the press itself",
+      "maps": [
+        {
+          "picture": "a type block of lines",
+          "means": "the JSON invoice"
+        },
+        {
+          "picture": "six proof sheets",
+          "means": "the formats"
+        },
+        {
+          "picture": "a tally wheel",
+          "means": "totals"
+        },
+        {
+          "picture": "a proof with a wrong figure",
+          "means": "tampering"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six proof sheets"
+        },
+        {
+          "fact": "check",
+          "sets": "the tally wheel stops at 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "json",
+          "shown": "the type block is set once from the lines"
+        },
+        {
+          "fact": "formats",
+          "shown": "six proof sheets are pulled from the type block"
+        },
+        {
+          "fact": "totals",
+          "shown": "the tally wheel turns by itself as sheets pull"
+        },
+        {
+          "fact": "check",
+          "shown": "a proof sheet from outside disagrees with the tally wheel"
+        },
+        {
+          "fact": "typing",
+          "shown": "a loose letter in the type block is flagged while set"
+        },
+        {
+          "fact": "nosrv",
+          "shown": "a hand press needs no mains"
+        }
+      ],
+      "turn": "we believe the outside proof is right until the tally wheel stops short of its figure",
+      "wonder": "one block of type stamps out six differently laid sheets in one beat",
+      "rule": "black ink is set, red ink is computed",
+      "breaks": "a press does not send anything",
+      "first": "a single type block on a bare bed",
+      "limit": "the seventh bed stays empty",
+      "medium": "print",
+      "odds": 0.08,
+      "materials": [
+        "ink",
+        "paper",
+        "lead type"
+      ]
+    }
+  ],
+  "out": []
+}

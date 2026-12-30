@@ -95,6 +95,11 @@ const WORLDS = THINGS.map((t, i) => ({
   data: [{ fact: 'signals', sets: 'how often it shakes' }],
   turn: 'One press looks like one signal, then the needle jumps fourteen times and the paper fills',
   wonder: WONDERS[i]!,
+  object: {
+    what: `thing number ${'abcdefghijklmnop'[i]}`,
+    does: 'It takes fourteen strokes and gives back a single one',
+    why: 'Nothing else in the shop melts strokes together',
+  },
   rule: 'red is counted, grey is not',
   breaks: 'metal gets tired',
   first: `${t}: ${FIRST[i]}`,
@@ -110,6 +115,11 @@ export const CONCEPTS = [
     source: 'case',
     sentence: `${person} ${needs}, and the bell lies`,
     first: first!,
+    object: {
+      what: `an old ${['clock', 'oven', 'strap', 'barrel'][i]}`,
+      does: 'It takes fourteen strokes and gives back a single one',
+      why: 'It is what this person looks at all night',
+    },
     wonder: [
       'A whole night of ringing lights up as three windows',
       'Flour on the counter blows away and shows who came in',

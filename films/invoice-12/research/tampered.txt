@@ -1,0 +1,3 @@
+$ POST /v1/inbound/validate < the CII above with the amount due changed from 2468.56 to 2486.56
+HTTP 200
+{"valid":false,"errors":[{"rule":"BR-CO-16","path":"PayableAmount","message":"The file says 2486.56, but its lines add up to 2468.56."}],"warnings":[],"syntax":"cii","profile":"peppol"}

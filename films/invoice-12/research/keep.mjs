@@ -1,0 +1,3 @@
+const call = async (name, args = {}) => (await fetch('http://127.0.0.1:47122', { method: 'POST', body: JSON.stringify({ name, args }) })).text();
+const seen = { whole: 'JSON in turns into light and six format cards, all lines inside the cards.', break: 'The invoice leaves and returns quickly, gets the red returned stamp, 2,468.56 unpaid.', studio: 'The real Studio fills the width; the light picks out Every rule passes, then 1 problem found.' };
+for (const [scene, s] of Object.entries(seen)) { const t = await call('submit', { scene, data: { seen: s } }); console.log(scene, t.includes(`"${scene}" is kept`), t.split('\n').filter((l) => /✗|Step \d/.test(l) && !l.includes('never higher')).slice(0, 4).join(' | ')); }

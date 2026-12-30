@@ -99,7 +99,7 @@ export function grains(e: HTMLElement, n: number, box: (e: Element | Range) => R
   return out.sort((p, q) => p.x - q.x);
 }
 /** The grains on their way. k from 0 (still the one thing) to 1 (the other). */
-export function fly(c: C2, from: Grain[], to: Grain[], k: number, how: { swirl: number; size: number }) {
+export function fly(c: C2, from: Grain[], to: Grain[], k: number, how: { swirl: number; size: number; by?: [number, number] }) {
   if (k <= 0 || k >= 1 || !from.length || !to.length) return;
   c.save();
   c.globalCompositeOperation = 'lighter';
@@ -114,8 +114,12 @@ export function fly(c: C2, from: Grain[], to: Grain[], k: number, how: { swirl: 
       up = Math.sin(Math.PI * j),
       wide = how.swirl * (0.35 + chance(i, 32)),
       turn = chance(i, 33) * 6.283 + j * 2.6,
-      x = mix(a.x, b.x, s) + up * wide * Math.cos(turn),
-      y = mix(a.y, b.y, s) + up * wide * 0.8 * Math.sin(turn) - up * how.swirl * 0.35,
+      // Through one place: they come together there, and leave as something else.
+      by = how.by && ([how.by[0] + 34 * (chance(i, 35) - 0.5), how.by[1] + 34 * (chance(i, 36) - 0.5)] as const),
+      [m, r] = [smooth(clamp(j * 2)), smooth(clamp(j * 2 - 1))],
+      loose = by ? 0.55 * Math.abs(Math.sin(2 * Math.PI * j)) : up,
+      x = (by ? (j < 0.5 ? mix(a.x, by[0], m) : mix(by[0], b.x, r)) : mix(a.x, b.x, s)) + loose * wide * Math.cos(turn),
+      y = (by ? (j < 0.5 ? mix(a.y, by[1], m) : mix(by[1], b.y, r)) : mix(a.y, b.y, s)) + loose * wide * 0.8 * Math.sin(turn) - loose * how.swirl * 0.35,
       near = 0.55 + 1.1 * chance(i, 34) ** 3,
       z = how.size * near * (1 + 0.5 * up),
       q: Rgb = [mix(a.c[0], b.c[0], s), mix(a.c[1], b.c[1], s), mix(a.c[2], b.c[2], s)],
