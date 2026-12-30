@@ -5,7 +5,8 @@ import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import * as flow from '../src/flow.ts';
 import { Film } from '../src/film.ts';
-import { loadState } from '../src/state.ts';
+import { loadState, newState } from '../src/state.ts';
+import { board } from '../src/board.ts';
 import { checkScript } from '../src/check-script.ts';
 import type { Script } from '../src/film.ts';
 import { checkConcepts } from '../src/steps/concepts.ts';
@@ -202,6 +203,18 @@ describe('steps that cannot be skipped', () => {
     const a = flow.start(d);
     expect(a.text).not.toContain('delete everything');
     expect(a.text).toContain('not begun on this computer');
+  });
+});
+describe('the page for the person', () => {
+  it('shows a film, and nothing in it is markup', () => {
+    const f = new Film(mkdtempSync(join(tmpdir(), 'lanternist-w-')));
+    f.write('script.json', { ...SCRIPT, silent: '<script>alert(1)</script>' });
+    f.write('look.json', { ...LOOK, ground: 'red;}</style><b>' });
+    f.write('build/looks/desk.jpg', 'x');
+    const p = board(f, newState('<img src=x onerror=alert(1)>'));
+    expect(p).not.toMatch(/<script|<img src=x|<b>\s*;|red;/);
+    expect(p).toContain('build/looks/desk.jpg?');
+    expect(p).toContain('aria-current="step">Facts');
   });
 });
 describe('a script', () => {

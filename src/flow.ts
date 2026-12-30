@@ -4,6 +4,7 @@ import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSy
 import { basename, isAbsolute, join, resolve } from 'node:path';
 import { z } from 'zod';
 import { home, Theatre, type Info, type Picture } from './browser.ts';
+import { board } from './board.ts';
 import conceptsCard from './cards/concepts.md';
 import contestCard from './cards/contest.md';
 import factsCard from './cards/facts.md';
@@ -423,7 +424,8 @@ export function start(project: string, wish?: string, again = false): Answer {
   film.write('state.json', s);
   film.write('.gitignore', 'build/\n');
   mkdirSync(film.path('research'), { recursive: true });
-  return ok(`A new film, in ${film.dir}\n\n${card(film, s)}`);
+  pin(film);
+  return ok(`A new film, in ${film.dir}\nThe person can follow it in a browser: ${film.path('board.html')} (tell them once).\n\n${card(film, s)}`);
 }
 export function next(project: string): Answer {
   const film = open(project);
@@ -450,6 +452,19 @@ function gate(film: Film, s: State, step: string, f: Fault[], why?: string): Ans
 }
 type Data = Record<string, unknown>;
 export async function submit(project: string, data: Data = {}, scene?: string): Promise<Answer> {
+  try {
+    return await take(project, data, scene);
+  } finally {
+    pin(open(project));
+  }
+}
+/** The page for the person is written anew. A page that fails never stops a film. */
+function pin(film: Film) {
+  try {
+    if (film.has('state.json')) film.write('board.html', board(film, loadState(film)));
+  } catch {}
+}
+async function take(project: string, data: Data, scene?: string): Promise<Answer> {
   const film = open(project),
     s = loadState(film),
     why = typeof data.because === 'string' ? data.because : undefined;
@@ -1198,6 +1213,7 @@ export async function filming(project: string, quality: 'draft' | 'final', say: 
       out = [out0];
     }
     put({ state: 'done', what: 'done', share: 1, files: out });
+    pin(film);
     return out;
   } catch (e) {
     put({ state: 'failed', what: 'stopped', error: (e as Error).message });

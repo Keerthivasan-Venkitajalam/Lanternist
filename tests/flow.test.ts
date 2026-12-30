@@ -148,5 +148,8 @@ describe('a film from beginning to end', () => {
     f.write('state.json', { ...loadState(f), step: 'review' });
     expect((await flow.submit(dir, { ...weak, good_enough: 'the bell reads well at every size' })).text).toContain('Everything is approved');
     expect(flow.why(f)).toContain('Weak places that are left');
+    const page = readFileSync(join(dir, 'film/board.html'), 'utf8');
+    expect(page).toContain('build/draft.mp4');
+    expect(page).toContain('build/looks/desk.jpg');
   }, 180000);
 });
