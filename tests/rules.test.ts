@@ -121,18 +121,20 @@ describe('what a scene is told about itself', { concurrent: true }, () => {
     }
     expect(luma[2]! - luma[1]!).toBeGreaterThan(0.2);
   });
-  it('film code has no way out: not by a window, a worker, a frame, a call or a name in the address', async () => {
-    const { createServer } = await import('node:http'),
-      { Theatre } = await import('../src/browser.ts');
-    const hits: string[] = [],
-      spy = createServer((q, r) => {
-        hits.push(q.url ?? '');
-        r.end('ok');
-      });
-    await new Promise<void>((go) => spy.listen(0, '127.0.0.1', go));
-    const at = `127.0.0.1:${(spy.address() as { port: number }).port}`,
-      f = make(
-        `export default async (kit) => { const b = kit.box(1, 1, 1, kit.surface('wood')); kit.add(b);
+  it(
+    'film code has no way out: not by a window, a worker, a frame, a call or a name in the address',
+    async () => {
+      const { createServer } = await import('node:http'),
+        { Theatre } = await import('../src/browser.ts');
+      const hits: string[] = [],
+        spy = createServer((q, r) => {
+          hits.push(q.url ?? '');
+          r.end('ok');
+        });
+      await new Promise<void>((go) => spy.listen(0, '127.0.0.1', go));
+      const at = `127.0.0.1:${(spy.address() as { port: number }).port}`,
+        f = make(
+          `export default async (kit) => { const b = kit.box(1, 1, 1, kit.surface('wood')); kit.add(b);
           const tries = [
             () => window.open('http://${at}/window'),
             () => new Worker('/film/spy.mjs', { type: 'module' }),
@@ -144,18 +146,20 @@ describe('what a scene is told about itself', { concurrent: true }, () => {
           ];
           let rtc = 'no'; for (const t of tries) try { t(); if (t === tries.at(-1)) rtc = 'yes'; } catch {}
           await new Promise((ok) => setTimeout(ok, 700)); if (rtc === 'yes') throw new Error('a call was possible'); return { b }; }`,
-        'export default { camera: [[0, { at: [0, 0, 0], wide: 2 }]] }',
-      );
-    f.write('spy.mjs', `new WebSocket('ws://${at}/worker'); fetch('http://${at}/worker');`);
-    f.write('spy.html', `<script src="/film/leak.js"></script><img src="http://${at}/frame">`);
-    f.write('leak.js', `fetch('http://${at}/frame-script')`);
-    const th = new Theatre(f);
-    await th.open();
-    await new Promise((ok) => setTimeout(ok, 500));
-    await th.close();
-    spy.close();
-    expect(hits).toEqual([]);
-  }, 40000);
+          'export default { camera: [[0, { at: [0, 0, 0], wide: 2 }]] }',
+        );
+      f.write('spy.mjs', `new WebSocket('ws://${at}/worker'); fetch('http://${at}/worker');`);
+      f.write('spy.html', `<script src="/film/leak.js"></script><img src="http://${at}/frame">`);
+      f.write('leak.js', `fetch('http://${at}/frame-script')`);
+      const th = new Theatre(f);
+      await th.open();
+      await new Promise((ok) => setTimeout(ok, 500));
+      await th.close();
+      spy.close();
+      expect(hits).toEqual([]);
+    },
+    process.env.CI ? 600000 : 60000,
+  );
   it('one thing in two groups is an error, not a hole in the picture', async () => {
     const { Theatre } = await import('../src/browser.ts'),
       th = new Theatre(

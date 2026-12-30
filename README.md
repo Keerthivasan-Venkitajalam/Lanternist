@@ -25,7 +25,7 @@ An MCP server for the coding agent you already use. The agent does the thinking.
 ## Give it to your agent
 
 ```bash
-claude mcp add --scope user lanternist -- npx -y github:Keerthivasan-Venkitajalam/Lanternist mcp
+claude mcp add --scope user lanternist -- npx -y https://github.com/Keerthivasan-Venkitajalam/Lanternist/releases/latest/download/lanternist.tgz mcp
 ```
 
 Then open your project and say:
@@ -37,7 +37,7 @@ That is all it needs from you. No brief, no template, no key, no account. If you
 For Codex, Cursor, Kiro and others, this prints the lines to add:
 
 ```bash
-npx -y github:Keerthivasan-Venkitajalam/Lanternist connect codex
+npx -y https://github.com/Keerthivasan-Venkitajalam/Lanternist/releases/latest/download/lanternist.tgz connect codex
 ```
 
 You need Node.js 20 or newer, Chrome or Edge, and ffmpeg. If one is missing, the agent is told so before any work begins, together with the command that installs it.

@@ -4,8 +4,35 @@ import { ffmpeg as program } from './tools.ts';
 import { fault, quantile, type Fault } from './words.ts';
 
 export const GRID = 320;
+// Twenty at once are fast on a large computer and all fail on a full one. Two are nearly as fast.
+const waiting: (() => void)[] = [];
+let busy = 0;
+/** A start that fails because the computer is short of memory for a moment is tried again. */
+export const shaky = (e: unknown) =>
+  /spawn (UNKNOWN|EAGAIN|ENOMEM|EMFILE|EBUSY)|StartWithCreateProcess|Cannot allocate|get_buffer\(\) failed|3221225794|3221225495/i.test(
+    String((e as Error)?.message ?? e),
+  );
+export async function again<T>(work: () => Promise<T>, tries = 3): Promise<T> {
+  for (let i = 1; ; i++)
+    try {
+      return await work();
+    } catch (e) {
+      if (i >= tries || !shaky(e)) throw e;
+      await new Promise((r) => setTimeout(r, 700 * i));
+    }
+}
 /** Runs ffmpeg and gives back what it writes. */
-export function ffmpeg(args: string[], input?: Buffer | Buffer[]): Promise<Buffer> {
+export async function ffmpeg(args: string[], input?: Buffer | Buffer[]): Promise<Buffer> {
+  if (busy >= 2) await new Promise<void>((go) => waiting.push(go));
+  busy++;
+  try {
+    return await again(() => once(args, input));
+  } finally {
+    busy--;
+    waiting.shift()?.();
+  }
+}
+function once(args: string[], input?: Buffer | Buffer[]): Promise<Buffer> {
   return new Promise((ok, no) => {
     const p = spawn(program(), ['-v', 'error', '-nostdin', '-y', ...args], { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true }),
       out: Buffer[] = [],
@@ -14,7 +41,9 @@ export function ffmpeg(args: string[], input?: Buffer | Buffer[]): Promise<Buffe
     p.stdout.on('data', (b) => out.push(b));
     p.stderr.on('data', (b) => err.push(b));
     p.stdin.on('error', () => {});
-    p.on('close', (c) => (c ? no(new Error(`ffmpeg: ${Buffer.concat(err).toString().trim().split('\n').slice(-3).join(' ')}`)) : ok(Buffer.concat(out))));
+    p.on('close', (c) =>
+      c ? no(new Error(`ffmpeg: ${Buffer.concat(err).toString().trim().split('\n').slice(-3).join(' ') || `it ended with ${c}`}`)) : ok(Buffer.concat(out)),
+    );
     for (const b of input ? (Array.isArray(input) ? input : [input]) : []) p.stdin.write(b);
     p.stdin.end();
   });

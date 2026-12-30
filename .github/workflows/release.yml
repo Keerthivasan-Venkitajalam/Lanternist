@@ -34,15 +34,19 @@ jobs:
       - uses: actions/attest-build-provenance@4d101475d8b20a2381f78447822ac1eab6504dd8 # v4.2.2
         with:
           subject-path: lanternist-*.tgz
+      # Agents start this file by its fixed address, so its name never has a number.
+      - run: cp lanternist-*.tgz lanternist.tgz
+      - uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
+        with:
+          files: lanternist.tgz
+          generate_release_notes: true
       # Trusted publishing (OIDC): configure this repository and workflow on npmjs.com; no token is stored.
+      # Until that is done, this step may fail and the release is there all the same.
       - name: Publish (skipped when this version is already on npm)
+        continue-on-error: true
         run: |
           if npm view "$(node -p 'require("./package.json").name')@$(node -p 'require("./package.json").version')" version >/dev/null 2>&1; then
             echo "Already on npm"
           else
             npm publish --provenance --access public
           fi
-      - uses: softprops/action-gh-release@efb35369e0ad2afab669f228072c1b0d510eae64 # v3.0.3
-        with:
-          files: lanternist-*.tgz
-          generate_release_notes: true

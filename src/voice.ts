@@ -3,7 +3,7 @@ import { spawn } from 'node:child_process';
 import { existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
 import { join } from 'node:path';
 import type { Film } from './film.ts';
-import { ffmpeg } from './gauge.ts';
+import { again, ffmpeg } from './gauge.ts';
 import { wav } from './sound.ts';
 import { fault, quantile, speech, type Fault } from './words.ts';
 
@@ -131,7 +131,8 @@ export function align(texts: string[], p: { list: Pause[]; start: number; end: n
 async function speak(lines: string[], dir: string): Promise<string[]> {
   mkdirSync(dir, { recursive: true });
   const files = lines.map((_, i) => join(dir, `${i}.wav`)),
-    run = (cmd: string, args: string[], input = '') =>
+    run = (cmd: string, args: string[], input = '') => again(() => start(cmd, args, input)),
+    start = (cmd: string, args: string[], input: string) =>
       new Promise<void>((ok, no) => {
         const p = spawn(cmd, args, { stdio: ['pipe', 'ignore', 'pipe'], windowsHide: true });
         let e = '';

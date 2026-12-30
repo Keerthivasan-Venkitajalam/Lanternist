@@ -18,7 +18,7 @@ import scriptCard from './cards/script.md';
 import shotsCard from './cards/shots.md';
 import soundCard from './cards/sound.md';
 import worldCard from './cards/world.md';
-import { missing } from './tools.ts';
+import { missing, pathOf } from './tools.ts';
 import { deal, ROWS, WAYS, wayOf } from './way.ts';
 import { checkLook, past, remember, shelf, signature } from './check-look.ts';
 import { checkScript } from './check-script.ts';
@@ -54,11 +54,35 @@ const shape = (e: z.ZodError) =>
     .slice(0, 14)
     .map((i) => `✗ ${i.path.join('.') || 'data'}: ${i.message}`)
     .join('\n');
-const open = (project: string) => {
-  if (!isAbsolute(project)) throw new Error(`"${project}" has to be the full path of the project folder`);
+const open = (given: string) => {
+  const project = pathOf(given);
+  if (!isAbsolute(project)) throw new Error(`"${given}" has to be the full path of the project folder`);
   if (!existsSync(project)) throw new Error(`${project} is not there`);
+  if (!statSync(project).isDirectory()) throw new Error(`${project} is a file. Give the folder of the project.`);
   return new Film(project);
 };
+/** Models wrap an answer once more than asked, or send a part of it as a text. */
+const WRAPS = ['data', 'answer', 'input', 'json', 'facts', 'concepts', 'look', 'script', 'review'];
+export function tidy(data: Data): Data {
+  let d = data;
+  for (let i = 0; i < 3; i++) {
+    d = Object.fromEntries(
+      Object.entries(d).map(([k, v]) => {
+        if (typeof v !== 'string' || !/^\s*[[{]/.test(v)) return [k, v];
+        try {
+          return [k, JSON.parse(v)];
+        } catch {
+          return [k, v];
+        }
+      }),
+    );
+    const k = Object.keys(d),
+      one = d[k[0]!];
+    if (k.length !== 1 || !WRAPS.includes(k[0]!.replace(/\.json$/, '')) || !one || typeof one !== 'object' || Array.isArray(one)) break;
+    d = one as Data;
+  }
+  return d;
+}
 const facts = (f: Film) => f.read<Facts>('facts.json'),
   concepts = (f: Film) => f.read<{ concepts: Concept[] }>('concepts.json').concepts,
   chosen = (f: Film, s: State) => concepts(f).find((c) => c.id === s.concept)!;
@@ -426,7 +450,7 @@ const own = (film: Film, s: State) => {
   appendFileSync(join(shelf(), 'begun.txt'), `${s.seed} ${film.dir}\n`);
 };
 export function start(project: string, wish?: string, again = false): Answer {
-  const root = resolve(project);
+  const root = resolve(pathOf(project));
   if (existsSync(root) && !statSync(root).isDirectory()) return refuse(`${root} is a file. Give the folder of the project.`);
   if (root === resolve(homedir()) || dirname(root) === root)
     return refuse(`${root} is not a project but everything on this computer. Give the folder of one project, as "project".`);
@@ -449,11 +473,13 @@ export function start(project: string, wish?: string, again = false): Answer {
   if (again && film.has('state.json')) return refuse(`Move ${film.dir} to another name first, for example film-1. The engine never overwrites a film.`);
   const s = newState(clean(scout(project).name), wish);
   own(film, s);
-  film.write('state.json', s);
-  film.write('.gitignore', 'build/\n');
+  saveState(film, s);
+  if (!film.has('.gitignore')) film.write('.gitignore', 'build/\n');
   mkdirSync(film.path('research'), { recursive: true });
   pin(film);
-  return ok(`A new film, in ${film.dir}\nThe person can follow it in a browser: ${film.path('board.html')} (tell them once).\n\n${card(film, s)}`);
+  return ok(
+    `A new film, in ${film.dir}\n${basename(film.dir) === 'film' ? '' : `This project has a folder film/ of its own, and it stays as it is. Wherever a card says film/, use ${basename(film.dir)}/ instead.\n`}The person can follow it in a browser: ${film.path('board.html')} (tell them once).\n\n${card(film, s)}`,
+  );
 }
 export function next(project: string): Answer {
   const film = open(project);
@@ -483,7 +509,11 @@ function gate(film: Film, s: State, step: string, f: Fault[], why?: string): Ans
 type Data = Record<string, unknown>;
 export async function submit(project: string, data: Data = {}, scene?: string): Promise<Answer> {
   try {
-    return await take(project, data, scene);
+    const d = tidy(data ?? {}),
+      a = await take(project, d, scene);
+    if (a.failed && /received undefined|also needs/.test(a.text))
+      a.text += `\n\nThe film is at the step "${loadState(open(project)).step}". You sent: ${Object.keys(d).join(', ') || 'nothing'}. Everything the card asks for goes directly into "data".`;
+    return a;
   } finally {
     pin(open(project));
   }
@@ -587,34 +617,9 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
       );
     }
     case 'look': {
-      const l = (data.look ?? data) as LookFile,
-        need = [
-          'aspect',
-          'fps',
-          'medium',
-          'colours',
-          'ink',
-          'quiet',
-          'accent',
-          'ground',
-          'fonts',
-          'light',
-          'room',
-          'materials',
-          'hero',
-          'rule',
-          'instruments',
-          'key',
-        ].filter((k) => !(k in l));
-      if (need.length) return refuse(`look.json also needs: ${need.join(', ')}`);
-      if (typeof l.fonts !== 'object' || !l.fonts || !(['head', 'body', 'code'] as const).every((k) => typeof l.fonts[k] === 'string'))
-        return refuse('fonts is { "head": "…", "body": "…", "code": "…" }');
-      if (typeof l.colours !== 'object' || !l.colours || Object.values(l.colours).some((c) => typeof c !== 'string'))
-        return refuse('colours is { "a name": "#rrggbb", … }');
-      if (!Array.isArray(l.instruments) || !Array.isArray(l.materials) || typeof l.key !== 'object' || !l.key)
-        return refuse('instruments and materials are lists, key is { "root": "D", "mode": "dorian" }');
-      if (!['16:9', '4:5', '1:1', '9:16', '4:3'].includes(l.aspect)) return refuse('aspect is one of 16:9, 4:5, 1:1, 9:16, 4:3');
-      if (!['cove', 'table', 'wet', 'dark', 'none'].includes(l.room?.kind)) return refuse('room.kind is one of cove, table, wet, dark, none');
+      const p = LookSchema.safeParse(data.look ?? data);
+      if (!p.success) return refuse(shape(p.error));
+      const l = p.data as unknown as LookFile;
       // Twelve or eight poses a second only fall evenly on 24 pictures.
       l.fps = wayOf(l.way).clock !== 'smooth' ? 24 : [24, 25, 30, 60].includes(l.fps) ? l.fps : 30;
       const { because: _, ...clean } = l as LookFile & { because?: string };
@@ -640,6 +645,7 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
         return refuse(`${no.text}\n\n${n}`);
       }
       film.write('script.json', sc);
+      film.write('build/script-last.json', sc);
       film.write('voice.txt', `${toRead(film)}\n`);
       return go(
         film,
@@ -662,6 +668,30 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
       return ok(card(film, s));
   }
 }
+const Hex = z.string().regex(/^#[0-9a-f]{6}$/i, 'a colour is written as #rrggbb'),
+  LookSchema = z.looseObject({
+    aspect: z.enum(['16:9', '4:5', '1:1', '9:16', '4:3']),
+    fps: z.number(),
+    medium: z.enum(['studio', 'print', 'page']),
+    colours: z.record(z.string(), Hex),
+    ink: Hex,
+    quiet: Hex,
+    accent: Hex,
+    ground: Hex,
+    fonts: z.object({ head: z.string(), body: z.string(), code: z.string() }),
+    weights: z.object({ head: z.number().min(100).max(900).optional(), body: z.number().min(100).max(900).optional() }).optional(),
+    scale: z.number().min(0.6).max(1.6).optional(),
+    light: z.union([z.string(), z.looseObject({})]),
+    room: z.looseObject({ kind: z.enum(['cove', 'table', 'wet', 'dark', 'none']), colour: Hex, surface: z.string().optional(), wall: Hex.optional() }),
+    finish: z.looseObject({}).optional(),
+    materials: z.array(z.string()).min(1),
+    hero: z.string(),
+    rule: z.string(),
+    instruments: z.array(z.string()),
+    key: z.object({ root: z.string(), mode: z.string() }),
+    way: z.record(z.string(), z.string()).optional(),
+    kept_because: z.record(z.string(), z.string()).optional(),
+  });
 const Num = z.number().finite(),
   ScriptSchema = z.object({
     title: z.string().min(1),
@@ -1188,7 +1218,23 @@ export async function look(project: string, at: { seconds?: number[]; scene?: st
 // ---- the long part runs by itself, so that no client has to wait for it
 const job = (film: Film) => film.path('build', 'job.json');
 export type Job = Progress & { pid: number; quality: string; print: string };
-export const readJob = (film: Film): Job | null => (existsSync(job(film)) ? (JSON.parse(readFileSync(job(film), 'utf8')) as Job) : null);
+export const readJob = (film: Film): Job | null => {
+  // Half a file is no job. It is written anew every second.
+  for (let i = 0; i < 2; i++)
+    try {
+      const j = JSON.parse(readFileSync(job(film), 'utf8')) as Job;
+      if (j?.state) return j;
+    } catch {}
+  return null;
+};
+/** Another program can have the same number later. A job that lives also writes. */
+const runs = (film: Film, j: Job) => {
+  try {
+    return j.state === 'working' && alivePid(j.pid) && Date.now() - statSync(job(film)).mtimeMs < 90000;
+  } catch {
+    return false;
+  }
+};
 const alivePid = (pid: number) => {
   try {
     process.kill(pid, 0);
@@ -1211,6 +1257,7 @@ export async function ready(project: string, quality: 'draft' | 'final'): Promis
     free = (disk.bavail * disk.bsize) / 1e9;
   if (quality === 'final' && free < 1.5)
     return refuse(`There are only ${free.toFixed(1)} GB free on this disk. The final film needs about 1.5 GB while it is made. Ask the person to make room.`);
+  if (free < 0.5) return refuse(`There are only ${Math.round(free * 1000)} MB free on this disk. A draft needs about 500. Ask the person to make room.`);
   const low =
     quality === 'draft' && free < 2
       ? `There are only ${free.toFixed(1)} GB free on this disk. The draft fits; the final film will need about 1.5 GB. Tell the person now.\n`
@@ -1245,7 +1292,7 @@ export async function ready(project: string, quality: 'draft' | 'final'): Promis
 export async function render(project: string, quality: 'draft' | 'final'): Promise<Answer> {
   const film = open(project),
     j = readJob(film);
-  if (j?.state === 'working' && alivePid(j.pid)) return ok(`It is filming already: ${j.what}, ${Math.round(j.share * 100)} %. Ask status.`);
+  if (j && runs(film, j)) return ok(`It is filming already: ${j.what}, ${Math.round(j.share * 100)} %. Ask status.`);
   const r = await ready(project, quality);
   if (r.failed) return r;
   const again = r.text;
@@ -1270,9 +1317,13 @@ export async function filming(project: string, quality: 'draft' | 'final', say: 
   const put = (p: Partial<Job>) => {
     const j: Job = { state: 'working', what: '', share: at, started, pid: process.pid, quality, print: mark, ...p };
     at = j.share;
-    writeFileSync(job(film), JSON.stringify(j));
+    now = j;
+    film.write('build/job.json', JSON.stringify(j));
     say(j);
   };
+  // Writing the finished file takes minutes without a word. This says that it still lives.
+  const beat = setInterval(() => now?.state === 'working' && film.write('build/job.json', JSON.stringify(now)), 15000);
+  let now: Job | undefined;
   put({ what: 'opening the browser' });
   try {
     const l = film.look,
@@ -1327,6 +1378,8 @@ export async function filming(project: string, quality: 'draft' | 'final', say: 
   } catch (e) {
     put({ state: 'failed', what: 'stopped', error: (e as Error).message });
     throw e;
+  } finally {
+    clearInterval(beat);
   }
 }
 /** What nobody has to ask for: when everything for a draft or for the finished film is there, filming begins. */
@@ -1337,24 +1390,25 @@ export async function goOn(project: string): Promise<string> {
     j = readJob(film),
     mark = ['review', 'done'].includes(s.step) ? print(film) : '';
   const want = s.step === 'review' && s.draft !== mark ? 'draft' : s.step === 'done' && s.reviewed === mark ? 'final' : null;
-  if (!want || (j && j.print === mark && j.quality === want && (j.state === 'done' || (j.state === 'working' && alivePid(j.pid))))) return '';
+  if (!want || (j && j.print === mark && j.quality === want && ((j.state === 'done' && j.files?.every((x) => existsSync(x))) || runs(film, j)))) return '';
   const r = await render(project, want);
   return `\n\n${r.failed ? 'It could not be filmed yet:' : `The ${want === 'draft' ? 'draft' : 'finished film'} is being filmed now, you do not have to call render.`} ${r.text}`;
 }
-export async function status(project: string, wait = 45): Promise<Answer> {
+export async function status(project: string, wait = 30): Promise<Answer> {
   const film = open(project);
   for (let i = 0; i < wait * 2; i++) {
     const j = readJob(film);
-    if (j?.state !== 'working' || !alivePid(j.pid)) break;
+    if (!j || !runs(film, j)) break;
     await new Promise((r) => setTimeout(r, 500));
   }
   const j = readJob(film),
     s = loadState(film);
   if (!j) return ok(`Nothing was filmed yet.\n\n${card(film, s)}`);
-  if (j.state === 'working' && !alivePid(j.pid)) return refuse('Filming stopped without a word. Call render again: finished scenes are kept.');
+  if (j.state === 'working' && !runs(film, j)) return refuse('Filming stopped without a word. Call render again: finished scenes are kept.');
   if (j.state === 'failed') return refuse(`Filming stopped: ${j.error}`);
   if (j.state === 'working') return ok(`${j.what}, ${Math.round(j.share * 100)} %${j.left ? `, about ${j.left} s left` : ''}. Ask again.`);
-  const file = j.files![0]!,
+  if (!j.files?.length || !existsSync(j.files[0]!)) return refuse(`The ${j.quality} is not there any more. Call render with quality "${j.quality}" again.`);
+  const file = j.files[0]!,
     ratio = { '16:9': 16 / 9, '4:5': 0.8, '1:1': 1, '9:16': 9 / 16, '4:3': 4 / 3 }[film.look.aspect],
     fps = j.quality === 'final' ? film.look.fps : 15,
     [m, a, fl] = await Promise.all([

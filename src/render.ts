@@ -114,7 +114,14 @@ export async function filmScenes(film: Film, q: Quality, tell: (share: number, w
         err += b;
       });
       ff.stdin.on('error', () => {});
-      const ended = once(ff, 'close'),
+      const ended = new Promise<void>((over) => {
+          ff.on('close', () => over());
+          // Without this, a start that fails ends the whole process, and nobody is told.
+          ff.on('error', (e) => {
+            err += e.message;
+            over();
+          });
+        }),
         a = Math.round(j.s.start * q.fps),
         n = frames(j),
         last = j.s.start + j.s.seconds - 1e-4;
@@ -135,6 +142,7 @@ export async function filmScenes(film: Film, q: Quality, tell: (share: number, w
           }));
         }
         if (!ff.stdin.write(jpeg)) await Promise.race([once(ff.stdin, 'drain'), ended]);
+        if (err) break;
         done++;
         if (done % 5 === 0) tell(done / all, `filming ${j.s.id}`);
       }

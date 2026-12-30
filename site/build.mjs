@@ -53,7 +53,7 @@ const lesson = (f, i) => {
     )}</ol>${f.slides.length > 1 ? '<div class="push"><button type="button">Back</button><button type="button">Next slide</button></div>' : '<div class="push" hidden><button type="button"></button><button type="button"></button></div>'}</div>
 <p class="moral">${esc(f.lesson)}</p></section>`;
 };
-const run = 'npx -y github:Keerthivasan-Venkitajalam/Lanternist',
+const run = 'npx -y https://github.com/Keerthivasan-Venkitajalam/Lanternist/releases/latest/download/lanternist.tgz',
   [cmd, ...args] = `${run} mcp`.split(' '),
   json = JSON.stringify({ mcpServers: { lanternist: { command: cmd, args } } }),
   USE = [

@@ -3,6 +3,7 @@ import { McpServer } from '@modelcontextprotocol/sdk/server/mcp.js';
 import { StdioServerTransport } from '@modelcontextprotocol/sdk/server/stdio.js';
 import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
+import { pathOf } from './tools.ts';
 import { z } from 'zod';
 import * as flow from './flow.ts';
 
@@ -10,7 +11,7 @@ declare const __VERSION__: string;
 export const VERSION = typeof __VERSION__ === 'string' ? __VERSION__ : 'dev';
 const project = z
   .string()
-  .optional()
+  .nullish()
   .describe('Full path of the project folder. Leave it out for the folder you are working in. The film is made in its folder film/');
 // One browser, one state.json: calls that change a film wait for each other.
 let last: Promise<unknown> = Promise.resolve();
@@ -41,8 +42,8 @@ const say = async (work: () => flow.Answer | Promise<flow.Answer>) => {
   }
 };
 /** The folder that was named, or the one the agent works in. */
-const folder = async (server: McpServer, given?: string): Promise<string> => {
-  if (given?.trim()) return given.trim().startsWith('file://') ? fileURLToPath(given.trim()) : resolve(given.trim());
+const folder = async (server: McpServer, given?: string | null): Promise<string> => {
+  if (given?.trim()) return resolve(pathOf(given));
   if (server.server.getClientCapabilities()?.roots)
     try {
       const { roots } = await server.server.listRoots(undefined, { timeout: 3000 });
@@ -74,9 +75,9 @@ export function build(): McpServer {
     {
       title: 'Begin or go on with a film',
       description: 'Looks through a project and begins its film, or goes on with the one that is there. Returns the card of the current step.',
-      inputSchema: { project, wish: z.string().optional().describe('What the person asked for, in their words: length, place, mood, what to show') },
+      inputSchema: { project, wish: z.string().nullish().describe('What the person asked for, in their words: length, place, mood, what to show') },
     },
-    (a) => say(() => inTurn(async () => flow.start(await folder(server, a.project), a.wish))),
+    (a) => say(() => inTurn(async () => flow.start(await folder(server, a.project), a.wish ?? undefined))),
   );
   server.registerTool(
     'next',
@@ -93,9 +94,9 @@ export function build(): McpServer {
         project,
         data: z
           .union([z.record(z.string(), z.unknown()), z.string()])
-          .optional()
+          .nullish()
           .describe('What the card asks for, as an object'),
-        scene: z.string().optional().describe('Only in the shots step: the id of the scene'),
+        scene: z.string().nullish().describe('Only in the shots step: the id of the scene'),
       },
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
@@ -103,7 +104,7 @@ export function build(): McpServer {
       say(() =>
         inTurn(async () => {
           const at = await folder(server, a.project),
-            r = await flow.submit(at, object(a.data), a.scene);
+            r = await flow.submit(at, object(a.data), a.scene ?? undefined);
           return r.failed ? r : { ...r, text: r.text + (await flow.goOn(at)) };
         }),
       ),
@@ -151,7 +152,7 @@ export function build(): McpServer {
     {
       title: 'How far is the filming',
       description:
-        'Waits up to 45 seconds and tells how far the filming is. When a draft is done, it returns the film as sheets of pictures and all measurements.',
+        'Waits up to 30 seconds and tells how far the filming is. When a draft is done, it returns the film as sheets of pictures and all measurements.',
       inputSchema: { project },
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
@@ -183,5 +184,5 @@ export async function serve() {
   process.on('SIGINT', end);
   process.on('SIGTERM', end);
   process.stdin.on('close', end);
-  await s.connect(new StdioServerTransport());
+  await s.connect(new StdioServerTransport(undefined, undefined, { maxBufferSize: 64 * 1024 * 1024 }));
 }

@@ -1,5 +1,5 @@
 // A film is a folder. Everything about it is a file in there that a person can read, change and keep.
-import { existsSync, mkdirSync, readFileSync, readdirSync, writeFileSync } from 'node:fs';
+import { existsSync, mkdirSync, readFileSync, readdirSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
 import { join, resolve } from 'node:path';
 import { LIGHTS_SEED } from './lights.ts';
 import { wayOf, type Way } from './way.ts';
@@ -69,11 +69,25 @@ export interface LookFile {
 export const ASPECT = { '16:9': 1920, '4:5': 864, '1:1': 1080, '9:16': 607.5, '4:3': 1440 } as const;
 export const PIXELS = { '16:9': [1920, 1080], '4:5': [1080, 1350], '1:1': [1080, 1080], '9:16': [1080, 1920], '4:3': [1440, 1080] } as const;
 
+const MINE = 'film',
+  OTHER = 'lanternist-film';
+/** Some projects have a folder with this name already, and it is about something else. Theirs is never touched. */
+export function folderOf(project: string) {
+  const at = join(resolve(project), MINE);
+  if (!existsSync(at) || existsSync(join(at, 'state.json'))) return MINE;
+  if (!statSync(at).isDirectory()) return OTHER;
+  // What an agent may have put there before the film began does not count.
+  return readdirSync(at).every((x) =>
+    /^((facts|concepts|look|script|score|poster|review)\.json|\.gitignore|world\.mjs|WHY\.md|voice\.txt|assets|research|build|shots|out|board\.html)$/.test(x),
+  )
+    ? MINE
+    : OTHER;
+}
 export class Film {
   readonly dir: string;
   constructor(
     readonly project: string,
-    folder = 'film',
+    folder = folderOf(project),
   ) {
     this.project = resolve(project);
     this.dir = join(this.project, folder);
@@ -86,14 +100,24 @@ export class Film {
   }
   read<T>(p: string): T {
     try {
-      return JSON.parse(readFileSync(this.path(p), 'utf8')) as T;
+      return JSON.parse(readFileSync(this.path(p), 'utf8').replace(/^\ufeff/, '')) as T;
     } catch (e) {
       throw new Error(this.has(p) ? `film/${p} is not valid JSON: ${(e as Error).message}` : `film/${p} is not there yet`);
     }
   }
   write(p: string, data: unknown) {
     mkdirSync(join(this.path(p), '..'), { recursive: true });
-    writeFileSync(this.path(p), typeof data === 'string' ? data : `${JSON.stringify(data, null, 2)}\n`);
+    const text = typeof data === 'string' ? data : `${JSON.stringify(data, null, 2)}\n`,
+      half = `${this.path(p)}.${process.pid}.new`;
+    // Written next to it and then renamed: nobody ever reads half a file, also when the computer stops in the middle.
+    try {
+      writeFileSync(half, text);
+      renameSync(half, this.path(p));
+    } catch (e) {
+      rmSync(half, { force: true });
+      if (!/EPERM|EACCES|EBUSY/.test(String((e as NodeJS.ErrnoException).code))) throw e;
+      writeFileSync(this.path(p), text);
+    }
   }
   /** Everything the pictures are made from besides the look and the script: assets, and modules of your own. */
   sources(): string[] {
@@ -113,8 +137,16 @@ export class Film {
   }
   get script() {
     const s = this.read<Script>('script.json');
-    // Written by hand, the fact of a sentence is often one word instead of a list.
-    for (const x of s.scenes ?? []) for (const p of x.says ?? []) if (typeof p.fact === 'string') p.fact = [p.fact];
+    if (!Array.isArray(s?.scenes) || !s.scenes.length || !(s.bpm > 0))
+      throw new Error('film/script.json needs "bpm" and a list "scenes". The last one that was accepted is in film/build/script-last.json');
+    // Written by hand, a list is often left out, and the fact of a sentence is one word instead of a list.
+    for (const [i, x] of s.scenes.entries()) {
+      if (typeof x?.id !== 'string' || !(x.beats > 0)) throw new Error(`film/script.json: scene ${i + 1} needs an "id" and "beats"`);
+      x.says ??= [];
+      x.words ??= [];
+      x.cues ??= [];
+    }
+    for (const x of s.scenes) for (const p of x.says ?? []) if (typeof p.fact === 'string') p.fact = [p.fact];
     return s;
   }
   get look() {

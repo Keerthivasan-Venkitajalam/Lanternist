@@ -43,8 +43,24 @@ export interface State {
   /** What the last review found weak and nobody changed. It goes into WHY.md. */
   known?: string[];
 }
-export const loadState = (f: Film) => f.read<State>('state.json');
-export const saveState = (f: Film, s: State) => f.write('state.json', s);
+const whole = (s: State | null): s is State =>
+  !!s && typeof s === 'object' && STEPS.includes(s.step) && ['tries', 'takes', 'kept', 'results', 'let'].every((k) => typeof (s as never)[k] === 'object');
+export const loadState = (f: Film): State => {
+  if (!f.has('state.json')) throw new Error(`There is no film in ${f.project} yet. Call start first.`);
+  // The last one is kept beside it, for the day somebody edits the first one by hand.
+  for (const p of ['state.json', 'build/state-last.json'])
+    try {
+      const s = f.read<State>(p);
+      if (whole(s)) return s;
+    } catch {}
+  throw new Error(
+    `${f.path('state.json')} cannot be read any more, and there is no older one. Rename the folder ${f.dir}, call start for a new film, and copy facts.json, look.json, script.json, world.mjs and shots/ back when their step comes.`,
+  );
+};
+export const saveState = (f: Film, s: State) => {
+  f.write('state.json', s);
+  f.write('build/state-last.json', s);
+};
 export const newState = (film: string, wish?: string): State => {
   let seed = 7;
   for (const c of `${film}${Date.now()}`) seed = (Math.imul(seed, 31) + c.charCodeAt(0)) >>> 0;

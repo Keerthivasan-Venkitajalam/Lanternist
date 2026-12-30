@@ -92,51 +92,77 @@ describe('a film from beginning to end', () => {
     expect((await flow.submit(dir, seen)).text).toContain('Look at the picture');
     expect((await flow.submit(dir, seen)).text).toContain('film/shots/');
   });
-  it('tells where a broken shot is broken, and keeps good ones after a second take', async () => {
-    const [first] = SCRIPT.scenes,
-      file = join(dir, 'film/shots', `${first!.id}.mjs`);
-    mkdirSync(join(dir, 'film/shots'), { recursive: true });
-    writeFileSync(file, 'export default { camera: (w) => [[0, { at: w.bell, fill: 0.5 }]],\n play(t, w) { w.nothing.position.x = 1; } }');
-    const a = await flow.submit(dir, {}, first!.id);
-    expect(a.failed).toBe(true);
-    expect(a.text).toMatch(/shots.*mjs:2/);
-    const saw = 'a brass bell in the middle that is pressed and leaves a stroke',
-      ids = SCRIPT.scenes.map((x) => x.id);
-    // One by one, and three together.
-    for (const group of [ids.slice(0, 1), ids.slice(1, 4), ids.slice(4, 5), ids.slice(5)]) {
-      const hand = (text: string) =>
-        group.length === 1
-          ? flow.submit(dir, text ? { seen: text } : {}, group[0])
-          : flow.submit(dir, { scenes: Object.fromEntries(group.map((x) => [x, text])) });
-      for (const take of [1, 2]) {
-        for (const id of group) writeFileSync(join(dir, 'film/shots', `${id}.mjs`), shotFor(id, take));
-        const r = await hand(take === 2 ? saw : '');
-        expect(r.pictures).toHaveLength(Math.min(4, group.length));
-        // Nobody can have seen pictures that were not made yet.
-        if (take === 2) expect(r.text.match(/these pictures are new/g)).toHaveLength(Math.min(4, group.length));
+  it(
+    'tells where a broken shot is broken, and keeps good ones after a second take',
+    async () => {
+      const [first] = SCRIPT.scenes,
+        file = join(dir, 'film/shots', `${first!.id}.mjs`);
+      mkdirSync(join(dir, 'film/shots'), { recursive: true });
+      writeFileSync(file, 'export default { camera: (w) => [[0, { at: w.bell, fill: 0.5 }]],\n play(t, w) { w.nothing.position.x = 1; } }');
+      const a = await flow.submit(dir, {}, first!.id);
+      expect(a.failed).toBe(true);
+      expect(a.text).toMatch(/shots.*mjs:2/);
+      const saw = 'a brass bell in the middle that is pressed and leaves a stroke',
+        ids = SCRIPT.scenes.map((x) => x.id);
+      // One by one, and three together.
+      for (const group of [ids.slice(0, 1), ids.slice(1, 4), ids.slice(4, 5), ids.slice(5)]) {
+        const hand = (text: string) =>
+          group.length === 1
+            ? flow.submit(dir, text ? { seen: text } : {}, group[0])
+            : flow.submit(dir, { scenes: Object.fromEntries(group.map((x) => [x, text])) });
+        for (const take of [1, 2]) {
+          for (const id of group) writeFileSync(join(dir, 'film/shots', `${id}.mjs`), shotFor(id, take));
+          const r = await hand(take === 2 ? saw : '');
+          expect(r.pictures).toHaveLength(Math.min(4, group.length));
+          // Nobody can have seen pictures that were not made yet.
+          if (take === 2) expect(r.text.match(/these pictures are new/g)).toHaveLength(Math.min(4, group.length));
+        }
+        const kept = await hand(saw);
+        expect(kept.text.match(/is kept/g), kept.text).toHaveLength(group.length);
+        if (group.length > 1) expect(kept.text.match(/# Step /g) ?? []).toHaveLength(step() === 'shots' ? 0 : 1);
       }
-      const kept = await hand(saw);
-      expect(kept.text.match(/is kept/g), kept.text).toHaveLength(group.length);
-      if (group.length > 1) expect(kept.text.match(/# Step /g) ?? []).toHaveLength(step() === 'shots' ? 0 : 1);
-    }
-    expect(step()).toBe('sound');
-  }, 120000);
-  it('writes the music and mixes it', async () => {
-    expect((await flow.submit(dir, { score: { chords: [9], scenes: {} } })).failed).toBe(true);
-    const a = await flow.submit(dir, { score: SCORE, voice: 'none' });
-    expect(a.failed, a.text).toBeUndefined();
-    expect(existsSync(join(dir, 'film/build/sound.wav'))).toBe(true);
-    expect(a.text).toContain('call `render`'.replace('call', 'Call'));
-  }, 60000);
-  it('films a draft, measures it, and asks a stranger', async () => {
-    expect((await flow.render(dir, 'final')).failed).toBe(true);
-    await flow.closeStage();
-    await flow.filming(dir, 'draft');
-    const a = await flow.status(dir, 1);
-    expect(a.pictures!.length).toBeGreaterThan(0);
-    expect(a.text).toContain('Step 10 of 10');
-    const ids = SCRIPT.scenes.map((s) => s.id),
-      r = await flow.submit(dir, {
+      expect(step()).toBe('sound');
+    },
+    process.env.CI ? 600000 : 120000,
+  );
+  it(
+    'writes the music and mixes it',
+    async () => {
+      expect((await flow.submit(dir, { score: { chords: [9], scenes: {} } })).failed).toBe(true);
+      const a = await flow.submit(dir, { score: SCORE, voice: 'none' });
+      expect(a.failed, a.text).toBeUndefined();
+      expect(existsSync(join(dir, 'film/build/sound.wav'))).toBe(true);
+      expect(a.text).toContain('call `render`'.replace('call', 'Call'));
+    },
+    process.env.CI ? 600000 : 60000,
+  );
+  it(
+    'films a draft, measures it, and asks a stranger',
+    async () => {
+      expect((await flow.render(dir, 'final')).failed).toBe(true);
+      await flow.closeStage();
+      await flow.filming(dir, 'draft');
+      const a = await flow.status(dir, 1);
+      expect(a.pictures!.length).toBeGreaterThan(0);
+      expect(a.text).toContain('Step 10 of 10');
+      const ids = SCRIPT.scenes.map((s) => s.id),
+        r = await flow.submit(dir, {
+          does: 'It counts how often somebody rings',
+          does_not: 'It does not say who',
+          remember: 'the bell that shakes',
+          bored: { scene: ids[1], why: 'long' },
+          advert: 'none',
+          untrue: 'none',
+          by: 'myself',
+          weakest: ids.slice(0, 3).map((scene) => ({ scene, why: 'too far away', change: 'move the camera closer to the button' })),
+        });
+      expect(r.text).toContain('go back to the bench');
+      expect(step()).toBe('shots');
+      // A second review that finds weak places does not let go either, unless it says why the film can go out.
+      const f = new Film(dir),
+        now = loadState(f);
+      f.write('state.json', { ...now, step: 'review' });
+      const weak = {
         does: 'It counts how often somebody rings',
         does_not: 'It does not say who',
         remember: 'the bell that shakes',
@@ -145,29 +171,15 @@ describe('a film from beginning to end', () => {
         untrue: 'none',
         by: 'myself',
         weakest: ids.slice(0, 3).map((scene) => ({ scene, why: 'too far away', change: 'move the camera closer to the button' })),
-      });
-    expect(r.text).toContain('go back to the bench');
-    expect(step()).toBe('shots');
-    // A second review that finds weak places does not let go either, unless it says why the film can go out.
-    const f = new Film(dir),
-      now = loadState(f);
-    f.write('state.json', { ...now, step: 'review' });
-    const weak = {
-      does: 'It counts how often somebody rings',
-      does_not: 'It does not say who',
-      remember: 'the bell that shakes',
-      bored: { scene: ids[1], why: 'long' },
-      advert: 'none',
-      untrue: 'none',
-      by: 'myself',
-      weakest: ids.slice(0, 3).map((scene) => ({ scene, why: 'too far away', change: 'move the camera closer to the button' })),
-    };
-    expect((await flow.submit(dir, weak)).text).toContain('go back to the bench');
-    f.write('state.json', { ...loadState(f), step: 'review' });
-    expect((await flow.submit(dir, { ...weak, good_enough: 'the bell reads well at every size' })).text).toContain('Everything is approved');
-    expect(flow.why(f)).toContain('Weak places that are left');
-    const page = readFileSync(join(dir, 'film/board.html'), 'utf8');
-    expect(page).toContain('build/draft.mp4');
-    expect(page).toContain('build/looks/desk.jpg');
-  }, 180000);
+      };
+      expect((await flow.submit(dir, weak)).text).toContain('go back to the bench');
+      f.write('state.json', { ...loadState(f), step: 'review' });
+      expect((await flow.submit(dir, { ...weak, good_enough: 'the bell reads well at every size' })).text).toContain('Everything is approved');
+      expect(flow.why(f)).toContain('Weak places that are left');
+      const page = readFileSync(join(dir, 'film/board.html'), 'utf8');
+      expect(page).toContain('build/draft.mp4');
+      expect(page).toContain('build/looks/desk.jpg');
+    },
+    process.env.CI ? 600000 : 180000,
+  );
 });

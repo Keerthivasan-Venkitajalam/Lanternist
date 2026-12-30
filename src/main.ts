@@ -5,6 +5,7 @@ import { resolve } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { CLIENTS, connect, type Client } from './connect.ts';
 import * as flow from './flow.ts';
+import { pathOf } from './tools.ts';
 
 // Windows looks for programs in the current folder first. A git.exe in somebody's project must never be the one that runs.
 process.env.NoDefaultCurrentDirectoryInExePath = '1';
@@ -46,7 +47,7 @@ async function main() {
       if (i >= 0) rest.splice(i, 1);
       return i >= 0;
     },
-    folder = () => resolve(rest[0] ?? '.');
+    folder = () => resolve(pathOf(rest[0] ?? '.'));
   switch (command) {
     case 'mcp':
       return (await import('./mcp.ts')).serve();
@@ -64,7 +65,11 @@ async function main() {
         seen = flag('seen'),
         because = flag('because'),
         file = rest[1] ?? '',
-        text = /\.(mjs|js)$/.test(file) ? '{}' : file ? readFileSync(file === '-' ? 0 : existsSync(file) ? file : resolve(folder(), file), 'utf8') : '{}';
+        text = /\.(mjs|js)$/.test(file)
+          ? '{}'
+          : file
+            ? readFileSync(file === '-' ? 0 : existsSync(file) ? file : resolve(folder(), file), 'utf8').replace(/^\ufeff/, '')
+            : '{}';
       return print(await flow.submit(folder(), { ...JSON.parse(text), ...(seen ? { seen } : {}), ...(because ? { because } : {}) }, scene));
     }
     case 'look': {

@@ -2,6 +2,7 @@
 import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
 import { rm } from 'node:fs/promises';
 import { tmpdir } from 'node:os';
+import { spawnSync } from 'node:child_process';
 import { createServer, type Server } from 'node:http';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
@@ -50,7 +51,12 @@ const within = <T>(work: Promise<T>, seconds: number, what: string) => {
     work,
     new Promise<never>((_, no) => {
       t = setTimeout(
-        () => no(new Error(`${what} took longer than ${seconds} seconds. Is there a loop that never ends, or a hundred thousand things?`)),
+        () =>
+          no(
+            new Error(
+              `${what} took longer than ${seconds} seconds. Is there a loop that never ends, or a hundred thousand things? If not, this computer is very busy: close other programs and try again.`,
+            ),
+          ),
         seconds * 1000,
       );
     }),
@@ -224,7 +230,13 @@ export class Theatre {
       if (m.type() === 'error' || m.type() === 'warning') this.problems.push(m.text().slice(0, 500));
     });
     await this.page.goto(at);
-    await this.page.waitForFunction(() => 'stage' in window, null, { timeout: 30000 });
+    await this.page
+      .waitForFunction(() => 'stage' in window, null, { timeout: 90000 })
+      .catch(() => {
+        throw new Error(
+          `The browser did not get ready in 90 seconds. This computer is probably busy or short of memory: close other programs and try again.${this.problems.length ? ` It said: ${this.problems[0]}` : ''}`,
+        );
+      });
     return this.load();
   }
   /** Reads the film again, after a file changed. */
@@ -246,10 +258,28 @@ export class Theatre {
         'Building film/world.mjs',
       )) as never;
     } catch (e) {
-      throw new Error(this.clean(e as Error));
+      throw new Error(this.spelling() ?? this.clean(e as Error));
     }
     this.gpu = r.gpu;
     return { ...r, missing };
+  }
+  /** The browser does not say in which line a file cannot be read. Node does, and only reads it. */
+  private spelling(): string | null {
+    const f = this.film,
+      files = [
+        'world.mjs',
+        ...(f.has('script.json') ? f.scenes().map((s) => `shots/${s.id}.mjs`) : []),
+        ...f.sources().filter((x) => /\.m?js$/.test(x)),
+      ].filter((x) => f.has(x));
+    for (const x of files) {
+      const r = spawnSync(process.execPath, ['--check', f.path(x)], { encoding: 'utf8', windowsHide: true, timeout: 8000 });
+      if (r.status && /SyntaxError/.test(r.stderr)) {
+        const l = r.stderr.split(/\r?\n/),
+          line = /:(\d+)$/.exec(l[0] ?? '')?.[1];
+        return `film/${x}${line ? `:${line}` : ''} cannot be read: ${l.find((q) => q.includes('SyntaxError')) ?? ''}\n${l.slice(1, 3).join('\n')}`;
+      }
+    }
+    return null;
   }
   /** Errors of the page, with the film's own files and lines, and without the noise. */
   private clean(e: Error) {
@@ -266,7 +296,8 @@ export class Theatre {
   }
   async shoot(ask: Shoot): Promise<Picture> {
     for (let tries = 0; ; tries++) {
-      let wait: NodeJS.Timeout | undefined;
+      let wait: NodeJS.Timeout | undefined,
+        slow = false;
       const r = await Promise.race([
         this.page!.evaluate(async (a) => {
           const s = (window as unknown as { stage: { render(a: unknown): Promise<Drawn>; lost(): boolean } }).stage;
@@ -274,7 +305,10 @@ export class Theatre {
           return s.lost() ? null : x;
         }, ask),
         new Promise<null>((ok) => {
-          wait = setTimeout(ok, 45000, null);
+          wait = setTimeout(() => {
+            slow = true;
+            ok(null);
+          }, 40000);
         }),
       ])
         .catch((e: Error) => {
@@ -284,7 +318,13 @@ export class Theatre {
         .finally(() => clearTimeout(wait));
       if (r?.dom) return this.photograph(ask, r);
       if (r) return { jpeg: Buffer.from(r.url.slice(r.url.indexOf(',') + 1), 'base64'), info: r.info };
-      if (tries > 3) throw new Error(`The graphics card gave no picture at second ${ask.times[0]}. Fewer samples or fewer things may help.`);
+      if (slow && (ask.measure || tries)) {
+        await this.close();
+        throw new Error(
+          `Second ${ask.times[0]!.toFixed(1)} of the film took longer than 40 seconds for one picture. Is there a loop in play or draw that never ends there, or a hundred thousand things? If not, this computer is very busy: close other programs and try again.`,
+        );
+      }
+      if (tries > 2) throw new Error(`The graphics card gave no picture at second ${ask.times[0]}. Fewer samples or fewer things may help.`);
       await this.close();
       await this.open();
     }

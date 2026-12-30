@@ -1,5 +1,7 @@
 // The two programs a film needs. An app that was opened by a click often does not know the PATH of a terminal, so the usual places are looked through as well.
+import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
+import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
 import { homedir } from 'node:os';
 import { delimiter, join } from 'node:path';
@@ -88,7 +90,13 @@ export const noBrowser = (tried: string[]) =>
 /** What is missing, said once and before any work, instead of halfway through a film. */
 export function missing(): string[] {
   const out: string[] = [];
-  if (!ffmpegPath()) out.push(`ffmpeg, which puts the pictures together: ${FFMPEG}`);
+  const f = ffmpegPath();
+  if (!f) out.push(`ffmpeg, which puts the pictures together: ${FFMPEG}`);
+  else {
+    const r = spawnSync(f, ['-hide_banner', '-encoders'], { encoding: 'utf8', windowsHide: true, timeout: 8000 });
+    // Only when it could be asked. A start that failed says nothing about what it can do.
+    if (r.status === 0 && !r.stdout.includes('libx264')) out.push(`an ffmpeg that can write H.264. The one in ${f} was built without libx264: ${FFMPEG}`);
+  }
   if (
     !(env.LANTERNIST_BROWSER && existsSync(env.LANTERNIST_BROWSER)) &&
     !browsers().length &&
@@ -96,4 +104,18 @@ export function missing(): string[] {
   )
     out.push(`Chrome, Edge or another browser of that family, which draws them: ${BROWSER}`);
   return out;
+}
+/** A path as agents write it: in quotes, with a space behind it, as an address, from the home folder, or as Git Bash says it on Windows. */
+export function pathOf(given: string): string {
+  let p = given
+    .trim()
+    .replace(/^(["'`])(.*)\1$/, '$2')
+    .trim();
+  if (/^file:\/\//i.test(p))
+    try {
+      p = fileURLToPath(p);
+    } catch {}
+  if (/^~(?=$|[\\/])/.test(p)) p = join(homedir(), p.slice(1));
+  if (win) p = p.replace(/^\/(?:mnt\/|cygdrive\/)?([a-z])(?=\/|$)/i, (_, d: string) => `${d.toUpperCase()}:`).replace(/^([A-Z]:)$/, '$1\\');
+  return p;
 }

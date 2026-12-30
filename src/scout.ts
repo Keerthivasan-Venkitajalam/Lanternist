@@ -1,6 +1,6 @@
 // A first walk through a project: what is there, and where the truth is likely to be.
 import { spawnSync } from 'node:child_process';
-import { closeSync, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
+import { closeSync, type Dirent, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
 import { basename, extname, join, relative } from 'node:path';
 
 const SKIP = new Set([
@@ -28,7 +28,18 @@ const SKIP = new Set([
   ),
   PICTURE = new Set(['.png', '.jpg', '.jpeg', '.svg', '.webp', '.gif']),
   DATA = new Set(['.json', '.csv', '.tsv', '.jsonl', '.log', '.txt', '.yaml', '.yml', '.toml', '.out', '.snap']),
-  SECRET = /(^|[\\/])(\.env.*|.*\.(pem|key|p12|pfx)|id_[a-z0-9]+|.*(secret|credential|backup.?code|password).*)$/i;
+  SECRET =
+    /(^|[\\/])(\.env.*|\.?npmrc|\.netrc|\.pypirc|.*\.(pem|key|p12|pfx|jks|keystore|kdbx)|id_[a-z0-9]+|.*(secret|credential|backup.?code|passw(or)?d|service.?account|private.?key).*|(.*[._-])?(auth|access|refresh|api)?[._-]?tokens?\.(txt|json|ya?ml)|settings\.local\.json|kubeconfig.*|.*\.tfvars|.*\.tfstate.*)$/i,
+  // A value behind such a name, in a small file with settings.
+  INSIDE =
+    /(passw(or)?d|secret|api[_-]?key|access[_-]?key|auth[_-]?token|private[_-]?key)["']?\s*[:=]\s*["']?(?!\$\{|<|your|xxx|change|example|null|true|false|none)[^\s"',}]{6,}/i;
+const guarded = (f: string) => {
+  try {
+    return statSync(f).size < 1e5 && INSIDE.test(readFileSync(f, 'utf8'));
+  } catch {
+    return true;
+  }
+};
 /** How large a PNG or a JPEG is, from its first bytes. */
 export function dimensions(file: string): [number, number] | null {
   const b = Buffer.alloc(262144),
@@ -70,22 +81,34 @@ export interface Scout {
   about: string;
   commands: string[];
   files: number;
+  /** There were too many to look at all of them. */
+  cut?: boolean;
 }
 export function scout(project: string): Scout {
   const all: { file: string; size: number }[] = [],
-    walk = (d: string, deep: number) => {
-      if (deep > 7 || all.length > 6000) return;
-      for (const e of readdirSync(d, { withFileTypes: true })) {
-        const p = join(d, e.name);
-        if (e.isDirectory()) {
-          if (!SKIP.has(e.name) && !(e.name.startsWith('.') && e.name !== '.github')) walk(p, deep + 1);
-        } else if (e.isFile() && !SECRET.test(e.name))
-          try {
-            all.push({ file: relative(project, p).replaceAll('\\', '/'), size: statSync(p).size });
-          } catch {}
-      }
-    };
-  walk(project, 0);
+    // Level by level, so that a large project is seen from the top and not from the letter A.
+    folders: [string, number][] = [[project, 0]];
+  let cut = false;
+  for (let at = 0; at < folders.length; at++) {
+    const [d, deep] = folders[at]!;
+    if (all.length > 20000) {
+      cut = true;
+      break;
+    }
+    let here: Dirent[] = [];
+    try {
+      here = readdirSync(d, { withFileTypes: true });
+    } catch {}
+    for (const e of here) {
+      const p = join(d, e.name);
+      if (e.isDirectory()) {
+        if (deep < 7 && !SKIP.has(e.name) && !(e.name.startsWith('.') && e.name !== '.github')) folders.push([p, deep + 1]);
+      } else if (e.isFile() && !SECRET.test(e.name))
+        try {
+          all.push({ file: relative(project, p).replaceAll('\\', '/'), size: statSync(p).size });
+        } catch {}
+    }
+  }
   const test = /(^|\/)(tests?|spec|__tests__|e2e)\/|[._-](test|spec)\.|(^|\/)test_/i,
     of = (s: Set<string>) => all.filter((x) => s.has(extname(x.file).toLowerCase())),
     lines = (f: string) => readFileSync(join(project, f), 'utf8').split('\n').length;
@@ -94,7 +117,7 @@ export function scout(project: string): Scout {
     .sort((a, b) => b.size - a.size)
     .slice(0, 24)
     .map((x) => ({ file: x.file, lines: lines(x.file) }));
-  const read = (f: string) => (existsSync(join(project, f)) ? readFileSync(join(project, f), 'utf8') : ''),
+  const read = (f: string) => (existsSync(join(project, f)) ? readFileSync(join(project, f), 'utf8').replace(/^\ufeff/, '') : ''),
     commands: string[] = [];
   let about = '',
     name = basename(project);
@@ -126,6 +149,8 @@ export function scout(project: string): Scout {
     views: views(project, pictures.slice(0, 200)).slice(0, 16),
     data: of(DATA)
       .filter((x) => x.size > 200 && x.size < 4e6 && !/lock|tsconfig|package\.json/.test(x.file))
+      .slice(0, 80)
+      .filter((x) => !guarded(join(project, x.file)))
       .map((x) => x.file)
       .slice(0, 24),
     docs: all
@@ -135,11 +160,12 @@ export function scout(project: string): Scout {
     about,
     commands,
     files: all.length,
+    ...(cut ? { cut } : {}),
   };
 }
 export const tell = (s: Scout) =>
   [
-    `${s.name}${s.about ? `: ${s.about}` : ''} (${s.files} files)`,
+    `${s.name}${s.about ? `: ${s.about.length > 300 ? `${s.about.slice(0, 300)} …` : s.about}` : ''} (${s.files} files${s.cut ? ', and more: only the upper folders were looked through' : ''})`,
     `Largest code, the rule that decides is probably in one of these: ${
       s.code
         .slice(0, 14)
