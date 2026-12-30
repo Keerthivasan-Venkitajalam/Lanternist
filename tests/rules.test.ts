@@ -244,6 +244,8 @@ describe('a script', () => {
   it('comes from an idea that carries every ability', () => {
     const ask = (c: object) => JSON.stringify(checkConcepts([{ ...CONCEPTS[0]!, ...c }] as never, FACTS as never, []));
     expect(ask({})).not.toContain('would look in this world');
+    expect(ask({ source: 'case' })).toContain('\\"person\\" is not told');
+    expect(ask({})).toContain('Only 0 from \\"case\\"');
     expect(ask({ carries: CONCEPTS[0]!.carries.slice(1) })).toContain('how one would look');
     expect(ask({ carries: CONCEPTS[0]!.carries.map((x) => ({ ...x, shown: 'a calendar turns its leaf' })) })).toContain('not in this world');
   });

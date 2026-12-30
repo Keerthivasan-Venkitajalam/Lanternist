@@ -4,6 +4,8 @@ Read the CODE, not only the README. Then run the project, or its tests, and save
 
 Find the one rule that decides. Say it without the name of a category. "A reverse proxy" is wrong. "When the server runs out of time, visitors take a number" is right.
 
+Then find the person. Who opens the file, signs the paper, hears the page, gets the blame? If the project can be run, run it on one input that such a person would have, and save what goes in and what comes out: text under `film/research`, pictures under `film/assets`. A film that shows the same thing before and after, for somebody, needs nothing else.
+
 Look for a gift: one real case in the data, the tests or the output that is already a picture and that a stranger can follow in ten seconds. A network that guesses the results of programs was filmed as a cook who imagines a pie, because one of its real test programs shared apples among pies.
 
 Open the pictures of the project at work: its page, its window, its result. Name the best ones in `pictures`, with what a stranger sees on them. They are the proof of the film. If there are none and you can run the project and take one, save it under `film/assets`.

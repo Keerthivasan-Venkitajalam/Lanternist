@@ -66,7 +66,12 @@ const FIRST = [
   'pins on a turning cylinder',
   'numbered tags swing on hooks',
 ];
-export const CONCEPTS = THINGS.map((t, i) => ({
+const PEOPLE = [
+  ['a night porter', 'has to know how many guests waited at the desk', 'lamp oil and a guest book'],
+  ['a baker alone in the shop', 'must hear who came in while the oven roared', 'flour, a glass door, morning sun'],
+  ['the owner of a small hotel', 'pays the staff by the number of calls', 'a ledger, coins, a green curtain'],
+];
+const WORLDS = THINGS.map((t, i) => ({
   id: i ? `idea-${i}-${'x'.repeat(i % 4)}` : 'desk-bell',
   source: [KINDS[0], KINDS[0], KINDS[1], KINDS[1], KINDS[2], KINDS[2], KINDS[3], KINDS[3], KINDS[4], KINDS[4], KINDS[0], KINDS[2]][i]!,
   sentence: `Counting is ${t.toLowerCase()}, because both treat signals that come close together as one ring while the metal still shakes`,
@@ -81,6 +86,20 @@ export const CONCEPTS = THINGS.map((t, i) => ({
   medium: 'studio',
   materials: ['brass', 'paper'],
 }));
+export const CONCEPTS = [
+  ...WORLDS,
+  ...PEOPLE.map(([person, needs, first], i) => ({
+    ...WORLDS[0]!,
+    id: `case-${i}`,
+    source: 'case',
+    sentence: `${person} ${needs}, and the bell lies`,
+    first: first!,
+    person,
+    needs,
+    without: 'the book shows fourteen strokes for a single guest',
+    with: 'the same press leaves one stroke in the book',
+  })),
+];
 export const LOOK = {
   aspect: '16:9',
   fps: 30,

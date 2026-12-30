@@ -6,8 +6,14 @@ import { alike, fault, plain, wordsOf, type Fault } from '../words.ts';
 
 const Card = z.object({
   id: z.string().regex(/^[a-z0-9-]+$/),
-  source: z.enum(['object', 'trade', 'place', 'genre', 'name', 'artefact']),
-  sentence: z.string().describe('X is a Y, because both Z. Z is the decision of the mechanism, not a mood'),
+  source: z.enum(['object', 'trade', 'place', 'genre', 'name', 'artefact', 'case']),
+  person: z.string().optional().describe('For a "case": who it happens to. One human being, not "users"'),
+  needs: z.string().optional().describe('For a "case": what this person has to know or do, today'),
+  without: z.string().optional().describe('For a "case": what they see or hear, and how it goes wrong'),
+  with: z.string().optional().describe('For a "case": the SAME moment once more, after the project did its work'),
+  sentence: z
+    .string()
+    .describe('X is a Y, because both Z. Z is the decision of the mechanism, not a mood. For a "case": who needs what, and what stands in the way'),
   maps: z
     .array(z.object({ picture: z.string(), means: z.string() }))
     .min(4)
@@ -128,6 +134,20 @@ const WELL: Record<string, string[]> = {
     'a bakery window',
     'an attic',
   ],
+  case: [
+    'somebody who hears it and cannot see it',
+    'somebody with a deadline tonight',
+    'the one who gets the blame if it is wrong',
+    'a person on their first day',
+    'a customer on the phone who waits for an answer',
+    'somebody who trusts what is written',
+    'the person who opens the letter',
+    'somebody who has done it by hand for twenty years',
+    'a small shop on a Friday evening',
+    'somebody who reads it on an old phone',
+    'the one who has to sign',
+    'a stranger who needs it once in their life',
+  ],
   genre: [
     'a 1950s weather map',
     'a botanical plate',
@@ -239,12 +259,25 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
   for (const c of list) by[c.source] = (by[c.source] ?? 0) + 1;
   for (const k of ['object', 'trade', 'place', 'genre', 'artefact'])
     if ((by[k] ?? 0) < 2) f.push(fault('concepts', `Only ${by[k] ?? 0} from "${k}"`, 'At least 2 from each: object, trade, place, genre, artefact'));
+  if ((by.case ?? 0) < 3)
+    f.push(
+      fault(
+        'concepts',
+        `Only ${by.case ?? 0} from "case"`,
+        'At least 3: no comparison at all, but one person, one need, and the real thing on a real input, first without the project and then with it',
+      ),
+    );
   for (const [i, c] of list.entries()) {
+    const real = c.source === 'case';
+    if (real)
+      for (const k of ['person', 'needs', 'without', 'with'] as const)
+        if (wordsOf(c[k] ?? '').length < (k === 'person' ? 2 : 5))
+          f.push(fault(c.id, `"${k}" is not told`, 'A case is one person, what they need, how it goes without, and the same moment with it'));
     if (used.has(c.id)) f.push(fault(c.id, 'Two concepts have this id', 'Give each its own'));
     used.add(c.id);
     const all = plain(`${c.sentence} ${c.first}`),
       t = TIRED.find((x) => new RegExp(`\\b${x}s?\\b`).test(all));
-    if (t && c.source !== 'artefact') f.push(fault(c.id, `"${t}" has been in a thousand films about software`, 'Replace this concept', false));
+    if (t && c.source !== 'artefact' && !real) f.push(fault(c.id, `"${t}" has been in a thousand films about software`, 'Replace this concept', false));
     for (const d of c.data) if (!ids.has(d.fact)) f.push(fault(c.id, `There is no fact "${d.fact}"`, `Known: ${[...ids].join(', ')}`));
     const left = facts.whole.can.filter((i) => !c.carries.some((x) => x.fact === i));
     if (left.length)
@@ -265,11 +298,12 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
           'Use the things of "maps". A new prop for every ability is not an idea',
         ),
       );
-    if (!/\bbecause\b/i.test(c.sentence)) f.push(fault(c.id, 'The sentence has no "because"', 'X is a Y, because both Z'));
+    if (!real && !/\bbecause\b/i.test(c.sentence)) f.push(fault(c.id, 'The sentence has no "because"', 'X is a Y, because both Z'));
     if (wordsOf(c.turn).length < 8) f.push(fault(c.id, 'The turn is not described', 'What does the viewer believe, and what do they see when it breaks?'));
     if (
+      !real &&
       alike(c.sentence.split(/because/i)[1] ?? '', `${facts.mechanism.decision} ${facts.mechanism.verb} ${facts.mechanism.input} ${facts.mechanism.output}`) <
-      0.1
+        0.1
     )
       f.push(fault(c.id, 'What stands after "because" shares no word with the decision', `Use its words. The decision is: ${facts.mechanism.decision}`, false));
     for (const d of list.slice(0, i))

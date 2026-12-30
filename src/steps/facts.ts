@@ -44,7 +44,7 @@ export const FactsSchema = z.object({
     .optional()
     .describe('Pictures of the project at work: a page, a window, a result. The proof of the film'),
   limits: z.array(Fact).min(2).describe('What it misses, where it is slow, where the old way wins'),
-  scene: z.string().describe('One real case from the project, with real names and numbers, that a stranger can follow in ten seconds'),
+  scene: z.string().describe('Who needs this, and one real case from the project, with real names and numbers, that a stranger can follow in ten seconds'),
 });
 export type Facts = z.infer<typeof FactsSchema>;
 const flat = (s: string) =>
