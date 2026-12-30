@@ -35,6 +35,7 @@ export const BEST = {
   'cleartag-4': 20,
   'cleartag-6': 20,
   'cleartag-7': 20,
+  'cleartag-8': 9,
   'plain-invoice': 20,
   'plain-cleartag': 30,
 };
@@ -91,6 +92,10 @@ if (process.argv[1]?.replace(/\\/g, '/').endsWith('site/loops.mjs')) {
       while (todo.length) await todo.shift().go();
     }),
   );
+  // What stands there before a film runs.
+  for (const j of jobs)
+    if (existsSync(`site/loops/${j.id}.mp4`) && (j.id === only || !existsSync(`site/loops/${j.id}.webp`)))
+      await run(['-i', `site/loops/${j.id}.mp4`, '-frames:v', '1', '-quality', '78', `site/loops/${j.id}.webp`]);
   // The colour a film throws into the room: its mean, a little stronger.
   const tones = {};
   for (const f of FILMS) {
