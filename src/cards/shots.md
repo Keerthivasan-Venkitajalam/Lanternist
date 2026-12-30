@@ -1,6 +1,6 @@
 # Step 8 of 10. One scene at a time
 
-Write `film/shots/<id>.mjs`, then submit. You get six moments of the scene and what was measured.
+Write `film/shots/<id>.mjs`, then submit. Look at the pictures you get, and only then say what they show ("seen"): a description that comes together with a changed file is not taken. You get six moments of the scene and what was measured.
 
 - The scene must be understood with the sound off.
 - One thing changes. First it moves, then it arrives, half a second later the eye is told where to look, then the picture holds for a second or two.

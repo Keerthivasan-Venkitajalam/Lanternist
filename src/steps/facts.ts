@@ -62,6 +62,9 @@ export function inProject(project: string, file: string): string | null {
 }
 /** The numbers of a text, as numbers: "1,000" and "98.0 %" are 1000 and 98. Names like PDF/UA-1 have none. */
 const numbers = (s: string) => (s.match(/(?<![\w./-])\d[\d,]*(?:\.\d+)?(?![\w/-]|\.\d)/g) ?? []).map((x) => Number(x.replaceAll(',', '')));
+const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
+/** Small numbers that are written as words. */
+const spelled = (s: string) => wordsOf(s).flatMap((w) => (WORDS.includes(w.toLowerCase()) ? [WORDS.indexOf(w.toLowerCase())] : []));
 const CATEGORY = /\b(tool|platform|framework|library|app|application|service|engine|system|solution|software|server|proxy|plugin|extension|sdk|api|cli)\b/i;
 export function checkFacts(project: string, f: Facts): Fault[] {
   const out: Fault[] = [],
@@ -75,7 +78,11 @@ export function checkFacts(project: string, f: Facts): Fault[] {
       continue;
     }
     if (!flat(text).includes(flat(x.quote))) out.push(fault(x.id, `The quotation is not in ${x.file}`, 'Copy it word for word, or drop the fact'));
-    else if (x.number && !flat(x.quote).includes(flat(x.number)))
+    else if (
+      x.number &&
+      !flat(x.quote).includes(flat(x.number)) &&
+      !numbers(x.number).every((n) => spelled(x.quote).includes(n) || numbers(x.quote).includes(n))
+    )
       out.push(fault(x.id, `"${x.number}" is not in the quotation`, 'Quote the words around the number'));
     // Notes an agent wrote for itself are not evidence. The output of a command is, when it says which command.
     const mine = !existsSync(resolve(project, x.file)) || resolve(project, x.file).startsWith(resolve(project, 'film') + sep);
@@ -87,7 +94,7 @@ export function checkFacts(project: string, f: Facts): Fault[] {
           'Quote the file of the project it came from. For the output of a command, let the first line be the command: "$ npm test"',
         ),
       );
-    const there = numbers(x.quote),
+    const there = [...numbers(x.quote), ...spelled(x.quote)],
       made = numbers(x.says).filter((n) => !there.includes(n));
     if (made.length)
       out.push(

@@ -134,6 +134,7 @@ export function surface(
   how: { rough?: number; bump?: number; every?: number; glow?: number; see?: number } = {},
 ): THREE.MeshPhysicalMaterial {
   const k = KINDS[kind];
+  if (['light', 'glow'].includes(kind)) throw new Error(`A surface that shines is made with light(colour, power), not surface("${kind}")`);
   if (!k) throw new Error(`There is no surface "${kind}". Use one of: ${SURFACES.join(', ')}`);
   const m = new THREE.MeshPhysicalMaterial({
     color: colour ?? k.colour,

@@ -137,6 +137,8 @@ export function checkLook(l: LookFile, before: Past[], name: string, dealt: Deal
         ),
       );
   if (l.instruments.length < 2 || l.instruments.length > 4) f.push(fault('look: instruments', `${l.instruments.length} instruments`, '2 to 4'));
+  // The same scale has an older name.
+  l.key.mode = { aeolian: 'minor', ionian: 'major' }[l.key.mode] ?? l.key.mode;
   if (!ROOTS.includes(l.key.root) || !MODES.includes(l.key.mode))
     f.push(fault('look: key', `${l.key.root} ${l.key.mode}`, `Root: ${ROOTS.join(' ')}. Mode: ${MODES.join(' ')}`));
   if (!l.hero || l.hero.length < 20)

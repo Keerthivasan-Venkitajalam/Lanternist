@@ -790,17 +790,23 @@ async function world(film: Film, s: State, data: Data): Promise<Answer> {
     ),
     list = shots.map((x, i) => `${i + 1}. ${x.name}: ${x.parts} parts, ${x.size.toFixed(2)} m`).join('\n');
   const text = `The things, from left to right, row by row:\n${list}${f.length ? `\n${show(f)}` : ''}${th.problems.length ? `\nThe browser said: ${th.problems.slice(0, 3).join(' | ')}` : ''}`;
-  const bad = hard(f).length > 0;
-  if (typeof data.seen === 'string' && wordsOf(data.seen).length > 7 && (s.tries.world ?? 0) > 0 && (!bad || s.tries.world! > 4)) {
+  const bad = hard(f).length > 0,
+    made = hash(film.path('world.mjs'), ...film.sources().map((x) => film.path(x)));
+  if (typeof data.seen === 'string' && wordsOf(data.seen).length > 7 && (s.tries.world ?? 0) > 1 && s.worldShown === made && (!bad || s.tries.world! > 4)) {
     if (bad) s.let.push(...hard(f).map((x) => ({ where: x.where, says: x.says, why: String(data.seen) })));
     s.step = 'shots';
     saveState(film, s);
     return ok(`${text}\n\n${card(film, s)}`, [p]);
   }
-  s.tries.world = (s.tries.world ?? 0) + 1;
+  const same =
+    s.worldShown === made && data.seen
+      ? 'film/world.mjs is the same as before. The hero has to be improved once: change it, look, then say what it looks like.\n\n'
+      : '';
+  if (s.worldShown !== made) s.tries.world = (s.tries.world ?? 0) + 1;
+  s.worldShown = made;
   saveState(film, s);
   return (bad ? refuse : ok)(
-    `${text}\n\nLook at the picture. For each thing: would a stranger name it at once? Which one looks most like a toy? Which part of the real object is missing? Improve the hero at least once, then submit { "seen": "what the hero looks like now, and what you changed" }.`,
+    `${same}${text}\n\nLook at the picture. For each thing: would a stranger name it at once? Which one looks most like a toy? Which part of the real object is missing? Improve the hero at least once, then submit { "seen": "what the hero looks like now, and what you changed" }.`,
     [p],
   );
 }
@@ -820,7 +826,10 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
     me = scenes.find((x) => x.id === id);
   if (Array.isArray(data.scenes))
     return refuse('The script was accepted before. To change it, edit film/script.json, then submit the scene you are working on: { "scene": "id" }.');
-  if (!me) return refuse(`"scene" is one of: ${scenes.map((x) => x.id).join(', ')}`);
+  if (!me)
+    return refuse(
+      `The film is at step 8, one scene at a time. ${data.scenes || !id ? 'Submit' : `There is no scene "${id}". Submit`} { "scene": "id" }, one of: ${scenes.map((x) => x.id).join(', ')}. A changed world.mjs needs no step of its own: it is used by the next scene you submit.`,
+    );
   const file = film.path('shots', `${me.id}.mjs`);
   if (!existsSync(file)) return refuse(`${file} is not there. Write it first.`);
   s.takes[me.id] ??= [];
@@ -873,7 +882,9 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
   }
   const bad = hard(f).length,
     soft = f.length - bad;
-  if (takes.at(-1)?.hash !== h) {
+  // What a picture shows can only be said by somebody who has had it before them.
+  const shownBefore = takes.at(-1)?.hash === h;
+  if (!shownBefore) {
     takes.push({ n: takes.length + 1, hash: h, hard: bad, soft });
     mkdirSync(film.path('build', 'takes'), { recursive: true });
     copyFileSync(file, film.path('build', 'takes', `${me.id}-${takes.length}.mjs`));
@@ -894,7 +905,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
     seen = typeof data.seen === 'string' && wordsOf(data.seen).length > 7;
   const may = !bad || takes.length > 4,
     why = typeof data.because === 'string' ? data.because : undefined;
-  if (seen && may && (takes.length > 1 || s.tries[`seen-${me.id}`])) {
+  if (seen && shownBefore && may && (takes.length > 1 || s.tries[`seen-${me.id}`])) {
     // What was let through in an earlier take of this scene is not true any more.
     s.let = s.let.filter((x) => !(x.where === me.id || x.where.startsWith(`${me.id} at `) || x.where.startsWith(`${me.id}, `)));
     if (bad) s.let.push(...hard(f).map((x) => ({ where: x.where, says: x.says, why: why ?? 'none was given' })));
@@ -913,7 +924,9 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
       ? 'NOT KEPT: something measured is still wrong.\n'
       : takes.length < 2
         ? 'NOT KEPT YET: a scene is kept from its second take on. Change the weakest thing in the file first.\n'
-        : '';
+        : !shownBefore
+          ? 'NOT KEPT YET: these pictures are new, and nobody can have looked at them. Look at them now, then say what they show.\n'
+          : '';
   return (bad ? refuse : ok)(
     `${not}Take ${now.n} of "${me.id}", at ${measured}${worse}\n\nIt should show: ${me.sees}\nIt should change: ${me.changes}\n\nLook at the pictures as a stranger, sound off. 1. What is this, in five words? 2. Is the right thing the largest and the lightest? 3. Where does it look cheap: too empty, too small, floating, everything grey, everything in the middle? 4. Does the last picture differ from the first in what it MEANS?\n${
       bad

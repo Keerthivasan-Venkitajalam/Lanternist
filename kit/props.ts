@@ -240,6 +240,8 @@ export function sheet(
 }
 /** A lit screen that shows a picture (a texture from kit.asset, or a drawing), with a body around it. */
 export function screen(w: number, h: number, show: THREE.Texture | Draw, how: { frame?: Mat; edge?: number; power?: number; px?: number } = {}) {
+  if (how.frame && !(how.frame as unknown as THREE.Material).isMaterial)
+    throw new Error('screen(…, { frame }): frame is a surface, for example surface("wood"). Leave it out for a dark one');
   const t = show instanceof THREE.Texture ? show : picture(w, h, show, how.px ?? 1600),
     e = how.edge ?? 0.02,
     g = group(box(w + e * 2, h + e * 2, 0.03, how.frame ?? surface('iron', '#15171a'), 0.012));

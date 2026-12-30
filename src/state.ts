@@ -31,6 +31,8 @@ export interface State {
   /** The habits this film has to leave behind, and what it does instead. */
   dealt?: Dealt[];
   weakest?: Record<string, string>;
+  /** The world whose pictures were shown last. */
+  worldShown?: string;
   /** Scenes without the hero, besides the proof. */
   away?: string[];
   /** Where the camera stands in the middle of each scene. */

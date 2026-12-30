@@ -84,8 +84,13 @@ describe('a film from beginning to end', () => {
     expect(a.failed, a.text).toBeUndefined();
     expect(a.pictures).toHaveLength(1);
     expect(a.text).toContain('1. hero');
-    const b = await flow.submit(dir, { seen: 'a brass desk bell on a dark foot, I made the rim thicker' });
-    expect(b.text).toContain('film/shots/');
+    const seen = { seen: 'a brass desk bell on a dark foot, I made the rim thicker' },
+      world = join(dir, 'film/world.mjs');
+    // Nothing was changed, and then nobody has looked at the change yet.
+    expect((await flow.submit(dir, seen)).text).toContain('is the same as before');
+    writeFileSync(world, readFileSync(world, 'utf8').replace('[0.205, 0.008]', '[0.209, 0.012]'));
+    expect((await flow.submit(dir, seen)).text).toContain('Look at the picture');
+    expect((await flow.submit(dir, seen)).text).toContain('film/shots/');
   });
   it('tells where a broken shot is broken, and keeps good ones after a second take', async () => {
     const [first] = SCRIPT.scenes,
@@ -98,8 +103,12 @@ describe('a film from beginning to end', () => {
     for (const s of SCRIPT.scenes)
       for (const take of [1, 2]) {
         writeFileSync(join(dir, 'film/shots', `${s.id}.mjs`), shotFor(s.id, take));
-        const r = await flow.submit(dir, take === 2 ? { seen: 'a brass bell in the middle that is pressed and leaves a stroke' } : {}, s.id);
-        if (take === 2) expect(r.text, r.text).toContain('is kept');
+        const seen = { seen: 'a brass bell in the middle that is pressed and leaves a stroke' },
+          r = await flow.submit(dir, take === 2 ? seen : {}, s.id);
+        if (take === 1) continue;
+        // Nobody can have seen pictures that were not made yet.
+        expect(r.text, r.text).toContain('nobody can have looked');
+        expect((await flow.submit(dir, seen, s.id)).text).toContain('is kept');
       }
     expect(step()).toBe('sound');
   }, 120000);
