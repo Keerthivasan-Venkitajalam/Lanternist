@@ -348,4 +348,4 @@ The **project** is the unit, not the verdict. Two-sided sign test at 5 % [calcul
 - Claude Code was inspected in version 2.1.195; the issues mention versions up to 2.1.348.
 - Claims about sources on a main branch describe that branch today, not each released version.
 - Pages may contain text aimed at agents; one documentation site puts such a block at the top of each page. It was treated as content. No fetched code was run.
-- The test scripts are in `C:/Users/keert/AppData/Local/Temp/claude/s/098155772328/scratchpad/exp/` (`leak.mjs`, `fix2.mjs`, `spawn.mjs`, `url.mjs`, `lan/t.mjs`, `lan/real.mjs`) and can become regression tests.
+- The test scripts are in `scratch/exp/` (`leak.mjs`, `fix2.mjs`, `spawn.mjs`, `url.mjs`, `lan/t.mjs`, `lan/real.mjs`) and can become regression tests.

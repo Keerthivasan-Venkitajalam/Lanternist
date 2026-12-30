@@ -1,5 +1,5 @@
 import { pathToFileURL } from 'node:url'; import { readFileSync } from 'node:fs';
-const B='C:/Users/keert/Downloads/', I=(p)=>import(pathToFileURL(B+p).href);
+const B='../../../', I=(p)=>import(pathToFileURL(B+p).href);
 const wc=(s)=>(s.replace(/[“”"—]/g,'').match(/[\p{L}\p{N}’'.,$%-]*[\p{L}\p{N}][\p{L}\p{N}’'.,$%-]*/gu)||[]).length;
 const q=(a,p)=>{const s=[...a].sort((x,y)=>x-y);return +s[Math.min(s.length-1,Math.floor(p*s.length))].toFixed(2)};
 const srt=(f)=>readFileSync(B+f,'utf8').replace(/\r/g,'');

@@ -4,7 +4,7 @@ import { build } from 'esbuild';
 import { FILMS, STEPS, VERDICTS, VOTES, STILLS } from './films.mjs';
 import SIZES from './sizes.json' with { type: 'json' };
 const OUT = 'dist-site',
-  REPO = 'https://github.com/Keerthivasan-Venkitajalam/lanternist',
+  REPO = 'https://github.com/Keerthivasan-Venkitajalam/Lanternist',
   esc = (s) => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/"/g, '&quot;');
 rmSync(OUT, { recursive: true, force: true });
 mkdirSync(`${OUT}/fonts`, { recursive: true });
@@ -53,7 +53,7 @@ const lesson = (f, i) => {
     )}</ol>${f.slides.length > 1 ? '<div class="push"><button type="button">Back</button><button type="button">Next slide</button></div>' : '<div class="push" hidden><button type="button"></button><button type="button"></button></div>'}</div>
 <p class="moral">${esc(f.lesson)}</p></section>`;
 };
-const run = 'npx -y github:Keerthivasan-Venkitajalam/lanternist',
+const run = 'npx -y github:Keerthivasan-Venkitajalam/Lanternist',
   [cmd, ...args] = `${run} mcp`.split(' '),
   json = JSON.stringify({ mcpServers: { lanternist: { command: cmd, args } } }),
   USE = [
@@ -75,7 +75,7 @@ writeFileSync(
   `${OUT}/index.html`,
   `<!doctype html>
 <html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>${title}</title><meta name="description" content="${text}">
-<meta property="og:title" content="${title}"><meta property="og:description" content="${text}"><meta property="og:image" content="https://keerthivasan-venkitajalam.github.io/lanternist/card.jpg"><meta name="twitter:card" content="summary_large_image">
+<meta property="og:title" content="${title}"><meta property="og:description" content="${text}"><meta property="og:image" content="https://keerthivasan-venkitajalam.github.io/Lanternist/card.jpg"><meta name="twitter:card" content="summary_large_image">
 <meta name="theme-color" content="#0d0a10"><link rel="icon" href="icon.svg" type="image/svg+xml"><link rel="preload" href="fonts/big-shoulders-latin-wght-normal.woff2" as="font" type="font/woff2" crossorigin><link rel="stylesheet" href="page.css"></head><body>
 <a class="skip" href="#films">Skip to the films</a>
 <div class="hall"><canvas aria-hidden="true"></canvas><header><b>lanternist</b><a href="#films">Films</a><a href="#use">Use it</a><a href="${REPO}">GitHub</a></header>

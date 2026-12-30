@@ -1,6 +1,6 @@
 import subprocess,json,re,numpy as np
-exec(open('C:/Users/keert/AppData/Local/Temp/claude/s/098155772328/scratchpad/craft/measure.py').read().split('for n,(p,w,h)')[0])
-cues=json.load(open('C:/Users/keert/AppData/Local/Temp/claude/s/098155772328/scratchpad/craft/cues.json'))
+exec(open('scratch/craft/measure.py').read().split('for n,(p,w,h)')[0])
+cues=json.load(open('scratch/craft/cues.json'))
 # scene set-ups: cluster 1 fps thumbs (32x32 rgb) greedily; edge-free frames; low information
 for n,(p,w,h) in F.items():
     x=np.frombuffer(ff('-i',B+p,'-vf','fps=2,scale=32:32:flags=area','-pix_fmt','rgb24','-f','rawvideo','-'),np.uint8).reshape(-1,32,32,3).astype(np.float32)/255

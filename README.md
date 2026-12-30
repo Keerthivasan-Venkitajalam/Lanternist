@@ -6,7 +6,7 @@
 
 An MCP server for the coding agent you already use. The agent does the thinking. lanternist gives it a studio, ten steps it cannot skip, and somebody who measures every picture.
 
-[![A magic lantern in a dark hall throws a picture from one of the films on a sheet.](docs/lantern.jpg)](https://keerthivasan-venkitajalam.github.io/lanternist/)
+[![A magic lantern in a dark hall throws a picture from one of the films on a sheet.](docs/lantern.jpg)](https://keerthivasan-venkitajalam.github.io/Lanternist/)
 
 [![license](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
 [![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
@@ -14,9 +14,9 @@ An MCP server for the coding agent you already use. The agent does the thinking.
 [![three.js](https://img.shields.io/badge/three.js-0.188-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org)
 [![FFmpeg](https://img.shields.io/badge/FFmpeg-sound%20and%20film-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)](https://ffmpeg.org)
 [![MCP](https://img.shields.io/badge/MCP-server-1f2937?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)](#give-it-to-your-agent)
-[![CI](https://img.shields.io/github/actions/workflow/status/Keerthivasan-Venkitajalam/lanternist/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/Keerthivasan-Venkitajalam/lanternist/actions/workflows/ci.yml)
+[![CI](https://img.shields.io/github/actions/workflow/status/Keerthivasan-Venkitajalam/Lanternist/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/Keerthivasan-Venkitajalam/Lanternist/actions/workflows/ci.yml)
 
-**[Every film, and how it was made](https://keerthivasan-venkitajalam.github.io/lanternist/)** • [Start](#give-it-to-your-agent) • [What you get](#what-you-get) • [The ten steps](#the-ten-steps) • [Does it work?](#does-it-work) • [Limits](#what-it-does-not-do)
+**[Every film, and how it was made](https://keerthivasan-venkitajalam.github.io/Lanternist/)** • [Start](#give-it-to-your-agent) • [What you get](#what-you-get) • [The ten steps](#the-ten-steps) • [Does it work?](#does-it-work) • [Limits](#what-it-does-not-do)
 
 </div>
 
@@ -25,7 +25,7 @@ An MCP server for the coding agent you already use. The agent does the thinking.
 ## Give it to your agent
 
 ```bash
-claude mcp add --scope user lanternist -- npx -y github:Keerthivasan-Venkitajalam/lanternist mcp
+claude mcp add --scope user lanternist -- npx -y github:Keerthivasan-Venkitajalam/Lanternist mcp
 ```
 
 Then open your project and say:
@@ -37,7 +37,7 @@ That is all it needs from you. No brief, no template, no key, no account. If you
 For Codex, Cursor, Kiro and others, this prints the lines to add:
 
 ```bash
-npx -y github:Keerthivasan-Venkitajalam/lanternist connect codex
+npx -y github:Keerthivasan-Venkitajalam/Lanternist connect codex
 ```
 
 You need Node.js 20 or newer, Chrome or Edge, and ffmpeg. If one is missing, the agent is told so before any work begins, together with the command that installs it.
@@ -81,9 +81,17 @@ It draws in three ways: a **studio** with solid things in real light, a **print*
 
 It is measured against the same model without lanternist: same project, same request. Judges who do not know which is which look at both films, in both orders.
 
-RESULTS
+| Votes for lanternist, of four | Round 1 | 2 | 3 | 4 | 5 |
+|---|--:|--:|--:|--:|--:|
+| The more original idea | 4 | 4 | 4 | 4 | **0** |
+| Remembered tomorrow | 4 | 4 | 3 | 4 | **0** |
+| Understood with the sound off | 1 | 0 | 3 | 4 | **0** |
+| Looks more finished | 0 | 0 | 0 | 0 | **0** |
+| Would publish it | 0 | 0 | 1 | 1 | **0** |
 
-Every comparison is in the repository, the lost ones first: [1](docs/blind-1/README.md), [2](docs/blind-2/README.md), [3](docs/blind-3/README.md), [4](docs/blind-4/README.md), [5](docs/blind-5/README.md). The judges are language models that see stills and read the words, which is weaker than people watching. [Every film that was made on the way, also the flops, is on the website](https://keerthivasan-venkitajalam.github.io/lanternist/), step by step.
+Rounds 1 to 4 are films about an invoice checker, round 5 about a PDF tool. So: its ideas are remembered, but its films do not look more finished than what the same model makes alone, and on the second project it lost everything. The flat, sharp way of drawing and the rule that somebody must have something to lose came out of round 5. They have not been judged yet.
+
+Every comparison is in the repository, the lost ones first: [1](docs/blind-1/README.md), [2](docs/blind-2/README.md), [3](docs/blind-3/README.md), [4](docs/blind-4/README.md), [5](docs/blind-5/README.md). The judges are language models that see stills and read the words, which is weaker than people watching. [Every film that was made on the way, also the flops, is on the website](https://keerthivasan-venkitajalam.github.io/Lanternist/), step by step.
 
 Four films came first and were made by hand with an agent. [The engine is how they were made](docs/craft.md), turned into an MCP server.
 

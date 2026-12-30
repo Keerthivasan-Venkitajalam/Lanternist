@@ -1,5 +1,5 @@
 import subprocess,sys,json,re,numpy as np
-B='C:/Users/keert/Downloads/'
+B='../../../'
 F={'wicket':('wicketgate/promo/linkedin/wicketgate.mp4',1080,1350),'vault':('fhe-vault-audit/promo/film/vaultlint.mp4',1080,1350),'hgc':('hgc-jepa/promo/film/hgc-jepa.mp4',1200,900),'vercel':('project-root/promo/film/critwall.mp4',1920,1080),'doll':('project-root/promo/film/doll-house/critwall.mp4',1920,1080),'first':('project-root/promo/film/first-cut/critwall.mp4',1080,1080)}
 def ff(*a): return subprocess.run(['ffmpeg','-v','error',*a],stdout=subprocess.PIPE,stdin=subprocess.DEVNULL).stdout
 for n,(p,w,h) in F.items():

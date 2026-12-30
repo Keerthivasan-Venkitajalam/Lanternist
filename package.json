@@ -14,7 +14,7 @@
   "license": "MIT",
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/Keerthivasan-Venkitajalam/lanternist.git"
+    "url": "git+https://github.com/Keerthivasan-Venkitajalam/Lanternist.git"
   },
   "type": "module",
   "bin": {

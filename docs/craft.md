@@ -4,7 +4,7 @@ Sources read: every WHY / README / post / script / code file of the six films, p
 
 **How far to trust the thresholds.** There are four accepted films, one rejected as slop (first-cut) and one rejected for its subject (doll-house). One bad example cannot prove a rule. The numbers in part B separate this one bad film from these four good ones; treat them as alarms that make somebody look, not as a definition of quality. Where a popular rule does NOT separate them, it says so.
 
-Path shorthand (all under `C:/Users/keert/Downloads/`):
+Path shorthand (all under `../../../`):
 `W` = wicketgate/promo/linkedin, `WT` = wicketgate/site/tickets, `V` = fhe-vault-audit/promo/film, `VS` = fhe-vault-audit/site, `H` = hgc-jepa/promo/film, `C` = project-root/promo/film (vercel), `D` = C/doll-house, `F` = C/first-cut.
 
 ---

@@ -1,5 +1,5 @@
 import { pathToFileURL } from 'node:url'; import { readFileSync, writeFileSync } from 'node:fs';
-const B='C:/Users/keert/Downloads/', I=(p)=>import(pathToFileURL(B+p).href), R=(p)=>readFileSync(B+p,'utf8');
+const B='../../../', I=(p)=>import(pathToFileURL(B+p).href), R=(p)=>readFileSync(B+p,'utf8');
 const n=(s)=>s.toLowerCase().replace(/’/g,"'").replace(/[^a-z0-9' ]/g,' ').split(/\s+/).filter(Boolean);
 const ov=(name,screen,script)=>{const s=' '+n(script).join(' ')+' ';let same=0,tot=0,hit=0;for(const t of screen){const w=n(t);if(w.length<3)continue;tot++;let run=0;for(let i=0;i+3<=w.length;i++)if(s.includes(' '+w.slice(i,i+3).join(' ')+' '))run++;if(run)hit++;if(s.includes(' '+w.join(' ')+' '))same++;}console.log(name,'texts>=3 words',tot,'verbatim',same,(same/tot).toFixed(2),'shares a 3-word run',hit,(hit/tot).toFixed(2));};
 const w=await I('wicketgate/promo/linkedin/voice/cues.mjs'),v=await I('fhe-vault-audit/promo/film/cues.mjs'),vb=await I('fhe-vault-audit/promo/film/beats.mjs'),h=await I('hgc-jepa/promo/film/lines.mjs'),c=await I('project-root/promo/film/lines.mjs'),d=await I('project-root/promo/film/doll-house/lines.mjs'),f=await I('project-root/promo/film/first-cut/lines.mjs');
