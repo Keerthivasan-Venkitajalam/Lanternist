@@ -279,5 +279,20 @@ it('stands a real thing in the page: turned by its parts, the same whenever it i
   put("p.solid(t, '.obj', w.nothing, {});", place);
   await th.load();
   await expect(at(1)).rejects.toThrow(/needs a thing from world.mjs/);
+  // The same thing in a real place: the camera travels, and the engine knows where the thing is.
+  world(
+    `export default (kit) => { const { box, surface, place } = kit, t = place(box(1, 1, 1, surface('brass', '#d8a94a')), [0, 0.5, 0]), s = place(box(0.2, 0.2, 0.05, surface('paper')), [-3, 0.5, 0.8]); kit.set('desk', t, s); return { t, s }; };`,
+  );
+  put(
+    "w.s.position.x = -3 + 3 * kit.ease(t, 1, 2); p.room(t, [[0, kit.see(w.t, { fill: 0.8, yaw: 0, pitch: 0 })], [3, kit.see(w.t, { fill: 0.6, yaw: 0, pitch: 0 })]], { set: 'desk', room: { kind: 'cove', colour: '#e9eaec' }, thing: w.t, through: w.s });",
+    '',
+  );
+  await th.load();
+  const near = (await at(0.5)).info,
+    done = (await at(2.5)).info;
+  expect(near.did).toEqual(expect.arrayContaining(['room', 'object']));
+  expect(near.did).not.toContain('through');
+  expect(near.stood).toBeGreaterThan(0.6);
+  expect(done.did).toContain('through');
   world('export default () => ({});');
 });

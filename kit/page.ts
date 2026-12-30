@@ -90,6 +90,16 @@ img { display: block; max-width: none; } table { border-collapse: collapse; }
 .marks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }`;
 
 type C2 = CanvasRenderingContext2D;
+export interface Behind {
+  /** The place, as in kit.set('name', …). */
+  set?: string;
+  light?: string | object;
+  room?: object;
+  /** The object of the film, if it stands in this place. */
+  thing?: object;
+  /** What goes through it. */
+  through?: object;
+}
 export class Page {
   readonly host = document.createElement('div');
   private stage = document.createElement('div');
@@ -105,6 +115,12 @@ export class Page {
   private looked = false;
   private leans = false;
   /** What happened in the air in this picture: become, beam, parade, apart. */
+  /** Photographs the room of the film. The stage gives it to every page. */
+  behind?: (
+    path: object,
+    t: number,
+    how: Behind,
+  ) => { picture: HTMLCanvasElement; at: (p: never) => [number, number]; box: (o: never) => { x: number; y: number; w: number; h: number } };
   /** Photographs a solid thing alone. The stage gives it to every page. */
   take?: (
     thing: object,
@@ -972,6 +988,33 @@ export class Page {
         k = (b.w / W) * C;
       return [b.x + b.w / 2 + (q[0] - 0.5) * k, b.y + b.h / 2 + (q[1] - 0.5) * k];
     };
+  };
+  /**
+   * A real place behind the page: what world.mjs put there with kit.add or kit.set, in real light, with a camera that travels.
+   * Move its parts before this call. Gives back a function: where a thing or a point [x, y, z] of the room is on the page.
+   */
+  room = (t: number, views: object, how: Behind = {}) => {
+    const s = this.behind!(views, t, how),
+      c = s.picture;
+    c.style.cssText = `position:absolute;left:0;top:0;width:${this.W}px;height:1080px;z-index:-1`;
+    c.className = 'place';
+    this.stage.prepend(c);
+    // The room has its own light and its own dark edges.
+    this.stage.classList.add('plain');
+    this.did.add('room');
+    if (how.thing) {
+      // Nothing to see: it says where the object is, for the measuring and for the words that must not lie on it.
+      const b = s.box(how.thing as never),
+        e = document.createElement('div');
+      e.dataset.object = '';
+      e.style.cssText = `position:absolute;left:${b.x}px;top:${b.y}px;width:${b.w}px;height:${b.h}px;z-index:-1;pointer-events:none`;
+      this.stage.prepend(e);
+      if (how.through) {
+        const [x, y] = s.at(how.through as never);
+        if (x > b.x && x < b.x + b.w && y > b.y && y < b.y + b.h) this.did.add('through');
+      }
+    }
+    return s.at as unknown as (p: P3 | object) => [number, number];
   };
   /** The camera over the page: [[0, {}], [3, { at: '#total', fill: 0.6 }]]. It rests at each view and moves softly between them. */
   camera = (t: number, keys: [number, PageView][]) => {

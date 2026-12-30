@@ -1199,7 +1199,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
         fault(
           me.id,
           `Nothing goes through the object (${thing.what})`,
-          "It only stands there. const at = p.solid(…); p.become(t, '.before', '.after', 1, { by: at([0, 1, 0]) }) or p.spread(t, '.sheet', '.card', 1, { by: at([0, 1, 0]) })",
+          "It only stands there. const at = p.solid(…); p.become(t, '.before', '.after', 1, { by: at([0, 1, 0]) }) or p.spread(t, '.sheet', '.card', 1, { by: at([0, 1, 0]) }). In a real place: p.room(t, views, { thing: w.press, through: w.bill }), and move w.bill through it",
         ),
       );
     if (me.job === 'return' && thing) {
@@ -1229,7 +1229,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           'It stands there, still and lit, beside or above the name. The logo of the project may stand on it, in it or under it',
         ),
       );
-    if (main && !s.did[me.id]!.some((y) => y === 'become' || y === 'spread' || y === 'beam' || y === 'apart'))
+    if (main && !s.did[me.id]!.some((y) => y === 'become' || y === 'spread' || y === 'beam' || y === 'apart' || y === 'through'))
       f.push(
         fault(
           me.id,

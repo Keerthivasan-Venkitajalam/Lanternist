@@ -1,10 +1,10 @@
 // The page the pictures are made in. It loads one film, and gives back any moment of it.
 import * as THREE from 'three';
-import { along, useWay, between, extent, full, type Full, type Path } from './camera.ts';
+import { along, useWay, between, extent, full, type Full, type Path, type View } from './camera.ts';
 import { PRESSES } from './press.ts';
 import { Ink, type C2 } from './ink.ts';
 import { makeKit, type Kit } from './kit.ts';
-import { Page, type PageShot, type Rect, type Said } from './page.ts';
+import { Page, type Behind, type PageShot, type Rect, type Said } from './page.ts';
 import { ALONE, LIGHTS, Studio, type Finish, type Light, type Room } from './studio.ts';
 import { clamp, ease } from './time.ts';
 import { Type, type Box, type Inks, type Role, type Slot } from './type.ts';
@@ -218,7 +218,7 @@ async function load(f: Film) {
   for (const s of f.scenes) {
     const q = shots.get(s.id)!.page;
     if (!q) continue;
-    if (!q.html) throw new Error(`shots/${s.id}.mjs: page has no html`);
+    if (q.html === undefined) throw new Error(`shots/${s.id}.mjs: page has no html`);
     const say = (x: PageShot['css'] | PageShot['html']) => (typeof x === 'function' ? x(world, kit) : (x ?? '')),
       { inks, colours } = look,
       p = new Page(
@@ -448,6 +448,48 @@ function alone(thing: THREE.Object3D, yaw: number, pitch: number, lit: number, s
     },
   };
 }
+/** The whole room of the film behind a page: a real place, real light, a camera that travels. */
+function around(path: Path | View, t: number, how: Behind, w: number, h: number) {
+  const { look } = film,
+    room = { ...(look.room.kind === 'none' ? { kind: 'dark' as const, colour: look.inks.ground } : look.room), ...how.room },
+    light = lit(look.light, how.light);
+  studio.build(room);
+  studio.mirror(studio.room, light.shine);
+  only(how.set);
+  const keys = (Array.isArray(path) ? path : [[0, path]]) as Path;
+  if (!keys.length || keys.some((k) => !Array.isArray(k) || typeof k[0] !== 'number' || !k[1]))
+    throw new Error('p.room(t, views): give it one view, or a list like [[0, kit.see(w.desk, { fill: 0.6 })], [4, kit.see(w.bell, { fill: 0.8 })]]');
+  const v = along(
+      keys.map(([s, x]) => [s, full(x, film.W / 1080)]),
+      t,
+      1,
+    ),
+    n = w > 1200 ? 24 : 12;
+  studio.begin(w, h);
+  studio.expose(v, light, n, w, h);
+  studio.develop({ ...look.finish, film: true, grain: 0, vignette: 0.6, bloom: 0.3 }, light, 0, Math.round(t * 30), w, h);
+  const c = document.createElement('canvas');
+  c.width = w;
+  c.height = h;
+  c.getContext('2d')!.drawImage(studio.renderer.domElement, 0, 0, w, h);
+  const to = studio.projector(v, film.W);
+  return {
+    picture: c,
+    at: (p: [number, number, number] | THREE.Object3D): [number, number] => {
+      const q = to(Array.isArray(p) ? new THREE.Vector3(...p) : extent(p, 0, 0).mid);
+      return [q.x, q.y];
+    },
+    /** What a thing covers of the picture. */
+    box: (o: THREE.Object3D) => {
+      o.updateWorldMatrix(true, true);
+      const b = new THREE.Box3().setFromObject(o),
+        c = [0, 1, 2, 3, 4, 5, 6, 7].map((i) => to(new THREE.Vector3(i & 1 ? b.max.x : b.min.x, i & 2 ? b.max.y : b.min.y, i & 4 ? b.max.z : b.min.z))),
+        x = Math.min(...c.map((q) => q.x)),
+        y = Math.min(...c.map((q) => q.y));
+      return { x, y, w: Math.max(...c.map((q) => q.x)) - x, h: Math.max(...c.map((q) => q.y)) - y };
+    },
+  };
+}
 /** A page is not drawn here: it is laid out and stands in the window, and the browser is photographed from outside. */
 function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }; info: Info } {
   const w = ask.width,
@@ -475,6 +517,8 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     p.host.style.zIndex = String(z);
     p.reset();
     for (const q of solids.values()) q.back();
+    restore();
+    p.behind = (path, second, how) => around(path as Path, second, how, w, h);
     p.take = (thing, yaw, pitch, lit) => {
       const o = thing as THREE.Object3D;
       return alone(o, yaw, pitch, lit, w > 1200);
