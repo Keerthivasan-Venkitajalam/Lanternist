@@ -1,0 +1,55 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "page",
+  "colours": {
+    "ward": "#12363c",
+    "sheet": "#fbfaf6",
+    "print": "#1d2226",
+    "lamp": "#ffc247",
+    "stamp": "#4458e8",
+    "mist": "#a9c4c6"
+  },
+  "ink": "#f4f7f5",
+  "quiet": "#a9c4c6",
+  "accent": "#ffc247",
+  "ground": "#12363c",
+  "fonts": {
+    "head": "Atkinson Hyperlegible Next",
+    "body": "Atkinson Hyperlegible Next",
+    "code": "Atkinson Hyperlegible Mono"
+  },
+  "weights": {
+    "head": 750,
+    "body": 450
+  },
+  "light": "night",
+  "room": {
+    "kind": "none",
+    "colour": "#12363c"
+  },
+  "materials": [
+    "white letter paper with black print",
+    "thin blue ink boxes with numbers",
+    "an amber reading light over one line"
+  ],
+  "hero": "An A4 hospital letter, seen flat and sharp at its real proportions, with a faint fold crease a third of the way down, a slightly turned lower corner and a soft shadow under it",
+  "rule": "Only what has been named gets a box and can be lit; the line being read is amber; unnamed print stays plain grey",
+  "instruments": [
+    "felt",
+    "marimba"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "dorian"
+  },
+  "way": {
+    "lens": "long",
+    "clock": "smooth",
+    "camera": "still",
+    "words": "typed",
+    "music": "answer",
+    "size": "real",
+    "picture": "film"
+  }
+}

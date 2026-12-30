@@ -1,0 +1,421 @@
+{
+ "title": "Read it in order",
+ "bpm": 96,
+ "silent": "A letter asks when the operation is. Untagged, the date is read last. ClearTag tags the PDF, and now the date comes first. The drawing is unchanged. A real report goes from 0 to 42 items. It also handles scans, checks, fixes and folders, on your computer.",
+ "scenes": [
+  {
+   "id": "letter",
+   "beats": 8,
+   "job": "open",
+   "sees": "A made-up hospital letter, flat and sharp on a dark ward-green ground, one question beside it",
+   "changes": "the question appears",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "Tomorrow someone has a knee operation."
+    }
+   ],
+   "words": [
+    {
+     "text": "When is the operation?",
+     "from": 1,
+     "to": 5,
+     "at": "right",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "sound": "paper"
+    }
+   ]
+  },
+  {
+   "id": "silence",
+   "beats": 20,
+   "link": "but the screen reader starts at the bottom of the letter",
+   "job": "break",
+   "sees": "The same letter. A red box jumps from line to line in the order the file draws them, numbered, ending at the headline",
+   "changes": "the thirteen lines are numbered one by one",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "They can't see it, so it's read aloud."
+    },
+    {
+     "at": 3.3,
+     "text": "It starts with the footer."
+    },
+    {
+     "at": 5.6,
+     "text": "The date comes last, thirteenth of thirteen.",
+     "fact": [
+      "letter13"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Untagged: the date is read last",
+     "from": 6.5,
+     "to": 12,
+     "at": "right",
+     "role": "title"
+    },
+    {
+     "text": "order as the file draws it · letter made up",
+     "from": 0.5,
+     "to": 12,
+     "at": "bottom-right",
+     "role": "small"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.5,
+     "sound": "tick",
+     "times": 12,
+     "every": 0.45
+    },
+    {
+     "at": 6.4,
+     "sound": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "beats": 12,
+   "link": "so ClearTag names every mark on the page",
+   "job": "name",
+   "sees": "The same letter; blue boxes with numbers land on every line in the right order, the name large beside it",
+   "changes": "the boxes land",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "ClearTag gives every mark a name.",
+     "say": "Clear Tag gives every mark a name.",
+     "fact": [
+      "artifact",
+      "tags"
+     ]
+    },
+    {
+     "at": 3.4,
+     "text": "Read this. Skip that."
+    }
+   ],
+   "words": [
+    {
+     "text": "ClearTag tags your PDF",
+     "from": 0.6,
+     "to": 7.4,
+     "at": "right",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "stamp",
+     "times": 8,
+     "every": 0.25
+    }
+   ]
+  },
+  {
+   "id": "after",
+   "beats": 24,
+   "link": "so now the same letter is read again from the top",
+   "job": "turn",
+   "sees": "The same letter with numbered blue boxes; an amber light goes line by line, starting at the headline, while the list of announcements fills beside it",
+   "changes": "the light runs down the letter in the right order",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Now it starts with the date.",
+     "fact": [
+      "letter1",
+      "tags"
+     ]
+    },
+    {
+     "at": 3.2,
+     "text": "Then the night before, as a list.",
+     "fact": [
+      "letter1",
+      "tags"
+     ]
+    },
+    {
+     "at": 7,
+     "text": "Same ink, same page. Only the order is new.",
+     "fact": [
+      "same",
+      "tags"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Now the date comes first",
+     "from": 0.6,
+     "to": 6,
+     "at": "right",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "chime"
+    },
+    {
+     "at": 4,
+     "sound": "tick",
+     "times": 6,
+     "every": 0.6
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "why",
+   "beats": 16,
+   "link": "but why was the date read last at all",
+   "job": "part",
+   "sees": "The letter beside the file: the lines in drawing order with the headline at the bottom of the list, then a hidden list of tags appears beside them in reading order; the printed page does not move",
+   "changes": "the order list is rewritten",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "Whoever made the file typed the heading last."
+    },
+    {
+     "at": 4,
+     "text": "ClearTag writes the order in, without redrawing anything.",
+     "say": "Clear Tag writes the order in, without redrawing anything.",
+     "fact": [
+      "same",
+      "tags"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Same drawing, checked: true",
+     "from": 5.5,
+     "to": 10,
+     "at": "bottom-right",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 5,
+     "sound": "switch"
+    }
+   ]
+  },
+  {
+   "id": "real",
+   "beats": 20,
+   "link": "so it works on a longer report too",
+   "job": "proof",
+   "sees": "The real ClearTag screenshot of a sample city annual report with numbered boxes, large, then close on the screen reader list",
+   "changes": "the view moves from the page to the list",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "Here is ClearTag on a sample city report.",
+     "say": "Here is Clear Tag on a sample city report."
+    },
+    {
+     "at": 3.8,
+     "text": "Its file arrived with no tags.",
+     "fact": [
+      "before"
+     ]
+    },
+    {
+     "at": 7.4,
+     "text": "Now headings and lists are announced.",
+     "fact": [
+      "tags",
+      "after"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "A sample report, tagged by ClearTag",
+     "from": 1,
+     "to": 12.4,
+     "at": "bottom",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "page"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "whole",
+   "beats": 28,
+   "link": "so the same letter can arrive in other ways",
+   "job": "whole",
+   "sees": "The same letter: first as a crooked scan getting words under it, then with a checklist beside it, then with title and language filled in, then as a stack of letters, all inside a laptop frame",
+   "changes": "the letter changes form five times",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "A scan? It reads the words first.",
+     "fact": [
+      "ocr"
+     ]
+    },
+    {
+     "at": 3.6,
+     "text": "On the letter, seven checks failed.",
+     "fact": [
+      "checks",
+      "fail7"
+     ]
+    },
+    {
+     "at": 7,
+     "text": "It filled in title and language. One is left.",
+     "fact": [
+      "fixes",
+      "left1"
+     ]
+    },
+    {
+     "at": 10.7,
+     "text": "A whole folder? Fix all.",
+     "fact": [
+      "batch"
+     ]
+    },
+    {
+     "at": 13.4,
+     "text": "Nothing gets uploaded. Alt text still needs a person.",
+     "fact": [
+      "local",
+      "alt"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Scans",
+     "from": 0.5,
+     "to": 3.4,
+     "at": "right",
+     "role": "title"
+    },
+    {
+     "text": "Checks PDF/UA and WCAG",
+     "from": 3.6,
+     "to": 6.8,
+     "at": "right",
+     "role": "title"
+    },
+    {
+     "text": "Fixes title and language",
+     "from": 7,
+     "to": 10.5,
+     "at": "right",
+     "role": "title"
+    },
+    {
+     "text": "Whole folders at once",
+     "from": 10.7,
+     "to": 13.2,
+     "at": "right",
+     "role": "title"
+    },
+    {
+     "text": "Nothing leaves your computer",
+     "from": 13.4,
+     "to": 17.4,
+     "at": "right",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.5,
+     "sound": "paper"
+    },
+    {
+     "at": 3.8,
+     "sound": "tick",
+     "times": 4,
+     "every": 0.4
+    },
+    {
+     "at": 7.2,
+     "sound": "key"
+    },
+    {
+     "at": 10.9,
+     "sound": "paper",
+     "times": 4,
+     "every": 0.2
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "beats": 12,
+   "link": "so the patient knows the date",
+   "job": "return",
+   "sees": "The letter again with its boxes, the headline lit, and beside it the logo, the name large, one line and the address",
+   "changes": "the headline is lit and the name appears",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "Tuesday, the twelfth of January.",
+     "fact": [
+      "letter1"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "ClearTag",
+     "from": 1,
+     "to": 7.4,
+     "at": "right",
+     "role": "display"
+    },
+    {
+     "text": "Checks and tags PDFs on your computer",
+     "from": 2,
+     "to": 7.4,
+     "at": "right",
+     "role": "line"
+    },
+    {
+     "text": "keerthivasan-venkitajalam.github.io/cleartag",
+     "from": 3,
+     "to": 7.4,
+     "at": "bottom-right",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "chime"
+    }
+   ]
+  }
+ ]
+}

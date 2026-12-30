@@ -1,0 +1,467 @@
+{
+  "film": "cleartag",
+  "seed": 2302686988,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 2,
+    "script": 1,
+    "seen-letter": 1,
+    "seen-real": 0,
+    "sound": 1,
+    "review": 4,
+    "seen-why": 0,
+    "seen-end": 0,
+    "seen-name": 0,
+    "seen-whole": 0,
+    "seen-after": 1,
+    "seen-silence": 0
+  },
+  "takes": {
+    "letter": [
+      {
+        "n": 1,
+        "hash": "8d50f4e6a408",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "b86de44ba92a",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "24b8799a1143",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "eddcc0deeaa4",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "076a069c7eb0",
+        "hard": 1,
+        "soft": 1
+      }
+    ],
+    "silence": [
+      {
+        "n": 1,
+        "hash": "2d667c4d7802",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "ca4fefb00f99",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "4827689adb1b",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "b1c87c80299b",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "fff62387f209",
+        "hard": 1,
+        "soft": 1
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "b16d3eaa6edf",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "8697dbed9a4c",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "e646b2552cb2",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "e221d291ba6e",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "d7dec0d9a7f2",
+        "hard": 2,
+        "soft": 0
+      }
+    ],
+    "after": [
+      {
+        "n": 1,
+        "hash": "446b5f893c8b",
+        "hard": 23,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "2418f9944966",
+        "hard": 19,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "5750ceeb659f",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "9b426866d3c9",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "937748f66689",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "f0b005e236db",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "why": [
+      {
+        "n": 1,
+        "hash": "39109b25fbf2",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "70fb876e6959",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "737f669574ad",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "a7457efe142a",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "afb5698c17d4",
+        "hard": 1,
+        "soft": 1
+      }
+    ],
+    "real": [
+      {
+        "n": 1,
+        "hash": "4f3f3c88fdc4",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "cafb4157419c",
+        "hard": 3,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "7bce21abb8c1",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 3,
+        "hash": "7a4fa39eb1cb",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 4,
+        "hash": "fe1c5abf284f",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 5,
+        "hash": "7814d86143ef",
+        "hard": 1,
+        "soft": 2
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "8a2298744184",
+        "hard": 0,
+        "soft": 1
+      }
+    ]
+  },
+  "kept": {
+    "letter": "076a069c7eb0",
+    "after": "f0b005e236db",
+    "end": "8a2298744184",
+    "real": "4f3f3c88fdc4",
+    "whole": "7814d86143ef",
+    "silence": "fff62387f209",
+    "name": "d7dec0d9a7f2",
+    "why": "afb5698c17d4"
+  },
+  "results": [],
+  "let": [
+    {
+      "where": "letter",
+      "says": "letter, after, why, real, whole, end all stand on the same ground, rgb(13, 42, 51)",
+      "why": "The dense text is the letter or the screen itself, the subject of the film; every line has to be there to show its order. The ground of this scene already differs from the others in its own css."
+    },
+    {
+      "where": "whole",
+      "says": "letter, silence, after, real, whole, end all stand on the same ground, rgb(51, 36, 15)",
+      "why": "The dense text is the letter or the screen itself, the subject of the film; every line has to be there to show its order. The ground of this scene already differs from the others in its own css."
+    },
+    {
+      "where": "silence at 2.6 s",
+      "says": "46 % of it is full of small detail, most of it middle left",
+      "why": "The dense text is the letter or the screen itself, the subject of the film; every line has to be there to show its order. The ground of this scene already differs from the others in its own css."
+    },
+    {
+      "where": "name at 1.6 s",
+      "says": "44 % of it is full of small detail, most of it top left",
+      "why": "The dense text is the letter or the screen itself, the subject of the film; every line has to be there to show its order. The ground of this scene already differs from the others in its own css."
+    },
+    {
+      "where": "name at 3.0 s",
+      "says": "46 % of it is full of small detail, most of it middle left",
+      "why": "The dense text is the letter or the screen itself, the subject of the film; every line has to be there to show its order. The ground of this scene already differs from the others in its own css."
+    },
+    {
+      "where": "why",
+      "says": "letter, silence, name, after, why, real, end all stand on the same ground, rgb(42, 28, 58)",
+      "why": "The dense text is the letter or the screen itself, the subject of the film; every line has to be there to show its order. The ground of this scene already differs from the others in its own css."
+    }
+  ],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "operation",
+  "dealt": [
+    {
+      "row": "music",
+      "not": "song",
+      "but": "answer"
+    },
+    {
+      "row": "words",
+      "not": "set",
+      "but": "typed"
+    }
+  ],
+  "numbers": {
+    "letter": [
+      "Your operation: Tuesday 12 January",
+      "Arrive at 7.15 am at the main door.",
+      "• Water is allowed until 6 am",
+      "If you cannot come, ring 0100 4471 before Friday.",
+      "St Anne Hospital, Ward 4, made-up letter"
+    ],
+    "silence": [
+      "Your operation: Tuesday 12 January",
+      "Arrive at 7.15 am at the main door.",
+      "• Water is allowed until 6 am",
+      "If you cannot come, ring 0100 4471 before Friday.",
+      "St Anne Hospital, Ward 4, made-up letter",
+      "0 of 13",
+      "3",
+      "4",
+      "2",
+      "1",
+      "4 of 13",
+      "6",
+      "7",
+      "8"
+    ],
+    "name": [
+      "Your operation: Tuesday 12 January",
+      "Arrive at 7.15 am at the main door.",
+      "• Water is allowed until 6 am",
+      "If you cannot come, ring 0100 4471 before Friday.",
+      "St Anne Hospital, Ward 4, made-up letter",
+      "1",
+      "2",
+      "3",
+      "4",
+      "5",
+      "6",
+      "7",
+      "8",
+      "9"
+    ],
+    "after": [
+      "Your operation: Tuesday 12 January",
+      "1",
+      "2",
+      "Arrive at 7.15 am at the main door.",
+      "3",
+      "4",
+      "5",
+      "• Water is allowed until 6 am",
+      "6",
+      "7",
+      "8",
+      "1 · Heading level 1",
+      "2 · Text",
+      "3 · Text"
+    ],
+    "why": [
+      "Your operation: Tuesday 12 January",
+      "Arrive at 7.15 am at the main door.",
+      "• Water is allowed until 6 am",
+      "If you cannot come, ring 0100 4471 before Friday.",
+      "St Anne Hospital, Ward 4, made-up letter",
+      "Water is allowed until 6 am",
+      "Arrive at 7.15 am"
+    ],
+    "real": [],
+    "whole": [
+      "Your operation: Tuesday 12 January",
+      "Arrive at 7.15 am at the main door.",
+      "• Water is allowed until 6 am",
+      "If you cannot come, ring 0100 4471 before Friday.",
+      "St Anne Hospital, Ward 4, made-up letter",
+      "7 failed checks",
+      "7 → 1"
+    ],
+    "end": [
+      "Your operation: Tuesday 12 January",
+      "1",
+      "2",
+      "Arrive at 7.15 am at the main door.",
+      "3",
+      "4",
+      "5",
+      "• Water is allowed until 6 am",
+      "6",
+      "7",
+      "8",
+      "9"
+    ]
+  },
+  "away": [],
+  "grounds": {
+    "letter": "rgb(13, 42, 51)",
+    "silence": "rgb(59, 29, 32)",
+    "name": "rgb(28, 37, 96)",
+    "after": "rgb(16, 64, 47)",
+    "why": "rgb(42, 28, 58)",
+    "real": "rgb(15, 17, 22)",
+    "whole": "rgb(51, 36, 15)",
+    "end": "rgb(16, 64, 47)"
+  },
+  "deep": {
+    "letter": false,
+    "silence": false,
+    "name": true,
+    "after": false,
+    "why": false,
+    "real": false,
+    "whole": false,
+    "end": false
+  },
+  "lit": {
+    "letter": true,
+    "silence": true,
+    "name": true,
+    "after": true,
+    "why": true,
+    "real": true,
+    "whole": true,
+    "end": true
+  },
+  "bright": {
+    "end": [
+      0.4055786583151371,
+      0.506609896967995,
+      0.46939215686268815
+    ],
+    "after": [
+      0.3761860248728984,
+      0.4872498978757767,
+      0.44460422340228484
+    ],
+    "real": [
+      0.4164472585330346,
+      0.42082565132536937,
+      0.4356622185910964
+    ],
+    "letter": [
+      0.5080326230028773,
+      0.558518484477116,
+      0.5678604189360583
+    ],
+    "whole": [
+      0.40150287082424807,
+      0.3955972108750882,
+      0.363594487563544
+    ],
+    "silence": [
+      0.5645887572620589,
+      0.5065129697712267,
+      0.5050094748547131
+    ],
+    "name": [
+      0.5116719657769716,
+      0.5299611133805527,
+      0.6341666326252239
+    ],
+    "why": [
+      0.4775577455518338,
+      0.45546982797740504,
+      0.4949677060639177
+    ]
+  },
+  "views": {},
+  "draft": "797cda3d07db",
+  "weakest": {},
+  "reviewed": "797cda3d07db",
+  "known": [
+    "silence: the whole letter stays in view and is dense",
+    "name: numbers land on the letter again",
+    "why: a second list of the same lines",
+    "film: 41 % of the usual picture is full of small detail",
+    "film: Only 33 % of the usual picture is calm"
+  ]
+}

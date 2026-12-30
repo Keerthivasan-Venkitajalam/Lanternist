@@ -1,0 +1,60 @@
+{
+  "chords": [
+    1,
+    6,
+    4,
+    5
+  ],
+  "scenes": {
+    "letter": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "silence": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "name": {
+      "play": [
+        "felt"
+      ],
+      "energy": 2
+    },
+    "after": {
+      "play": [
+        "felt",
+        "marimba"
+      ],
+      "energy": 2
+    },
+    "why": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "real": {
+      "play": [
+        "felt"
+      ],
+      "energy": 2
+    },
+    "whole": {
+      "play": [
+        "felt",
+        "marimba"
+      ],
+      "energy": 3
+    },
+    "end": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    }
+  }
+}

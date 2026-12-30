@@ -1,0 +1,30 @@
+{
+  "does": "Tags a PDF so a screen reader reads the date first; also checks, fixes, reads scans and handles folders on your computer.",
+  "does_not": "It does not write alt text; a person does.",
+  "remember": "The headline of the letter numbered 13, then numbered 1.",
+  "bored": {
+    "scene": "name",
+    "why": "Numbers land on the letter a second time before anything new is heard."
+  },
+  "advert": "Nothing leaves your computer",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "silence",
+      "why": "the whole letter stays in view and is dense",
+      "change": "keep it, every line is numbered in turn"
+    },
+    {
+      "scene": "name",
+      "why": "numbers land on the letter again",
+      "change": "shorten the scene in a later cut"
+    },
+    {
+      "scene": "why",
+      "why": "a second list of the same lines",
+      "change": "shorten the scene in a later cut"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "One letter carries the story and every claim on screen is backed by real output; the pages are denser than the engine likes, because the letter itself is the subject."
+}

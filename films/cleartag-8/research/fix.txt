@@ -1,0 +1,18 @@
+$ npx vitest run film/research/fix.test.ts
+before: 7 failed checks
+  - Document is tagged
+  - Marked as a tagged PDF
+  - Document has a title
+  - XMP metadata stream
+  - Window shows the title, not the file name
+  - Document language is set
+  - Fonts are embedded
+applied:
+  + Tags added automatically: 3 headings, 4 paragraphs, 2 lists (5 items)
+  + 1 decoration marked as artifacts
+  + Reading order taken from the layout on 1 page, where the drawing order mixed up the columns
+  + Title set to “Your operation: Tuesday 12 January”
+  + Language set to en
+  + XMP metadata updated
+after: 1 failed checks
+  - Fonts are embedded

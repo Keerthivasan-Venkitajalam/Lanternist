@@ -112,6 +112,14 @@ export function checkLook(l: LookFile, before: Past[], name: string, dealt: Deal
     serif = ['Fraunces', 'Newsreader', 'Instrument Serif', 'Literata', 'Spectral', 'Young Serif'].includes(l.fonts.head);
   if (lum(l.ground) > 0.7 && g.h > 25 && g.h < 60 && g.c < 0.2 && a.h < 32 && a.c > 0.3 && serif)
     f.push(fault('look', 'Cream paper, a serif and a rust accent: every model does this first', 'Change at least two of the three'));
+  if (l.medium === 'page' && l.fonts.head === l.fonts.body)
+    f.push(
+      fault(
+        'fonts',
+        `Headlines and text are both ${l.fonts.head}`,
+        'A film of pages lives from its type. Give the headlines a font with a character of its own, from the world of the case',
+      ),
+    );
   if (lum(l.ground) < 0.03 && ((a.h > 235 && a.h < 300) || (a.h > 160 && a.h < 200) || (a.h > 75 && a.h < 160 && a.c > 0.6)) && l.fonts.head === l.fonts.body)
     f.push(fault('look', 'Near black with one neon colour: every model does this second', 'Let the colours come from the materials'));
   if (

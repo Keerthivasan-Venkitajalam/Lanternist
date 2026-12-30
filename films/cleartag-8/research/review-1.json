@@ -1,0 +1,29 @@
+{
+  "does": "It tags a PDF so a screen reader reads it in the right order, here a hospital letter, and also checks, fixes and reads scans on your computer.",
+  "does_not": "It does not write alt text; a person has to.",
+  "remember": "The letter where the date is numbered 13 of 13, then numbered 1.",
+  "bored": {
+    "scene": "why",
+    "why": "A second list of the same thirteen lines, and while the rows travel they pile up on each other and cannot be read."
+  },
+  "advert": "Nothing leaves your computer",
+  "untrue": "none. The report screenshot and the letter have different counts because they are different documents, and both are labelled.",
+  "weakest": [
+    {
+      "scene": "why",
+      "why": "rows overlap while moving",
+      "change": "fade the old order out and bring the new one in row by row"
+    },
+    {
+      "scene": "real",
+      "why": "the close view is half blank white page",
+      "change": "centre the screen reader list"
+    },
+    {
+      "scene": "end",
+      "why": "the whole dense letter competes with the name",
+      "change": "let the letter run out of the frame so only its top stays"
+    }
+  ],
+  "by": "myself"
+}

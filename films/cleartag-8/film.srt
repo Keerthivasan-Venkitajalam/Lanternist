@@ -1,0 +1,79 @@
+1
+00:00:00,600 --> 00:00:03,370
+Tomorrow someone has a knee operation.
+
+2
+00:00:05,300 --> 00:00:08,220
+They can't see it, so it's read aloud.
+
+3
+00:00:08,300 --> 00:00:10,209
+It starts with the footer.
+
+4
+00:00:10,600 --> 00:00:13,920
+The date comes last, thirteenth of thirteen.
+
+5
+00:00:17,900 --> 00:00:20,540
+ClearTag gives every mark a name.
+
+6
+00:00:20,900 --> 00:00:23,660
+Read this. Skip that.
+
+7
+00:00:25,500 --> 00:00:27,600
+Now it starts with the date.
+
+8
+00:00:28,200 --> 00:00:30,960
+Then the night before, as a list.
+
+9
+00:00:32,000 --> 00:00:36,490
+Same ink, same page. Only the order is new.
+
+10
+00:00:40,400 --> 00:00:43,300
+Whoever made the file typed the heading last.
+
+11
+00:00:44,000 --> 00:00:48,130
+ClearTag writes the order in, without redrawing anything.
+
+12
+00:00:50,400 --> 00:00:53,580
+Here is ClearTag on a sample city report.
+
+13
+00:00:53,800 --> 00:00:56,350
+Its file arrived with no tags.
+
+14
+00:00:57,400 --> 00:01:00,020
+Now headings and lists are announced.
+
+15
+00:01:02,900 --> 00:01:06,020
+A scan? It reads the words first.
+
+16
+00:01:06,100 --> 00:01:08,949
+On the letter, seven checks failed.
+
+17
+00:01:09,500 --> 00:01:13,120
+It filled in title and language. One is left.
+
+18
+00:01:13,200 --> 00:01:15,820
+A whole folder? Fix all.
+
+19
+00:01:15,900 --> 00:01:20,309
+Nothing gets uploaded. Alt text still needs a person.
+
+20
+00:01:20,600 --> 00:01:23,630
+Tuesday, the twelfth of January.

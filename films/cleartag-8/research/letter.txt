@@ -1,0 +1,32 @@
+$ npx vitest run film/research/letter.test.ts
+BEFORE: untagged, text in the order the file draws it:
+  1. St Anne Hospital, Ward 4, made-up letter
+  2. If you cannot come, ring 0100 4471 before Friday.
+  3. Bring
+  4. • Your medicines in their boxes
+  5. • Someone to take you home
+  6. The night before
+  7. • Eat nothing after midnight
+  8. • Water is allowed until 6 am
+  9. • Stop taking warfarin three days before
+  10. Dear patient, your knee operation has been booked.
+  11. Please read this letter to the end before the day.
+  12. Arrive at 7.15 am at the main door.
+  13. Your operation: Tuesday 12 January
+summary: {"pages":1,"headings":3,"paragraphs":4,"lists":2,"listItems":5,"figures":0,"tables":0,"contents":0,"reordered":1,"links":0,"fields":0,"artifacts":1,"pagination":0}
+same drawing as the original: true
+AFTER ClearTag, what a screen reader is given:
+  1. Heading level 1: Your operation: Tuesday 12 January
+  2. Text: Dear patient, your knee operation has been booked. Please read this letter to the end before the day.
+  3. Text: Arrive at 7.15 am at the main door.
+  4. Heading level 2: The night before
+  5. List, 3 items: 
+  6. Item: • Eat nothing after midnight
+  7. Item: • Water is allowed until 6 am
+  8. Item: • Stop taking warfarin three days before
+  9. Heading level 1: Bring
+  10. List, 2 items: 
+  11. Item: • Your medicines in their boxes
+  12. Item: • Someone to take you home
+  13. Text: If you cannot come, ring 0100 4471 before Friday.
+  14. Text: St Anne Hospital, Ward 4, made-up letter

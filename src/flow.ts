@@ -256,7 +256,15 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean,
         ),
       );
   for (const [file, p] of photos)
-    if (p.sharp < 0.8 && !/(^|[/_-])(icon|logo|mark)/i.test(file))
+    if (p.sharp > 1.12)
+      f.push(
+        fault(
+          file,
+          `${file} is stretched to ${Math.round(p.sharp * 100)} % of its size, and looks blurred`,
+          'Show it at 100 % or less, take a larger picture of the real thing, or build the part that matters in html with its real words. Blurred windows were the worst fault in two comparisons',
+        ),
+      );
+    else if (p.sharp < 0.8 && !/(^|[/_-])(icon|logo|mark)/i.test(file))
       f.push(
         fault(
           `${where}, ${file}`,
@@ -307,6 +315,11 @@ export const TOPICS = Object.keys(guides);
 export const guide = (topic: string): Answer => {
   const name = guides[topic] ? topic : (TOPICS.find((t) => t === `${topic}s` || `${t}s` === topic) ?? '');
   return guides[name] ? ok(guides[name]()) : refuse(`There is no guide "${topic}". There are: ${TOPICS.join(', ')}`);
+};
+/** Two grounds that look like one. A dark green and a dark red are close in numbers and far apart for the eye, so the tint is compared too. */
+export const sameGround = (a: number[], b: number[]) => {
+  const tint = (c: number[]) => c.map((v) => v / Math.max(24, ...c));
+  return Math.max(...a.map((v, i) => Math.abs(v - b[i]!))) < 40 && Math.max(...tint(a).map((v, i) => Math.abs(v - tint(b)[i]!))) < 0.3;
 };
 const beginning = (s: string) => readFileSync(join(home, 'example', s), 'utf8');
 
@@ -1017,15 +1030,41 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
     s.grounds = { ...s.grounds, ...(g ? { [me.id]: g } : {}) };
     s.deep = { ...s.deep, [me.id]: pages.some((x) => x.info.deep) };
     const all = Object.entries(s.grounds).filter(([k]) => scenes.some((x) => x.id === k)),
-      like = all.filter(([, x]) => Math.max(...rgb(x).map((v, i) => Math.abs(v - rgb(g ?? x)[i]!))) < 40).map(([k]) => k);
-    if (like.length > 3 && like.length > all.length * 0.67)
+      grounds = all.reduce<{ g: string; of: string[] }[]>((l, [k, x]) => {
+        const e = l.find((y) => sameGround(rgb(y.g), rgb(x)));
+        if (e) e.of.push(k);
+        else l.push({ g: x, of: [k] });
+        return l;
+      }, []),
+      most = [...grounds].sort((x, y) => y.of.length - x.of.length)[0];
+    if (grounds.length > 2 && g && !most!.of.includes(me.id))
       f.push(
         fault(
           me.id,
-          `${like.join(', ')} all stand on the same ground, ${g}`,
-          'It looks like slides. Another ground for this scene, with a reason: dark while it is wrong, light when it is right, or the page itself so large that it fills the picture',
+          `The ${grounds.length}. ground of this film: ${grounds.map((x) => `${x.g} in ${x.of.join(', ')}`).join('; ')}`,
+          `A new background for every scene is what the judges called a slide template. Stay on ${most!.g}, and let the accent and the light tell where the story is. One scene, the solution or the end, may stand on another`,
         ),
       );
+    // The same thing in the same place at the same size, scene after scene, is a slide with other words beside it.
+    const m = pages.map((x) => x.info.frame).filter((x) => x !== undefined),
+      mid = m[Math.floor(m.length / 2)];
+    s.frames = Object.fromEntries(Object.entries(s.frames ?? {}).filter(([k]) => k !== me.id && scenes.some((x) => x.id === k)));
+    if (mid) {
+      const now = [mid.x, mid.y, mid.w, mid.h],
+        moves = Math.max(...m.map((x) => Math.max(Math.abs(x.w - mid.w), Math.abs(x.x - mid.x), Math.abs(x.y - mid.y)))) > 0.14,
+        same = Object.entries(s.frames)
+          .filter(([, x]) => x.every((v, i) => Math.abs(v - now[i]!) < 0.09))
+          .map(([k]) => k);
+      if (same.length > 1 && !moves && me.job !== 'return')
+        f.push(
+          fault(
+            me.id,
+            `The thing stands where it stood in ${same.join(' and ')}, in the same size`,
+            "Go in: p.camera(t, [[0, {}], [2.5, { at: '.the-part', fill: 0.6 }]]) until the part that matters fills the picture, put it on the other side, or take it apart with p.apart",
+          ),
+        );
+      s.frames[me.id] = now;
+    }
     s.lit = { ...s.lit, [me.id]: pages.some((x) => x.info.lit) };
     if (Object.keys(s.lit).length > 2 && Object.values(s.lit).filter(Boolean).length < 2)
       f.push(
@@ -1103,7 +1142,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
         ? `\nTake ${best.n} measured better than this one: ${best.hard} hard and ${best.soft} soft faults there, ${bad} and ${soft} here. It is in film/build/takes/${me.id}-${best.n}.mjs.`
         : '',
     seen = typeof data.seen === 'string' && wordsOf(data.seen).length > 7;
-  const may = !bad || takes.length > 4,
+  const may = !bad || takes.length > 2,
     why = typeof data.because === 'string' ? data.because : undefined;
   if (seen && shownBefore && may && (takes.length > 1 || s.tries[`seen-${me.id}`] !== undefined || s.draft)) {
     // What was let through in an earlier take of this scene is not true any more.
@@ -1123,7 +1162,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
     : !shownBefore
       ? 'NOT KEPT YET: the file has changed, so these pictures are new. Look at them now, then say what they show.\n'
       : bad
-        ? `NOT KEPT: something measured is still wrong. Change it; a reason ("because") counts from take 5 on, this is take ${takes.length}.\n`
+        ? `NOT KEPT: something measured is still wrong. Change it; a reason ("because") counts from take 3 on, this is take ${takes.length}.\n`
         : takes.length < 2 && !s.draft
           ? 'NOT KEPT YET: a scene is kept from its second take on. Change the weakest thing in the file first.\n'
           : '';
@@ -1333,12 +1372,12 @@ export async function ready(project: string, quality: 'draft' | 'final'): Promis
     );
   const disk = statfsSync(film.dir),
     free = (disk.bavail * disk.bsize) / 1e9;
-  if (quality === 'final' && free < 1.5)
-    return refuse(`There are only ${free.toFixed(1)} GB free on this disk. The final film needs about 1.5 GB while it is made. Ask the person to make room.`);
-  if (free < 0.5) return refuse(`There are only ${Math.round(free * 1000)} MB free on this disk. A draft needs about 500. Ask the person to make room.`);
+  if (quality === 'final' && free < 0.7)
+    return refuse(`There are only ${free.toFixed(1)} GB free on this disk. The final film needs about 0.7 GB while it is made. Ask the person to make room.`);
+  if (free < 0.4) return refuse(`There are only ${Math.round(free * 1000)} MB free on this disk. A draft needs about 400. Ask the person to make room.`);
   const low =
-    quality === 'draft' && free < 2
-      ? `There are only ${free.toFixed(1)} GB free on this disk. The draft fits; the final film will need about 1.5 GB. Tell the person now.\n`
+    quality === 'draft' && free < 1.2
+      ? `There are only ${free.toFixed(1)} GB free on this disk. The draft fits; the final film will need about 0.7 GB. Tell the person now.\n`
       : '';
   const lost = film.script.scenes.filter((x) => !film.has(`shots/${x.id}.mjs`));
   if (lost.length || !film.has('score.json'))

@@ -333,3 +333,14 @@ describe('a script', () => {
     expect(i.hero).toBeGreaterThan(0.2);
   });
 });
+it('sees that a dark green and a dark red are two grounds, and two dark greens one', () => {
+  const green = [16, 64, 47],
+    red = [59, 29, 32],
+    night = [28, 37, 96];
+  expect(flow.sameGround(green, red)).toBe(false);
+  expect(flow.sameGround(green, night)).toBe(false);
+  expect(flow.sameGround(red, night)).toBe(false);
+  expect(flow.sameGround(green, [20, 70, 50])).toBe(true);
+  expect(flow.sameGround([12, 12, 14], [18, 16, 20])).toBe(true);
+  expect(flow.sameGround([250, 248, 240], [240, 240, 238])).toBe(true);
+});

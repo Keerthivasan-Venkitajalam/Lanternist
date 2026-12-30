@@ -1,0 +1,1074 @@
+{
+  "concepts": [
+    {
+      "id": "operation",
+      "source": "case",
+      "person": "a blind patient, opening a letter the night before",
+      "needs": "the date, and what not to eat or take",
+      "without": "the reading starts at the footer and the date comes 13th of 13",
+      "cost": "the patient eats before the operation or misses it, and waits months for a new date",
+      "with": "the date is the first thing said",
+      "sentence": "A blind patient needs the date of their operation and hears it dead last, because the letter file draws its heading last and ClearTag names every mark in the order it is meant to be read",
+      "maps": [
+        {
+          "picture": "the hospital letter page",
+          "means": "the PDF"
+        },
+        {
+          "picture": "numbered boxes landing on the page",
+          "means": "the tags, in reading order"
+        },
+        {
+          "picture": "a voice line lighting one line at a time",
+          "means": "what the screen reader says"
+        },
+        {
+          "picture": "the grey strike over the printed rule",
+          "means": "an artifact it skips"
+        }
+      ],
+      "data": [
+        {
+          "fact": "after",
+          "sets": "the number of items counted as they are read"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "the boxes and numbers appear on the untouched letter"
+        },
+        {
+          "fact": "checks",
+          "shown": "a list of ticks and crosses beside the letter"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a photographed letter gets words under the print"
+        },
+        {
+          "fact": "reader",
+          "shown": "the lines light one by one as read"
+        },
+        {
+          "fact": "fixes",
+          "shown": "title and language are filled into the file properties, the page unchanged"
+        },
+        {
+          "fact": "batch",
+          "shown": "a stack of letters gets the same boxes"
+        },
+        {
+          "fact": "local",
+          "shown": "the letter never leaves the drawn laptop edge"
+        }
+      ],
+      "turn": "the letter looks finished and clear, but the reading starts at the footer and the date is last; then the same page, same ink, reads the date first",
+      "rule": "only what is named is lit; unnamed ink stays grey",
+      "breaks": "a real screen reader may guess an order of its own",
+      "first": "the letter, sharp, with one question: when is the operation?",
+      "limit": "a picture slot stays empty: it will not write the description for you",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "paper",
+        "type",
+        "ink boxes"
+      ]
+    },
+    {
+      "id": "scanmum",
+      "source": "case",
+      "person": "a parent who hears the page",
+      "needs": "the date the fee is due",
+      "without": "the reader says nothing at all about the whole letter",
+      "cost": "the child misses the school trip because the fee is late",
+      "with": "the date and sum are read",
+      "sentence": "A parent who cannot see needs the school trip fee date and hears nothing, because the school sent a photo of the page and ClearTag writes the words under the picture and names them",
+      "maps": [
+        {
+          "picture": "the crooked scan",
+          "means": "an image-only PDF"
+        },
+        {
+          "picture": "silence shown as a flat line",
+          "means": "no text for the reader"
+        },
+        {
+          "picture": "invisible words rising under print",
+          "means": "OCR text layer"
+        },
+        {
+          "picture": "numbered boxes",
+          "means": "tags"
+        }
+      ],
+      "data": [
+        {
+          "fact": "ocr",
+          "sets": "words rise in the count read"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "boxes over the read words"
+        },
+        {
+          "fact": "checks",
+          "shown": "crosses turning into ticks"
+        },
+        {
+          "fact": "ocr",
+          "shown": "the flat line becomes words"
+        },
+        {
+          "fact": "reader",
+          "shown": "the words light as spoken"
+        },
+        {
+          "fact": "fixes",
+          "shown": "title and language added"
+        },
+        {
+          "fact": "batch",
+          "shown": "other forms follow"
+        },
+        {
+          "fact": "local",
+          "shown": "nothing leaves the table"
+        }
+      ],
+      "turn": "the page is perfectly readable to eyes and totally empty to the reader",
+      "rule": "grey until named",
+      "breaks": "handwriting is not read",
+      "first": "a crooked notice and a flat line",
+      "limit": "a handwritten note on it stays grey",
+      "medium": "page",
+      "odds": 0.35,
+      "materials": [
+        "paper",
+        "scan grain",
+        "ink"
+      ]
+    },
+    {
+      "id": "gran",
+      "source": "case",
+      "person": "a tenant who listens",
+      "needs": "the last day to reply to the notice",
+      "without": "the small print is read first and the date comes last",
+      "cost": "the tenant misses the reply date and loses the right to object",
+      "with": "the reply date is read first of all",
+      "sentence": "A tenant who only listens needs the last day to answer a rent notice and gets it after the small print, because the file was drawn footer first and ClearTag reorders by layout",
+      "maps": [
+        {
+          "picture": "the notice",
+          "means": "the PDF"
+        },
+        {
+          "picture": "the read pointer jumping about",
+          "means": "drawing order"
+        },
+        {
+          "picture": "boxes in order",
+          "means": "tags"
+        },
+        {
+          "picture": "a calendar page",
+          "means": "the date at stake"
+        }
+      ],
+      "data": [
+        {
+          "fact": "before",
+          "sets": "the pointer passes every other line before the date"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "the order is fixed on the notice and its boxes"
+        },
+        {
+          "fact": "checks",
+          "shown": "findings listed on the notice and its boxes"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a scanned notice gets words on the notice and its boxes"
+        },
+        {
+          "fact": "reader",
+          "shown": "pointer reads on the notice and its boxes"
+        },
+        {
+          "fact": "fixes",
+          "shown": "properties filled on the notice and its boxes"
+        },
+        {
+          "fact": "batch",
+          "shown": "a folder of notices on the notice and its boxes"
+        },
+        {
+          "fact": "local",
+          "shown": "stays local in the picture on the notice and its boxes"
+        }
+      ],
+      "turn": "it seems to read fine, then the date arrives last",
+      "rule": "pointer only moves over named things",
+      "breaks": "it cannot judge the meaning",
+      "first": "the notice with a date circled by nobody",
+      "limit": "small text a person must still check",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "paper",
+        "type"
+      ]
+    },
+    {
+      "id": "museum",
+      "source": "object",
+      "sentence": "A PDF is a chessboard laid without a move list, because both hold pieces in place and ClearTag writes down the order of play without moving one piece, named to read or skip",
+      "maps": [
+        {
+          "picture": "pieces",
+          "means": "marks on the page"
+        },
+        {
+          "picture": "the move list",
+          "means": "the tag tree"
+        },
+        {
+          "picture": "a piece left off the list",
+          "means": "an artifact"
+        },
+        {
+          "picture": "the unmoved board",
+          "means": "identical drawing"
+        }
+      ],
+      "data": [
+        {
+          "fact": "after",
+          "sets": "42 numbered moves"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "numbers written beside pieces (pieces, the move list)"
+        },
+        {
+          "fact": "checks",
+          "shown": "an arbiter ticks rules (pieces, the move list)"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a photo of a board is turned into pieces (pieces, the move list)"
+        },
+        {
+          "fact": "reader",
+          "shown": "a caller reads the list aloud (pieces, the move list)"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the score sheet header filled (pieces, the move list)"
+        },
+        {
+          "fact": "batch",
+          "shown": "many boards in a hall (pieces, the move list)"
+        },
+        {
+          "fact": "local",
+          "shown": "the club room door stays shut (pieces, the move list)"
+        }
+      ],
+      "turn": "the board never changes, yet now it can be told",
+      "rule": "a numbered flag means named",
+      "breaks": "chess has one order; pages have layouts",
+      "first": "a full board and silence",
+      "limit": "pieces no rule covers",
+      "medium": "studio",
+      "odds": 0.06,
+      "materials": [
+        "wood",
+        "brass",
+        "paper"
+      ]
+    },
+    {
+      "id": "tram",
+      "source": "place",
+      "sentence": "A page is a tram depot with no line numbers, because both have everything parked and nobody can say which goes first until ClearTag paints a number on each, named to read or skip",
+      "maps": [
+        {
+          "picture": "trams",
+          "means": "blocks of text"
+        },
+        {
+          "picture": "painted numbers",
+          "means": "reading order"
+        },
+        {
+          "picture": "sand piles",
+          "means": "artifacts"
+        },
+        {
+          "picture": "the departure voice",
+          "means": "screen reader"
+        }
+      ],
+      "data": [
+        {
+          "fact": "after",
+          "sets": "42 trams in a row"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "trams numbered (trams, painted numbers)"
+        },
+        {
+          "fact": "checks",
+          "shown": "inspector checks (trams, painted numbers)"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a photo of a tram becomes a tram (trams, painted numbers)"
+        },
+        {
+          "fact": "reader",
+          "shown": "announcer calls them (trams, painted numbers)"
+        },
+        {
+          "fact": "fixes",
+          "shown": "name boards filled (trams, painted numbers)"
+        },
+        {
+          "fact": "batch",
+          "shown": "many depots in the picture (trams, painted numbers)"
+        },
+        {
+          "fact": "local",
+          "shown": "gate closed in the picture (trams, painted numbers)"
+        }
+      ],
+      "turn": "they look parked in order but leave in the wrong one",
+      "rule": "only numbered trams move",
+      "breaks": "trams move, text does not",
+      "first": "a still yard",
+      "limit": "a tram with no driver",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "steel",
+        "enamel"
+      ]
+    },
+    {
+      "id": "wine",
+      "source": "trade",
+      "sentence": "Tagging is a cellarer labelling bottles without opening them, because both name what is inside while leaving it untouched",
+      "maps": [
+        {
+          "picture": "bottles",
+          "means": "marks"
+        },
+        {
+          "picture": "labels",
+          "means": "tags"
+        },
+        {
+          "picture": "the sealed cork",
+          "means": "unchanged drawing"
+        },
+        {
+          "picture": "the cellar book",
+          "means": "structure tree"
+        }
+      ],
+      "data": [
+        {
+          "fact": "eighty",
+          "sets": "80 racks"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "labels tied on (bottles, labels)"
+        },
+        {
+          "fact": "checks",
+          "shown": "taste list in the picture (bottles, labels)"
+        },
+        {
+          "fact": "ocr",
+          "shown": "dusty bottle gets read by candle (bottles, labels)"
+        },
+        {
+          "fact": "reader",
+          "shown": "sommelier reads the book (bottles, labels)"
+        },
+        {
+          "fact": "fixes",
+          "shown": "shelf signs in the picture (bottles, labels)"
+        },
+        {
+          "fact": "batch",
+          "shown": "rows of racks (bottles, labels)"
+        },
+        {
+          "fact": "local",
+          "shown": "cellar locked (bottles, labels)"
+        }
+      ],
+      "turn": "You believe the bottles are all alike and ready to serve; then one is asked for and nobody can say which, until labels appear and each can be named.",
+      "rule": "labelled bottles glow",
+      "breaks": "labels do not judge the wine",
+      "first": "a wall of bare bottles",
+      "limit": "a bottle with no vintage a person must taste",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "glass",
+        "paper",
+        "wax"
+      ]
+    },
+    {
+      "id": "fieldguide",
+      "source": "genre",
+      "sentence": "A PDF page is a field guide plate where no bird is captioned, because both show everything and name nothing until ClearTag letters each one",
+      "maps": [
+        {
+          "picture": "birds",
+          "means": "headings, lists, tables"
+        },
+        {
+          "picture": "captions",
+          "means": "tags"
+        },
+        {
+          "picture": "the plate",
+          "means": "page"
+        },
+        {
+          "picture": "twigs crossed out",
+          "means": "artifacts"
+        }
+      ],
+      "data": [
+        {
+          "fact": "after",
+          "sets": "plate numbers 1 to 42"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "captions appear (birds, captions)"
+        },
+        {
+          "fact": "checks",
+          "shown": "checklist in the picture (birds, captions)"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a smudged plate is redrawn readable (birds, captions)"
+        },
+        {
+          "fact": "reader",
+          "shown": "a guide reads captions (birds, captions)"
+        },
+        {
+          "fact": "fixes",
+          "shown": "plate title printed (birds, captions)"
+        },
+        {
+          "fact": "batch",
+          "shown": "many plates in the picture (birds, captions)"
+        },
+        {
+          "fact": "local",
+          "shown": "the book stays on your desk (birds, captions)"
+        }
+      ],
+      "turn": "a picture that looks complete has no words",
+      "rule": "caption means it can be said",
+      "breaks": "a bird guide names species, not order",
+      "first": "an unlabelled plate",
+      "limit": "one bird left for the expert",
+      "medium": "print",
+      "odds": 0.08,
+      "materials": [
+        "cut paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "xray",
+      "source": "artefact",
+      "sentence": "The page is two sheets, the ink and the hidden list behind it, because both belong to one file and ClearTag writes only the second, named to read or skip",
+      "maps": [
+        {
+          "picture": "top sheet",
+          "means": "drawing"
+        },
+        {
+          "picture": "under sheet",
+          "means": "tag tree"
+        },
+        {
+          "picture": "thread from line to entry",
+          "means": "marked content"
+        },
+        {
+          "picture": "lifting the top sheet",
+          "means": "what a reader hears"
+        }
+      ],
+      "data": [
+        {
+          "fact": "after",
+          "sets": "42 entries"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "threads drawn (top sheet, under sheet)"
+        },
+        {
+          "fact": "checks",
+          "shown": "red pins on failures (top sheet, under sheet)"
+        },
+        {
+          "fact": "ocr",
+          "shown": "text written on the empty sheet for a scan (top sheet, under sheet)"
+        },
+        {
+          "fact": "reader",
+          "shown": "entries light as read (top sheet, under sheet)"
+        },
+        {
+          "fact": "fixes",
+          "shown": "top line of the sheet filled (top sheet, under sheet)"
+        },
+        {
+          "fact": "batch",
+          "shown": "a pile of sheet pairs (top sheet, under sheet)"
+        },
+        {
+          "fact": "local",
+          "shown": "all inside one frame (top sheet, under sheet)"
+        }
+      ],
+      "turn": "two identical pages, one has a blank back",
+      "rule": "the back sheet is what is heard",
+      "breaks": "the sheets are really one file",
+      "first": "a page lifted to reveal blank paper",
+      "limit": "the blank left for alt text",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "paper",
+        "thread"
+      ]
+    },
+    {
+      "id": "name",
+      "source": "name",
+      "sentence": "ClearTag is a clear plastic label sheet laid over the page, because both name everything without covering or changing it",
+      "maps": [
+        {
+          "picture": "clear labels",
+          "means": "tags"
+        },
+        {
+          "picture": "the page seen through",
+          "means": "unchanged drawing"
+        },
+        {
+          "picture": "labels numbered",
+          "means": "order"
+        },
+        {
+          "picture": "a peeled label",
+          "means": "an edit"
+        }
+      ],
+      "data": [
+        {
+          "fact": "samedraw",
+          "sets": "page unchanged pixel for pixel"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "labels drop in the picture (clear labels, the page seen through)"
+        },
+        {
+          "fact": "checks",
+          "shown": "a stamp of pass or fail (clear labels, the page seen through)"
+        },
+        {
+          "fact": "ocr",
+          "shown": "labels over a scan (clear labels, the page seen through)"
+        },
+        {
+          "fact": "reader",
+          "shown": "labels read aloud (clear labels, the page seen through)"
+        },
+        {
+          "fact": "fixes",
+          "shown": "a label on the folder (clear labels, the page seen through)"
+        },
+        {
+          "fact": "batch",
+          "shown": "labels for a stack (clear labels, the page seen through)"
+        },
+        {
+          "fact": "local",
+          "shown": "stays on the desk (clear labels, the page seen through)"
+        }
+      ],
+      "turn": "you see no difference and yet it speaks",
+      "rule": "labels are see-through",
+      "breaks": "no real plastic exists",
+      "first": "a bare page",
+      "limit": "empty label for a picture",
+      "medium": "page",
+      "odds": 0.1,
+      "materials": [
+        "film",
+        "paper"
+      ]
+    },
+    {
+      "id": "silent",
+      "source": "genre",
+      "sentence": "The reading is a silent film whose title cards come in the order the file draws them, because both play what comes next, not what matters first, named to read or skip",
+      "maps": [
+        {
+          "picture": "title cards",
+          "means": "spoken lines"
+        },
+        {
+          "picture": "the reel",
+          "means": "drawing order"
+        },
+        {
+          "picture": "splicing",
+          "means": "reordering"
+        },
+        {
+          "picture": "the projector",
+          "means": "screen reader"
+        }
+      ],
+      "data": [
+        {
+          "fact": "after",
+          "sets": "42 cards"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "cards respliced (title cards, the reel)"
+        },
+        {
+          "fact": "checks",
+          "shown": "a censor card (title cards, the reel)"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a photo of a card made legible (title cards, the reel)"
+        },
+        {
+          "fact": "reader",
+          "shown": "the piano reads (title cards, the reel)"
+        },
+        {
+          "fact": "fixes",
+          "shown": "opening title added (title cards, the reel)"
+        },
+        {
+          "fact": "batch",
+          "shown": "many reels in the picture (title cards, the reel)"
+        },
+        {
+          "fact": "local",
+          "shown": "one cinema in the picture (title cards, the reel)"
+        }
+      ],
+      "turn": "the plot comes out backwards though every card is right",
+      "rule": "a card lights when read",
+      "breaks": "film has no layout",
+      "first": "a card saying: bring your medicines",
+      "limit": "a card left blank",
+      "medium": "print",
+      "odds": 0.07,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "knot",
+      "source": "trade",
+      "sentence": "A page is a knotted record cord with no order, because both carry all the facts and only the tying sequence says which comes first, named to read or skip",
+      "maps": [
+        {
+          "picture": "knots",
+          "means": "marks"
+        },
+        {
+          "picture": "cord order",
+          "means": "reading order"
+        },
+        {
+          "picture": "tags on knots",
+          "means": "tags"
+        },
+        {
+          "picture": "loose fluff",
+          "means": "artifacts"
+        }
+      ],
+      "data": [
+        {
+          "fact": "after",
+          "sets": "42 knots"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "cord retied in the picture (knots, cord order)"
+        },
+        {
+          "fact": "checks",
+          "shown": "inspector in the picture (knots, cord order)"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a tangle untied from a photo (knots, cord order)"
+        },
+        {
+          "fact": "reader",
+          "shown": "a reader fingers it (knots, cord order)"
+        },
+        {
+          "fact": "fixes",
+          "shown": "cord label in the picture (knots, cord order)"
+        },
+        {
+          "fact": "batch",
+          "shown": "many cords in the picture (knots, cord order)"
+        },
+        {
+          "fact": "local",
+          "shown": "stays in hand (knots, cord order)"
+        }
+      ],
+      "turn": "the knots do not change, only the path",
+      "rule": "the thread is the order",
+      "breaks": "cords have no pictures",
+      "first": "a hank on a table",
+      "limit": "a knot no one can read",
+      "medium": "studio",
+      "odds": 0.04,
+      "materials": [
+        "cord",
+        "bone"
+      ]
+    },
+    {
+      "id": "stamp",
+      "source": "trade",
+      "sentence": "Tagging is a stamp dealer putting each stamp in a catalogue with a number, because both make a heap findable without altering a stamp, named to read or skip",
+      "maps": [
+        {
+          "picture": "stamps",
+          "means": "marks"
+        },
+        {
+          "picture": "catalogue numbers",
+          "means": "tags"
+        },
+        {
+          "picture": "torn margin",
+          "means": "artifact"
+        },
+        {
+          "picture": "album",
+          "means": "file"
+        }
+      ],
+      "data": [
+        {
+          "fact": "eighty",
+          "sets": "80 albums"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "numbered in album (stamps, catalogue numbers)"
+        },
+        {
+          "fact": "checks",
+          "shown": "condition grades (stamps, catalogue numbers)"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a faded stamp read (stamps, catalogue numbers)"
+        },
+        {
+          "fact": "reader",
+          "shown": "catalogue read aloud (stamps, catalogue numbers)"
+        },
+        {
+          "fact": "fixes",
+          "shown": "album title in the picture (stamps, catalogue numbers)"
+        },
+        {
+          "fact": "batch",
+          "shown": "many albums in the picture (stamps, catalogue numbers)"
+        },
+        {
+          "fact": "local",
+          "shown": "dealer keeps them (stamps, catalogue numbers)"
+        }
+      ],
+      "turn": "You believe the heap of stamps is a collection; then one is asked for and it cannot be found, until numbers turn the unchanged heap into an album.",
+      "rule": "numbered means findable",
+      "breaks": "stamps have no order of reading",
+      "first": "a heap",
+      "limit": "one that needs an expert",
+      "medium": "studio",
+      "odds": 0.06,
+      "materials": [
+        "paper",
+        "leather"
+      ]
+    },
+    {
+      "id": "mousetrap",
+      "source": "object",
+      "sentence": "A scanned page is a mousetrap drawing with no labels, because every mark drawn on it must be named something to read or something to skip before anyone can use it",
+      "maps": [
+        {
+          "picture": "the drawing",
+          "means": "the page"
+        },
+        {
+          "picture": "labels",
+          "means": "tags"
+        },
+        {
+          "picture": "the scratched-out line",
+          "means": "artifacts"
+        },
+        {
+          "picture": "the reading finger",
+          "means": "screen reader"
+        }
+      ],
+      "data": [
+        {
+          "fact": "after",
+          "sets": "42 labels on the drawing"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "labels on the drawing (the drawing, labels)"
+        },
+        {
+          "fact": "checks",
+          "shown": "the drawing gets checked (the drawing, labels)"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a photo of the drawing gets labels (the drawing, labels)"
+        },
+        {
+          "fact": "reader",
+          "shown": "the finger reads labels (the drawing, labels)"
+        },
+        {
+          "fact": "fixes",
+          "shown": "drawing title written (the drawing, labels)"
+        },
+        {
+          "fact": "batch",
+          "shown": "many drawing sheets (the drawing, labels)"
+        },
+        {
+          "fact": "local",
+          "shown": "drawing stays home (the drawing, labels)"
+        }
+      ],
+      "turn": "You believe the drawing explains the trap; then the reading finger finds no label and says nothing, until labels appear and it reads the whole drawing.",
+      "rule": "labels only on named marks",
+      "breaks": "traps have no reading order",
+      "first": "a drawing with no words",
+      "limit": "the spring a person must explain",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "weigh",
+      "source": "place",
+      "sentence": "A page is a weighbridge ticket queue, because every mark that is drawn on it gets a name to read or to skip before it may pass without being changed",
+      "maps": [
+        {
+          "picture": "the lorries",
+          "means": "marks on the page"
+        },
+        {
+          "picture": "tickets",
+          "means": "tags"
+        },
+        {
+          "picture": "the barrier",
+          "means": "the check"
+        },
+        {
+          "picture": "the empty lorry",
+          "means": "an artifact"
+        }
+      ],
+      "data": [
+        {
+          "fact": "after",
+          "sets": "42 lorries pass"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "tickets given to lorries (the lorries, tickets)"
+        },
+        {
+          "fact": "checks",
+          "shown": "the barrier inspects each ticket (the lorries, tickets)"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a photo of a lorry gets a ticket (the lorries, tickets)"
+        },
+        {
+          "fact": "reader",
+          "shown": "tickets called aloud (the lorries, tickets)"
+        },
+        {
+          "fact": "fixes",
+          "shown": "ticket header filled (the lorries, tickets)"
+        },
+        {
+          "fact": "batch",
+          "shown": "many lorries queue (the lorries, tickets)"
+        },
+        {
+          "fact": "local",
+          "shown": "barrier stays on site (the lorries, tickets)"
+        }
+      ],
+      "turn": "all the lorries are there but none is counted",
+      "rule": "ticketed means readable",
+      "breaks": "lorries do not have headings",
+      "first": "a silent yard",
+      "limit": "one lorry a person waves through",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "steel",
+        "paper"
+      ]
+    },
+    {
+      "id": "ledger",
+      "source": "artefact",
+      "sentence": "The structure tree is the page taken apart into its real lines, because each line drawn is named something to read or to skip while not a byte changes",
+      "maps": [
+        {
+          "picture": "the page lines",
+          "means": "drawing operations"
+        },
+        {
+          "picture": "the tree",
+          "means": "tags"
+        },
+        {
+          "picture": "grey lines",
+          "means": "artifacts"
+        },
+        {
+          "picture": "the reading",
+          "means": "screen reader"
+        }
+      ],
+      "data": [
+        {
+          "fact": "after",
+          "sets": "42 leaves on the tree"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "lines slide into the tree (the page lines, the tree)"
+        },
+        {
+          "fact": "checks",
+          "shown": "each line in the tree is checked (the page lines, the tree)"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a scanned line gets words (the page lines, the tree)"
+        },
+        {
+          "fact": "reader",
+          "shown": "the tree lines are read (the page lines, the tree)"
+        },
+        {
+          "fact": "fixes",
+          "shown": "tree root gets a title (the page lines, the tree)"
+        },
+        {
+          "fact": "batch",
+          "shown": "many page trees (the page lines, the tree)"
+        },
+        {
+          "fact": "local",
+          "shown": "the lines never leave (the page lines, the tree)"
+        }
+      ],
+      "turn": "the page looks unchanged while the tree grows",
+      "rule": "a line in the tree is lit",
+      "breaks": "real trees are more abstract",
+      "first": "one page, one empty tree",
+      "limit": "empty alt leaf",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "paper",
+        "thread"
+      ]
+    }
+  ],
+  "out": []
+}

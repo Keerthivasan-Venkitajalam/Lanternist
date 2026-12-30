@@ -24,6 +24,8 @@ export interface State {
   results: Result[];
   /** Scenes of pages in which a light stands on one part. */
   lit?: Record<string, boolean>;
+  /** Where the thing of the film stands, scene by scene. */
+  frames?: Record<string, number[]>;
   /** What was judged before somebody went back to the contest. */
   judged?: Result[];
   concept?: string;

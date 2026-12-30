@@ -344,6 +344,7 @@ export interface Info {
   faint?: [number, number];
   hollow?: boolean;
   lit?: boolean;
+  frame?: { x: number; y: number; w: number; h: number };
   deep?: boolean;
   triangles: number;
 }
@@ -422,6 +423,7 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     info.deep = r.deep;
     if (r.hollow) info.hollow = true;
     if (r.lit) info.lit = true;
+    if (r.frame) info.frame = r.frame;
     // Words that are there and that nobody can read.
     const on = r.texts.filter((x) => !x.meant && x.x + x.w > 0 && x.x < film.W);
     info.faint = [on.filter((x) => x.k < 0.42).length, on.length];

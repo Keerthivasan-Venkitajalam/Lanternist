@@ -129,3 +129,19 @@ it('puts a light on one part, goes through things in an order, and shows what is
   expect(later.prints!.map((x) => x.text)).toContain('1');
   expect(lit.prints!.map((x) => x.text).join()).toContain('You hear it once.');
 });
+it('writes down what the machine says, takes a sheet apart, and tells where it stands', async () => {
+  put(
+    "const i = p.follow(t, [p.$('#b'), p.$('#a')], 1, { every: 1 }); p.log('#log', ['two', 'one'], i); if (t > 2.9) p.apart('#a', '#b', 1);",
+    '<div id="log" data-log></div>',
+  );
+  await th.load();
+  const at2 = (await th.shoot({ times: [2.5], width: 640, samples: 1, measure: true })).info,
+    first = (await th.shoot({ times: [1.2], width: 640, samples: 1, measure: true })).info;
+  const says = (x: typeof at2) => x.prints!.map((q) => q.text).join(' ');
+  expect(says(first)).toContain('1');
+  expect(says(at2)).toMatch(/2 ?one/);
+  // A light nobody can see is no light: the least it does is one half.
+  put("p.light(t, [[0, { at: '#a', dim: 0.05 }]]);");
+  await th.load();
+  expect((await th.shoot({ times: [2], width: 640, samples: 1, measure: true })).info.lit).toBe(true);
+});

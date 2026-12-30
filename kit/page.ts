@@ -63,6 +63,8 @@ h1, h2, h3, p, ul, ol, table, figure, pre, dl, dd { margin: 0; padding: 0; font:
 .sheet::after { content: ""; position: absolute; inset: 0; pointer-events: none; border-radius: inherit; background: linear-gradient(108deg, rgba(255,255,255,.16), rgba(255,255,255,0) 34%, rgba(10,12,30,.13)); }
 .eyebrow { font: 600 28px/1.3 var(--body); letter-spacing: .16em; text-transform: uppercase; color: var(--accent); }
 .panel { padding: 30px 36px; border-radius: 18px; border: 2px solid color-mix(in srgb, currentColor 18%, transparent); background: color-mix(in srgb, currentColor 6%, transparent); box-shadow: 0 30px 70px rgba(0,0,0,.22); }
+[data-log] { display: flex; flex-direction: column; justify-content: flex-end; min-height: 460px; font: 500 34px/1.3 var(--code); }
+.said { margin: 0 0 12px; padding-left: 62px; text-indent: -62px; } .said b { display: inline-block; width: 62px; text-indent: 0; color: var(--accent); font-weight: 600; } .said b:empty { display: none; }
 .chip { display: inline-block; padding: 6px 18px; border-radius: 99px; font: 600 30px/1.3 var(--body); border: 2px solid currentColor; background: color-mix(in srgb, currentColor 14%, transparent); }
 .left, .right { position: absolute; top: 90px; bottom: 90px; display: flex; flex-direction: column; justify-content: center; gap: 28px; }
 .left { left: 5.2%; width: 34%; } .right { left: 44%; right: 5.2%; }
@@ -328,7 +330,7 @@ export class Page {
         if (l.at === undefined) return whole;
         const b = typeof l.at === 'object' && 'w' in l.at ? l.at : this.box(l.at as string | Element),
           a = l.air ?? 14;
-        return { x: b.x - a, y: b.y - a, w: b.w + 2 * a, h: b.h + 2 * a, dim: Math.min(0.8, l.dim ?? 0.74) };
+        return { x: b.x - a, y: b.y - a, w: b.w + 2 * a, h: b.h + 2 * a, dim: Math.min(0.86, Math.max(0.5, l.dim ?? 0.76)) };
       },
       list = [...keys].sort((a, b) => a[0] - b[0]),
       n = list.findLastIndex((k) => k[0] <= t);
@@ -352,7 +354,7 @@ export class Page {
     t: number,
     what: string | Element[],
     from: number,
-    how: { every?: number; colour?: string; dim?: number; line?: boolean; width?: number; side?: 'left' | 'middle' } = {},
+    how: { every?: number; colour?: string; dim?: number; line?: boolean; numbers?: boolean; width?: number; side?: 'left' | 'middle' } = {},
   ) => {
     const list = this.all(what),
       every = how.every ?? 0.5,
@@ -362,7 +364,7 @@ export class Page {
     if (how.dim !== 0)
       this.light(
         t,
-        [[from - 0.8, {}], ...list.slice(0, at + 1).map((e, i): [number, PageLight] => [from + i * every, { at: e, air: 12, dim: how.dim ?? 0.72 }])],
+        [[from - 0.8, {}], ...list.slice(0, at + 1).map((e, i): [number, PageLight] => [from + i * every, { at: e, air: 12, dim: how.dim ?? 0.8 }])],
         Math.min(0.7, every * 0.5),
       );
     for (const [i, e] of list.slice(0, at + 1).entries())
@@ -371,13 +373,56 @@ export class Page {
       const k = ease(t, from + at * every, from + (at + 0.55) * every),
         points = list.slice(0, at + 1).map((e): [number, number] => {
           const b = this.box(e);
-          return [how.side === 'middle' ? b.x + b.w / 2 : b.x - 10, b.y + b.h / 2];
+          return [how.side === 'middle' ? b.x + b.w / 2 : b.x - 32, b.y + b.h / 2];
         }),
         long = points.map((p, i) => (i ? Math.hypot(p[0] - points[i - 1]![0], p[1] - points[i - 1]![1]) : 0)),
         sum = long.reduce((a, b) => a + b, 0) || 1;
       this.trace(points, (sum - long.at(-1)! * (1 - k)) / sum, { colour: c, width: how.width ?? 5, bend: 0.1, dots: 8 });
     }
+    if (how.numbers !== false)
+      for (const [i, e] of list.slice(0, at + 1).entries()) {
+        const b = this.box(e),
+          x = b.x - (how.side === 'middle' ? 0 : 32),
+          y = how.side === 'middle' ? b.y : b.y + b.h / 2,
+          size = i === at ? 22 : 17,
+          ball = document.createElementNS(SVG, 'circle'),
+          n = document.createElementNS(SVG, 'text');
+        ball.setAttribute('cx', String(x));
+        ball.setAttribute('cy', String(y));
+        ball.setAttribute('r', String(size));
+        ball.style.fill = c;
+        n.setAttribute('x', String(x));
+        n.setAttribute('y', String(y + size * 0.38));
+        n.setAttribute('text-anchor', 'middle');
+        n.style.cssText = `font:700 ${size * 1.12}px var(--body);fill:var(--ground)`;
+        n.textContent = String(i + 1);
+        this.marks.append(ball, n);
+      }
     return at;
+  };
+  /** What a machine says, line after line, beside the thing it reads: the newest line is bright, the older ones step back and go. `at` is what p.follow gave back. */
+  log = (where: string, lines: string[], at: number, how: { keep?: number; numbers?: boolean } = {}) => {
+    const keep = how.keep ?? 7;
+    this.$(where).replaceChildren(
+      ...lines
+        .slice(0, at + 1)
+        .slice(-keep)
+        .map((text, i, all) => {
+          const p = document.createElement('p'),
+            n = document.createElement('b');
+          p.className = i === all.length - 1 ? 'said now' : 'said';
+          p.style.opacity = String(i === all.length - 1 ? 1 : 0.4 + (0.4 * (i + 1)) / all.length);
+          n.textContent = how.numbers === false ? '' : String(at - all.length + i + 2);
+          p.append(n, text);
+          return p;
+        }),
+    );
+  };
+  /** Takes the thing apart: it leans back, and its parts come off it in layers, each with its shadow. k from 0 to 1. The strongest picture for "this is what is inside". */
+  apart = (sheet: string, parts: string, k: number, how: { nod?: number; yaw?: number; high?: number; step?: number } = {}) => {
+    this.put(sheet, { nod: (how.nod ?? 16) * k, yaw: (how.yaw ?? -26) * k });
+    this.lift(parts, k, { high: how.high ?? 70, step: how.step ?? 22 });
+    this.leans ||= k > 0.3;
   };
   /** A bar of light goes over a thing from top to bottom, between two seconds. What it has passed is there: `reveal` names those parts. */
   scan = (t: number, what: string | Element, from: number, to: number, how: { reveal?: string; colour?: string } = {}) => {
@@ -494,7 +539,7 @@ export class Page {
       y = a.y + (b.y - a.y) * j;
     const nod = m(a.nod, b.nod),
       yaw = m(a.yaw, b.yaw);
-    this.leans = Math.abs(nod) > 5 || Math.abs(yaw) > 5;
+    this.leans = Math.abs(nod) > 11 || Math.abs(yaw) > 11;
     this.world.style.transform = `translate(${this.W * (0.5 + m(a.side, b.side))}px, ${1080 * (0.5 + m(a.lift, b.lift))}px) perspective(2600px) rotateX(${(nod + 0.5 * Math.sin(t * 0.43)).toFixed(3)}deg) rotateY(${(yaw + 0.9 * Math.sin(t * 0.31 + 0.6)).toFixed(3)}deg) rotate(${m(a.roll, b.roll)}deg) scale(${s}) translate(${-x}px, ${-y}px)`;
   };
   /** Outside the light, where nobody is meant to read now. */
@@ -602,7 +647,8 @@ export class Page {
       photos,
       ground,
       deep,
-      lit: !!this.dark,
+      lit: (this.dark?.dim ?? 0) > 0.4,
+      frame: h && { x: (h.x - o.x) / o.width, y: (h.y - o.y) / o.height, w: h.width / o.width, h: h.height / o.height },
       hollow: !!h && (h.width < 1 || h.height < 1),
       hero: hero ? +Math.max(hero.w * (hero.h > 0 ? 1 : 0), hero.h * (hero.w > 0 ? 1 : 0)).toFixed(3) : undefined,
     };

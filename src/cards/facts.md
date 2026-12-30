@@ -8,6 +8,8 @@ Then find the person. Who opens the file, signs the paper, hears the page, gets 
 
 Look for a gift: one real case in the data, the tests or the output that is already a picture and that a stranger can follow in ten seconds. A network that guesses the results of programs was filmed as a cook who imagines a pie, because one of its real test programs shared apples among pies.
 
+Look for the reason why somebody should care NOW: a law with a date, a cost, a number of people it happens to. Most projects say it somewhere. It is a fact like the others, with its sentence in a file.
+
 Open the pictures of the project at work: its page, its window, its result. Name the best ones in `pictures`, with what a stranger sees on them. They are the proof of the film. If there are none and you can run the project and take one, save it under `film/assets`.
 
 Then step back. `whole` is what a visitor has to know when the film is over: what goes in, what comes out, for whom, and everything it is good for. The rule makes a film memorable; the whole makes somebody use the project. Name in `main` the one ability the project exists for; the film is about that one, and the others come after it. A film that showed only its clever rule was remembered by every judge, and not one would have published it.

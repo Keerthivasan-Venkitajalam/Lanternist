@@ -1,0 +1,183 @@
+{
+  "product": "ClearTag",
+  "address": "keerthivasan-venkitajalam.github.io/cleartag",
+  "mechanism": {
+    "input": "an untagged PDF",
+    "decision": "Every mark drawn on the page is given a name, either something to read or something to skip, without changing a byte of what it draws.",
+    "at": "src/core/autotag.ts:29",
+    "output": "the same-looking PDF, which a screen reader can now read as headings, lists and tables",
+    "usual": "upload the file to a web service or buy a desktop plug-in",
+    "surprise": "the page looks exactly the same, yet now it speaks",
+    "verb": "name"
+  },
+  "whole": {
+    "now": "Public bodies in the US must make web documents accessible by April 26, 2027 (larger ones), and most PDFs fail.",
+    "does": "ClearTag checks, tags and fixes PDFs for accessibility on your own computer, with nothing uploaded.",
+    "main": "tags",
+    "can": [
+      "tags",
+      "checks",
+      "ocr",
+      "reader",
+      "fixes",
+      "batch",
+      "local"
+    ]
+  },
+  "facts": [
+    {
+      "id": "deadline",
+      "says": "Larger public bodies must meet the web accessibility rule by April 26, 2027",
+      "number": "2027",
+      "file": "README.md",
+      "quote": "by **April 26, 2027** for entities serving 50,000 people or more"
+    },
+    {
+      "id": "tags",
+      "says": "It tags untagged PDFs automatically on the computer, and the pages look the same",
+      "file": "README.md",
+      "quote": "**Tags untagged PDFs automatically,** on the computer."
+    },
+    {
+      "id": "same",
+      "says": "Tagging does not change a byte of what is drawn",
+      "file": "src/core/autotag.ts",
+      "quote": "without changing a single byte of what it draws"
+    },
+    {
+      "id": "artifact",
+      "says": "Lines, fills, headers, footers and page numbers are marked as artifacts",
+      "file": "src/core/autotag.ts",
+      "quote": "headers, footers and page numbers) is marked as an artifact"
+    },
+    {
+      "id": "before",
+      "says": "The sample city report gives a screen reader 0 tagged items before",
+      "number": "0",
+      "file": "film/research/run.txt",
+      "quote": "BEFORE a screen reader is given 0 tagged items"
+    },
+    {
+      "id": "after",
+      "says": "After tagging the same report gives 42 items in order",
+      "number": "42",
+      "file": "film/research/run.txt",
+      "quote": "AFTER a screen reader is given 42 items:"
+    },
+    {
+      "id": "samedraw",
+      "says": "The tagged copy draws the same as the original",
+      "file": "film/research/run.txt",
+      "quote": "same drawing as the original: true"
+    },
+    {
+      "id": "checks",
+      "says": "It checks against PDF/UA-1 and related WCAG success criteria",
+      "file": "README.md",
+      "quote": "**Checks** the PDF against PDF/UA-1 (ISO 14289-1) requirements"
+    },
+    {
+      "id": "ocr",
+      "says": "It reads scanned pages with text recognition on the computer",
+      "file": "README.md",
+      "quote": "**Reads scanned pages** (OCR), on the computer."
+    },
+    {
+      "id": "reader",
+      "says": "It shows what a screen reader announces",
+      "file": "README.md",
+      "quote": "Lists what a screen reader announces, element by element"
+    },
+    {
+      "id": "fixes",
+      "says": "It fixes title, language, form field names and more without touching the drawn page",
+      "file": "README.md",
+      "quote": "**Fixes in place** what can be fixed without touching the drawn page"
+    },
+    {
+      "id": "batch",
+      "says": "A whole folder can be triaged and fixed at once",
+      "file": "README.md",
+      "quote": "**Batch triage and Fix all.**"
+    },
+    {
+      "id": "local",
+      "says": "Nothing is uploaded",
+      "file": "PRIVACY.md",
+      "quote": "**No uploads.** Files are read and changed in memory on your computer."
+    },
+    {
+      "id": "eighty",
+      "says": "On 80 real untagged PDFs every file came out fully tagged or marked",
+      "number": "80",
+      "file": "README.md",
+      "quote": "On 80 real untagged PDFs (papers, theses, slides, forms, a 352-page textbook)"
+    },
+    {
+      "id": "letter13",
+      "says": "In the made-up letter the date is 13th of 13 in the order the file draws it",
+      "number": "13",
+      "file": "film/research/letter.txt",
+      "quote": "13. Your operation: Tuesday 12 January"
+    },
+    {
+      "id": "letter1",
+      "says": "After tagging, the date is announced first",
+      "file": "film/research/letter.txt",
+      "quote": "1. Heading level 1: Your operation: Tuesday 12 January"
+    },
+    {
+      "id": "fail7",
+      "says": "The letter failed 7 checks before",
+      "number": "7",
+      "file": "film/research/fix.txt",
+      "quote": "before: 7 failed checks"
+    },
+    {
+      "id": "left1",
+      "says": "After Fix all one failed check is left: fonts are not embedded",
+      "number": "1",
+      "file": "film/research/fix.txt",
+      "quote": "after: 1 failed checks"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "film/assets/autotag.jpg",
+      "shows": "An annual report page with numbered boxes on every heading, paragraph, list item and chart; at the right the screen reader list reads Heading level 1, Annual Report"
+    },
+    {
+      "file": "film/assets/screen-reader.jpg",
+      "shows": "A course syllabus with numbered boxes and a table announced cell by cell"
+    },
+    {
+      "file": "film/assets/scan.jpg",
+      "shows": "A tilted, grainy library notice with boxes over its title, list and timetable, read out at the right"
+    },
+    {
+      "file": "film/assets/batch.jpg",
+      "shows": "Six PDFs after Fix all: failed checks went from 40 to 7"
+    }
+  ],
+  "limits": [
+    {
+      "id": "person",
+      "says": "Passing the automated checks does not make a document accessible; a person still has to judge things like alt text",
+      "file": "README.md",
+      "quote": "Passing every automated check does not make a document accessible or legally compliant."
+    },
+    {
+      "id": "alt",
+      "says": "It never writes alt text or declares conformance by itself",
+      "file": "README.md",
+      "quote": "It never writes alt text or declares PDF/UA conformance: those need a person."
+    },
+    {
+      "id": "hand",
+      "says": "Handwriting and some table layouts are not handled",
+      "file": "README.md",
+      "quote": "two columns drawn line by line straight across the page, handwriting"
+    }
+  ],
+  "scene": "A city's annual report lies on a desk. A blind resident's screen reader gets nothing but silence from it: no heading, no list, no table. Then every mark on the page is given a name."
+}

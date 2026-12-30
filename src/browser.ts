@@ -121,6 +121,8 @@ export interface Info {
   hollow?: boolean;
   /** A light stands on one part of the page. */
   lit?: boolean;
+  /** Where the thing of the film stands in the picture, in shares of it. */
+  frame?: { x: number; y: number; w: number; h: number };
   deep?: boolean;
   triangles: number;
 }

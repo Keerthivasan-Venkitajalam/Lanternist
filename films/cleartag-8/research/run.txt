@@ -1,0 +1,67 @@
+$ npx vitest run film/research/run.test.ts
+input: tests/fixtures/untagged-rich.pdf
+BEFORE failed checks: 10
+  - Document is tagged
+  - Marked as a tagged PDF
+  - Document has a title
+  - XMP metadata stream
+  - Window shows the title, not the file name
+  - Document language is set
+  - Tab order follows the structure
+  - Links have a description
+  - Form fields have names
+  - Fonts are embedded
+BEFORE a screen reader is given 0 tagged items
+summary: {"pages":3,"headings":6,"paragraphs":8,"lists":2,"listItems":6,"figures":1,"tables":1,"contents":0,"reordered":0,"links":1,"fields":1,"artifacts":13,"pagination":6}
+same drawing as the original: true
+AFTER failed checks: 7
+  - Document has a title
+  - XMP metadata stream
+  - Window shows the title, not the file name
+  - Document language is set
+  - Figures have alternative text
+  - Form fields have names
+  - Fonts are embedded
+AFTER a screen reader is given 42 items:
+  Heading level 1: Annual Report
+  Heading level 2: 1. Summary
+  Text: The city completed forty projects this year, on time and within budget. Spending on parks rose, while energy costs fell for the second year.
+  Heading level 3: Highlights
+  List, 3 items: 
+  Item: • New library branch opened in March
+  Item: • Bus routes extended to the east side
+  Item: • Online permits for all building work
+  Graphic: 
+  Text: Figure 1: Spending by department, 2026.
+  Text: Read the full budget at budget.example.org before the council meeting.
+  Link: budget.example.org
+  Heading level 2: 2. Projects
+  Text: Projects were chosen in three steps:
+  List, 3 items: 
+  Item: 1. Residents proposed ideas online.
+  Item: 2. A panel scored each idea for cost and reach.
+  Item: 3. The council voted on the final list.
+  Heading level 3: 2.1 Parks
+  Text: Six parks were renovated, with new play areas and lighting.
+  Table, 4 rows, 3 columns: 
+  Row: 
+  Header (column): Park
+  Header (column): Work done
+  Header (column): Cost
+  Row: 
+  Cell: Riverside
+  Cell: New play area
+  Cell: $120,000
+  Row: 
+  Cell: Hill Street
+  Cell: Lighting
+  Cell: $45,000
+  Row: 
+  Cell: Oak Grove
+  Cell: Paths and benches
+  Cell: $80,000
+  Text: All work finished before the summer.
+  Heading level 2: 3. Feedback
+  Text: Tell us what you think of this report.
+  Text field: 
+  Text: Your email
