@@ -1,0 +1,117 @@
+<div align="center">
+
+# lanternist
+
+### Say one sentence, get a film about your project
+
+An MCP server for the coding agent you already use. The agent does the thinking. lanternist gives it a studio, ten steps it cannot skip, and somebody who measures every picture.
+
+[![A magic lantern in a dark hall throws a picture from one of the films on a sheet.](docs/lantern.jpg)](https://keerthivasan-venkitajalam.github.io/lanternist/)
+
+[![license](https://img.shields.io/badge/license-MIT-green?style=for-the-badge)](LICENSE)
+[![TypeScript](https://img.shields.io/badge/TypeScript-5.9-3178C6?style=for-the-badge&logo=typescript&logoColor=white)](https://www.typescriptlang.org/)
+[![Node.js](https://img.shields.io/badge/Node.js-20%2B-339933?style=for-the-badge&logo=nodedotjs&logoColor=white)](https://nodejs.org)
+[![three.js](https://img.shields.io/badge/three.js-0.188-000000?style=for-the-badge&logo=threedotjs&logoColor=white)](https://threejs.org)
+[![FFmpeg](https://img.shields.io/badge/FFmpeg-sound%20and%20film-007808?style=for-the-badge&logo=ffmpeg&logoColor=white)](https://ffmpeg.org)
+[![MCP](https://img.shields.io/badge/MCP-server-1f2937?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)](#give-it-to-your-agent)
+[![CI](https://img.shields.io/github/actions/workflow/status/Keerthivasan-Venkitajalam/lanternist/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/Keerthivasan-Venkitajalam/lanternist/actions/workflows/ci.yml)
+
+**[Every film, and how it was made](https://keerthivasan-venkitajalam.github.io/lanternist/)** • [Start](#give-it-to-your-agent) • [What you get](#what-you-get) • [The ten steps](#the-ten-steps) • [Does it work?](#does-it-work) • [Limits](#what-it-does-not-do)
+
+</div>
+
+---
+
+## Give it to your agent
+
+```bash
+claude mcp add --scope user lanternist -- npx -y github:Keerthivasan-Venkitajalam/lanternist mcp
+```
+
+Then open your project and say:
+
+> Make a film about this project with lanternist.
+
+That is all it needs from you. No brief, no template, no key, no account. If you have a wish, add it to the sentence: *one minute, no voice, for people who run a small shop*.
+
+For Codex, Cursor, Kiro and others, this prints the lines to add:
+
+```bash
+npx -y github:Keerthivasan-Venkitajalam/lanternist connect codex
+```
+
+You need Node.js 20 or newer, Chrome or Edge, and ffmpeg. If one is missing, the agent is told so before any work begins, together with the command that installs it.
+
+## What you get
+
+In `film/out/` of your project:
+
+| File | For |
+|---|---|
+| `name.mp4` | the film, with music, noises, a voice and captions |
+| `name-small.mp4` | the same under 10 MB, for places that take no more |
+| `name-wide.jpg` | the picture for a link, 1200 × 630 |
+| `name-tall.jpg` | the picture for a feed, 1080 × 1350 |
+| `name.jpg` | a still, for the player |
+| `name.srt`, `name.vtt` | the captions |
+
+Next to it lies `film/WHY.md`: the idea, where every sentence of the voice is written in your project, what was measured, and what was let through although it is weak. All sources of the film stay in `film/`, so you can change one scene and film it again.
+
+The voice is the one your computer already has. For a better one, read `film/voice.txt` aloud or give it to any voice program, and tell the agent where the recording is. It is laid on the pictures by its pauses.
+
+## The ten steps
+
+An agent that is asked for a video makes slides. So here it gets one card at a time, and a step that fails its check does not let go.
+
+| | Step | What is checked |
+|---|---|---|
+| 1 | Facts | Each one with a quotation that is really in a file of your project |
+| 2 | Twelve ideas | A person with something to lose, or a world in which the rule can be seen |
+| 3, 4 | Contest | Pairs, each seen from both sides, because the first one shown wins too often |
+| 5 | Look | Not the looks every model falls into, and not the one of your last film |
+| 6 | Script | A story without sound, no advertising words, no sentence without a source |
+| 7 | World | Every thing by itself on a sheet: would a stranger name it? |
+| 8 | Scenes | Six pictures of each: contrast, size of the letters, what overlaps, where the camera stood before |
+| 9 | Sound | Music from the look, noises from the picture, loudness |
+| 10 | Review | A stranger watches the draft. The three weakest scenes go back |
+
+It draws in three ways: a **studio** with solid things in real light, a **print** with ink and cut paper, and a **page**, real type and tables laid out by the browser and perfectly sharp.
+
+## Does it work?
+
+It is measured against the same model without lanternist: same project, same request. Judges who do not know which is which look at both films, in both orders.
+
+RESULTS
+
+Every comparison is in the repository, the lost ones first: [1](docs/blind-1/README.md), [2](docs/blind-2/README.md), [3](docs/blind-3/README.md), [4](docs/blind-4/README.md), [5](docs/blind-5/README.md). The judges are language models that see stills and read the words, which is weaker than people watching. [Every film that was made on the way, also the flops, is on the website](https://keerthivasan-venkitajalam.github.io/lanternist/), step by step.
+
+Four films came first and were made by hand with an agent. [The engine is how they were made](docs/craft.md), turned into an MCP server.
+
+## By hand
+
+The same steps from a terminal, for scripts and for agents without MCP:
+
+```bash
+lanternist start .            # the first card
+lanternist submit . answer.json
+lanternist look . --film      # the whole film on one sheet
+lanternist film . final
+```
+
+## What it does not do
+
+- It does not make pictures with a generative model. No faces, no crowds, no filmed footage. Everything is built, drawn or taken from your project.
+- It is as good as the model that drives it. A small model gets a film that holds together, not a great one.
+- It takes a while. Count on an hour or more of your agent's work and the tokens that go with it.
+- The measurements find what is unreadable, empty, hidden or repeated. They cannot tell a good idea from a dull one.
+- A film is code your agent wrote. It runs in a browser that can reach the folder of the film and nothing else. [Details](SECURITY.md)
+
+## Work on it
+
+```bash
+npm ci
+npm run check        # lint, types, build, and a whole film from a small project
+npm run build:site   # the website, into dist-site
+```
+
+[What was read before building it](docs/research.md) • [Changes](CHANGELOG.md)

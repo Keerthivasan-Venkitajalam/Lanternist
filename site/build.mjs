@@ -1,7 +1,7 @@
 // Puts the website together in dist-site. No framework: one page, one stylesheet, one script.
-import { cpSync, existsSync, mkdirSync, readFileSync, rmSync, writeFileSync } from 'node:fs';
+import { cpSync, existsSync, mkdirSync, rmSync, writeFileSync } from 'node:fs';
 import { build } from 'esbuild';
-import { FILMS, STEPS, VERDICTS, VOTES } from './films.mjs';
+import { FILMS, STEPS, VERDICTS, VOTES, STILLS } from './films.mjs';
 import SIZES from './sizes.json' with { type: 'json' };
 const OUT = 'dist-site',
   REPO = 'https://github.com/Keerthivasan-Venkitajalam/lanternist',
@@ -14,6 +14,7 @@ for (const f of ['big-shoulders', 'literata', 'jetbrains-mono'])
 cpSync('site/slides', `${OUT}/slides`, { recursive: true });
 cpSync('site/page.css', `${OUT}/page.css`);
 cpSync('site/icon.svg', `${OUT}/icon.svg`);
+cpSync('site/stills', `${OUT}/stills`, { recursive: true });
 if (existsSync('site/card.jpg')) cpSync('site/card.jpg', `${OUT}/card.jpg`);
 await build({ entryPoints: ['site/lantern.ts'], outfile: `${OUT}/page.js`, bundle: true, format: 'esm', target: 'es2022', minify: true, logLevel: 'warning' });
 
@@ -86,6 +87,8 @@ writeFileSync(
 ${films.map(lesson).join('\n')}
 <section class="steps" id="steps"><h2>Ten steps, and who paid for them</h2><p>An agent gets one step at a time and can’t skip any. The engine opens the files, looks at every picture and sends back what isn’t good enough.</p>
 <ol>${STEPS.map(([n, t, id], i) => `<li><i>${i + 1}</i><b>${n}</b><p>${esc(t)}</p>${number(id) ? `<a href="#${id}">Learned from film ${number(id)}</a>` : ''}</li>`).join('')}</ol></section>
+<section class="stills" id="stills"><h2>Six pictures that went with them</h2><p>In the order they were made. The first two list everything a tool can do. The other four say one thing. A film from the engine now comes with two pictures like that, one for a link and one for a feed.</p>
+<ul>${STILLS.map(([f, name, alt]) => `<li><a href="https://github.com/Keerthivasan-Venkitajalam/${name}"><img src="stills/${f}.webp" alt="${esc(alt)}" loading="lazy"><span>${name}</span></a></li>`).join('')}</ul></section>
 <section class="votes" id="votes"><h2>Does it work? Not yet, says the jury</h2><p>Claude Sonnet made each film twice, once with the engine and once without. Four judges, all of them language models, saw pictures and words of both without knowing which is which. A dot is a vote for the engine. Its invoice films are remembered, but nobody finds them more finished, and with ClearTag it lost everywhere. That is what is being worked on.</p>
 <div class="wide" tabindex="0" role="region" aria-label="Votes in five rounds"><table><thead><tr><th scope="col">Votes for the engine, of four</th>${['Invoice 1', 'Invoice 2', 'Invoice 3', 'Invoice 4', 'ClearTag'].map((n) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${VOTES.map(
     ([q, v]) =>

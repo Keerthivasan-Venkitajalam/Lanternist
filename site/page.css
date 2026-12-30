@@ -213,6 +213,7 @@ button:disabled {
 .bill > h2,
 .steps > h2,
 .votes > h2,
+.stills > h2,
 .use > h2 {
   font-size: clamp(2.8rem, 6.5vw, 6rem);
 }
@@ -599,4 +600,36 @@ footer p {
   .hall canvas {
     transition: none;
   }
+}
+
+.stills {
+  padding: clamp(4rem, 9vw, 8rem) var(--gap);
+}
+.stills > p {
+  margin: 1.4rem 0 0;
+  max-width: 40rem;
+}
+.stills ul {
+  list-style: none;
+  margin: 40px 0 0;
+  padding: 0;
+  columns: 3 260px;
+  column-gap: 24px;
+}
+.stills li {
+  break-inside: avoid;
+  margin: 0 0 24px;
+}
+.stills img {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+.stills a {
+  display: block;
+  color: inherit;
+}
+.stills span {
+  display: block;
+  margin-top: 8px;
 }

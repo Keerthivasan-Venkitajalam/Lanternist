@@ -115,5 +115,5 @@ describe('flashing', () => {
 });
 it('every client gets lines that name the server', () => {
   for (const c of CLIENTS) expect(connect(c, 'C:/x y/cli.mjs')).toContain('mcp');
-  expect(connect('claude', '/home/a/.npm/_npx/1/cli.mjs')).toContain('npx -y lanternist mcp');
+  expect(connect('claude', '/home/a/.npm/_npx/1/cli.mjs')).toContain('npx -y github:Keerthivasan-Venkitajalam/lanternist mcp');
 });

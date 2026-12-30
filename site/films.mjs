@@ -541,3 +541,12 @@ export const VOTES = [
   ['Tells more about the project', [0, 0, 1, 0, 0]],
   ['Would publish it', [0, 0, 1, 1, 0]],
 ];
+// The pictures that went with the films and the posts: file, repository, what is on it.
+export const STILLS = [
+  ['Chat2pdf', 'chat2pdf', 'Chat2PDF: turns AI conversations into documents you can sit down and read, with a list of what it does.'],
+  ['cleartag', 'cleartag', 'ClearTag: checks a PDF for the things screen readers choke on, then fixes them, with a list of what it does.'],
+  ['wicketgate', 'Wicketgate', 'AI crawlers can take a number: a strip of paper tickets, the first one blue.'],
+  ['fhe-vault-audit', 'vaultlint', 'Every vault looks fine in daylight: a printed note, and a fault that shows only under violet light.'],
+  ['hgc-jepa', 'hgc-jepa', 'One thing in this recipe is wrong: a cook made of dots and lines next to the recipe for an apple pie.'],
+  ['project-root', 'critwall', 'You only see the front: a web page taken apart into its layers.'],
+];
