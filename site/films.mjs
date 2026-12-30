@@ -612,3 +612,16 @@ export const STILLS = [
   ['hgc-jepa', 'hgc-jepa', 'One thing in this recipe is wrong: a cook made of dots and lines next to the recipe for an apple pie.'],
   ['project-root', 'critwall', 'You only see the front: a web page taken apart into its layers.'],
 ];
+// One column for each round of the vote.
+export const ROUNDS = ['Invoice 1', 'Invoice 2', 'Invoice 3', 'Invoice 4', 'ClearTag 1', 'ClearTag 2', 'ClearTag 3'];
+// The film that stands in the gate first.
+export const FIRST = 'critwall';
+// What the server really answered on the way to the newest film, word for word.
+export const SENT_BACK = {
+  Facts: 'deadline: It says 2.1, and the quotation does not.',
+  Concepts: 'Only 1 from "object". At least 2 from each: object, trade, place, genre, artefact',
+  Script: 'What the project exists for ("tags") is told in 0 % of the film. At least 25 %',
+  Shots: 'why at 0.1 s: 49 % of it is full of small detail, most of it top left.',
+};
+// The two films of the vote on the page.
+export const JURY = { engine: 'cleartag-7', plain: 'plain-cleartag', said: '' };
