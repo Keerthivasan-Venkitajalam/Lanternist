@@ -1,0 +1,991 @@
+{
+  "concepts": [
+    {
+      "id": "bookkeeper",
+      "source": "case",
+      "person": "Lea, bookkeeper at Brouwerij De Kroon",
+      "needs": "to pay the right amount",
+      "without": "pays 18 euros too much",
+      "cost": "18 euros and an afternoon of correction",
+      "with": "sees 2468.56 and the fault before paying",
+      "sentence": "A bookkeeper about to pay a design studio is like a shopper checking a long receipt, because both trust the last number until someone recounts the lines.",
+      "maps": [
+        {
+          "picture": "the printed invoice",
+          "means": "the received CII file"
+        },
+        {
+          "picture": "the two invoice lines",
+          "means": "the data the totals come from"
+        },
+        {
+          "picture": "the till roll feeding out",
+          "means": "the engine recounting"
+        },
+        {
+          "picture": "the torn-off total",
+          "means": "the stated amount that is wrong"
+        }
+      ],
+      "data": [
+        {
+          "fact": "case",
+          "sets": "the digits 2486.56 against 2468.56"
+        },
+        {
+          "fact": "sum",
+          "sets": "the last printed line 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the roll splits into six strips, one per country format, done with the printed invoice"
+        },
+        {
+          "fact": "totals",
+          "shown": "the roll prints each line and adds it to the cent, done with the two invoice lines"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "the received invoice is fed in and printed again from its lines, done with the till roll feeding out"
+        },
+        {
+          "fact": "facturx",
+          "shown": "one strip is a readable PDF page with the data folded inside, done with the torn-off total"
+        },
+        {
+          "fact": "plain",
+          "shown": "the printer writes the fault in a plain sentence, done with the printed invoice"
+        },
+        {
+          "fact": "offline",
+          "shown": "the printer stands alone, no cable to anywhere, done with the two invoice lines"
+        }
+      ],
+      "turn": "The invoice looks fine at 2486.56; the recount prints 2468.56 and the two middle digits trade places before our eyes",
+      "wonder": "The two amounts stand one above the other and the 8 and the 6 cross over while 18 euros drops out between them",
+      "object": {
+        "what": "the invoice printed on a till roll",
+        "is": "the invoice INV-2026-0042 with its two real lines, 2 x 950.00 and 4 x 39.99",
+        "known": "every supermarket receipt",
+        "does": "it feeds out line by line and adds; a wrong total is torn off along the perforation",
+        "why": "a till roll adds up in front of you and can be torn"
+      },
+      "rule": "Only what was recounted is printed in black; what was merely claimed is grey",
+      "breaks": "A till does not know laws of countries",
+      "first": "An invoice file asking for 2486.56",
+      "limit": "A strip that would go to the network stops at a locked slot: an Access Point is needed",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "thermal paper",
+        "dark counter"
+      ]
+    },
+    {
+      "id": "deadline",
+      "source": "case",
+      "person": "a studio owner",
+      "needs": "to send an invoice the customer can accept tonight",
+      "without": "she mails a plain PDF the customer has to send back",
+      "cost": "the money arrives weeks late and rent is due",
+      "with": "she sends the format the law and the customer ask for",
+      "sentence": "Somebody with a deadline tonight is like a traveller at a closing counter, because both must get the form the other side accepts.",
+      "maps": [
+        {
+          "picture": "the calendar page 31 December",
+          "means": "the law date"
+        },
+        {
+          "picture": "the one typed invoice",
+          "means": "the JSON"
+        },
+        {
+          "picture": "six envelopes",
+          "means": "six formats"
+        },
+        {
+          "picture": "the clock",
+          "means": "1 January 2027"
+        }
+      ],
+      "data": [
+        {
+          "fact": "germany",
+          "sets": "the calendar date"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one sheet slips into six different envelopes, done with the calendar page 31 December"
+        },
+        {
+          "fact": "totals",
+          "shown": "the amount fills itself in, done with the one typed invoice"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a returned envelope is opened and recounted, done with six envelopes"
+        },
+        {
+          "fact": "facturx",
+          "shown": "one envelope is a PDF you can read, done with the clock"
+        },
+        {
+          "fact": "plain",
+          "shown": "a sticky note says what is missing, done with the calendar page 31 December"
+        },
+        {
+          "fact": "offline",
+          "shown": "it works with the network unplugged, done with the one typed invoice"
+        }
+      ],
+      "turn": "The PDF she would have mailed is not an e-invoice; the structured one is",
+      "wonder": "One sheet becomes six sealed envelopes with different shapes",
+      "object": {
+        "what": "a single sheet and six window envelopes",
+        "is": "the JSON invoice and its formats",
+        "known": "seen in the post everywhere",
+        "does": "each envelope window shows a different format name",
+        "why": "an envelope is what carries an invoice"
+      },
+      "rule": "One sheet, many windows",
+      "breaks": "Envelopes do not check sums",
+      "first": "A calendar at 31 December",
+      "limit": "One envelope stays unstamped: no Access Point",
+      "medium": "page",
+      "odds": 0.25,
+      "materials": [
+        "paper",
+        "desk"
+      ]
+    },
+    {
+      "id": "shop",
+      "source": "place",
+      "person": "a shop owner",
+      "needs": "to pay a supplier the right amount tonight",
+      "without": "pays the claimed total and never notices it",
+      "cost": "18 euros gone and an hour of chasing it",
+      "with": "sees the lines add up and pays that",
+      "sentence": "A small shop on a Friday evening is like a baker counting the till, because both cannot go home until the sum is right.",
+      "maps": [
+        {
+          "picture": "the till drawer",
+          "means": "the stated total"
+        },
+        {
+          "picture": "coins per line",
+          "means": "line amounts"
+        },
+        {
+          "picture": "the counted pile",
+          "means": "the computed total"
+        },
+        {
+          "picture": "18 euros left over",
+          "means": "the difference"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "coin stacks reach 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the count is written on six forms, done with the till drawer"
+        },
+        {
+          "fact": "totals",
+          "shown": "coins are stacked per line to the cent, done with coins per line"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a delivered note is counted again, done with the counted pile"
+        },
+        {
+          "fact": "facturx",
+          "shown": "a readable slip with a chip in it, done with 18 euros left over"
+        },
+        {
+          "fact": "plain",
+          "shown": "a plain card names the wrong coin, done with the till drawer"
+        },
+        {
+          "fact": "offline",
+          "shown": "counted by candle, no power line, done with coins per line"
+        }
+      ],
+      "turn": "The note says 2486.56 but the stacks end 18 euros short",
+      "wonder": "Stacks of coins rise per line and one stack stands alone and empty",
+      "object": {
+        "what": "a cash drawer of stacked coins",
+        "is": "the line amounts",
+        "known": "seen in every shop everywhere",
+        "does": "coins stack per line; a shortfall leaves a hole",
+        "why": "coins can be counted by eye"
+      },
+      "rule": "Height is amount",
+      "breaks": "Invoices are not paid in coins",
+      "first": "A closed shop, one lamp",
+      "limit": "The drawer for the bank stays locked",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "brass",
+        "wood"
+      ]
+    },
+    {
+      "id": "byhand",
+      "source": "case",
+      "person": "an old accountant",
+      "needs": "to catch a slip before the money leaves",
+      "without": "two swapped digits slip past a tired eye",
+      "cost": "18 euros and the trust of the person who signs",
+      "with": "the recount shows the swapped digits at once",
+      "sentence": "Somebody who has done it by hand for twenty years is like a proofreader, because both believe their eye until digits swap.",
+      "maps": [
+        {
+          "picture": "the eye",
+          "means": "a manual check"
+        },
+        {
+          "picture": "the two numbers",
+          "means": "stated and computed"
+        },
+        {
+          "picture": "the loupe",
+          "means": "the recount"
+        },
+        {
+          "picture": "the ticked line",
+          "means": "a passed rule"
+        }
+      ],
+      "data": [
+        {
+          "fact": "tests",
+          "sets": "415 tick marks"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the ticked sheet is copied into six layouts, done with the eye"
+        },
+        {
+          "fact": "totals",
+          "shown": "each line gets its sum beside it, done with the two numbers"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "the incoming sheet is read under the loupe, done with the loupe"
+        },
+        {
+          "fact": "facturx",
+          "shown": "a printed copy with data behind, done with the ticked line"
+        },
+        {
+          "fact": "plain",
+          "shown": "margin notes in plain words, done with the eye"
+        },
+        {
+          "fact": "offline",
+          "shown": "works at a desk with no connection, done with the two numbers"
+        }
+      ],
+      "turn": "68 and 86 look alike at a glance",
+      "wonder": "Two digits under a glass jump apart",
+      "object": {
+        "what": "an accountant loupe over the total",
+        "is": "It is the recount of this project",
+        "known": "reading glasses",
+        "does": "what is under the glass is recomputed",
+        "why": "a loupe is for small mistakes"
+      },
+      "rule": "Under the glass numbers are recomputed",
+      "breaks": "A loupe cannot send",
+      "first": "A tired desk at dusk",
+      "limit": "The glass cannot reach the network",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "glass",
+        "paper"
+      ]
+    },
+    {
+      "id": "scales",
+      "source": "genre",
+      "sentence": "An invoice is a page of a chemistry-set manual, because both accept a result only when the measured amounts add up, with every total worked out again from the lines.",
+      "maps": [
+        {
+          "picture": "left pan",
+          "means": "the lines"
+        },
+        {
+          "picture": "right pan",
+          "means": "the stated total"
+        },
+        {
+          "picture": "weights",
+          "means": "amounts"
+        },
+        {
+          "picture": "tilt",
+          "means": "BR-CO-16"
+        }
+      ],
+      "data": [
+        {
+          "fact": "case",
+          "sets": "18 units of tilt"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six pans of different shape hold the same weight, done with left pan"
+        },
+        {
+          "fact": "totals",
+          "shown": "weights are laid to the cent, done with right pan"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a parcel is weighed on arrival, done with weights"
+        },
+        {
+          "fact": "facturx",
+          "shown": "a pan with a paper label, done with tilt"
+        },
+        {
+          "fact": "plain",
+          "shown": "the pointer names the fault, done with left pan"
+        },
+        {
+          "fact": "offline",
+          "shown": "needs no power, done with right pan"
+        }
+      ],
+      "turn": "The viewer believes both pans weigh the same; then the beam tips and the claimed weight is 18 units too heavy",
+      "wonder": "A beam tips under two swapped digits",
+      "object": {
+        "what": "a chemistry-set scale card, printed with weights",
+        "is": "the BR-CO-16 rule",
+        "known": "a market stall",
+        "does": "it tips when the total is wrong",
+        "why": "weighing is comparing"
+      },
+      "rule": "Level is valid",
+      "breaks": "Money has no weight",
+      "first": "An empty balance",
+      "limit": "One pan is chained: no network",
+      "medium": "page",
+      "odds": 0.45,
+      "materials": [
+        "brass",
+        "dark wood"
+      ]
+    },
+    {
+      "id": "sieve",
+      "source": "object",
+      "sentence": "The validator is a sieve, because both let through only what has the right shape, with every total worked out again from the lines.",
+      "maps": [
+        {
+          "picture": "mesh",
+          "means": "rules"
+        },
+        {
+          "picture": "grains",
+          "means": "fields"
+        },
+        {
+          "picture": "stones",
+          "means": "faults"
+        },
+        {
+          "picture": "clean sand",
+          "means": "a valid invoice"
+        }
+      ],
+      "data": [
+        {
+          "fact": "tests",
+          "sets": "415 holes in the mesh"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six meshes give six grades, done with mesh"
+        },
+        {
+          "fact": "totals",
+          "shown": "grains are counted, done with grains"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a foreign sack is sifted, done with stones"
+        },
+        {
+          "fact": "facturx",
+          "shown": "one grade goes into a clear bag, done with clean sand"
+        },
+        {
+          "fact": "plain",
+          "shown": "each stone has a tag, done with mesh"
+        },
+        {
+          "fact": "offline",
+          "shown": "worked by hand, done with grains"
+        }
+      ],
+      "turn": "The pile looks clean until the stone stays",
+      "wonder": "A shower of characters leaves one wrong number lying on the mesh",
+      "object": {
+        "what": "a garden sieve full of digits",
+        "is": "It is the rule set of this project",
+        "known": "seen in any garden everywhere",
+        "does": "faults stay on top",
+        "why": "Because holes decide"
+      },
+      "rule": "What stays is wrong",
+      "breaks": "A sieve cannot add",
+      "first": "A heap of digits",
+      "limit": "The last mesh is missing: live services",
+      "medium": "page",
+      "odds": 0.12,
+      "materials": [
+        "steel mesh",
+        "sand"
+      ]
+    },
+    {
+      "id": "plumb",
+      "source": "object",
+      "sentence": "The recount is a plumb line, because both hang their own truth beside what was built by others, with every total worked out again from the lines.",
+      "maps": [
+        {
+          "picture": "the column",
+          "means": "the figures"
+        },
+        {
+          "picture": "the line",
+          "means": "the recount"
+        },
+        {
+          "picture": "the lean",
+          "means": "the fault"
+        },
+        {
+          "picture": "the bob",
+          "means": "the total"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "bob at 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six walls in six styles all stand straight, done with the column"
+        },
+        {
+          "fact": "totals",
+          "shown": "the line drops past each line, done with the line"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a neighbour wall is tested, done with the lean"
+        },
+        {
+          "fact": "facturx",
+          "shown": "a framed plan of the wall, done with the bob"
+        },
+        {
+          "fact": "plain",
+          "shown": "a chalk note says where, done with the column"
+        },
+        {
+          "fact": "offline",
+          "shown": "a string needs nothing, done with the line"
+        }
+      ],
+      "turn": "The column of figures looks straight and leans",
+      "wonder": "A falling weight snaps the leaning column into line",
+      "object": {
+        "what": "a plumb bob over the column of amounts",
+        "is": "It is the recount of this project",
+        "known": "seen in builders everywhere",
+        "does": "Here shows the lean when fed",
+        "why": "gravity cannot be argued with"
+      },
+      "rule": "Straight is true",
+      "breaks": "Sums do not lean",
+      "first": "A column of figures",
+      "limit": "The wall ends at the gate",
+      "medium": "page",
+      "odds": 0.04,
+      "materials": [
+        "lead",
+        "string"
+      ]
+    },
+    {
+      "id": "cloakroom",
+      "source": "place",
+      "sentence": "The engine is a cloakroom, because both hand back exactly what the ticket adds up to, not what the guest claims, with every total worked out again from the lines.",
+      "maps": [
+        {
+          "picture": "tickets",
+          "means": "lines"
+        },
+        {
+          "picture": "hooks",
+          "means": "rates"
+        },
+        {
+          "picture": "counter",
+          "means": "the API"
+        },
+        {
+          "picture": "claimed coat",
+          "means": "stated total"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six doors"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six doors, one coat fits each, done with tickets"
+        },
+        {
+          "fact": "totals",
+          "shown": "tickets are counted, done with hooks"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a stranger ticket is checked, done with counter"
+        },
+        {
+          "fact": "facturx",
+          "shown": "a tagged coat bag, done with claimed coat"
+        },
+        {
+          "fact": "plain",
+          "shown": "the attendant says why, done with tickets"
+        },
+        {
+          "fact": "offline",
+          "shown": "open in a blackout, done with hooks"
+        }
+      ],
+      "turn": "The viewer believes the guest has three coats; the tickets are counted and only two hooks are ever filled",
+      "wonder": "Tickets fly to hooks and one hook stays empty",
+      "object": {
+        "what": "a numbered cloakroom ticket",
+        "is": "It is a line amount of this project",
+        "known": "seen in theatres everywhere",
+        "does": "it is torn in two halves that must match",
+        "why": "halves must agree"
+      },
+      "rule": "Halves must match",
+      "breaks": "Invoices are not coats",
+      "first": "A ticket on a counter",
+      "limit": "One door is locked",
+      "medium": "page",
+      "odds": 0.03,
+      "materials": [
+        "card",
+        "brass"
+      ]
+    },
+    {
+      "id": "signaller",
+      "source": "trade",
+      "sentence": "The engine is a railway signaller, because both change no signal until their own count of the train is right, with every total worked out again from the lines.",
+      "maps": [
+        {
+          "picture": "wagons",
+          "means": "lines"
+        },
+        {
+          "picture": "the signal",
+          "means": "valid"
+        },
+        {
+          "picture": "the tail lamp",
+          "means": "the total"
+        },
+        {
+          "picture": "points",
+          "means": "country formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "case",
+          "sets": "signal red at 2486.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "points switch to six tracks, done with wagons"
+        },
+        {
+          "fact": "totals",
+          "shown": "wagons are counted, done with the signal"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "an arriving train is counted, done with the tail lamp"
+        },
+        {
+          "fact": "facturx",
+          "shown": "a manifest you can read, done with points"
+        },
+        {
+          "fact": "plain",
+          "shown": "the signal box writes the reason, done with wagons"
+        },
+        {
+          "fact": "offline",
+          "shown": "lever frame, no wires out, done with the signal"
+        }
+      ],
+      "turn": "The train looks complete but the count differs",
+      "wonder": "One train splits onto six tracks",
+      "object": {
+        "what": "a model train whose wagons are the lines",
+        "is": "It is the invoice of this project",
+        "known": "seen in toy trains everywhere",
+        "does": "points send it to the country",
+        "why": "points turn one into many"
+      },
+      "rule": "Red means recount",
+      "breaks": "Trains have no VAT",
+      "first": "A signal at night",
+      "limit": "The last track ends at a buffer",
+      "medium": "page",
+      "odds": 0.06,
+      "materials": [
+        "tin",
+        "wood"
+      ]
+    },
+    {
+      "id": "midwife",
+      "source": "trade",
+      "sentence": "The engine is a midwife counting fingers, because both check every part before saying it is well.",
+      "maps": [
+        {
+          "picture": "the newborn form",
+          "means": "a fresh invoice"
+        },
+        {
+          "picture": "the count",
+          "means": "rules"
+        },
+        {
+          "picture": "the tag",
+          "means": "the format"
+        },
+        {
+          "picture": "the note",
+          "means": "warnings"
+        }
+      ],
+      "data": [
+        {
+          "fact": "tests",
+          "sets": "415 ticks"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six name tags, done with the newborn form"
+        },
+        {
+          "fact": "totals",
+          "shown": "each figure is counted, done with the count"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a transferred chart is checked, done with the tag"
+        },
+        {
+          "fact": "facturx",
+          "shown": "a readable birth card, done with the note"
+        },
+        {
+          "fact": "plain",
+          "shown": "plain words to the parent, done with the newborn form"
+        },
+        {
+          "fact": "offline",
+          "shown": "a home visit, no line, done with the count"
+        }
+      ],
+      "turn": "The viewer believes the form is complete; counted field by field, one box stays empty and grey",
+      "wonder": "One form is delivered from a heap of loose fields",
+      "object": {
+        "what": "a birth card filled by fields",
+        "is": "It is the invoice of this project",
+        "known": "every family",
+        "does": "fields arrive one by one",
+        "why": "a card is only valid full"
+      },
+      "rule": "Unfilled is grey",
+      "breaks": "Invoices are not children",
+      "first": "A blank card",
+      "limit": "The registry is elsewhere",
+      "medium": "page",
+      "odds": 0.02,
+      "materials": [
+        "cut paper",
+        "dark wood"
+      ]
+    },
+    {
+      "id": "auction",
+      "source": "genre",
+      "sentence": "The invoice is an auction lot, because both sell only at the price the hammer can prove.",
+      "maps": [
+        {
+          "picture": "catalogue page",
+          "means": "the invoice"
+        },
+        {
+          "picture": "lot lines",
+          "means": "lines"
+        },
+        {
+          "picture": "hammer",
+          "means": "the check"
+        },
+        {
+          "picture": "estimate",
+          "means": "stated total"
+        }
+      ],
+      "data": [
+        {
+          "fact": "case",
+          "sets": "hammer at 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six catalogue editions, done with catalogue page"
+        },
+        {
+          "fact": "totals",
+          "shown": "the hammer totals each lot, done with lot lines"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a consigned list is checked, done with hammer"
+        },
+        {
+          "fact": "facturx",
+          "shown": "a printed catalogue with a slip inside, done with estimate"
+        },
+        {
+          "fact": "plain",
+          "shown": "the auctioneer states the fault, done with catalogue page"
+        },
+        {
+          "fact": "offline",
+          "shown": "a room with no phone, done with lot lines"
+        }
+      ],
+      "turn": "The viewer believes the estimate of 2486.56; the hammer totals the lots and the board flips to 2468.56",
+      "wonder": "A price card flips from 86 to 68",
+      "object": {
+        "what": "a split-flap price board",
+        "is": "It is the total of this project",
+        "known": "stations and salerooms",
+        "does": "flaps turn until the computed sum",
+        "why": "flaps cannot lie quietly"
+      },
+      "rule": "Flaps show only computed sums",
+      "breaks": "Nobody bids on invoices",
+      "first": "A board showing 2486.56",
+      "limit": "One flap column is blank: live services",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "black flaps",
+        "dark wood"
+      ]
+    },
+    {
+      "id": "cutopen",
+      "source": "artefact",
+      "sentence": "The XML file is a clockwork cut open, because both show a face that only the works can justify.",
+      "maps": [
+        {
+          "picture": "the angle brackets",
+          "means": "the structure"
+        },
+        {
+          "picture": "line amounts",
+          "means": "wheels"
+        },
+        {
+          "picture": "the total",
+          "means": "the hand"
+        },
+        {
+          "picture": "the rule id",
+          "means": "the stuck tooth"
+        }
+      ],
+      "data": [
+        {
+          "fact": "offline",
+          "sets": "one file of about 1 MB"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same works set into six cases, done with the angle brackets"
+        },
+        {
+          "fact": "totals",
+          "shown": "wheels turn to the cent, done with line amounts"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a foreign file is opened, done with the total"
+        },
+        {
+          "fact": "facturx",
+          "shown": "a PDF page with the file clipped behind, done with the rule id"
+        },
+        {
+          "fact": "plain",
+          "shown": "a label on the stuck wheel, done with the angle brackets"
+        },
+        {
+          "fact": "offline",
+          "shown": "runs by spring, done with line amounts"
+        }
+      ],
+      "turn": "The face reads 2486.56, the wheels say 2468.56",
+      "wonder": "The real XML lifts apart and its amounts drop into a sum that disagrees with its own last line",
+      "object": {
+        "what": "the real CII file printed on fanfold paper",
+        "is": "INV-2026-0042.xml with its DuePayableAmount line",
+        "known": "old office printers",
+        "does": "it unfolds and the amounts light and add; the last line stays dark",
+        "why": "the file itself is the thing"
+      },
+      "rule": "Lit means counted",
+      "breaks": "Paper does not compute",
+      "first": "The one wrong line",
+      "limit": "The fold to the network is sealed",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "fanfold paper",
+        "lamp"
+      ]
+    },
+    {
+      "id": "window",
+      "source": "artefact",
+      "sentence": "The exported file is a set of cookie cutters, because both give the same content a different outline for each country.",
+      "maps": [
+        {
+          "picture": "dough",
+          "means": "JSON"
+        },
+        {
+          "picture": "moulds",
+          "means": "formats"
+        },
+        {
+          "picture": "window",
+          "means": "the studio"
+        },
+        {
+          "picture": "price card",
+          "means": "total"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six moulds"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six shaped loaves, done with dough"
+        },
+        {
+          "fact": "totals",
+          "shown": "the price is weighed out, done with moulds"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a bought loaf is checked, done with window"
+        },
+        {
+          "fact": "facturx",
+          "shown": "a wrapped loaf with a label, done with price card"
+        },
+        {
+          "fact": "plain",
+          "shown": "a chalk note, done with dough"
+        },
+        {
+          "fact": "offline",
+          "shown": "a wood oven with no wires, done with moulds"
+        }
+      ],
+      "turn": "They look alike but each market wants its own",
+      "wonder": "A single printed page is pressed and six differently shaped pieces stand up out of it",
+      "object": {
+        "what": "six moulds over one dough",
+        "is": "It is the formats of this project",
+        "known": "seen in any kitchen everywhere",
+        "does": "one dough fills each",
+        "why": "moulds make variants"
+      },
+      "rule": "Shape is country",
+      "breaks": "Bread is not an invoice",
+      "first": "Flour on a board",
+      "limit": "One mould is missing: Spain",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "paper",
+        "dark wood"
+      ]
+    }
+  ],
+  "out": []
+}

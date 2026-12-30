@@ -27,6 +27,8 @@ The middle is where films die. Each scene goes deeper into the SAME case instead
 
 The law, the date or the number in "open" is one that applies to THIS person: a rule for Germany over an invoice from Brussels to Gent was noticed at once. If the case is made up, small print says so.
 
+What the film says was checked, passed or made has to have been: the figure of a Belgian case on a Polish sheet with a green stamp was never true. Put on each sheet only what the project really gave out for it, or run it.
+
 SHOW THE PROGRAM. If there are pictures of it, the real screen is seen large in two scenes, five seconds or more each: where it solves the case, and where somebody works with it, from the empty field to the finished result, with the same case and the same figures on it as on the thing. The best idea of all our films lost because "a viewer cannot tell whether this is an app or a paper product". And say once, in plain words, what goes in and what comes out.
 
 ONE WORLD. The films people kept were each one place, one thing and one light from the first second to the last: a strip of paper tickets in a white room, a note under a violet lamp, a page hanging in the dark. Everything the program does happens THERE, to that thing. Choose the place now and write it into "sees" of every scene: the same table, the camera nearer or further. A screen of the program stands in that place too. A second half made of cards and windows, with the thing gone, lost every comparison it was in.

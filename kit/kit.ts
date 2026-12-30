@@ -158,10 +158,13 @@ export function makeKit(
       glass.position.z = 0.021;
       glass.castShadow = false;
       show(0);
-      return Object.assign(
-        props.group(props.box(w + e * 2, h + e * 2, 0.03, materials.surface('plastic', how.colour ?? '#16181c', { rough: 0.3 }), 0.014), ...screens, glass),
-        { show, high: h },
-      );
+      const body = props.box(w + e * 2, h + e * 2, 0.03, materials.surface('plastic', how.colour ?? '#16181c', { rough: 0.3 }), 0.014);
+      // The glass lies over the screen. Without this mark a headline across the program would count as one over an empty table.
+      for (const o of [body, glass])
+        o.traverse((x) => {
+          x.userData.printed = true;
+        });
+      return Object.assign(props.group(body, ...screens, glass), { show, high: h });
     },
     /** A picture from film/assets, `w` wide, or a part of it: crop is [x, y, width, height] in its own pixels. */
     async photo(file: string, w: number, how: number | { thick?: number; crop?: [number, number, number, number]; paper?: boolean; lit?: number } = {}) {

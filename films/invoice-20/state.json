@@ -1,0 +1,530 @@
+{
+  "film": "eu-einvoice",
+  "seed": 3673798675,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 2,
+    "look": 1,
+    "script": 2,
+    "world": 2,
+    "seen-open": 1,
+    "seen-claim": 1,
+    "seen-name": 1,
+    "seen-turn": 1,
+    "seen-screen": 1,
+    "seen-work": 0,
+    "seen-return": 1,
+    "seen-whole": 0,
+    "sound": 1,
+    "review": 2
+  },
+  "takes": {
+    "open": [
+      {
+        "n": 1,
+        "hash": "ce99f9abeb8d",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "1f7494d806f2",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "claim": [
+      {
+        "n": 1,
+        "hash": "57b8059ab032",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "6eb6a26f9813",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "8d1dcadffa2e",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "14e9bb66cbe7",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "56792ced3b33",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "f1c2a4f90ccd",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "28f8a9878cb6",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "b86c58e44e4a",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "turn": [
+      {
+        "n": 1,
+        "hash": "8ef7e200dfba",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "2a3b7fc91d7c",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "34d98d46b623",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "screen": [
+      {
+        "n": 1,
+        "hash": "1ed70f96defe",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "1ba010f37021",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "5b2e464017af",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "0fb52cc3ee81",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "work": [
+      {
+        "n": 1,
+        "hash": "aca764d70d75",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "387136899d5a",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "trust": [
+      {
+        "n": 1,
+        "hash": "8d57d757ec30",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "2b9b514a3fbd",
+        "hard": 3,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "41f0e46e09cc",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 4,
+        "hash": "a53804780d72",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "6868fe14ac41",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "0ef35e210cad",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 7,
+        "hash": "a7c4ad11d89f",
+        "hard": 1,
+        "soft": 1
+      }
+    ],
+    "return": [
+      {
+        "n": 1,
+        "hash": "409856afec50",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "4b4978732aad",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "75920d0ba014",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "67f1405556f3",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "open": "1f7494d806f2",
+    "name": "b86c58e44e4a",
+    "claim": "8d1dcadffa2e",
+    "turn": "34d98d46b623",
+    "return": "67f1405556f3",
+    "trust": "a7c4ad11d89f",
+    "work": "aca764d70d75",
+    "whole": "387136899d5a",
+    "screen": "0fb52cc3ee81"
+  },
+  "results": [],
+  "let": [
+    {
+      "where": "trust",
+      "says": "The object of the film (the invoice printed on a till roll) is not in the main scene",
+      "why": "This is the proof scene, where the card for the script says the hero need not play; what lies here are the six strips that came off the till roll in the scene before. Keeping the printer in put it under the headline."
+    }
+  ],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "bookkeeper",
+  "dealt": [
+    {
+      "row": "music",
+      "not": "song",
+      "but": "canon"
+    },
+    {
+      "row": "words",
+      "not": "set",
+      "but": "shutter"
+    }
+  ],
+  "worldShown": "f01024883707",
+  "numbers": {
+    "open": [
+      "Belgium, since 1 January 2026 · made-up case"
+    ],
+    "claim": [
+      "This one asks €2,486.56",
+      "It asks for 2486.56 euros."
+    ],
+    "name": [],
+    "turn": [
+      "The lines make €2,468.56"
+    ],
+    "screen": [],
+    "work": [],
+    "whole": [],
+    "trust": [
+      "415 tests",
+      "But 415 tests check it against the official rules."
+    ],
+    "return": [
+      "Lea pays 2468.56, not a cent more."
+    ]
+  },
+  "away": [],
+  "grounds": {
+    "open": "rgb(17, 26, 30)",
+    "claim": "rgb(17, 26, 30)",
+    "name": "rgb(17, 26, 30)",
+    "turn": "rgb(17, 26, 30)",
+    "screen": "rgb(17, 26, 30)",
+    "work": "rgb(17, 26, 30)",
+    "whole": "rgb(17, 26, 30)",
+    "trust": "rgb(17, 26, 30)",
+    "return": "rgb(17, 26, 30)"
+  },
+  "deep": {
+    "open": false,
+    "claim": false,
+    "name": false,
+    "turn": false,
+    "screen": false,
+    "work": false,
+    "whole": false,
+    "trust": false,
+    "return": false
+  },
+  "frames": {},
+  "lit": {
+    "open": false,
+    "claim": false,
+    "name": false,
+    "turn": false,
+    "screen": false,
+    "work": false,
+    "whole": false,
+    "trust": false,
+    "return": false
+  },
+  "did": {
+    "open": [
+      "room",
+      "object"
+    ],
+    "claim": [
+      "room",
+      "object"
+    ],
+    "name": [
+      "room",
+      "object"
+    ],
+    "turn": [
+      "room",
+      "object"
+    ],
+    "screen": [
+      "room",
+      "object"
+    ],
+    "work": [
+      "room",
+      "object"
+    ],
+    "whole": [
+      "room",
+      "object"
+    ],
+    "trust": [
+      "room"
+    ],
+    "return": [
+      "room",
+      "object"
+    ]
+  },
+  "shapes": {},
+  "plans": {
+    "open": false,
+    "name": false,
+    "claim": false,
+    "turn": false,
+    "trust": false,
+    "work": false,
+    "whole": false,
+    "screen": false,
+    "return": false
+  },
+  "product": {
+    "open": 0,
+    "claim": 0,
+    "name": 0,
+    "turn": 0,
+    "screen": 0.8579205183403371,
+    "work": 0.8823598970350394,
+    "whole": 0,
+    "trust": 0,
+    "return": 0
+  },
+  "bright": {
+    "open": [
+      0.29612751906319806,
+      0.23630670161583142,
+      0.1971646241829956
+    ],
+    "name": [
+      0.38093995098043054,
+      0.3157729438998053,
+      0.27186331245454404
+    ],
+    "claim": [
+      0.41170699437186636,
+      0.3501224355483032,
+      0.3081976897239842
+    ],
+    "turn": [
+      0.4692015817901319,
+      0.404653345134342,
+      0.357469317356562
+    ],
+    "trust": [
+      0.4484872912127735,
+      0.4047151870007329,
+      0.36304490059909367
+    ],
+    "work": [
+      0.44703186274510703,
+      0.41658295887797214,
+      0.3933435457516234
+    ],
+    "whole": [
+      0.39503533496731486,
+      0.34077955927742015,
+      0.2992040441176169
+    ],
+    "screen": [
+      0.5259392020697008,
+      0.500754743100898,
+      0.4834826161946073
+    ],
+    "return": [
+      0.360615264161227,
+      0.3119587191358013,
+      0.27447361791935876
+    ]
+  },
+  "views": {
+    "open": {
+      "yaw": -7.9802207714668905,
+      "pitch": 49.96456734733399,
+      "wide": 2.7000009366873843,
+      "at": [
+        0,
+        0.05000015049266324,
+        -0.5500002257389949
+      ],
+      "set": "desk"
+    },
+    "name": {
+      "yaw": -13.828025967301803,
+      "pitch": 46.050490565745974,
+      "wide": 2.4,
+      "at": [
+        0,
+        0,
+        0.45
+      ],
+      "set": "desk"
+    },
+    "claim": {
+      "yaw": 3.7389820746614344,
+      "pitch": 55.690507672969304,
+      "wide": 2.15,
+      "at": [
+        0,
+        0,
+        0.1
+      ],
+      "set": "desk"
+    },
+    "turn": {
+      "yaw": -0.5084580533492895,
+      "pitch": 80.59412232517252,
+      "wide": 1.9183714688267086,
+      "at": [
+        -0.12,
+        0,
+        0.45740909831599996
+      ],
+      "set": "desk"
+    },
+    "trust": {
+      "yaw": 1.7389820746614344,
+      "pitch": 85.6905076729693,
+      "wide": 4.550000000000001,
+      "at": [
+        0,
+        0,
+        0.55
+      ],
+      "set": "desk"
+    },
+    "work": {
+      "yaw": 0.019791267946167146,
+      "pitch": 87.96459744586664,
+      "wide": 1.56,
+      "at": [
+        2.28,
+        0.2,
+        0.08
+      ],
+      "set": "desk"
+    },
+    "whole": {
+      "yaw": 1.1079028342385453,
+      "pitch": 84.2368516059847,
+      "wide": 4.519011977534188,
+      "at": [
+        -0.09698165325527008,
+        0,
+        0.49040902218969584
+      ],
+      "set": "desk"
+    },
+    "screen": {
+      "yaw": 0.019791267946167146,
+      "pitch": 85.96459744586664,
+      "wide": 1.85,
+      "at": [
+        2.3,
+        0.1,
+        0.1
+      ],
+      "set": "desk"
+    },
+    "return": {
+      "yaw": -5.261017925338566,
+      "pitch": 43.690507672969304,
+      "wide": 2.6,
+      "at": [
+        0,
+        0.05,
+        -0.15
+      ],
+      "set": "desk"
+    }
+  },
+  "draft": "ca56963ac0ae",
+  "weakest": {},
+  "reviewed": "ca56963ac0ae",
+  "known": [
+    "whole: the identifiers on the strips are too small for a phone",
+    "work: the real screen is pale and passes quickly",
+    "screen: the whole tablet is unreadable until the panel lifts"
+  ]
+}

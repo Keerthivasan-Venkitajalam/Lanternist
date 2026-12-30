@@ -1,0 +1,451 @@
+{
+ "title": "Add it up again",
+ "bpm": 96,
+ "silent": "Belgian invoices must be data. One asks 2486.56, but its lines make 2468.56. eu-einvoice adds every line again, says what is wrong, and writes the one invoice in the format each country asks for, checked against official rules.",
+ "scenes": [
+  {
+   "id": "open",
+   "beats": 12,
+   "job": "open",
+   "sees": "A dark wooden counter under one lamp. A small till printer, a short end of thermal paper hanging out of it, at rest.",
+   "changes": "The paper feeds out a little and prints the head of the invoice.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Lea does the books for a brewery in Gent."
+    },
+    {
+     "at": 3.6,
+     "text": "Since January, Belgian invoices must arrive as data.",
+     "fact": [
+      "belgium"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Invoices are now data",
+     "from": 0.8,
+     "to": 7.3,
+     "at": "left",
+     "role": "title"
+    },
+    {
+     "text": "Belgium, since 1 January 2026 · made-up case",
+     "from": 1.2,
+     "to": 7.3,
+     "at": "bottom-left",
+     "role": "small"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1.5,
+     "sound": "motor",
+     "loud": 0.5
+    },
+    {
+     "at": 2.2,
+     "sound": "paper",
+     "loud": 0.6
+    }
+   ]
+  },
+  {
+   "id": "claim",
+   "beats": 20,
+   "link": "but this one asks for another number",
+   "job": "break",
+   "sees": "The same till roll, nearer. The two lines of the received invoice, then TO PAY 2486.56 printed large in faded grey.",
+   "changes": "The claimed total prints and stands there, looking fine.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "A design studio sends Lea its invoice."
+    },
+    {
+     "at": 3.6,
+     "text": "It asks for 2486.56 euros.",
+     "fact": [
+      "case"
+     ]
+    },
+    {
+     "at": 8.3,
+     "text": "It looks fine, so Lea gets ready to pay."
+    }
+   ],
+   "words": [
+    {
+     "text": "This one asks €2,486.56",
+     "from": 3.6,
+     "to": 12.2,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "paper",
+     "loud": 0.6
+    },
+    {
+     "at": 3.6,
+     "sound": "stamp",
+     "loud": 0.8
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "beats": 8,
+   "link": "so another pair of eyes adds it up",
+   "job": "name",
+   "sees": "The roll and the printer; the name printed on the paper below the grey total.",
+   "changes": "The name prints.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "So eu-einvoice adds the lines up again.",
+     "fact": [
+      "totals"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice recounts",
+     "from": 0.4,
+     "to": 4.8,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "switch",
+     "loud": 0.7
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "beats": 24,
+   "link": "so every line is counted to the cent",
+   "job": "proof",
+   "sees": "The same roll, near. Each line prints again in black with its VAT, and a sum 2468.56 lands in black under the grey 2486.56. The 8 and the 6 cross over in red, and 18.00 drops out from between the two amounts.",
+   "changes": "The wrong total is struck and torn off; the recounted one stays.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "The workshop, the books, then the tax.",
+     "fact": [
+      "totals"
+     ]
+    },
+    {
+     "at": 8.6,
+     "text": "A pair of digits had swapped places.",
+     "fact": [
+      "case"
+     ]
+    },
+    {
+     "at": 11.6,
+     "text": "Written from these lines, it is valid Peppol.",
+     "fact": [
+      "formats"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "The lines make €2,468.56",
+     "from": 7,
+     "to": 14.6,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "tick",
+     "loud": 0.7,
+     "times": 6,
+     "every": 0.6
+    },
+    {
+     "at": 6,
+     "sound": "stamp",
+     "loud": 1
+    },
+    {
+     "at": 8,
+     "sound": "paper",
+     "loud": 1
+    },
+    {
+     "at": 8.8,
+     "sound": "coin",
+     "loud": 0.8
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "screen",
+   "beats": 12,
+   "link": "so the program says it in one sentence",
+   "job": "proof",
+   "sees": "A tablet lies on the counter beside the torn roll, showing the real Check a file page with the problem found. The camera goes close to the problem panel.",
+   "changes": "The camera moves from the whole screen to the sentence.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Drop the file in, and it says what is wrong.",
+     "fact": [
+      "checkfile",
+      "plain"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Lea sees which number is wrong",
+     "from": 2.9,
+     "to": 7.2,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.5,
+     "sound": "thud",
+     "loud": 0.6
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "work",
+   "beats": 12,
+   "link": "so the studio can write it right",
+   "job": "part",
+   "sees": "The same tablet: the form with the price of the books missing and the rule asking for it; then the price typed, 2468.56 and every rule passes.",
+   "changes": "The second picture replaces the first: the price is typed and the total appears.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Writing one, you type lines and never a total.",
+     "fact": [
+      "totals"
+     ]
+    },
+    {
+     "at": 4.4,
+     "text": "It works from one file, with no network.",
+     "fact": [
+      "offline"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "The studio types only lines",
+     "from": 0.5,
+     "to": 7.2,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 3.4,
+     "sound": "key",
+     "loud": 0.8,
+     "times": 4,
+     "every": 0.14
+    },
+    {
+     "at": 4.2,
+     "sound": "chime",
+     "loud": 0.6
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "whole",
+   "beats": 24,
+   "link": "so the same lines can go to every country asking",
+   "job": "whole",
+   "sees": "Six strips, one per format, each with its real identifier and the countries it is for.",
+   "changes": "One strip becomes six.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "One plain invoice goes in.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 3,
+     "text": "Out comes the format each country asks for.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 7.4,
+     "text": "Germany, France, Croatia, Romania, Poland, and Peppol.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 11.8,
+     "text": "For France and Germany, a PDF with data inside.",
+     "fact": [
+      "facturx"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "One invoice, six formats",
+     "from": 0.8,
+     "to": 14.6,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 2,
+     "sound": "paper",
+     "loud": 1
+    },
+    {
+     "at": 2.6,
+     "sound": "tick",
+     "loud": 0.7,
+     "times": 6,
+     "every": 0.45
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "beats": 16,
+   "link": "but a format is only good if it passes",
+   "job": "proof",
+   "sees": "Six format strips; a stamp lands on each, saying it is tested and by whose rules.",
+   "changes": "Stamps land one after another.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "It cannot send over Peppol by itself.",
+     "fact": [
+      "network"
+     ]
+    },
+    {
+     "at": 4,
+     "text": "But 415 tests check it against the official rules.",
+     "fact": [
+      "tests"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "CEN, Peppol, KoSIT and more",
+     "from": 0.5,
+     "to": 9.7,
+     "at": "top",
+     "role": "title"
+    },
+    {
+     "text": "415 tests",
+     "from": 4.5,
+     "to": 9.7,
+     "at": "bottom",
+     "role": "number"
+    }
+   ],
+   "cues": [
+    {
+     "at": 4.2,
+     "sound": "stamp",
+     "loud": 0.8,
+     "times": 6,
+     "every": 0.55
+    }
+   ]
+  },
+  {
+   "id": "return",
+   "beats": 16,
+   "link": "so Lea pays what the lines say",
+   "job": "return",
+   "sees": "The first picture again: the counter, lamp and till roll at rest, now ending in 2468.56 in black with a green check. Beside it the name, one line and the address.",
+   "changes": "The last strip settles.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Lea pays 2468.56, not a cent more.",
+     "fact": [
+      "sum"
+     ]
+    },
+    {
+     "at": 6.0,
+     "text": "Every total gets added up again.",
+     "fact": [
+      "totals"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 1,
+     "to": 9.8,
+     "at": "left",
+     "role": "display"
+    },
+    {
+     "text": "One invoice in, checked e-invoices out",
+     "from": 1.6,
+     "to": 9.8,
+     "at": "left",
+     "role": "line"
+    },
+    {
+     "text": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+     "from": 2.2,
+     "to": 9.8,
+     "at": "left",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "stamp",
+     "loud": 0.9
+    },
+    {
+     "at": 5,
+     "sound": "chime",
+     "loud": 0.7
+    }
+   ]
+  }
+ ]
+}

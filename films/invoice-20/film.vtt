@@ -1,0 +1,61 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:03.320
+Lea does the books for a brewery in Gent.
+
+00:00:03.600 --> 00:00:07.899
+Since January, Belgian invoices must arrive as data.
+
+00:00:08.000 --> 00:00:10.930
+A design studio sends Lea its invoice.
+
+00:00:11.100 --> 00:00:15.720
+It asks for 2486.56 euros.
+
+00:00:15.800 --> 00:00:19.040
+It looks fine, so Lea gets ready to pay.
+
+00:00:20.600 --> 00:00:23.530
+So eu-einvoice adds the lines up again.
+
+00:00:25.400 --> 00:00:29.010
+The workshop, the books, then the tax.
+
+00:00:33.600 --> 00:00:36.390
+A pair of digits had swapped places.
+
+00:00:36.600 --> 00:00:40.070
+Written from these lines, it is valid Peppol.
+
+00:00:40.500 --> 00:00:43.950
+Drop the file in, and it says what is wrong.
+
+00:00:48.000 --> 00:00:51.560
+Writing one, you type lines and never a total.
+
+00:00:51.900 --> 00:00:55.270
+It works from one file, with no network.
+
+00:00:55.500 --> 00:00:57.720
+One plain invoice goes in.
+
+00:00:58.000 --> 00:01:01.140
+Out comes the format each country asks for.
+
+00:01:02.400 --> 00:01:06.720
+Germany, France, Croatia, Romania, Poland, and Peppol.
+
+00:01:06.800 --> 00:01:10.320
+For France and Germany, a PDF with data inside.
+
+00:01:10.400 --> 00:01:13.350
+It cannot send over Peppol by itself.
+
+00:01:14.000 --> 00:01:18.259
+But 415 tests check it against the official rules.
+
+00:01:20.500 --> 00:01:25.920
+Lea pays 2468.56, not a cent more.
+
+00:01:26.000 --> 00:01:28.500
+Every total gets added up again.

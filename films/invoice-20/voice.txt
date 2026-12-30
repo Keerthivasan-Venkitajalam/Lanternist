@@ -1,0 +1,28 @@
+Lea does the books for a brewery in Gent.
+Since January, Belgian invoices must arrive as data.
+
+A design studio sends Lea its invoice.
+It asks for 2486.56 euros.
+It looks fine, so Lea gets ready to pay.
+
+So eu-einvoice adds the lines up again.
+
+The workshop, the books, then the tax.
+A pair of digits had swapped places.
+Written from these lines, it is valid Peppol.
+
+Drop the file in, and it says what is wrong.
+
+Writing one, you type lines and never a total.
+It works from one file, with no network.
+
+One plain invoice goes in.
+Out comes the format each country asks for.
+Germany, France, Croatia, Romania, Poland, and Peppol.
+For France and Germany, a PDF with data inside.
+
+It cannot send over Peppol by itself.
+But 415 tests check it against the official rules.
+
+Lea pays 2468.56, not a cent more.
+Every total gets added up again.

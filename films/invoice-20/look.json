@@ -1,0 +1,59 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "page",
+  "colours": {
+    "counter": "#111a1e",
+    "thermal": "#f4f2ec",
+    "carbon": "#1b1b1d",
+    "carbonfaded": "#8d8f91",
+    "redribbon": "#ff5b3d",
+    "rubberstamp": "#4cc38a"
+  },
+  "ink": "#f4f2ec",
+  "quiet": "#b7c2c4",
+  "accent": "#ff5b3d",
+  "ground": "#111a1e",
+  "fonts": {
+    "head": "Oswald",
+    "body": "Hanken Grotesk",
+    "code": "IBM Plex Mono"
+  },
+  "weights": {
+    "head": 600,
+    "body": 450
+  },
+  "light": {
+    "from": "lamp",
+    "exposure": 1
+  },
+  "room": {
+    "kind": "table",
+    "colour": "#111a1e",
+    "surface": "wood",
+    "wall": "#0b1114"
+  },
+  "materials": [
+    "thermal paper",
+    "dark counter wood",
+    "black and red printing ribbon"
+  ],
+  "hero": "A long till roll of thermal paper, 8 cm wide, curling where it leaves the printer, its edge torn in small teeth, the print slightly uneven",
+  "rule": "Only what was recounted is printed in black; what was merely claimed is grey; what is wrong is red",
+  "instruments": [
+    "marimba",
+    "glass"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "dorian"
+  },
+  "way": {
+    "lens": "long",
+    "clock": "smooth",
+    "camera": "still",
+    "words": "shutter",
+    "music": "canon",
+    "size": "real"
+  }
+}

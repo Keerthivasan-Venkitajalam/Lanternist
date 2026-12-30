@@ -1,0 +1,150 @@
+{
+  "product": "eu-einvoice",
+  "address": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+  "mechanism": {
+    "input": "the lines of an invoice: what was sold, how many, at what price, at what VAT rate",
+    "decision": "nobody's total is taken on trust: every total is worked out again from the lines, to the cent",
+    "at": "src/app.ts:326",
+    "output": "an e-invoice in the format the customer's country asks for, or the exact sum that is wrong",
+    "usual": "a program writes down whatever total it was handed",
+    "surprise": "a received file asks for 2486.56 while its own lines add up to 2468.56: two digits swapped, 18 euros",
+    "verb": "recount"
+  },
+  "whole": {
+    "now": "From 1 January 2027 more businesses in Germany, Croatia, Poland and Slovakia have to issue structured e-invoices",
+    "does": "One simple invoice goes in, and the e-invoice each EU market asks for comes out, checked",
+    "main": "formats",
+    "trust": "tests",
+    "can": [
+      "formats",
+      "totals",
+      "checkfile",
+      "facturx",
+      "plain",
+      "offline"
+    ]
+  },
+  "facts": [
+    {
+      "id": "formats",
+      "says": "One JSON invoice becomes Peppol, XRechnung, Factur-X/ZUGFeRD, eRačun, CIUS-RO and KSeF",
+      "file": "README.md",
+      "quote": "Peppol BIS, XRechnung, Factur-X/ZUGFeRD, Croatia's eRačun, Romania's CIUS-RO and Poland's KSeF FA(3), checked against the official validators"
+    },
+    {
+      "id": "tests",
+      "says": "415 tests check the invoices against the official rules",
+      "number": "415",
+      "file": "README.md",
+      "quote": "The test suite (415 tests) checks generated invoices against the official artefacts, not just against itself"
+    },
+    {
+      "id": "totals",
+      "says": "The engine computes every total and the VAT itself, in exact decimals",
+      "file": "README.md",
+      "quote": "the engine computes every total and the VAT breakdown with exact decimal arithmetic"
+    },
+    {
+      "id": "case",
+      "says": "A file that says 2486.56 is caught: its lines add up to 2468.56",
+      "number": "2486.56",
+      "file": "film/research/check.txt",
+      "quote": "The file says 2486.56, but its lines add up to 2468.56."
+    },
+    {
+      "id": "sum",
+      "says": "The same lines, sent without any total, come to 2468.56",
+      "number": "2468.56",
+      "file": "film/research/totals.txt",
+      "quote": "\"payable\":\"2468.56\""
+    },
+    {
+      "id": "checkfile",
+      "says": "A received UBL, CII or Factur-X PDF can be dropped in and checked",
+      "file": "README.md",
+      "quote": "Drop in a received UBL, CII or Factur-X PDF and see the invoice itself, whether it follows the rules, and whether its totals match its lines."
+    },
+    {
+      "id": "facturx",
+      "says": "A readable PDF invoice with the data inside, for France and Germany",
+      "file": "README.md",
+      "quote": "PDF/A-3 with the CII inside"
+    },
+    {
+      "id": "plain",
+      "says": "Every problem is said in plain words and links to its field",
+      "file": "README.md",
+      "quote": "Each is written in plain words, links to its field, and shows the official rule number"
+    },
+    {
+      "id": "offline",
+      "says": "The Studio also runs as one file that makes no network requests",
+      "file": "README.md",
+      "quote": "It is one file of about 1 MB (a quarter of it the Croatian product codes) that makes no network requests"
+    },
+    {
+      "id": "germany",
+      "says": "In Germany larger businesses issue e-invoices from 1 January 2027",
+      "number": "2027",
+      "file": "README.md",
+      "quote": "Issuing from 1 January 2027 above €800,000 turnover in the year before"
+    },
+    {
+      "id": "slovakia",
+      "says": "Slovakia: domestic invoices over Peppol from 1 January 2027",
+      "number": "2027",
+      "file": "README.md",
+      "quote": "Domestic invoices over Peppol [from 1 January 2027]"
+    },
+    {
+      "id": "belgium",
+      "says": "Belgium: structured invoices between businesses since 1 January 2026",
+      "number": "2026",
+      "file": "README.md",
+      "quote": "Structured invoices between businesses [since 1 January 2026]"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "film/assets/ready.png",
+      "shows": "The finished invoice, 2468.56 to pay, every rule passes"
+    },
+    {
+      "file": "film/assets/wrong-total.png",
+      "shows": "A received file: it says 2486.56, but its lines add up to 2468.56"
+    },
+    {
+      "file": "film/assets/empty.png",
+      "shows": "An empty invoice with a list in plain words of what is still to fill in"
+    },
+    {
+      "file": "film/assets/work-empty.png",
+      "shows": "The same invoice with the price of the design books still to be typed in"
+    },
+    {
+      "file": "film/assets/work-ready.png",
+      "shows": "The price typed in: 2468.56 to pay and every rule passes"
+    }
+  ],
+  "limits": [
+    {
+      "id": "network",
+      "says": "It does not send on the real Peppol network by itself: that takes a certified Access Point",
+      "file": "README.md",
+      "quote": "**Sending on the real Peppol network.** That requires a certified Access Point"
+    },
+    {
+      "id": "live",
+      "says": "The Romanian and Polish clients have not talked to the real services",
+      "file": "README.md",
+      "quote": "The ANAF and KSeF clients have not talked to the real services"
+    },
+    {
+      "id": "france",
+      "says": "French invoices still travel through an accredited platform",
+      "file": "README.md",
+      "quote": "French invoices must travel through an accredited platform (Plateforme Agréée)."
+    }
+  ],
+  "scene": "A bookkeeper at a brewery in Gent opens an invoice from a design studio. The file asks for 2486.56. The lines add up to 2468.56."
+}

@@ -1252,7 +1252,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
         fault(
           `${me.id}, "${over.info.over}"`,
           `At ${(over.info.t - me.start).toFixed(1)} s these words lie on something that has words of its own`,
-          'Move the camera, not the words, and put nothing behind them: { side: 0.2 } holds the things to the right, { lift: -0.12 } holds them higher and leaves the lowest 170 pixels to the voice, a smaller `fill` or a larger `wide` gives more table around them. Or leave the headline out for this shot',
+          'Move the camera, not the words, and put nothing behind them: { side: 0.2 } holds the things to the right, { lift: 0.12 } holds them higher and leaves the lowest 170 pixels to the voice, { lift: -0.12 } lower and leaves the top to a headline, a smaller `fill` or a larger `wide` gives more table around them. Or leave the headline out for this shot',
         ),
       );
     const boxed = pages.find((x) => x.info.boxed);

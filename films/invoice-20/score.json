@@ -1,0 +1,85 @@
+{
+  "chords": [
+    1,
+    4,
+    6,
+    5
+  ],
+  "scenes": {
+    "open": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "claim": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 2,
+      "chords": [
+        6,
+        4,
+        6,
+        4
+      ]
+    },
+    "name": {
+      "play": [
+        "glass"
+      ],
+      "energy": 1
+    },
+    "turn": {
+      "play": [
+        "glass"
+      ],
+      "energy": 1,
+      "chords": [
+        1,
+        5,
+        1,
+        4
+      ]
+    },
+    "screen": {
+      "play": [
+        "marimba",
+        "glass"
+      ],
+      "energy": 2
+    },
+    "work": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 2
+    },
+    "whole": {
+      "play": [
+        "marimba",
+        "glass"
+      ],
+      "energy": 3
+    },
+    "trust": {
+      "play": [
+        "glass"
+      ],
+      "energy": 1
+    },
+    "return": {
+      "play": [
+        "marimba",
+        "glass"
+      ],
+      "energy": 2,
+      "chords": [
+        4,
+        5,
+        1,
+        1
+      ]
+    }
+  }
+}

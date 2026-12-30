@@ -1,0 +1,30 @@
+{
+  "does": "It adds an invoice's lines up again, names the wrong total, and writes invoices in the formats EU countries ask for.",
+  "does_not": "It does not send over the Peppol network by itself.",
+  "remember": "Two red digits lifting off a till slip and changing places.",
+  "bored": {
+    "scene": "whole",
+    "why": "six white strips with small print stand still for a few seconds"
+  },
+  "advert": "Out comes the format each country asks for.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "whole",
+      "why": "the identifiers on the strips are too small to read",
+      "change": "larger type, fewer words"
+    },
+    {
+      "scene": "work",
+      "why": "the real screen is pale under the lamp",
+      "change": "darker light on the cards"
+    },
+    {
+      "scene": "screen",
+      "why": "the white screen is washed out and the headline touches its edge",
+      "change": "hold the tablet further right"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The fault, the recount and the fix read with the sound off, every number is the same everywhere, and nothing untrue was found; the small print on the strips and the pale screens are named here."
+}

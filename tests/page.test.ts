@@ -326,6 +326,27 @@ it('stands every page in the place of the film, unless it says no: with the exam
     const { info } = await at(1);
     expect([info.over, info.boxed]).toEqual([over, boxed]);
   }
+  // A headline across the real program, although there is glass over it. And which way \"lift\" goes.
+  mkdirSync(join(dir, 'film', 'assets'), { recursive: true });
+  writeFileSync(
+    join(dir, 'film', 'assets', 'screen.svg'),
+    '<svg xmlns="http://www.w3.org/2000/svg" width="640" height="400"><rect width="640" height="400" fill="#fff"/></svg>',
+  );
+  writeFileSync(
+    world,
+    `export default async (kit) => { const pad = await kit.tablet('screen.svg', 1.6); kit.place(pad, [0, 0.03, 0], [-90, 0, 0]); kit.set('s', pad); return { pad, place: { set: 's', thing: pad, room: { kind: 'cove', colour: '#888888' } } }; };`,
+  );
+  const seen = async (left: number, lift: number) => {
+    writeFileSync(
+      shot,
+      `export default { page: { html: '<h2 class="title fixed" style="position:absolute;margin:0;left:${left}px;top:500px;width:300px">Two words</h2>', views: (w, kit) => kit.see([0, 0, 0], { wide: 5, yaw: 0, pitch: 80, lift: ${lift} }) } };`,
+    );
+    await th.load();
+    return (await at(1)).info.over;
+  };
+  expect(await seen(850, 0)).toBe('Two words');
+  expect(await seen(40, 0)).toBeUndefined();
+  expect(await seen(850, 0.35)).toBeUndefined();
   writeFileSync(shot, "export default { page: { html: '<p>x</p>', place: false } };");
   await th.load();
   expect((await at(1)).info.did ?? []).not.toContain('room');
