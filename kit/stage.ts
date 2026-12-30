@@ -515,6 +515,10 @@ function around(path: Path | View, t: number, how: Behind, w: number, h: number)
     v = leaves ? between(leaves.from, goes, leaves.k) : goes,
     n = w > 1200 ? 24 : 12;
   stands = v;
+  studio.root.traverseVisible((o) => {
+    const bright = ((o as THREE.Mesh).material as THREE.Material | undefined)?.userData?.bright;
+    if (bright) bright.value = 1 / light.exposure;
+  });
   studio.begin(w, h);
   studio.glazed = true;
   studio.expose(v, light, n, w, h);
@@ -611,6 +615,7 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     }
     p.rest(at);
     if (x.said) p.speak(at, x.said);
+    if (leaves && x === s) p.wait(ease(t, half + 0.2, half + 0.5));
     p.calm();
     return p;
   };

@@ -261,12 +261,16 @@ export { canvas };
 
 /** A real picture, a page or a window, as it is: the film curve is taken back beforehand, so that its white stays white and its greys keep their distance. */
 export function asItIs(map: THREE.Texture, power = 1) {
-  const m = new THREE.MeshBasicMaterial({ map, color: new THREE.Color().setScalar(power) });
+  const m = new THREE.MeshBasicMaterial({ map, color: new THREE.Color().setScalar(power) }),
+    // Taken back too: how dark a film develops the room. A screen in a dim room is as bright as before.
+    bright = { value: 1 };
+  m.userData.bright = bright;
   m.onBeforeCompile = (p) => {
-    p.fragmentShader = p.fragmentShader.replace(
+    p.uniforms.bright = bright;
+    p.fragmentShader = `uniform float bright;\n${p.fragmentShader}`.replace(
       '#include <map_fragment>',
       `#include <map_fragment>
-      { vec3 y=min(diffuseColor.rgb*.84,vec3(.9)),a=2.51-2.43*y,b=.03-.59*y;diffuseColor.rgb=(-b+sqrt(b*b+.56*a*y))/(2.*a)/.72; }`,
+      { vec3 y=min(diffuseColor.rgb*.84,vec3(.9)),a=2.51-2.43*y,b=.03-.59*y;diffuseColor.rgb=(-b+sqrt(b*b+.56*a*y))/(2.*a)/.72*bright; }`,
     );
   };
   m.customProgramCacheKey = () => 'as-it-is';

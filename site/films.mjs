@@ -3,7 +3,15 @@
 // The picture is a second of the film, or "file:<path from Downloads>" for something from its workshop.
 const GH = 'https://github.com/Keerthivasan-Venkitajalam/',
   PAGES = 'https://keerthivasan-venkitajalam.github.io/';
-export const VERDICTS = { kept: 'Kept', flop: 'Thrown out', early: 'Early cut', lost: 'Lost the vote', rival: 'The rival', redrawn: 'Redrawn' };
+export const VERDICTS = {
+  kept: 'Kept',
+  flop: 'Thrown out',
+  early: 'Early cut',
+  lost: 'Lost the vote',
+  won: 'Won the vote',
+  rival: 'The rival',
+  redrawn: 'Redrawn',
+};
 export const FILMS = [
   {
     id: 'wicketgate-1',
@@ -886,6 +894,32 @@ export const FILMS = [
     ],
   },
   {
+    id: 'invoice-21',
+    engine: 21,
+    name: 'eu-einvoice, the carbon copies',
+    about: 'Writes and checks invoices for Europe. Made by Claude Sonnet with the engine, from one sentence',
+    day: '31 Dec',
+    verdict: 'won',
+    paper: 'blue',
+    blind: 21,
+    lesson: 'Sixteen votes of twenty-four, and three of four would publish it. The first that won.',
+    slides: [
+      [
+        18,
+        'Wrong on every copy',
+        'Two digits change places on the top sheet, and the paper underneath copies the mistake.',
+        'All four judges remembered this one.',
+      ],
+      [
+        41.4,
+        'Words over paper',
+        'The next sentence is there before the last picture has gone.',
+        'Both Opus judges called it the worst fault. New words wait now.',
+      ],
+      [56, 'A grey screen', 'The room was made darker, and the real program went dark with it.', 'A screen keeps its own light now.'],
+    ],
+  },
+  {
     id: 'plain-invoice',
     name: 'eu-einvoice, without the engine',
     about: 'The same model, the same project, no lanternist',
@@ -944,12 +978,12 @@ export const STEPS = [
 ];
 // How four judges voted, engine to plain film. From docs/blind-*.
 export const VOTES = [
-  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4]],
-  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4]],
-  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
-  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4]],
-  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1]],
-  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1]],
+  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4, 4]],
+  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4, 4]],
+  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4, 4]],
+  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1, 1]],
+  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3]],
 ];
 // The pictures that went with the films and the posts: file, repository, what is on it.
 export const STILLS = [
@@ -982,6 +1016,7 @@ export const ROUNDS = [
   'Invoice 14',
   'Invoice 15',
   'Invoice 16',
+  'Invoice 17',
 ];
 // The film that stands in the gate first.
 export const FIRST = 'critwall';

@@ -1,0 +1,1000 @@
+{
+  "concepts": [
+    {
+      "id": "newyear",
+      "source": "case",
+      "person": "a bookkeeper at a Brussels design studio",
+      "needs": "to bill a brewery before the year ends",
+      "without": "2,486.56 goes to the customer although the lines give 2,468.56",
+      "cost": "a rejected invoice, a late payment and a correction to send in the new year",
+      "with": "the sum is redone, the 18 euros are named, the right file leaves",
+      "sentence": "A bookkeeper on 31 December is a person with one last invoice and two swapped digits, because both the deadline and the typo go out tonight unless somebody adds the lines again.",
+      "maps": [
+        {
+          "picture": "the invoice on the desk",
+          "means": "INV-2026-0042"
+        },
+        {
+          "picture": "the two amounts on its lines",
+          "means": "1900.00 and 159.96 plus VAT"
+        },
+        {
+          "picture": "the written total with 86 where 68 belongs",
+          "means": "PayableAmount 2486.56"
+        },
+        {
+          "picture": "the desk calendar leaf 31",
+          "means": "1 January 2027 new duties"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "the true total 2468.56 is what the lines add to"
+        },
+        {
+          "fact": "tests",
+          "sets": "415 ticks along the calendar edge"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onein",
+          "shown": "the one invoice leaves as the file each market asks for"
+        },
+        {
+          "fact": "computes",
+          "shown": "the line amounts walk down and add themselves"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a received file is laid on the desk and its sum redone"
+        },
+        {
+          "fact": "typing",
+          "shown": "the total is checked as each line is written"
+        },
+        {
+          "fact": "demo",
+          "shown": "the page works with the network cable lying unplugged"
+        }
+      ],
+      "turn": "The total looks finished and official; the lines are added again and it is 18 euros more than they give.",
+      "wonder": "The amounts lift off their lines, fall together into one new sum, and the typed total beside it is knocked away.",
+      "object": {
+        "what": "an invoice sheet with a torn-off day calendar beside it",
+        "is": "the real invoice INV-2026-0042 with its two lines and totals",
+        "known": "every office has both",
+        "does": "the calendar leaf turns; the invoice total is redone in front of us",
+        "why": "the date and the sum are the two things that can cost money tonight"
+      },
+      "rule": "What is added is green, what was only typed is grey.",
+      "breaks": "A real bookkeeper does not see numbers move.",
+      "first": "The calendar says 31 and the invoice says 2,486.56.",
+      "limit": "A corner of the calendar shows a note: Spain and Italy not yet.",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "paper",
+        "ink",
+        "wood"
+      ]
+    },
+    {
+      "id": "phonecall",
+      "source": "case",
+      "person": "a payments clerk at a brewery",
+      "needs": "to pay the right amount today",
+      "without": "pays 18 euros too much or sends the file back blind",
+      "cost": "money paid wrongly and an afternoon on the phone",
+      "with": "sees the invoice and the sentence naming the fault",
+      "sentence": "A brewery's payments clerk on the phone is a person who cannot pay a file whose total disagrees with its lines, because both only trust what adds up.",
+      "maps": [
+        {
+          "picture": "a telephone handset off its hook",
+          "means": "the customer waiting"
+        },
+        {
+          "picture": "the received file printed",
+          "means": "the CII XML read as an invoice"
+        },
+        {
+          "picture": "a red margin note",
+          "means": "1 problem found"
+        },
+        {
+          "picture": "the amounts in the lines",
+          "means": "what the engine adds"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "2486.56 heard on the phone"
+        },
+        {
+          "fact": "sum",
+          "sets": "2468.56 read back"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onein",
+          "shown": "the answer is sent back in their format"
+        },
+        {
+          "fact": "computes",
+          "shown": "clerk's sum appears digit by digit"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "the file is dropped in and becomes a readable invoice"
+        },
+        {
+          "fact": "typing",
+          "shown": "the note appears while the number is read out"
+        },
+        {
+          "fact": "demo",
+          "shown": "nothing is uploaded, the file stays on this desk"
+        }
+      ],
+      "turn": "The customer says the supplier's file is official XML, so it must be right; it is not.",
+      "wonder": "A block of unreadable XML folds itself into a plain invoice, and one figure on it turns red.",
+      "object": {
+        "what": "a printed XML listing on fanfold paper",
+        "is": "the real CII file of the invoice",
+        "known": "continuous printer paper",
+        "does": "folds into a normal invoice page",
+        "why": "fanfold paper folds, so the file can fold into what a person reads"
+      },
+      "rule": "Red is stated, black is added.",
+      "breaks": "Phones do not check files.",
+      "first": "The phone rings beside a page of XML.",
+      "limit": "Small print: not tax advice.",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "paper",
+        "bakelite",
+        "ink"
+      ]
+    },
+    {
+      "id": "firsttime",
+      "source": "case",
+      "person": "a baker who bills a hotel",
+      "needs": "to send one e-invoice",
+      "without": "guesses VAT and a rule, and it bounces",
+      "cost": "late payment and a day lost",
+      "with": "writes the lines and sends a file that passes",
+      "sentence": "A baker who must send a first e-invoice is a stranger facing a form once, because both the law and the baker need it right the first time without knowing the rules.",
+      "maps": [
+        {
+          "picture": "an empty form",
+          "means": "Start my own invoice"
+        },
+        {
+          "picture": "to-fill-in marks",
+          "means": "empty fields"
+        },
+        {
+          "picture": "plain sentences",
+          "means": "rules in words"
+        },
+        {
+          "picture": "the finished page",
+          "means": "what the customer sees"
+        }
+      ],
+      "data": [
+        {
+          "fact": "germany",
+          "sets": "the date on the baker's wall calendar"
+        },
+        {
+          "fact": "sum",
+          "sets": "the total that writes itself"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onein",
+          "shown": "one empty form gives a finished page in each format"
+        },
+        {
+          "fact": "computes",
+          "shown": "the finished page shows totals nobody typed into the form"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a supplier's finished page is opened in the same form"
+        },
+        {
+          "fact": "typing",
+          "shown": "each to-fill-in mark vanishes as the form is filled"
+        },
+        {
+          "fact": "demo",
+          "shown": "the empty form opens with nothing but the page"
+        }
+      ],
+      "turn": "The baker expects to do the VAT sums; there is no box to type a total into.",
+      "wonder": "An empty total box fills itself while two lines are written, with no hand near it.",
+      "object": {
+        "what": "a paper order form with boxes",
+        "is": "the Studio form and its example lines",
+        "known": "every shop has order pads",
+        "does": "boxes fill and marks fall off",
+        "why": "a form's boxes can show what is missing and what is computed"
+      },
+      "rule": "Handwritten is typed by the person, printed is computed.",
+      "breaks": "Real forms do not compute.",
+      "first": "A blank form and a floury thumb print.",
+      "limit": "A footnote: live clearance for Romania and Poland is untried.",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "paper",
+        "flour",
+        "pencil"
+      ]
+    },
+    {
+      "id": "carbonset",
+      "source": "object",
+      "sentence": "An invoice is a carbonless multi-part invoice set, because both write once and many copies come out, and a wrong figure would be copied into every one unless it is added up first.",
+      "maps": [
+        {
+          "picture": "top sheet with the written invoice",
+          "means": "the one JSON input"
+        },
+        {
+          "picture": "coloured copies underneath",
+          "means": "Peppol, XRechnung, Factur-X, eRačun, CIUS-RO, KSeF"
+        },
+        {
+          "picture": "the total box",
+          "means": "computed totals"
+        },
+        {
+          "picture": "a red pencil ring",
+          "means": "the rule BR-CO-16"
+        },
+        {
+          "picture": "the stapled edge",
+          "means": "one source"
+        }
+      ],
+      "data": [
+        {
+          "fact": "onein",
+          "sets": "six coloured copies, one per format family"
+        },
+        {
+          "fact": "sum",
+          "sets": "2,468.56 in every copy's total box"
+        },
+        {
+          "fact": "tests",
+          "sets": "415 in the printer's line at the foot"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onein",
+          "shown": "one set, six colours fan out, each with its market's name"
+        },
+        {
+          "fact": "computes",
+          "shown": "the total box stays empty until the lines are added into it"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a returned sheet is laid on top and its sum redone under it"
+        },
+        {
+          "fact": "typing",
+          "shown": "the pencil marks a box the moment it is written"
+        },
+        {
+          "fact": "demo",
+          "shown": "the pad works on the bare desk, no cable"
+        }
+      ],
+      "turn": "The written total 2,486.56 looks fine and would go through to every copy; the lines are added again and it is 18 euros out.",
+      "wonder": "One invoice sheet fans out into a spread of coloured copies, each for another country, all carrying the same right total.",
+      "object": {
+        "what": "a carbonless invoice set, numbered INV-2026-0042",
+        "is": "the one plain invoice; its real lines and totals are printed on the top sheet",
+        "known": "everyone has been handed the yellow or pink copy at a garage or a removal firm",
+        "does": "one writing comes out many times: the copies fan out; a wrong total is struck before it can copy through",
+        "why": "only this paper makes many documents from one writing"
+      },
+      "rule": "One writing, many colours, one total.",
+      "breaks": "The engine writes different XML syntaxes, not identical copies.",
+      "first": "A pad of invoice paper, a total of 2,486.56 freshly written on top.",
+      "limit": "The last sheet in the fan is blank and labelled Spain, Italy: not yet.",
+      "medium": "page",
+      "odds": 0.12,
+      "materials": [
+        "carbonless paper",
+        "ink",
+        "steel staple",
+        "wood"
+      ]
+    },
+    {
+      "id": "tickettape",
+      "source": "object",
+      "sentence": "An e-invoice engine is an adding machine with a paper roll, because both give no total that was not added line by line.",
+      "maps": [
+        {
+          "picture": "the roll",
+          "means": "the invoice lines in order"
+        },
+        {
+          "picture": "printed subtotals",
+          "means": "VAT breakdown"
+        },
+        {
+          "picture": "the last line",
+          "means": "amount to pay"
+        },
+        {
+          "picture": "a hand-written figure",
+          "means": "the file's stated total"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "2486.56 written by hand beside 2468.56 printed"
+        },
+        {
+          "fact": "tests",
+          "sets": "415 as tape length marks"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onein",
+          "shown": "the tape tears into one slip per format"
+        },
+        {
+          "fact": "computes",
+          "shown": "keys press themselves for each line"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a received slip is fed back and re-added"
+        },
+        {
+          "fact": "typing",
+          "shown": "a subtotal prints after every line"
+        },
+        {
+          "fact": "demo",
+          "shown": "the machine is hand cranked, no plug"
+        }
+      ],
+      "turn": "The handwritten figure is believed until the tape ends on another number.",
+      "wonder": "The tape keeps growing and stops on a number that is not the one on the letter.",
+      "object": {
+        "what": "a till roll from an adding machine",
+        "is": "the computed calculation of the invoice",
+        "known": "shops and grandparents",
+        "does": "strip gets longer, then tears",
+        "why": "it records each addition"
+      },
+      "rule": "Printed is added, handwritten is claimed.",
+      "breaks": "No engine has keys.",
+      "first": "A hand-written total pinned over an empty roll.",
+      "limit": "The paper runs out at the countries not covered.",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "thermal paper",
+        "steel",
+        "wood"
+      ]
+    },
+    {
+      "id": "customs",
+      "source": "trade",
+      "sentence": "An inbound check is a customs officer who opens the parcel, because both ignore the value written on the label and count what is inside.",
+      "maps": [
+        {
+          "picture": "parcel label",
+          "means": "stated total"
+        },
+        {
+          "picture": "contents",
+          "means": "invoice lines"
+        },
+        {
+          "picture": "officer's count",
+          "means": "recomputation"
+        },
+        {
+          "picture": "declaration forms",
+          "means": "the formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "label says 2486.56"
+        },
+        {
+          "fact": "sum",
+          "sets": "contents make 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onein",
+          "shown": "one declaration is copied out for each border"
+        },
+        {
+          "fact": "computes",
+          "shown": "every item is counted aloud"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "an arriving parcel is opened"
+        },
+        {
+          "fact": "typing",
+          "shown": "the label is checked while being written"
+        },
+        {
+          "fact": "demo",
+          "shown": "the desk has no telephone line"
+        }
+      ],
+      "turn": "The label is printed and stamped, the contents disagree.",
+      "wonder": "The parcel opens and its contents stack into a number beside the label.",
+      "object": {
+        "what": "a parcel with a customs label",
+        "is": "the received file",
+        "known": "everyone has had a parcel",
+        "does": "the parcel opens and what is inside is counted against the label",
+        "why": "a label and contents can disagree"
+      },
+      "rule": "Outside is claim, inside is fact.",
+      "breaks": "Invoices are not goods.",
+      "first": "A stamped parcel.",
+      "limit": "Two border gates stay shut.",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "cardboard",
+        "string",
+        "ink"
+      ]
+    },
+    {
+      "id": "midwife",
+      "source": "trade",
+      "sentence": "The engine is a midwife who counts again before anyone signs, because both trust their own count over what was written down earlier.",
+      "maps": [
+        {
+          "picture": "the chart",
+          "means": "the invoice"
+        },
+        {
+          "picture": "the recount",
+          "means": "adding lines again"
+        },
+        {
+          "picture": "the signature",
+          "means": "sending"
+        },
+        {
+          "picture": "the ward bell",
+          "means": "the rule number"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "the recount"
+        },
+        {
+          "fact": "caught",
+          "sets": "the old figure"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onein",
+          "shown": "the chart is copied out for every office that asks"
+        },
+        {
+          "fact": "computes",
+          "shown": "the recount adds the chart's lines again"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a transferred chart gets the same recount"
+        },
+        {
+          "fact": "typing",
+          "shown": "the recount rings as each chart entry is written"
+        },
+        {
+          "fact": "demo",
+          "shown": "the chart and its signature stay on paper"
+        }
+      ],
+      "turn": "The chart was already signed, the recount disagrees.",
+      "wonder": "A signed figure lifts off the chart and the recounted one takes its place.",
+      "object": {
+        "what": "a clipboard chart",
+        "is": "the chart is the invoice with its figures",
+        "known": "hospital beds",
+        "does": "a sheet is replaced",
+        "why": "charts are re-read before action"
+      },
+      "rule": "Only recounted numbers are inked.",
+      "breaks": "Invoices are not patients.",
+      "first": "A signed clipboard.",
+      "limit": "A blank page for missing countries.",
+      "medium": "page",
+      "odds": 0.03,
+      "materials": [
+        "paper",
+        "steel clip"
+      ]
+    },
+    {
+      "id": "docket",
+      "source": "place",
+      "sentence": "An invoice is a delivery note, because both carry a written total that nobody should trust until the lines are added again.",
+      "maps": [
+        {
+          "picture": "the docket",
+          "means": "the invoice"
+        },
+        {
+          "picture": "its printed rows",
+          "means": "invoice lines"
+        },
+        {
+          "picture": "the written total at its foot",
+          "means": "stated total"
+        },
+        {
+          "picture": "the ink stamp",
+          "means": "valid or not"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "dial reads 2468.56"
+        },
+        {
+          "fact": "caught",
+          "sets": "docket reads 2486.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onein",
+          "shown": "one docket is printed for each border"
+        },
+        {
+          "fact": "computes",
+          "shown": "the printed rows add into the foot"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "an arriving docket is added again"
+        },
+        {
+          "fact": "typing",
+          "shown": "the stamp marks each row as written"
+        },
+        {
+          "fact": "demo",
+          "shown": "the docket is paper in a hand"
+        }
+      ],
+      "turn": "The stamped docket looks final; the rows add to another figure.",
+      "wonder": "Rows of a docket slide down into its foot and the written total falls off the paper.",
+      "object": {
+        "what": "a delivery note with a tear-off foot",
+        "is": "the invoice, with its real lines and total",
+        "known": "anyone who has had a load weighed",
+        "does": "the rows slide down into the foot and the written total drops away",
+        "why": "a docket is a written total people take on trust"
+      },
+      "rule": "Rows are fact, the foot is a claim.",
+      "breaks": "Money has no weight.",
+      "first": "A stamped docket on a wooden counter.",
+      "limit": "Roads not yet open.",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "carbon paper",
+        "ink",
+        "wood"
+      ]
+    },
+    {
+      "id": "darkroom",
+      "source": "place",
+      "sentence": "A received e-invoice is an undeveloped print, because both show a written total only when the lines are brought up and added again.",
+      "maps": [
+        {
+          "picture": "blank photo paper",
+          "means": "raw XML"
+        },
+        {
+          "picture": "developer tray",
+          "means": "the checker"
+        },
+        {
+          "picture": "image appearing",
+          "means": "readable invoice"
+        },
+        {
+          "picture": "red safelight",
+          "means": "rules"
+        }
+      ],
+      "data": [
+        {
+          "fact": "tests",
+          "sets": "415 test strips pegged on the line"
+        },
+        {
+          "fact": "caught",
+          "sets": "the figure that develops red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onein",
+          "shown": "one blank photo paper gives prints for every market"
+        },
+        {
+          "fact": "computes",
+          "shown": "the image appearing shows totals added in the tray"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a stranger's blank photo paper goes into the developer tray"
+        },
+        {
+          "fact": "typing",
+          "shown": "red safelight shows a rule while the image appears"
+        },
+        {
+          "fact": "demo",
+          "shown": "the developer tray and red safelight need no line out"
+        }
+      ],
+      "turn": "The paper looks empty and harmless, a wrong figure develops out of it.",
+      "wonder": "A white sheet in a tray slowly grows into a full invoice and one figure comes up red.",
+      "object": {
+        "what": "a photo print in a developer tray",
+        "is": "the received file",
+        "known": "old family photos",
+        "does": "the picture rises on the white paper in the tray",
+        "why": "development reveals what is hidden"
+      },
+      "rule": "Hidden until checked.",
+      "breaks": "XML is not latent.",
+      "first": "A white sheet in red light.",
+      "limit": "A corner stays white.",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "photo paper",
+        "water",
+        "enamel"
+      ]
+    },
+    {
+      "id": "popup",
+      "source": "genre",
+      "sentence": "An invoice is a pop-up book page, because both make lines stand up and add to a total that must fit.",
+      "maps": [
+        {
+          "picture": "folded page",
+          "means": "the file"
+        },
+        {
+          "picture": "standing pieces",
+          "means": "lines"
+        },
+        {
+          "picture": "tallest tower",
+          "means": "total"
+        },
+        {
+          "picture": "pull tab",
+          "means": "check"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "tower height"
+        },
+        {
+          "fact": "germany",
+          "sets": "the page date"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onein",
+          "shown": "one spread per country"
+        },
+        {
+          "fact": "computes",
+          "shown": "pieces stack into the total"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a page from outside is opened"
+        },
+        {
+          "fact": "typing",
+          "shown": "each piece locks as it is filled"
+        },
+        {
+          "fact": "demo",
+          "shown": "the book is paper and needs no power"
+        }
+      ],
+      "turn": "A tower stands too tall for its blocks.",
+      "wonder": "Lines rise from the page and stack into a tower that does not reach the printed height.",
+      "object": {
+        "what": "a pop-up spread",
+        "is": "each page is the invoice with its lines standing",
+        "known": "children's books",
+        "does": "the pieces rise from the fold and stack into the sum",
+        "why": "height can be compared"
+      },
+      "rule": "What stands is what counts.",
+      "breaks": "Files are not paper engineering.",
+      "first": "A closed book.",
+      "limit": "A page that will not open.",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "card",
+        "ink"
+      ]
+    },
+    {
+      "id": "xmlcut",
+      "source": "artefact",
+      "sentence": "The UBL file is the invoice with its skin off, because both carry the same figures and every one of them can be added again.",
+      "maps": [
+        {
+          "picture": "the XML lines",
+          "means": "the fields"
+        },
+        {
+          "picture": "the rendered invoice",
+          "means": "what the customer sees"
+        },
+        {
+          "picture": "threads from figures to total",
+          "means": "the addition"
+        },
+        {
+          "picture": "a red thread",
+          "means": "the wrong stated total"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the tag PayableAmount"
+        },
+        {
+          "fact": "sum",
+          "sets": "threads meet at 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onein",
+          "shown": "the same page turns into each syntax"
+        },
+        {
+          "fact": "computes",
+          "shown": "threads run down and meet"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a file is turned back into a page"
+        },
+        {
+          "fact": "typing",
+          "shown": "marks appear as lines are typed"
+        },
+        {
+          "fact": "demo",
+          "shown": "the page is one file"
+        }
+      ],
+      "turn": "The tag says 2486.56 in clean markup; the threads end elsewhere.",
+      "wonder": "The invoice page splits apart into its XML, and threads from every amount meet in one new total.",
+      "object": {
+        "what": "the invoice page opened to its XML",
+        "is": "the real CII file",
+        "known": "a printed page",
+        "does": "the printed page splits and its XML lines come out from behind",
+        "why": "the figures are literally in the file"
+      },
+      "rule": "Threads show sums.",
+      "breaks": "Real XML has no threads.",
+      "first": "A clean invoice.",
+      "limit": "A tag that stays empty.",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "paper",
+        "thread",
+        "ink"
+      ]
+    },
+    {
+      "id": "onestrip",
+      "source": "artefact",
+      "sentence": "The sum in the file is a torn receipt, because both are only as good as the lines that are still attached above them.",
+      "maps": [
+        {
+          "picture": "a long strip",
+          "means": "the invoice's lines"
+        },
+        {
+          "picture": "tear line",
+          "means": "the file boundary"
+        },
+        {
+          "picture": "foot of strip",
+          "means": "total"
+        },
+        {
+          "picture": "second strip",
+          "means": "received file"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "foot reads 2468.56"
+        },
+        {
+          "fact": "caught",
+          "sets": "stapled foot reads 2486.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onein",
+          "shown": "strips are cut for each format"
+        },
+        {
+          "fact": "computes",
+          "shown": "each amount slides to the foot"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a received strip is measured"
+        },
+        {
+          "fact": "typing",
+          "shown": "the foot updates per line"
+        },
+        {
+          "fact": "demo",
+          "shown": "kept in the pocket"
+        }
+      ],
+      "turn": "A neat foot was stapled on; torn off, the lines give another.",
+      "wonder": "A wrong foot tears away and the right one prints in its place.",
+      "object": {
+        "what": "a long printed receipt",
+        "is": "the strip is the invoice with every line on it",
+        "known": "shop receipts",
+        "does": "tears along a line",
+        "why": "a wrong total can be torn off"
+      },
+      "rule": "Attached means added.",
+      "breaks": "Invoices are not receipts.",
+      "first": "A long receipt curling off the desk.",
+      "limit": "The roll ends early.",
+      "medium": "page",
+      "odds": 0.09,
+      "materials": [
+        "paper",
+        "staple"
+      ]
+    },
+    {
+      "id": "leaflet",
+      "source": "genre",
+      "sentence": "An invoice check is an instruction leaflet for one sum, because both walk the lines in numbered steps and add them again.",
+      "maps": [
+        {
+          "picture": "numbered step panels",
+          "means": "each invoice line"
+        },
+        {
+          "picture": "the parts laid out",
+          "means": "amounts and VAT"
+        },
+        {
+          "picture": "the assembled total",
+          "means": "recomputed total"
+        },
+        {
+          "picture": "a crossed-out wrong panel",
+          "means": "the stated total that fails"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sum",
+          "sets": "tower height"
+        },
+        {
+          "fact": "germany",
+          "sets": "the page date"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "onein",
+          "shown": "the last panel folds out once per format"
+        },
+        {
+          "fact": "computes",
+          "shown": "the parts laid out assemble into the total"
+        },
+        {
+          "fact": "checkfile",
+          "shown": "a received leaflet's panels are redone"
+        },
+        {
+          "fact": "typing",
+          "shown": "each numbered panel is ticked as it is filled"
+        },
+        {
+          "fact": "demo",
+          "shown": "the leaflet is read with nothing but hands"
+        }
+      ],
+      "turn": "The box shows one total, the parts assemble to another.",
+      "wonder": "Parts on a leaflet click together into a sum that will not fit the printed box.",
+      "object": {
+        "what": "a folded instruction leaflet with loose parts",
+        "is": "the invoice lines drawn as parts of one sum",
+        "known": "every flat-pack box holds one",
+        "does": "panels unfold and the parts click into the total, or do not fit",
+        "why": "a leaflet shows that nothing is assumed, each part is added"
+      },
+      "rule": "Panels are read left to right and each adds one part.",
+      "breaks": "Invoices have no screws.",
+      "first": "A folded leaflet showing loose amounts.",
+      "limit": "A missing panel for Italy and Spain.",
+      "medium": "page",
+      "odds": 0.06,
+      "materials": [
+        "folded paper",
+        "ink"
+      ]
+    }
+  ],
+  "out": []
+}

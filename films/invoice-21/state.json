@@ -1,0 +1,444 @@
+{
+  "film": "eu-einvoice",
+  "seed": 2212171701,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 2,
+    "look": 2,
+    "script": 1,
+    "world": 2,
+    "seen-last": 0,
+    "seen-swap": 0,
+    "seen-name": 1,
+    "seen-fan": 0,
+    "seen-tests": 1,
+    "seen-caught": 1,
+    "seen-typing": 1,
+    "seen-others": 1,
+    "seen-home": 0,
+    "review": 2
+  },
+  "takes": {
+    "last": [
+      {
+        "n": 1,
+        "hash": "5a121cd9f22a",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "swap": [
+      {
+        "n": 1,
+        "hash": "24e7b9acf8ac",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "b8816e5f7f60",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "5bcde65c0794",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "fan": [
+      {
+        "n": 1,
+        "hash": "f2eafa19a619",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "caught": [
+      {
+        "n": 1,
+        "hash": "01029df1a51c",
+        "hard": 6,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "0e79eb712de8",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "5c5cca99122b",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "ccfc22b80a16",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "typing": [
+      {
+        "n": 1,
+        "hash": "2c93a131b8b8",
+        "hard": 4,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "60f2d26e7e86",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "da82753385e7",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "aef6c5c90bd0",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "others": [
+      {
+        "n": 1,
+        "hash": "7a092e7c42f1",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "a3a3c96405f0",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "tests": [
+      {
+        "n": 1,
+        "hash": "ca0b8917ccf3",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "183818bee231",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "home": [
+      {
+        "n": 1,
+        "hash": "a3fb410ce901",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "last": "5a121cd9f22a",
+    "swap": "24e7b9acf8ac",
+    "caught": "ccfc22b80a16",
+    "typing": "aef6c5c90bd0",
+    "tests": "183818bee231",
+    "home": "a3fb410ce901",
+    "name": "5bcde65c0794",
+    "fan": "f2eafa19a619",
+    "others": "a3a3c96405f0"
+  },
+  "results": [],
+  "let": [],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "carbonset",
+  "dealt": [
+    {
+      "row": "words",
+      "not": "set",
+      "but": "fade"
+    },
+    {
+      "row": "music",
+      "not": "song",
+      "but": "canon"
+    }
+  ],
+  "worldShown": "271425a615ad",
+  "numbers": {
+    "last": [
+      "Lea's last invoice of 2026"
+    ],
+    "swap": [],
+    "name": [],
+    "fan": [],
+    "caught": [],
+    "typing": [],
+    "others": [],
+    "tests": [
+      "415 tests against official validators",
+      "But 415 tests hold it to the official rules."
+    ],
+    "home": []
+  },
+  "away": [],
+  "grounds": {
+    "last": "rgb(15, 26, 31)",
+    "swap": "rgb(15, 26, 31)",
+    "name": "rgb(15, 26, 31)",
+    "fan": "rgb(15, 26, 31)",
+    "caught": "rgb(15, 26, 31)",
+    "typing": "rgb(15, 26, 31)",
+    "others": "rgb(15, 26, 31)",
+    "tests": "rgb(15, 26, 31)",
+    "home": "rgb(15, 26, 31)"
+  },
+  "deep": {
+    "last": false,
+    "swap": false,
+    "name": false,
+    "fan": false,
+    "caught": false,
+    "typing": false,
+    "others": false,
+    "tests": false,
+    "home": false
+  },
+  "frames": {},
+  "lit": {
+    "last": false,
+    "swap": false,
+    "name": false,
+    "fan": false,
+    "caught": false,
+    "typing": false,
+    "others": false,
+    "tests": false,
+    "home": false
+  },
+  "did": {
+    "last": [
+      "room",
+      "object"
+    ],
+    "swap": [
+      "room",
+      "object"
+    ],
+    "name": [
+      "room",
+      "object"
+    ],
+    "fan": [
+      "room",
+      "object"
+    ],
+    "caught": [
+      "room"
+    ],
+    "typing": [
+      "room"
+    ],
+    "others": [
+      "room",
+      "object"
+    ],
+    "tests": [
+      "room",
+      "object"
+    ],
+    "home": [
+      "room",
+      "object"
+    ]
+  },
+  "shapes": {},
+  "plans": {
+    "last": false,
+    "swap": false,
+    "caught": false,
+    "typing": false,
+    "tests": false,
+    "home": false,
+    "name": false,
+    "fan": false,
+    "others": false
+  },
+  "product": {
+    "last": 0,
+    "swap": 0,
+    "name": 0,
+    "fan": 0,
+    "caught": 1.7220616650793306,
+    "typing": 1.72495524371269,
+    "others": 0,
+    "tests": 0,
+    "home": 0
+  },
+  "bright": {
+    "last": [
+      0.261736201888174,
+      0.3166224355482762,
+      0.34966276325343665
+    ],
+    "swap": [
+      0.3345777505446837,
+      0.3736705246913636,
+      0.3806541848220663
+    ],
+    "caught": [
+      0.5116720452069877,
+      0.5248391771059978,
+      0.5367215300471886
+    ],
+    "typing": [
+      0.49099847948440173,
+      0.5093351261800669,
+      0.526196668482191
+    ],
+    "tests": [
+      0.32998109567903083,
+      0.3690725535584425,
+      0.3945034495279695
+    ],
+    "home": [
+      0.2729844884713048,
+      0.3281908360566401,
+      0.35843776098400965
+    ],
+    "name": [
+      0.3168490377632654,
+      0.3632875249636766,
+      0.3891238198982973
+    ],
+    "fan": [
+      0.35194091548661116,
+      0.38529874727666424,
+      0.4026375272331019
+    ],
+    "others": [
+      0.33055962917575377,
+      0.35784986610384256,
+      0.37326248184459376
+    ]
+  },
+  "views": {
+    "last": {
+      "yaw": -9.32806758177815,
+      "pitch": 49.76981829137805,
+      "wide": 3.795804271400784,
+      "at": [
+        0.011309216409515377,
+        0.053999999698251484,
+        0.005478461963398185
+      ],
+      "set": "bench"
+    },
+    "swap": {
+      "yaw": -3.85242379829604,
+      "pitch": 61.68777159758044,
+      "wide": 3.957308771044045,
+      "at": [
+        0.533998058147198,
+        0.05892322629636939,
+        0.13569290518547755
+      ],
+      "set": "bench"
+    },
+    "caught": {
+      "yaw": -0.2610179253385656,
+      "pitch": 87.36273916270649,
+      "wide": 1.384230283426982,
+      "at": [
+        -1.837207846788798,
+        0.05,
+        -0.09590289362171482
+      ],
+      "set": "bench"
+    },
+    "typing": {
+      "yaw": 0.09157923144183394,
+      "pitch": 86.24025703653076,
+      "wide": 1.527160203214952,
+      "at": [
+        -1.8728860954097954,
+        0.05,
+        -0.23411761456748537
+      ],
+      "set": "bench"
+    },
+    "tests": {
+      "yaw": -0.2610179253385656,
+      "pitch": 79.6905076729693,
+      "wide": 4.1,
+      "at": [
+        -0.8,
+        0.05,
+        0
+      ],
+      "set": "bench"
+    },
+    "home": {
+      "yaw": -4.058422082200951,
+      "pitch": 47.88638409571952,
+      "wide": 3.666302014135514,
+      "at": [
+        0.011309216409515377,
+        0.053999999698251484,
+        0.005478461963398185
+      ],
+      "set": "bench"
+    },
+    "name": {
+      "yaw": 5.410228820775706,
+      "pitch": 67.57398098959095,
+      "wide": 3.314626177129266,
+      "at": [
+        0,
+        0.1,
+        0.14867636228845826
+      ],
+      "set": "bench"
+    },
+    "fan": {
+      "yaw": -0.41027955910061265,
+      "pitch": 71.76554266287894,
+      "wide": 5.6,
+      "at": [
+        2.03,
+        0.05,
+        0
+      ],
+      "set": "bench"
+    },
+    "others": {
+      "yaw": -2.8467447844551117,
+      "pitch": 74.47827355221206,
+      "wide": 5.035811975609995,
+      "at": [
+        2.5965522957103926,
+        0.05,
+        -1.2787765879242754
+      ],
+      "set": "bench"
+    }
+  },
+  "draft": "10bda41ff12e",
+  "weakest": {},
+  "reviewed": "10bda41ff12e",
+  "known": [
+    "last: Long and still.",
+    "typing: The first half shows the program too small to read before the camera goes in.",
+    "others: Seven sheets at once are small in the last view."
+  ]
+}

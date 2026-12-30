@@ -622,6 +622,9 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
       if (typeof data.pick === 'string') {
         if (!all.some((c) => c.id === data.pick)) return refuse(`There is no concept "${data.pick}"`);
         s.concept = data.pick;
+        // Verdicts that came with the choice were judged all the same. They belong into WHY.md.
+        const judged = z.array(z.object({ a: z.string(), b: z.string(), winner: z.string(), why: z.string() })).safeParse(data.results);
+        if (judged.success) s.results.push(...judged.data.filter((m) => m.winner === m.a || m.winner === m.b));
         return go(film, s, 'look', `Chosen by hand: ${chosen(film, s).sentence}`);
       }
       const p = z.object({ results: z.array(z.object({ a: z.string(), b: z.string(), winner: z.string(), why: z.string() })) }).safeParse(data);
@@ -994,7 +997,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
     return refuse('The script was accepted before. To change it, edit film/script.json, then submit the scene you are working on: { "scene": "id" }.');
   if (!me)
     return refuse(
-      `The film is at step 8, one scene at a time. ${data.scenes || !id ? 'Submit' : `There is no scene "${id}". Submit`} { "scene": "id" }, one of: ${scenes.map((x) => x.id).join(', ')}. A changed world.mjs needs no step of its own: it is used by the next scene you submit.`,
+      `The film is at step 8, one scene at a time. ${data.scenes || !id ? 'Submit' : `There is no scene "${id}". Submit`} { "scene": "id" }, one of: ${scenes.map((x) => x.id).join(', ')}. What the pictures show goes inside data: { "scene": "id", "data": { "scenes": { … } } }. A changed world.mjs needs no step of its own: it is used by the next scene you submit.`,
     );
   const file = film.path('shots', `${me.id}.mjs`);
   if (!existsSync(file)) return refuse(`${file} is not there. Write it first.`);

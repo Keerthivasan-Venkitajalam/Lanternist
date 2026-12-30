@@ -981,6 +981,14 @@ export class Page {
     const b = r.getBoundingClientRect();
     return b.width && b.height && e.textContent?.trim() ? { x: (b.left - o.left) / k, y: (b.top - o.top) / k, w: b.width / k, h: b.height / k } : undefined;
   }
+  /** While the camera travels to the next scene, what stood there before still passes behind the new words. They wait until it is gone. */
+  wait(come: number) {
+    if (!this.printed) return;
+    for (const e of this.stage.querySelectorAll<HTMLElement>('[data-voice], [data-word], h1, h2, h3, .title, .display')) {
+      const b = this.inked(e);
+      if (b) e.style.opacity = String(come * (1 - clamp(this.printed(b) / 0.2)) * Number(getComputedStyle(e).opacity));
+    }
+  }
   /** Words in front of a real place: behind them it gets a little calmer, without an edge anywhere. The engine calls it for every page. */
   calm() {
     if (!this.printed) return;

@@ -1,0 +1,461 @@
+{
+  "title": "Eighteen euros",
+  "bpm": 96,
+  "silent": "Lea has a last invoice of 2026. Two digits got swapped by hand. eu-einvoice adds it up again, and one invoice becomes many formats. Wrong files are caught, and it checks while Lea types. Other countries get their own copies. Tests hold it to official validators.",
+  "scenes": [
+    {
+      "id": "last",
+      "beats": 16,
+      "job": "open",
+      "sees": "A dark wooden bench under one window light. On it the carbonless invoice set INV-2026-0042, stapled at the top, at rest, its two lines written and the total box empty.",
+      "changes": "The camera comes slowly nearer to the set.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "Lea keeps the books at a Brussels studio."
+        },
+        {
+          "at": 3.6,
+          "text": "It is New Year's Eve, and one invoice is left."
+        },
+        {
+          "at": 6.6,
+          "text": "In Belgium it has to travel as a structured file.",
+          "fact": [
+            "belgium"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Lea's last invoice of 2026",
+          "from": 0.8,
+          "to": 9.6,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "Made-up case",
+          "from": 1,
+          "to": 9,
+          "at": "bottom-left",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.4,
+          "sound": "paper"
+        }
+      ]
+    },
+    {
+      "id": "swap",
+      "beats": 20,
+      "link": "but the total is written by hand, not added",
+      "job": "break",
+      "sees": "The same set, near: the pencil writes 2,486.56 into the total box of the top sheet. The yellow copy lifts at a corner and shows the same wrong figure copied through. The light sinks.",
+      "changes": "A typed total appears and copies through to the sheet below.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "Lea types the total by hand."
+        },
+        {
+          "at": 3,
+          "text": "The digits change places."
+        },
+        {
+          "at": 5.6,
+          "text": "It still looks like a perfectly good invoice,"
+        },
+        {
+          "at": 8.4,
+          "text": "and every copy under it says the same.",
+          "fact": [
+            "caught"
+          ]
+        },
+        {
+          "at": 11,
+          "text": "That is eighteen euros too much.",
+          "fact": [
+            "eighteen"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Two digits swapped",
+          "from": 3,
+          "to": 12.3,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1,
+          "sound": "scratch"
+        },
+        {
+          "at": 3.1,
+          "sound": "wrong"
+        },
+        {
+          "at": 8.4,
+          "sound": "paper"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "beats": 8,
+      "link": "so the lines are added again",
+      "job": "name",
+      "sees": "The set on the bench, a red pencil ring drawn round the typed total.",
+      "changes": "The red ring is drawn round 2,486.56.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "So eu-einvoice adds the lines up again.",
+          "say": "So E U e-invoice adds the lines up again.",
+          "fact": [
+            "computes"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "eu-einvoice adds it up again",
+          "from": 0.5,
+          "to": 4.8,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.8,
+          "sound": "scratch"
+        }
+      ]
+    },
+    {
+      "id": "fan",
+      "beats": 22,
+      "link": "so the right total is made before any copy",
+      "job": "turn",
+      "sees": "The top sheet from above and near: the line amounts 1,900.00 and 159.96 and the VAT lift off their lines and drop into the total box, the wrong 2,486.56 falls away, 2,468.56 stands. Then the set fans open into coloured copies: yellow Peppol UBL, pink XRechnung, blue Factur-X, each with 2,468.56.",
+      "changes": "The amounts add into a new total and one sheet becomes four.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "Line by line, plus the VAT.",
+          "fact": [
+            "computes"
+          ]
+        },
+        {
+          "at": 7.6,
+          "text": "One invoice goes in.",
+          "fact": [
+            "onein"
+          ]
+        },
+        {
+          "at": 9.6,
+          "text": "Out come the files, and each says the same.",
+          "fact": [
+            "onein",
+            "sum"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "One invoice, many formats",
+          "from": 7.2,
+          "to": 13.4,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.4,
+          "sound": "tick",
+          "times": 3,
+          "every": 0.6
+        },
+        {
+          "at": 3.6,
+          "sound": "chime"
+        },
+        {
+          "at": 5.6,
+          "sound": "paper",
+          "times": 3,
+          "every": 0.35
+        }
+      ]
+    },
+    {
+      "id": "caught",
+      "beats": 16,
+      "link": "but wrong files also come in from outside",
+      "job": "part",
+      "sees": "A tablet lies on the same bench beside the set. It shows the real Check a file page, first empty, then with the received file and '1 problem found'.",
+      "changes": "The received file is dropped in and the problem appears.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "But say a wrong file arrives from someone else.",
+          "fact": [
+            "checkfile"
+          ]
+        },
+        {
+          "at": 4,
+          "text": "Drop it in, and it is read back like an invoice,",
+          "fact": [
+            "checkfile"
+          ]
+        },
+        {
+          "at": 7,
+          "text": "with the fault in one plain sentence.",
+          "fact": [
+            "caught"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "A wrong file is caught",
+          "from": 0.6,
+          "to": 9.6,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "The real Studio",
+          "from": 1,
+          "to": 9.6,
+          "at": "bottom-left",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.8,
+          "sound": "drop"
+        },
+        {
+          "at": 3.4,
+          "sound": "wrong"
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "typing",
+      "beats": 14,
+      "link": "so Lea can work the same way, before sending",
+      "job": "proof",
+      "sees": "The same tablet, near, showing the real finished invoice form for INV-2026-0042 with 2468.56 to pay and 'Every rule passes'. The set lies beside it.",
+      "changes": "The camera goes close to the green line that every rule passes.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "Lea's own invoice goes into a form."
+        },
+        {
+          "at": 3.2,
+          "text": "Every rule is checked while you type,",
+          "fact": [
+            "typing"
+          ]
+        },
+        {
+          "at": 5.8,
+          "text": "and it even runs without a server.",
+          "fact": [
+            "demo"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Checked while Lea types",
+          "from": 0.6,
+          "to": 8.4,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 3.4,
+          "sound": "tick"
+        },
+        {
+          "at": 4.4,
+          "sound": "chime"
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "others",
+      "beats": 16,
+      "link": "so the same set reaches the other markets",
+      "job": "whole",
+      "sees": "The set on the bench fans further: green, buff and lilac copies come out from under it, headed Croatia eRačun, Romania CIUS-RO, Poland KSeF, each with the words of its own fields and no figure.",
+      "changes": "Three more coloured copies slide out of the same staple.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "Croatia, Romania and Poland get copies too.",
+          "fact": [
+            "onein"
+          ]
+        },
+        {
+          "at": 4,
+          "text": "Each asks for fields of its own first,",
+          "fact": [
+            "ownfields"
+          ]
+        },
+        {
+          "at": 6.6,
+          "text": "so the form asks you for them.",
+          "fact": [
+            "onlyfields"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Other countries, their own copies",
+          "from": 0.5,
+          "to": 9.6,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.8,
+          "sound": "paper",
+          "times": 3,
+          "every": 0.4
+        }
+      ]
+    },
+    {
+      "id": "tests",
+      "beats": 16,
+      "link": "but can the copies be believed?",
+      "job": "proof",
+      "sees": "The fanned copies lie still. Down the edge of the set a printer's line counts the official validators, and a red pencil ticks them one after another.",
+      "changes": "Ticks go down the list of official validators.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "The Romanian and Polish government services are still untried.",
+          "fact": [
+            "live"
+          ]
+        },
+        {
+          "at": 5,
+          "text": "But 415 tests hold it to the official rules.",
+          "fact": [
+            "tests"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "415 tests against official validators",
+          "from": 4.8,
+          "to": 9.7,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "CEN · OpenPeppol · KoSIT · Mustang",
+          "from": 5.6,
+          "to": 9.7,
+          "at": "bottom",
+          "role": "code"
+        }
+      ],
+      "cues": [
+        {
+          "at": 5.2,
+          "sound": "tick",
+          "times": 4,
+          "every": 0.4
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "home",
+      "beats": 12,
+      "link": "so Lea's invoice leaves with the right sum",
+      "job": "return",
+      "sees": "The first picture again: the set at rest on the bench, the total box now says 2,468.56 with a green tick. Beside it the project's mark, the name, one line and the address.",
+      "changes": "The name appears beside the set.",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "Lea sends it, and goes home."
+        },
+        {
+          "at": 3.6,
+          "text": "Never send a total nobody added.",
+          "fact": [
+            "computes"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "eu-einvoice",
+          "from": 1,
+          "to": 7.4,
+          "at": "top",
+          "role": "display"
+        },
+        {
+          "text": "E-invoices for the EU, checked",
+          "from": 1.8,
+          "to": 7.4,
+          "at": "bottom",
+          "role": "line"
+        },
+        {
+          "text": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+          "from": 2.4,
+          "to": 7.4,
+          "at": "bottom",
+          "role": "code"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.4,
+          "sound": "stamp"
+        },
+        {
+          "at": 1.2,
+          "sound": "chime"
+        }
+      ]
+    }
+  ]
+}

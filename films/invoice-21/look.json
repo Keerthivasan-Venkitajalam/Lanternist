@@ -1,0 +1,58 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "page",
+  "colours": {
+    "bench": "#0f1a1f",
+    "sheet": "#f4f7f6",
+    "carbon": "#1d2a57",
+    "pencil": "#ff6e52",
+    "ledger": "#2f8a62",
+    "pinkcopy": "#e9a7b4"
+  },
+  "ink": "#f4f7f6",
+  "quiet": "#cddade",
+  "accent": "#ff6e52",
+  "ground": "#0f1a1f",
+  "fonts": {
+    "head": "Rokkitt",
+    "body": "Hanken Grotesk",
+    "code": "IBM Plex Mono"
+  },
+  "weights": {
+    "head": 700,
+    "body": 500
+  },
+  "light": "window",
+  "room": {
+    "kind": "table",
+    "colour": "#0f1a1f",
+    "surface": "wood",
+    "wall": "#0a1216"
+  },
+  "materials": [
+    "carbonless paper in white, yellow, pink and blue",
+    "blue carbon ink",
+    "steel staple",
+    "grey-blue painted wooden bench"
+  ],
+  "hero": "A carbonless invoice set: thin sheets stapled along the top, corners slightly lifted and not quite square, a perforation line under the staple, the top sheet printed with INV-2026-0042 and its two real lines.",
+  "rule": "One writing, many colours, one total. Red pencil only marks what does not add up.",
+  "instruments": [
+    "marimba",
+    "felt"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "major"
+  },
+  "way": {
+    "picture": "film",
+    "lens": "long",
+    "clock": "smooth",
+    "camera": "still",
+    "words": "fade",
+    "music": "canon",
+    "size": "real"
+  }
+}

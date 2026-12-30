@@ -29,6 +29,8 @@ The law, the date or the number in "open" is one that applies to THIS person: a 
 
 What the film says was checked, passed or made has to have been: the figure of a Belgian case on a Polish sheet with a green stamp was never true. Put on each sheet only what the project really gave out for it, or run it.
 
+While something is added up, the unfinished sum has its own place and its own name. A subtotal that ran through the box "To pay" was read as a third, contradictory total.
+
 SHOW THE PROGRAM. If there are pictures of it, the real screen is seen large in two scenes, five seconds or more each: where it solves the case, and where somebody works with it, from the empty field to the finished result, with the same case and the same figures on it as on the thing. The best idea of all our films lost because "a viewer cannot tell whether this is an app or a paper product". And say once, in plain words, what goes in and what comes out.
 
 ONE WORLD. The films people kept were each one place, one thing and one light from the first second to the last: a strip of paper tickets in a white room, a note under a violet lamp, a page hanging in the dark. Everything the program does happens THERE, to that thing. Choose the place now and write it into "sees" of every scene: the same table, the camera nearer or further. A screen of the program stands in that place too. A second half made of cards and windows, with the thing gone, lost every comparison it was in.

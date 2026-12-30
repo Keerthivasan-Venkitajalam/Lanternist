@@ -1,0 +1,4 @@
+export default { page: {
+  html: '<div class="col fixed end"><svg width="120" height="120" viewBox="0 0 36 36"><rect width="36" height="36" rx="8" fill="#2f8a62"/><path d="M11 8h10l5 5v15H11z" fill="#f4f7f6"/><path d="M14 20l3.5 3.5 6-7" fill="none" stroke="#2f8a62" stroke-width="2.6"/></svg><h1 class="display" data-word="0"></h1><p class="line" data-word="1"></p><p class="code addr" data-word="2"></p><p class="say" data-voice></p></div>', css: (w) => w.css + ' .end{top:170px;width:780px} .end .addr{font-size:25px;margin-top:30px;white-space:nowrap;color:var(--quiet)} .end .line{margin-top:10px}',
+  views: (w, kit) => [[0, kit.see(w.hero, { fill: 0.46, yaw: -12, pitch: 40, side: 0.23 })], [5, kit.see(w.hero, { fill: 0.52, yaw: -4, pitch: 48, side: 0.23 })]],
+  play(t, p, w, kit) { w.show('done'); } } };

@@ -1,0 +1,5 @@
+{"page":"dist/studio-demo.html","width":1280,"height":800,"pictures":[
+{"name":"empty","shows":"An empty new invoice with the list of what is still to fill in","steps":[{"click":"Start my own invoice"},{"wait":1}]},
+{"name":"check-empty","shows":"The Check a file page, waiting for a received invoice","steps":[{"click":"Check a file"},{"wait":1}]},
+{"name":"check-mistyped","shows":"A received invoice with a wrong amount to pay: one problem found","steps":[{"upload":"film/research/INV-2026-0042.xml"},{"wait":2}]}
+]}

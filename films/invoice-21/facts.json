@@ -1,0 +1,161 @@
+{
+  "product": "eu-einvoice",
+  "address": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+  "mechanism": {
+    "input": "An invoice: who, to whom, and its lines",
+    "decision": "Never trust a written total: add the lines up again",
+    "at": "src/app.ts:319",
+    "output": "A checked e-invoice, or the sentence that says which amount is wrong",
+    "usual": "A wrong total travels to the customer and to the tax system",
+    "surprise": "Two swapped digits, 2486.56 for 2468.56, are named in plain words with the official rule number",
+    "verb": "adds"
+  },
+  "whole": {
+    "now": "On 1 January 2027, tomorrow, Germany, Poland, Croatia and Slovakia widen who must send structured e-invoices",
+    "does": "It turns one plain invoice into the e-invoice each EU market asks for, and checks it against the rules before it leaves.",
+    "main": "onein",
+    "trust": "tests",
+    "can": [
+      "onein",
+      "computes",
+      "checkfile",
+      "typing",
+      "demo"
+    ]
+  },
+  "facts": [
+    {
+      "id": "onein",
+      "says": "One plain JSON invoice comes out as every e-invoice format the EU mandates",
+      "file": "README.md",
+      "quote": "JSON in, validated **EN 16931** e-invoices out, in every format below:"
+    },
+    {
+      "id": "caught",
+      "says": "A file whose amount to pay says 2486.56 while its lines add up to 2468.56 is caught",
+      "number": "2486.56",
+      "file": "film/research/validate-mistyped.txt",
+      "quote": "\"message\":\"The file says 2486.56, but its lines add up to 2468.56.\""
+    },
+    {
+      "id": "sum",
+      "says": "The example invoice adds up to 2468.56 euros",
+      "number": "2468.56",
+      "file": "film/research/validate-ok.txt",
+      "quote": "\"payable\":\"2468.56\""
+    },
+    {
+      "id": "computes",
+      "says": "The engine works out every total and the VAT itself, with exact decimals",
+      "file": "README.md",
+      "quote": "the engine computes every total and the VAT breakdown with exact decimal arithmetic"
+    },
+    {
+      "id": "tests",
+      "says": "415 tests check the invoices against the official validators, not against itself",
+      "number": "415",
+      "file": "README.md",
+      "quote": "The test suite (415 tests) checks generated invoices against the official artefacts, not just against itself"
+    },
+    {
+      "id": "germany",
+      "says": "Germany: from 1 January 2027 larger businesses must issue e-invoices",
+      "number": "2027",
+      "file": "README.md",
+      "quote": "Issuing from 1 January 2027 above €800,000 turnover in the year before"
+    },
+    {
+      "id": "poland",
+      "says": "Poland widens to the smallest firms",
+      "file": "README.md",
+      "quote": "also for the smallest firms (up to 10,000 zł invoiced a month)"
+    },
+    {
+      "id": "checkfile",
+      "says": "It reads a received UBL, CII or Factur-X PDF and says whether its totals match its lines",
+      "file": "README.md",
+      "quote": "Drop in a received UBL, CII or Factur-X PDF and see the invoice itself, whether it follows the rules, and whether its totals match its lines."
+    },
+    {
+      "id": "typing",
+      "says": "Every rule is checked while you type, in plain words",
+      "file": "README.md",
+      "quote": "**Every rule is checked while you type.**"
+    },
+    {
+      "id": "demo",
+      "says": "The Studio runs without a server and makes no network requests",
+      "file": "README.md",
+      "quote": "that makes no network requests, so you can open it from disk or put it on any static host"
+    },
+    {
+      "id": "eighteen",
+      "says": "The raised amount is 18 euros too high",
+      "number": "18",
+      "file": "README.md",
+      "quote": "whose amount due was raised by 18 euros"
+    },
+    {
+      "id": "belgium",
+      "says": "Belgium requires structured invoices between businesses since 1 January 2026",
+      "number": "2026",
+      "file": "README.md",
+      "quote": "Structured invoices between businesses [since 1 January 2026]"
+    },
+    {
+      "id": "ownfields",
+      "says": "Croatia, Romania and Poland refuse this Belgian case until their own fields are given",
+      "file": "film/research/formats.txt",
+      "quote": "A Croatian invoice needs the time of issue"
+    },
+    {
+      "id": "onlyfields",
+      "says": "The form shows only the fields that format needs",
+      "file": "README.md",
+      "quote": "The form shows only the fields that format needs."
+    }
+  ],
+  "pictures": [
+    {
+      "file": "film/assets/xml.png",
+      "shows": "The same invoice as the UBL XML file that is actually sent"
+    },
+    {
+      "file": "film/assets/empty.png",
+      "shows": "An empty new invoice with the list of what is still to fill in"
+    },
+    {
+      "file": "film/assets/check-empty.png",
+      "shows": "The Check a file page, waiting for a received invoice"
+    },
+    {
+      "file": "film/assets/check-mistyped.png",
+      "shows": "A received invoice with a wrong amount to pay: one problem found"
+    },
+    {
+      "file": "film/assets/ready.png",
+      "shows": "The finished example invoice, with the line that every rule passes"
+    }
+  ],
+  "limits": [
+    {
+      "id": "live",
+      "says": "The Romanian and Polish clients have never talked to the real government services",
+      "file": "README.md",
+      "quote": "The ANAF and KSeF clients have not talked to the real services"
+    },
+    {
+      "id": "notyet",
+      "says": "Spain's Verifactu and Italy's FatturaPA are not there yet",
+      "file": "README.md",
+      "quote": "**Spain's Verifactu**, **Italy's FatturaPA**"
+    },
+    {
+      "id": "advice",
+      "says": "It is not tax advice",
+      "file": "README.md",
+      "quote": "This is a summary for developers, not tax advice."
+    }
+  ],
+  "scene": "A bookkeeper sends one invoice on the last day of the year; two digits are swapped, and the sum is added again before anyone is billed wrong."
+}

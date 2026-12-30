@@ -1,0 +1,8 @@
+$ node formats.py   (the same case.json sent to each endpoint of dist/server.mjs; XRechnung needs a seller contact, added for it)
+Peppol UBL: 200, 5070 bytes
+CII: 200, 6876 bytes
+Factur-X PDF: 200, 631338 bytes
+XRechnung UBL: 200, 5275 bytes
+CIUS-RO: 422 {"valid":false,"errors":[{"rule":"BR-RO-030","path":"taxCurrency","message":"Invoices in a currency other than RON must give the VAT in RON: taxCurrency { code: \"RON\", rate }."}],"warnings":[]}
+eRacun HR: 422 {"valid":false,"errors":[{"rule":"HR-BR-2","path":"issueTime","message":"A Croatian invoice needs the time of issue as HH:MM:SS, for example 14:05:00."},{"rule":"HR-BR-37","path":"seller.operator.name
+KSeF FA(3): 422 {"valid":false,"errors":[{"rule":"KSEF-NIP","path":"seller.vatId","message":"KSeF needs the seller's Polish NIP (PL + 10 digits with a valid check digit)."},{"rule":"KSEF-PLN","path":"taxCurrency","me
