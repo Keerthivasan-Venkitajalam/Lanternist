@@ -145,3 +145,32 @@ it('writes down what the machine says, takes a sheet apart, and tells where it s
   await th.load();
   expect((await th.shoot({ times: [2], width: 640, samples: 1, measure: true })).info.lit).toBe(true);
 });
+it('lets one thing become another, the same way every time, and shows neither twice', async () => {
+  put("p.become(t, '#a', '#b', 1, { seconds: 2 }); if (t > 2.9) p.beam(t, '#n', '#b', 2.9);");
+  await th.load();
+  const at = (t: number) => th.shoot({ times: [t], width: 640, samples: 1, measure: true }),
+    before = await at(0.9),
+    way = await at(2),
+    again = await at(2),
+    after = await at(4);
+  const says = (x: typeof way) => (x.info.prints ?? []).map((q) => q.text).join(' | ');
+  expect(says(before)).toContain('one ring');
+  expect(says(before)).not.toMatch(/(^|\| )two/);
+  expect(says(after)).toContain('two');
+  expect(says(after)).not.toContain('one ring');
+  expect(before.info.did).toBeUndefined();
+  expect(after.info.did).toEqual(['become', 'beam']);
+  expect(way.jpeg.equals(before.jpeg)).toBe(false);
+  // The same second is the same picture, whoever draws it and when.
+  expect(again.jpeg.equals(way.jpeg)).toBe(true);
+});
+it('lets things pass in the depth of the room, one in front', async () => {
+  put("p.parade(t, '.k', 0, { every: 1 });", '<div class="parade"><div class="glass k">first</div><div class="glass k">second</div></div>');
+  await th.load();
+  const at = async (t: number) => (await th.shoot({ times: [t], width: 640, samples: 1, measure: true })).info.prints!,
+    high = (l: Awaited<ReturnType<typeof at>>, s: string) => l.find((x) => x.text === s)!.high;
+  const a = await at(0.2),
+    b = await at(1.4);
+  expect(high(a, 'first')).toBeGreaterThan(high(a, 'second'));
+  expect(high(b, 'second')).toBeGreaterThan(high(b, 'first'));
+});

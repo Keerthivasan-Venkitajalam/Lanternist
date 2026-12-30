@@ -121,6 +121,8 @@ export interface Info {
   hollow?: boolean;
   /** A light stands on one part of the page. */
   lit?: boolean;
+  /** What happened in the air of a page: become, beam, parade, apart. */
+  did?: string[];
   /** Where the thing of the film stands in the picture, in shares of it. */
   frame?: { x: number; y: number; w: number; h: number };
   deep?: boolean;
@@ -243,6 +245,7 @@ export class Theatre {
     this.page = await context.newPage();
     await this.page.setViewportSize({ width: 1920, height: 1920 });
     this.lens = await context.newCDPSession(this.page);
+    this.page.on('requestfailed', (x) => this.problems.push(`${new URL(x.url()).pathname}: ${x.failure()?.errorText ?? 'not fetched'}`));
     this.page.on('pageerror', (e) => this.problems.push(e.message));
     this.page.on('console', (m) => {
       // The shader compiler of Windows talks about its own rounding on every start.

@@ -1,5 +1,6 @@
 // The third way to draw: a real page, with real type, sharp and flat. The browser lays it out, a camera moves over it.
 // A shot gives the html once. Before every picture the page is put back as it was, so `play` only says how it is at second t.
+import * as air from './air.ts';
 import { arrive, clamp, ease, mix, smooth } from './time.ts';
 
 export interface Rect {
@@ -73,8 +74,12 @@ h1, h2, h3, p, ul, ol, table, figure, pre, dl, dd { margin: 0; padding: 0; font:
 .beam { position: absolute; pointer-events: none; border-radius: 14px; }
 .line { font-size: 48px; } .small { font-size: 34px; color: var(--quiet); } code, pre, .code { font-family: var(--code); }
 img { display: block; max-width: none; } table { border-collapse: collapse; }
+.air { position: absolute; pointer-events: none; }
+.glass { position: relative; padding: 34px 40px; border-radius: 22px; color: var(--ink); background: linear-gradient(160deg, color-mix(in srgb, var(--c, var(--accent)) 26%, #0b0d14), #0b0d14 62%); border: 2px solid color-mix(in srgb, var(--c, var(--accent)) 46%, transparent); border-top: 5px solid var(--c, var(--accent)); box-shadow: 0 -14px 60px -18px var(--c, var(--accent)), 0 40px 90px rgba(0,0,0,.5); }
+.parade { position: absolute; left: 50%; top: 50%; width: 0; height: 0; transform-style: preserve-3d; } .parade > * { position: absolute; }
 .marks { position: absolute; left: 0; top: 0; overflow: visible; pointer-events: none; }`;
 
+type C2 = CanvasRenderingContext2D;
 export class Page {
   readonly host = document.createElement('div');
   private stage = document.createElement('div');
@@ -89,6 +94,10 @@ export class Page {
   private dark?: { x: number; y: number; w: number; h: number; dim: number };
   private looked = false;
   private leans = false;
+  /** What happened in the air in this picture: become, beam, parade, apart. */
+  readonly did = new Set<string>();
+  private skies: { back?: C2; front?: C2; dust?: C2 } = {};
+  private eye: [number, number] = [0, 0];
   constructor(
     readonly name: string,
     html: string,
@@ -142,6 +151,9 @@ export class Page {
     this.ends.clear();
     this.dark = undefined;
     this.looked = this.leans = false;
+    this.skies = {};
+    this.did.clear();
+    this.eye = [0, 0];
     for (const k of this.kept) {
       if (k.length === 2) {
         if (k[0].data !== k[1]) k[0].data = k[1];
@@ -325,12 +337,24 @@ export class Page {
   };
   /** The light over the page: [[0, {}], [2, { at: '#total', dim: 0.6 }], [5, {}]]. It moves to each place at its second. What stands in it is bright, the rest steps back. */
   light = (t: number, keys: [number, PageLight][], over = 0.7) => {
-    const whole = { x: -400, y: -400, w: this.W + 800, h: 1880, dim: 0 },
+    const whole = { x: -400, y: -400, w: this.W + 800, h: 1880, dim: 0, round: 14, soft: 60 },
       of = (l: PageLight) => {
         if (l.at === undefined) return whole;
-        const b = typeof l.at === 'object' && 'w' in l.at ? l.at : this.box(l.at as string | Element),
-          a = l.air ?? 14;
-        return { x: b.x - a, y: b.y - a, w: b.w + 2 * a, h: b.h + 2 * a, dim: Math.min(0.86, Math.max(0.5, l.dim ?? 0.76)) };
+        const place = typeof l.at === 'object' && 'w' in l.at ? l.at : undefined,
+          b = place ?? this.box(l.at as string | Element),
+          own = place ? undefined : getComputedStyle(this.$(l.at as string | Element)),
+          // A card is cut out along its own edge. Round a line of text there is a little air, or a lighter frame would stand in the dark.
+          card = !!own && (own.boxShadow !== 'none' || Number.parseFloat(own.borderRadius) > 8) && !/, 0\)$|transparent/.test(own.backgroundColor),
+          a = card ? 0 : (l.air ?? 14);
+        return {
+          round: card ? Number.parseFloat(own!.borderRadius) || 0 : 14,
+          soft: card ? 4 : 26,
+          x: b.x - a,
+          y: b.y - a,
+          w: b.w + 2 * a,
+          h: b.h + 2 * a,
+          dim: Math.min(0.86, Math.max(0.5, l.dim ?? 0.76)),
+        };
       },
       list = [...keys].sort((a, b) => a[0] - b[0]),
       n = list.findLastIndex((k) => k[0] <= t);
@@ -341,12 +365,20 @@ export class Page {
       // From everywhere to one place the edge does not have to travel in from outside the picture.
       from = a.dim ? a : { ...b, x: b.x - 160, y: b.y - 160, w: b.w + 320, h: b.h + 320, dim: 0 },
       to = b.dim ? b : { ...a, x: a.x - 160, y: a.y - 160, w: a.w + 320, h: a.h + 320, dim: 0 },
-      r = { x: mix(from.x, to.x, k), y: mix(from.y, to.y, k), w: mix(from.w, to.w, k), h: mix(from.h, to.h, k), dim: mix(from.dim, to.dim, k) };
+      r = {
+        x: mix(from.x, to.x, k),
+        y: mix(from.y, to.y, k),
+        w: mix(from.w, to.w, k),
+        h: mix(from.h, to.h, k),
+        dim: mix(from.dim, to.dim, k),
+        round: to.round,
+        soft: to.soft,
+      };
     if (r.dim < 0.004) return;
     this.dark = r;
     const e = document.createElement('div');
     e.className = 'beam';
-    e.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;box-shadow:0 0 60px 5000px rgba(6,8,20,${r.dim.toFixed(3)})`;
+    e.style.cssText = `left:${r.x}px;top:${r.y}px;width:${r.w}px;height:${r.h}px;border-radius:${r.round}px;box-shadow:0 0 ${r.soft}px 5000px rgba(6,8,20,${r.dim.toFixed(3)})`;
     this.world.insertBefore(e, this.marks);
   };
   /** Goes through things in an order, one after the other: a reader, a check, a queue. The light follows, a line is drawn from each to the next, and it says which one it is at, counted from 0 (-1 before the first). */
@@ -423,6 +455,7 @@ export class Page {
     this.put(sheet, { nod: (how.nod ?? 16) * k, yaw: (how.yaw ?? -26) * k });
     this.lift(parts, k, { high: how.high ?? 70, step: how.step ?? 22 });
     this.leans ||= k > 0.3;
+    if (k > 0.3) this.did.add('apart');
   };
   /** A bar of light goes over a thing from top to bottom, between two seconds. What it has passed is there: `reveal` names those parts. */
   scan = (t: number, what: string | Element, from: number, to: number, how: { reveal?: string; colour?: string } = {}) => {
@@ -446,6 +479,8 @@ export class Page {
   speak(t: number, said: Said) {
     const now = said.lines.findLast((l) => t >= l.from - 0.05 && t < l.to + 1.1);
     for (const e of this.stage.querySelectorAll<HTMLElement>('[data-voice]')) {
+      // The line at their side belongs to words that begin at the left.
+      if (getComputedStyle(e).textAlign === 'center') Object.assign(e.style, { borderLeft: '0', paddingLeft: '0' });
       if (!now) {
         e.replaceChildren();
         continue;
@@ -510,7 +545,153 @@ export class Page {
   /** A camera that nobody told anything still breathes a little. */
   rest(t: number) {
     if (!this.looked) this.camera(t, [[0, {}]]);
+    // A room is never empty. Dust and one shaft of light stand between us and a dark ground.
+    if (this.stage.querySelector('[data-still]') || this.stage.classList.contains('plain')) return;
+    const ground = air.rgb(getComputedStyle(this.stage).backgroundColor);
+    if (0.3 * ground[0] + 0.59 * ground[1] + 0.11 * ground[2] > 110) return;
+    const c = this.sky('dust'),
+      warm: air.Rgb = [mix(ground[0], 255, 0.8), mix(ground[1], 255, 0.8), mix(ground[2], 255, 0.8)];
+    air.shaft(c, this.W, t, warm);
+    air.dust(c, this.W, t, warm, this.eye);
   }
+  /** A canvas in the page: behind the things, before them, or behind everything. */
+  private sky(which: 'back' | 'front' | 'dust'): C2 {
+    const had = this.skies[which];
+    if (had) return had;
+    const e = document.createElement('canvas'),
+      far = which === 'dust' ? { x: 0, y: 0 } : air.OUT;
+    e.className = 'air';
+    e.width = this.W + 2 * far.x;
+    e.height = 1080 + 2 * far.y;
+    e.style.cssText = `left:${-far.x}px;top:${-far.y}px`;
+    if (which === 'dust') this.stage.prepend(e);
+    else if (which === 'back') this.world.prepend(e);
+    else this.world.insertBefore(e, this.marks);
+    const c = e.getContext('2d')!;
+    c.translate(far.x, far.y);
+    this.skies[which] = c;
+    return c;
+  }
+  private colour(c: string | undefined, e?: Element) {
+    const s = getComputedStyle(e ?? this.stage),
+      name = /^var\((--[\w-]+)\)$/.exec(c ?? '')?.[1];
+    return air.rgb(name ? s.getPropertyValue(name).trim() : (c ?? (s.getPropertyValue('--c').trim() || s.getPropertyValue('--accent').trim())));
+  }
+  /** One thing falls into thousands of grains, they fly, and are another thing: a page becomes data, a pile becomes one line. `to` can be several things, then it is shared out among them. */
+  become = (
+    t: number,
+    from: string | Element,
+    to: string | Element | Element[],
+    at: number,
+    how: { seconds?: number; grains?: number; swirl?: number; size?: number } = {},
+  ) => {
+    const a = this.$(from),
+      list = this.all(to),
+      k = clamp((t - at) / (how.seconds ?? 2.4)),
+      place = (e: Element | Range) => (e instanceof Element ? this.box(e) : this.where(e));
+    if (k > 0) this.did.add('become');
+    if (k > 0 && k < 1) {
+      const n = Math.round(Math.min(16000, how.grains ?? 9000)),
+        each = Math.floor(n / list.length),
+        out = air.grains(a, each * list.length, place),
+        c = this.sky('front');
+      // Every part of the first thing goes to every one of the others.
+      list.forEach((e, i) => {
+        air.fly(
+          c,
+          out.filter((_, j) => j % list.length === i),
+          air.grains(e, each, place, 7 + i),
+          k,
+          { swirl: how.swirl ?? 150, size: how.size ?? 2.6 },
+        );
+      });
+    }
+    const veil = (e: HTMLElement, gone: number, dir: string) => {
+      e.style.visibility = gone >= 1 ? 'hidden' : '';
+      e.style.maskImage = gone <= 0 || gone >= 1 ? '' : `linear-gradient(90deg, ${dir === 'out' ? 'transparent, #000' : '#000, transparent'})`;
+      if (gone > 0 && gone < 1) {
+        const p = dir === 'out' ? gone * 130 - 30 : (1 - gone) * 130 - 30,
+          [p0, p1] = [`${p.toFixed(1)}%`, `${(p + 30).toFixed(1)}%`];
+        e.style.maskImage = dir === 'out' ? `linear-gradient(90deg, transparent ${p0}, #000 ${p1})` : `linear-gradient(90deg, #000 ${p0}, transparent ${p1})`;
+      }
+    };
+    veil(a, clamp(k / 0.5), 'out');
+    for (const e of list) veil(e, 1 - clamp((k - 0.52) / 0.44), 'in');
+    return k;
+  };
+  /** Where a piece of text stands in the page. */
+  private where(r: Range): Rect {
+    const before = this.world.style.transform;
+    this.world.style.transform = 'none';
+    const o = this.host.getBoundingClientRect(),
+      k = o.width / this.W || 1,
+      b = r.getBoundingClientRect();
+    this.world.style.transform = before;
+    return { x: (b.x - o.x) / k, y: (b.y - o.y) / k, w: b.width / k, h: b.height / k };
+  }
+  /** A beam of light goes from one thing to another, or to several at once, and stays. Each has the colour of the thing it reaches (`--c` in its style) or `colour`. */
+  beam = (
+    t: number,
+    from: string | Element | [number, number],
+    to: string | Element | Element[],
+    at: number,
+    how: { seconds?: number; every?: number; colour?: string; width?: number; until?: number } = {},
+  ) => {
+    if (t < at) return;
+    const off = how.until === undefined ? 1 : 1 - ease(t, how.until, how.until + 0.5);
+    if (off <= 0) return;
+    this.did.add('beam');
+    const c = this.sky('back'),
+      mid = (b: Rect): [number, number] => [b.x + b.w / 2, b.y + b.h / 2],
+      a = Array.isArray(from) ? from : mid(this.box(from));
+    c.globalAlpha = off;
+    this.all(to).forEach((e, i) => {
+      const s = at + i * (how.every ?? 0.08),
+        k = ease(t, s, s + (how.seconds ?? 0.9)),
+        b = this.box(e),
+        [x, y] = mid(b),
+        dx = x - a[0],
+        dy = y - a[1],
+        // It ends at the edge of the thing, on the side it comes from.
+        f = Math.min(Math.abs(dx) > 1 ? b.w / 2 / Math.abs(dx) : 9, Math.abs(dy) > 1 ? b.h / 2 / Math.abs(dy) : 9, 0.9);
+      air.shine(c, a, [x - dx * f, y - dy * f], k, this.colour(how.colour, e), { width: how.width ?? 5, t, salt: 60 + i * 5 });
+    });
+    c.globalAlpha = 1;
+  };
+  /** A soft light that comes out of a thing, 0 to 1. */
+  glow = (what: string | Element | Element[], k: number, colour?: string) => {
+    if (k <= 0) return;
+    for (const e of this.all(what)) {
+      const b = this.box(e);
+      air.glow(this.sky('back'), b.x + b.w / 2, b.y + b.h / 2, Math.max(b.w, b.h) * 0.95, this.colour(colour, e), 0.75 * k);
+    }
+  };
+  /** Things pass by in the depth of the room, one after the other: the one it is about stands in front, large and sharp, the others wait behind it. For everything a project makes or can do. They go in a `<div class="parade">`. Gives back the index in front. */
+  parade = (t: number, what: string | Element[], from: number, how: { every?: number; wide?: number; deep?: number } = {}) => {
+    const list = this.all(what),
+      every = how.every ?? 1.6,
+      at = clamp((t - from) / every, 0, list.length - 1),
+      n = Math.floor(at),
+      // It rests at each of them, and goes on quickly.
+      now = n + smooth(clamp((at - n - 0.62) / 0.38)),
+      wide = how.wide ?? Math.max(560, Math.max(...list.map((e) => e.offsetWidth)) * 1.12);
+    this.did.add('parade');
+    list.forEach((e, i) => {
+      const d = i - now,
+        far = Math.min(3, Math.abs(d)),
+        z = -(how.deep ?? 420) * far;
+      this.put(e, {
+        x: Math.sign(d) * wide * Math.min(3, Math.abs(d)) - e.offsetWidth / 2,
+        y: -e.offsetHeight / 2,
+        z,
+        yaw: -26 * clamp(d, -1, 1),
+        fade: far > 2.6 ? 0 : 1 - 0.3 * far,
+        blur: far < 0.05 ? 0 : 2.4 * far,
+      });
+      e.style.zIndex = String(50 - Math.round(far * 10));
+    });
+    return Math.round(now);
+  };
   /** The camera over the page: [[0, {}], [3, { at: '#total', fill: 0.6 }]]. It rests at each view and moves softly between them. */
   camera = (t: number, keys: [number, PageView][]) => {
     const view = (v: PageView) => {
@@ -540,6 +721,7 @@ export class Page {
     const nod = m(a.nod, b.nod),
       yaw = m(a.yaw, b.yaw);
     this.leans = Math.abs(nod) > 11 || Math.abs(yaw) > 11;
+    this.eye = [x - this.W / 2 + yaw * 14, y - 540 - nod * 14];
     this.world.style.transform = `translate(${this.W * (0.5 + m(a.side, b.side))}px, ${1080 * (0.5 + m(a.lift, b.lift))}px) perspective(2600px) rotateX(${(nod + 0.5 * Math.sin(t * 0.43)).toFixed(3)}deg) rotateY(${(yaw + 0.9 * Math.sin(t * 0.31 + 0.6)).toFixed(3)}deg) rotate(${m(a.roll, b.roll)}deg) scale(${s}) translate(${-x}px, ${-y}px)`;
   };
   /** Outside the light, where nobody is meant to read now. */
@@ -648,6 +830,7 @@ export class Page {
       ground,
       deep,
       lit: (this.dark?.dim ?? 0) > 0.4,
+      did: [...this.did],
       frame: h && { x: (h.x - o.x) / o.width, y: (h.y - o.y) / o.height, w: h.width / o.width, h: h.height / o.height },
       hollow: !!h && (h.width < 1 || h.height < 1),
       hero: hero ? +Math.max(hero.w * (hero.h > 0 ? 1 : 0), hero.h * (hero.w > 0 ? 1 : 0)).toFixed(3) : undefined,

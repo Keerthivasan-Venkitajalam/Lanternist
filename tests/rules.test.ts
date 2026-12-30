@@ -350,3 +350,25 @@ it('lets a page have more letters than a room', () => {
   expect(judgeFilm(m, true)).toEqual([]);
   expect(judgeFilm({ ...m, busy: 0.5 }, true)).toHaveLength(1);
 });
+it('asks again for a file that did not get across, and only then', async () => {
+  const { Theatre } = await import('../src/browser.ts');
+  const dir = mkdtempSync(join(tmpdir(), 'lanternist-again-')),
+    f = new Film(dir);
+  f.write('look.json', LOOK);
+  f.write('script.json', { title: 'x', bpm: 60, scenes: [{ id: 'a', beats: 4, job: 'open', sees: '', changes: '', says: [], words: [], cues: [] }] });
+  f.write('world.mjs', "export default (kit) => { const b = kit.box(0.3, 0.3, 0.3, kit.surface('wood')); kit.add(b); return { b }; }");
+  f.write('shots/a.mjs', 'export default { camera: [[0, { at: [0, 0, 0], wide: 2 }]] }');
+  const th = new Theatre(f);
+  await th.open();
+  const page = (th as unknown as { page: import('playwright-core').Page }).page;
+  let lost = 0;
+  await page.route('**/shots/a.mjs?*', (r) => (lost++ < 2 ? r.abort('connectionreset') : r.fallback()));
+  await expect(th.load()).resolves.toMatchObject({ missing: [] });
+  expect(lost).toBe(3);
+  await page.unrouteAll();
+  f.write('shots/a.mjs', 'export default { camera: [[0, { at: [0, 0, 0], wide: 2 }]]');
+  const t = Date.now();
+  await expect(th.load()).rejects.toThrow(/a\.mjs/);
+  expect(Date.now() - t).toBeLessThan(9000);
+  await th.close();
+});

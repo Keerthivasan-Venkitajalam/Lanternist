@@ -328,7 +328,7 @@ function pairs(list: Match[], all: Concept[]) {
   const by = new Map(all.map((c) => [c.id, c])),
     tell1 = (id: string) => {
       const c = by.get(id)!;
-      return `${c.sentence} First picture: ${c.first} The turn: ${c.turn}`;
+      return `${c.sentence} First picture: ${c.first} The turn: ${c.turn} The wonder: ${c.wonder}`;
     };
   return list.map((m, i) => `${i + 1}. a = "${m.a}": ${tell1(m.a)}\n   b = "${m.b}": ${tell1(m.b)}`).join('\n\n');
 }
@@ -389,7 +389,7 @@ function card(film: Film, s: State): string {
               .join('; ')}`,
         ).join(
           '\n',
-        )}\n\n## Dealt to you\nThe films before went one way too often. In this one:\n${d.map((x) => `- ${x.row}: not "${x.not}". Instead "${x.but}"`).join('\n')}\nAnother one is fine too, if it fits the concept better. To keep the old one: "kept_because": { "${d[0]?.row ?? 'lens'}": "what in the concept needs it" }.\n\n## The concept\n${c.sentence}\nRule: ${c.rule}\nMaterials: ${c.materials.join(', ')}. Medium: ${c.medium}\n\n## In the box\nLights: ${Object.keys(LIGHTS_SEED).join(', ')}\nInstruments: ${Object.entries(
+        )}\n\n## Dealt to you\nThe films before went one way too often. In this one:\n${d.map((x) => `- ${x.row}: not "${x.not}". Instead "${x.but}"`).join('\n')}\nAnother one is fine too, if it fits the concept better. To keep the old one: "kept_because": { "${d[0]?.row ?? 'lens'}": "what in the concept needs it" }.\n\n## The concept\n${c.sentence}\nThe picture everybody will remember: ${c.wonder}\nRule: ${c.rule}\nMaterials: ${c.materials.join(', ')}. Medium: ${c.medium}\n\n## In the box\nLights: ${Object.keys(LIGHTS_SEED).join(', ')}\nInstruments: ${Object.entries(
           INSTRUMENTS,
         )
           .map(([k, v]) => `${k} (${v.says})`)
@@ -400,7 +400,7 @@ function card(film: Film, s: State): string {
       case 'script': {
         const c = chosen(film, s),
           f = facts(film);
-        return `${scriptCard}\n## The concept\n${c.sentence}\n${c.source === 'case' ? `Who: ${c.person}. Needs: ${c.needs}\nWithout: ${c.without}\nWith: ${c.with}\nThe job "break" is the moment without, large and long enough to hurt. The first "proof" is the SAME moment with it.\n` : ''}What means what: ${c.maps.map((m) => `${m.picture} = ${m.means}`).join('; ')}\nNumbers: ${c.data.map((d) => `${d.fact} sets ${d.sets}`).join('; ')}\nTurn: ${c.turn}\nFirst picture: ${c.first}\nLimit in the picture: ${c.limit}\nReal case: ${f.scene}\nWhy today: ${f.whole.now}\nHow the abilities look in this world:\n${c.carries.map((x) => `- ${x.fact}: ${x.shown}`).join('\n')}\nWhat the project exists for, and what the film is about: ${mainOf(f)}
+        return `${scriptCard}\n## The concept\n${c.sentence}\nThe wonder, which is the main scene of the film: ${c.wonder}\n${c.source === 'case' ? `Who: ${c.person}. Needs: ${c.needs}\nWithout: ${c.without}\nWith: ${c.with}\nThe job "break" is the moment without, large and long enough to hurt. The first "proof" is the SAME moment with it.\n` : ''}What means what: ${c.maps.map((m) => `${m.picture} = ${m.means}`).join('; ')}\nNumbers: ${c.data.map((d) => `${d.fact} sets ${d.sets}`).join('; ')}\nTurn: ${c.turn}\nFirst picture: ${c.first}\nLimit in the picture: ${c.limit}\nReal case: ${f.scene}\nWhy today: ${f.whole.now}\nHow the abilities look in this world:\n${c.carries.map((x) => `- ${x.fact}: ${x.shown}`).join('\n')}\nWhat the project exists for, and what the film is about: ${mainOf(f)}
 The whole job, for the scene "whole": ${f.whole.does} It can: ${f.whole.can.join(', ')}\n\n## Facts you may use\n${[...f.facts, ...f.limits].map((x) => `${x.id}: ${x.says} ("${x.quote.slice(0, 140)}")`).join('\n')}\nAddress: ${f.address}\n${realCard(film)}\nNoises: ${Object.keys(NOISES).join(', ')}\n\nSubmit the whole of script.json as data.`;
       }
       case 'world':
@@ -1082,10 +1082,22 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
       f.push(
         fault(
           me.id,
-          'So far every page lies flat in front of the camera. This scene can stay as it is',
+          'So far every page lies flat in front of the camera',
           "Once in the film, where the inside is shown: let the camera lean ({ nod: 38, yaw: -18 }) and lift the parts off the page with p.lift('.row', kit.ease(t, 1, 3), { step: 30 })",
           // Said early it would push the lean into a scene that has no use for it.
           Object.keys(s.deep).length >= scenes.length - 1,
+        ),
+      );
+    // Understood by everybody and remembered by nobody: that is a film in which things only stand beside each other.
+    s.did = { ...s.did, [me.id]: [...new Set(pages.flatMap((x) => x.info.did ?? []))] };
+    const wonders = scenes.some((x) => (s.did?.[x.id] ?? []).some((y) => y === 'become' || y === 'beam' || y === 'apart')),
+      main = scenes.some((x) => x.job === 'turn') ? me.job === 'turn' : me.job === 'proof';
+    if (!wonders && (main || Object.keys(s.did).length >= scenes.length))
+      f.push(
+        fault(
+          me.id,
+          'Nothing in this film happens that a slide could not show: things stand beside each other, and nothing becomes anything',
+          "Here the main thing the project does has to happen in front of the eye: p.become(t, '.before', '.after', 1), p.beam(t, '.one', '.many', 1), or p.apart. Read the wonder of your concept again, and build that, large",
         ),
       );
   }
@@ -1591,6 +1603,7 @@ ${c.sentence}
 
 ${c.maps.map((m) => `- ${m.picture}: ${m.means}`).join('\n')}
 
+The picture to remember: ${c.wonder ?? c.turn}
 The rule for the eye: ${c.rule}
 Where the comparison ends: ${c.breaks}
 

@@ -180,11 +180,26 @@ async function load(f: Film) {
   await Promise.all(fonts.flatMap((n) => ['400', '700'].map((w) => document.fonts.load(`${w} 64px "${n}"`))));
   for (const n of new Set(fonts)) if (!document.fonts.check(`64px "${n}"`)) throw new Error(`The font "${n}" did not load`);
   kit = makeKit(studio, look, f.W, f.base);
-  const at = (p: string) => `${f.base}${p}?${f.stamp}`;
-  world = ((await (await import(at('world.mjs'))).default(kit)) ?? {}) as World;
+  // Now and then a computer that is busy does not get a file across the first time. A file with a mistake in it says something else, and is not asked for twice.
+  const bring = async (p: string) => {
+    for (let n = 0; ; n++)
+      try {
+        return await import(`${f.base}${p}?${f.stamp}${n ? `.${n}` : ''}`);
+      } catch (e) {
+        const there =
+          /Failed to fetch dynamically/.test((e as Error).message) &&
+          (await fetch(`${f.base}${p}`, { method: 'HEAD' }).then(
+            (r) => r.ok,
+            () => true,
+          ));
+        if (!there || n > 2) throw e;
+        await new Promise((ok) => setTimeout(ok, 150 * (n + 1)));
+      }
+  };
+  world = ((await (await bring('world.mjs')).default(kit)) ?? {}) as World;
   shots = new Map();
   for (const s of f.scenes) {
-    const m = (await import(at(`shots/${s.id}.mjs`)).catch((e) => {
+    const m = (await bring(`shots/${s.id}.mjs`).catch((e) => {
       throw new Error(`shots/${s.id}.mjs: ${(e as Error).message}`);
     })) as { default: Shot };
     if (!m.default) throw new Error(`shots/${s.id}.mjs has no default export`);
@@ -344,6 +359,7 @@ export interface Info {
   faint?: [number, number];
   hollow?: boolean;
   lit?: boolean;
+  did?: string[];
   frame?: { x: number; y: number; w: number; h: number };
   deep?: boolean;
   triangles: number;
@@ -423,6 +439,7 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     info.deep = r.deep;
     if (r.hollow) info.hollow = true;
     if (r.lit) info.lit = true;
+    if (r.did.length) info.did = r.did;
     if (r.frame) info.frame = r.frame;
     // Words that are there and that nobody can read.
     const on = r.texts.filter((x) => !x.meant && x.x + x.w > 0 && x.x < film.W);

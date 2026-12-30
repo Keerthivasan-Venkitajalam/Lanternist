@@ -193,6 +193,8 @@ export function each(f: Frames): { one: One[]; change: number[] } {
 }
 export interface Film {
   busy: number;
+  /** Seconds at which there is most to see at once. */
+  full?: number[];
   flat: number;
   whip: number;
   span: number;
@@ -233,8 +235,13 @@ export function whole(f: Frames, fps: number): Film {
     e = x.edge < 0.004 ? e + 1 : 0;
     if (e === Math.max(2, Math.ceil(fps * 0.4)) && i > fps && i < one.length - fps) empty.push(+((i - e + 1) / fps).toFixed(1));
   });
+  const full: number[] = [];
+  for (const [, i] of one.map((x, i) => [x.busy, i] as const).sort((a, b) => b[0] - a[0]))
+    if (full.length < 3 && full.every((x) => Math.abs(x - i / fps) > 4)) full.push(+(i / fps).toFixed(1));
   return {
     busy: q('busy'),
+    // Where it is fullest, a few places that are not beside each other.
+    full,
     flat: q('flat'),
     whip: quantile(change, 0.9) * (fps / 6),
     // Without the fades at both ends.
@@ -253,7 +260,11 @@ export function judgeFilm(m: Film, page = false): Fault[] {
     p = (x: number) => `${Math.round(x * 100)} %`;
   if (m.busy > most(page))
     f.push(
-      fault('film', `${p(m.busy)} of the usual picture is full of small detail`, `At most ${p(most(page))}. One thing to look at, larger, and quiet around it`),
+      fault(
+        'film',
+        `${p(m.busy)} of the usual picture is full of small detail${m.full?.length ? `, most of all at ${m.full.map((s) => `${s} s`).join(', ')}` : ''}`,
+        `At most ${p(most(page))}. One thing to look at, larger, and quiet around it`,
+      ),
     );
   if (m.flat < 0.36) f.push(fault('film', `Only ${p(m.flat)} of the usual picture is calm`, 'At least 40 %. Take things away, or move closer'));
   if (m.whip > 0.08)

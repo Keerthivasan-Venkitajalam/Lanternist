@@ -80,6 +80,7 @@ const WORLDS = THINGS.map((t, i) => ({
   carries: ['one', 'gap', 'forty'].map((fact) => ({ fact, shown: `the button goes down and a stroke of ${fact} lands on the paper` })),
   data: [{ fact: 'signals', sets: 'how often it shakes' }],
   turn: 'One press looks like one signal, then the needle jumps fourteen times and the paper fills',
+  wonder: 'Fourteen jumps of the needle melt together into one ring of red wax',
   rule: 'red is counted, grey is not',
   breaks: 'metal gets tired',
   first: `${t}: ${FIRST[i]}`,

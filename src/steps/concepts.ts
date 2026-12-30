@@ -31,6 +31,12 @@ const Card = z.object({
     .min(3)
     .describe('For EVERY id in whole.can: what happens to these same things when the project does that'),
   turn: z.string().describe('What looks true first and then breaks, and what the viewer sees at that moment'),
+  wonder: z
+    .string()
+    .min(20)
+    .describe(
+      'The ONE picture nobody has seen before and everybody could draw tomorrow: what becomes what, and by what. It has to be the main thing the project does, happening in front of the eye',
+    ),
   rule: z.string().describe('One visual rule that carries meaning without words, for example solid = it ran, dots = only imagined'),
   breaks: z.string().describe('Where the comparison stops being true'),
   first: z.string().describe('The first picture, so that somebody could draw it'),
