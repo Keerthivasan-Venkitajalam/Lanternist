@@ -1,0 +1,696 @@
+{
+  "film": "eu-einvoice",
+  "seed": 1039922759,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 2,
+    "look": 1,
+    "script": 2,
+    "world": 3,
+    "seen-foot": 1,
+    "seen-sum": 0,
+    "seen-eve": 1,
+    "seen-name": 1,
+    "seen-six": 1,
+    "seen-trust": 1,
+    "seen-end": 1,
+    "sound": 1,
+    "review": 2,
+    "seen-screen": 0
+  },
+  "takes": {
+    "eve": [
+      {
+        "n": 1,
+        "hash": "25bca97bd94d",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "74749e8c2ee4",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "b73d6b55f3dc",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "e25123904c48",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "foot": [
+      {
+        "n": 1,
+        "hash": "80df7d1ce3f1",
+        "hard": 4,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "a6d7a70cc7d1",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "f427b62e1139",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "2b6dc960538a",
+        "hard": 4,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "308d96691ea3",
+        "hard": 5,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "cb91cf579a01",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "ad93c79440db",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "sum": [
+      {
+        "n": 1,
+        "hash": "9c1e5695eea0",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "screen": [
+      {
+        "n": 1,
+        "hash": "d5825f4e4608",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "52be39dd87c5",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "0ca26573cb28",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "six": [
+      {
+        "n": 1,
+        "hash": "317e344a4c90",
+        "hard": 3,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "4cf2cde65d4f",
+        "hard": 2,
+        "soft": 2
+      },
+      {
+        "n": 3,
+        "hash": "1a7f76346d47",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "7f82e022780f",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "591ff68fa271",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "trust": [
+      {
+        "n": 1,
+        "hash": "20e050f95676",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "4c8905b0324a",
+        "hard": 1,
+        "soft": 1
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "0b0200809062",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "dd2f3962180d",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "foot": "f427b62e1139",
+    "name": "ad93c79440db",
+    "eve": "e25123904c48",
+    "six": "591ff68fa271",
+    "trust": "4c8905b0324a",
+    "screen": "0ca26573cb28",
+    "sum": "9c1e5695eea0",
+    "end": "dd2f3962180d"
+  },
+  "results": [
+    {
+      "a": "tape",
+      "b": "newhire",
+      "winner": "tape",
+      "why": "An 18 euro fault can be seen on the tape; trays only sort."
+    },
+    {
+      "a": "shop",
+      "b": "newhire",
+      "winner": "shop",
+      "why": "A short stack is a fault a stranger sees at once."
+    },
+    {
+      "a": "shop",
+      "b": "veteran",
+      "winner": "shop",
+      "why": "Stacks show the sum from the lines, two digits only show a swap."
+    },
+    {
+      "a": "teaset",
+      "b": "veteran",
+      "winner": "veteran",
+      "why": "The swapped digits are the real fault; tea is a mood."
+    },
+    {
+      "a": "teaset",
+      "b": "clockmaker",
+      "winner": "clockmaker",
+      "why": "Hands driven by wheels is closer to computed totals than tea."
+    },
+    {
+      "a": "quarry",
+      "b": "clockmaker",
+      "winner": "quarry",
+      "why": "The zip jams at a line, which names where it fails."
+    },
+    {
+      "a": "quarry",
+      "b": "lock",
+      "winner": "quarry",
+      "why": "A zip is held by everyone and shows the failing line."
+    },
+    {
+      "a": "starchart",
+      "b": "lock",
+      "winner": "lock",
+      "why": "Level water is understood without words."
+    },
+    {
+      "a": "starchart",
+      "b": "popup",
+      "winner": "popup",
+      "why": "A rising invoice shows the thing itself."
+    },
+    {
+      "a": "artefact",
+      "b": "popup",
+      "winner": "artefact",
+      "why": "The XML is the real output, the book is a prop."
+    },
+    {
+      "a": "artefact",
+      "b": "lifeguard",
+      "winner": "artefact",
+      "why": "The real file beats a pool of figures."
+    },
+    {
+      "a": "till",
+      "b": "lifeguard",
+      "winner": "till",
+      "why": "Stamps show many countries, the pool shows none."
+    },
+    {
+      "a": "till",
+      "b": "hourglass",
+      "winner": "till",
+      "why": "Stamps carry the main ability, sand carries none of it."
+    },
+    {
+      "a": "pdfcut",
+      "b": "hourglass",
+      "winner": "pdfcut",
+      "why": "It is the real file and it does something true."
+    },
+    {
+      "a": "pdfcut",
+      "b": "foundry",
+      "winner": "pdfcut",
+      "why": "The XML inside the PDF is a real fact of the project."
+    },
+    {
+      "a": "tape",
+      "b": "foundry",
+      "winner": "tape",
+      "why": "The tape adds the lines, which is the rule."
+    },
+    {
+      "a": "veteran",
+      "b": "tape",
+      "winner": "tape",
+      "why": "The tape shows where the right figure comes from."
+    },
+    {
+      "a": "newhire",
+      "b": "teaset",
+      "winner": "newhire",
+      "why": "A clerk with a need beats a tea set."
+    },
+    {
+      "a": "clockmaker",
+      "b": "shop",
+      "winner": "shop",
+      "why": "A person who loses money beats a clock."
+    },
+    {
+      "a": "veteran",
+      "b": "quarry",
+      "winner": "veteran",
+      "why": "The real digits of the total beat a zip."
+    },
+    {
+      "a": "lock",
+      "b": "teaset",
+      "winner": "lock",
+      "why": "Water level is a rule, tea is decoration."
+    },
+    {
+      "a": "clockmaker",
+      "b": "starchart",
+      "winner": "clockmaker",
+      "why": "A wrong hand is a visible fault."
+    },
+    {
+      "a": "popup",
+      "b": "quarry",
+      "winner": "quarry",
+      "why": "The jam gives a clearer turn than a page opening."
+    },
+    {
+      "a": "lock",
+      "b": "artefact",
+      "winner": "artefact",
+      "why": "The real output is truer than a model lock."
+    },
+    {
+      "a": "tape",
+      "b": "shop",
+      "winner": "tape",
+      "why": "The tape does the sum from the lines in front of us and lands on a different figure, on the real lines."
+    },
+    {
+      "a": "tape",
+      "b": "artefact",
+      "winner": "tape",
+      "why": "A tape is readable by anyone, XML is not."
+    },
+    {
+      "a": "tape",
+      "b": "pdfcut",
+      "winner": "tape",
+      "why": "The tape shows the fault; the envelope shows only packaging."
+    },
+    {
+      "a": "shop",
+      "b": "tape",
+      "winner": "tape",
+      "why": "The tape does the sum from the lines in front of us and lands on a different figure, on the real lines."
+    },
+    {
+      "a": "shop",
+      "b": "artefact",
+      "winner": "shop",
+      "why": "A short stack is felt, XML is not."
+    },
+    {
+      "a": "shop",
+      "b": "pdfcut",
+      "winner": "shop",
+      "why": "The stack shows a loss, the layers show a file format."
+    },
+    {
+      "a": "artefact",
+      "b": "tape",
+      "winner": "tape",
+      "why": "The tape does the sum from the lines in front of us and lands on a different figure, on the real lines."
+    },
+    {
+      "a": "artefact",
+      "b": "shop",
+      "winner": "shop",
+      "why": "Money visibly short beats tags."
+    },
+    {
+      "a": "artefact",
+      "b": "pdfcut",
+      "winner": "pdfcut",
+      "why": "Layers opening is a picture, a listing is not."
+    },
+    {
+      "a": "pdfcut",
+      "b": "tape",
+      "winner": "tape",
+      "why": "The tape does the sum from the lines in front of us and lands on a different figure, on the real lines."
+    },
+    {
+      "a": "pdfcut",
+      "b": "shop",
+      "winner": "shop",
+      "why": "Somebody loses money in the shop."
+    },
+    {
+      "a": "pdfcut",
+      "b": "artefact",
+      "winner": "pdfcut",
+      "why": "The hidden file coming out is a stronger moment."
+    }
+  ],
+  "let": [
+    {
+      "where": "screen",
+      "says": "studio-problem.png is a picture of a whole window: its letters are about 11 pixels high here",
+      "why": "studio-problem.png is not a whole window: it is a 3x capture of the one problem panel only (478 by 221 CSS pixels saved as 1434 by 663), so its letters are three times what the measure assumes; the sentence is readable on the full frame."
+    }
+  ],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "tape",
+  "dealt": [
+    {
+      "row": "words",
+      "not": "set",
+      "but": "fade"
+    },
+    {
+      "row": "music",
+      "not": "song",
+      "but": "canon"
+    }
+  ],
+  "worldShown": "703c8fe79f9c",
+  "numbers": {
+    "eve": [
+      "1 January 2027"
+    ],
+    "foot": [
+      "Pay 2,486.56?",
+      "18 euros too much"
+    ],
+    "name": [],
+    "sum": [
+      "The lines say 2,468.56"
+    ],
+    "screen": [],
+    "six": [
+      "INV-2026-0042",
+      "1,900.00159.96399.009.60",
+      "€2,468.56",
+      "<CustomizationID> …peppol.eu… billing:3.0 <PayableAmount> 2468.56",
+      "<CustomizationID> …kosit:xrechnung_3.0 <PayableAmount> 2468.56",
+      "%PDF-1.7 a page to read, with factur-x.xml inside it",
+      "<CustomizationID> …CIUS-RO:1.0.1 <PayableAmount> 2468.56",
+      "<CustomizationID> …mfin.gov.hr: cius-2025:1.0",
+      "<KodFormularza kodSystemowy= \"FA (3)\"> for Poland"
+    ],
+    "trust": [
+      "415 tests",
+      "But 415 tests hold it to the official files."
+    ],
+    "end": []
+  },
+  "away": [],
+  "grounds": {
+    "eve": "rgb(12, 27, 25)",
+    "foot": "rgb(12, 27, 25)",
+    "name": "rgb(12, 27, 25)",
+    "sum": "rgb(12, 27, 25)",
+    "screen": "rgb(12, 27, 25)",
+    "six": "rgb(12, 27, 25)",
+    "trust": "rgb(12, 27, 25)",
+    "end": "rgb(12, 27, 25)"
+  },
+  "deep": {
+    "eve": false,
+    "foot": false,
+    "name": false,
+    "sum": false,
+    "screen": false,
+    "six": true,
+    "trust": false,
+    "end": false
+  },
+  "frames": {},
+  "lit": {
+    "eve": false,
+    "foot": false,
+    "name": false,
+    "sum": false,
+    "screen": false,
+    "six": false,
+    "trust": false,
+    "end": false
+  },
+  "did": {
+    "eve": [
+      "room",
+      "object"
+    ],
+    "foot": [
+      "room",
+      "object",
+      "mood"
+    ],
+    "name": [
+      "room",
+      "object"
+    ],
+    "sum": [
+      "room",
+      "object"
+    ],
+    "screen": [
+      "room",
+      "object"
+    ],
+    "six": [
+      "spread",
+      "room",
+      "object",
+      "become"
+    ],
+    "trust": [
+      "room",
+      "object",
+      "approve"
+    ],
+    "end": [
+      "room",
+      "object",
+      "gather"
+    ]
+  },
+  "shapes": {},
+  "plans": {
+    "name": false,
+    "eve": false,
+    "foot": false,
+    "six": false,
+    "trust": false,
+    "screen": false,
+    "sum": false,
+    "end": false
+  },
+  "product": {
+    "eve": 0,
+    "foot": 0,
+    "name": 0,
+    "sum": 0,
+    "screen": 0.622423162570081,
+    "six": 0,
+    "trust": 0,
+    "end": 0
+  },
+  "bright": {
+    "name": [
+      0.32565957470951074,
+      0.2831732139615255,
+      0.21100031771968
+    ],
+    "eve": [
+      0.3695920365831655,
+      0.2861322167755864,
+      0.225814463053735
+    ],
+    "foot": [
+      0.3826126543209743,
+      0.36417331608566855,
+      0.3181846859114079
+    ],
+    "six": [
+      0.23031693672839915,
+      0.17555324074070958,
+      0.1554280591866737
+    ],
+    "trust": [
+      0.2177845406681349,
+      0.18267989742188775,
+      0.14090433233481728
+    ],
+    "screen": [
+      0.3082907135076094,
+      0.3098130673565757,
+      0.2559493350580777
+    ],
+    "sum": [
+      0.4339725853304604,
+      0.4022116693899374,
+      0.31320713053742827
+    ],
+    "end": [
+      0.2545491898148106,
+      0.24254612608926693,
+      0.21104185956787821
+    ]
+  },
+  "views": {
+    "name": {
+      "yaw": -8.410426560380158,
+      "pitch": 35.78576302343763,
+      "wide": 2.2351412283509102,
+      "at": [
+        0.5986472560219878,
+        0.29499999932944776,
+        -0.58
+      ],
+      "set": "desk"
+    },
+    "eve": {
+      "yaw": 6.019791267946167,
+      "pitch": 19.96459744586664,
+      "wide": 1.5,
+      "at": [
+        -0.62,
+        0.2424999998882413,
+        -0.82
+      ],
+      "set": "desk"
+    },
+    "foot": {
+      "yaw": 1.7969576863171988,
+      "pitch": 63.23725358076517,
+      "wide": 1.8353915888893624,
+      "at": [
+        -0.56,
+        0.03,
+        0.5457285781843811
+      ],
+      "set": "desk"
+    },
+    "six": {
+      "yaw": 13.555337862653703,
+      "pitch": 29.891188828609796,
+      "wide": 4.6,
+      "at": [
+        0,
+        0,
+        0
+      ],
+      "set": "desk"
+    },
+    "trust": {
+      "yaw": -10.343016914957357,
+      "pitch": 23.6649174592413,
+      "wide": 4.000215433855467,
+      "at": [
+        0.5986472560219878,
+        0.29499999932944776,
+        -0.58
+      ],
+      "set": "desk"
+    },
+    "screen": {
+      "yaw": -3.0675990371320356,
+      "pitch": 29.277568079013605,
+      "wide": 2.235878162333414,
+      "at": [
+        0.55,
+        0.37,
+        0.45000000000000007
+      ],
+      "set": "desk"
+    },
+    "sum": {
+      "yaw": -0.9852628294365352,
+      "pitch": 68.47805102771098,
+      "wide": 3.2457599647216773,
+      "at": [
+        -0.07287491635167961,
+        0.05,
+        0.17562541824160194
+      ],
+      "set": "desk"
+    },
+    "end": {
+      "yaw": -0.3373662054883118,
+      "pitch": 14.66604760113511,
+      "wide": 6.999999999999999,
+      "at": [
+        0.0036472595982663947,
+        0.29499999932944776,
+        -0.002500000149011583
+      ],
+      "set": "desk"
+    }
+  },
+  "draft": "0529637520ef",
+  "weakest": {},
+  "reviewed": "0529637520ef",
+  "known": [
+    "trust: Cards are half empty until the ticks.",
+    "six: The adding machine is absent and the closing row has tiny text.",
+    "screen: The one problem sentence is the smallest text that matters."
+  ]
+}

@@ -1,0 +1,141 @@
+{
+  "product": "eu-einvoice",
+  "address": "https://keerthivasan-venkitajalam.github.io/eu-einvoice/",
+  "mechanism": {
+    "input": "the lines of an invoice: what, how many, what price, what VAT",
+    "decision": "The engine does the sums itself: a total is whatever the lines add up to, to the cent.",
+    "at": "src/app.ts:326",
+    "output": "an e-invoice in the format the country asks for, or the rule it breaks in plain words",
+    "usual": "trust the total written in the file",
+    "surprise": "a received file that says 2486.56 is caught: its lines add up to 2468.56",
+    "verb": "adds up"
+  },
+  "whole": {
+    "now": "From 1 January 2027 more businesses must issue structured e-invoices: in Germany above 800,000 euros turnover, in Poland and Slovakia too.",
+    "does": "Turns one simple invoice into the e-invoice each EU market asks for, and checks the invoices you receive.",
+    "main": "formats",
+    "trust": "tests",
+    "can": [
+      "formats",
+      "check",
+      "plain",
+      "free",
+      "studio",
+      "offline"
+    ]
+  },
+  "facts": [
+    {
+      "id": "formats",
+      "says": "One JSON invoice becomes Peppol, XRechnung, Factur-X/ZUGFeRD, eRačun, CIUS-RO or KSeF",
+      "file": "README.md",
+      "quote": "Peppol BIS, XRechnung, Factur-X/ZUGFeRD, Croatia's eRačun, Romania's CIUS-RO and Poland's KSeF FA(3), checked against the official validators"
+    },
+    {
+      "id": "sums",
+      "says": "The engine computes every total and the VAT breakdown with exact decimal arithmetic",
+      "file": "README.md",
+      "quote": "the engine computes every total and the VAT breakdown with exact decimal arithmetic"
+    },
+    {
+      "id": "check",
+      "says": "A received UBL, CII or Factur-X PDF is checked: rules, and whether totals match lines",
+      "file": "README.md",
+      "quote": "Drop in a received UBL, CII or Factur-X PDF and see the invoice itself, whether it follows the rules, and whether its totals match its lines."
+    },
+    {
+      "id": "gift",
+      "says": "A changed amount due is reported: 2486.56 stated, 2468.56 from the lines",
+      "number": "2468.56",
+      "file": "film/research/run.txt",
+      "quote": "The file says 2486.56, but its lines add up to 2468.56."
+    },
+    {
+      "id": "plain",
+      "says": "Every rule is checked while you type and written in plain words",
+      "file": "README.md",
+      "quote": "**Every rule is checked while you type.**"
+    },
+    {
+      "id": "tests",
+      "says": "415 tests check generated invoices against the official validation files",
+      "number": "415",
+      "file": "README.md",
+      "quote": "The test suite (415 tests) checks generated invoices against the official artefacts, not just against itself"
+    },
+    {
+      "id": "free",
+      "says": "MIT licence",
+      "file": "README.md",
+      "quote": "MIT. Third-party components are listed in"
+    },
+    {
+      "id": "studio",
+      "says": "Invoice Studio: a web page where you fill in an invoice and see it as your customer does",
+      "file": "README.md",
+      "quote": "**The invoice as your customer sees it** is on the right and changes as you type"
+    },
+    {
+      "id": "offline",
+      "says": "The Studio can be built as one file that makes no network requests",
+      "file": "README.md",
+      "quote": "It is one file of about 1 MB (a quarter of it the Croatian product codes) that makes no network requests"
+    },
+    {
+      "id": "germany",
+      "says": "Germany: issuing from 1 January 2027 above 800,000 euros turnover",
+      "number": "800,000",
+      "file": "README.md",
+      "quote": "Issuing from 1 January 2027 above €800,000 turnover in the year before"
+    },
+    {
+      "id": "poland",
+      "says": "Poland: KSeF also for the smallest firms",
+      "number": "10,000",
+      "file": "README.md",
+      "quote": "also for the smallest firms (up to 10,000 zł invoiced a month)"
+    },
+    {
+      "id": "eighteen",
+      "says": "The amount due was raised by 18 euros",
+      "number": "18",
+      "file": "README.md",
+      "quote": "a CII file whose amount due was raised by 18 euros"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "docs/studio-check-light.png",
+      "shows": "A received invoice file, and beside it one problem: the file says 2486.56, its lines add up to 2468.56"
+    },
+    {
+      "file": "docs/studio-light.png",
+      "shows": "The form on the left, the finished invoice on the right, and \"Every rule passes\""
+    },
+    {
+      "file": "docs/studio-croatia.png",
+      "shows": "Typing Croatian words finds the official product code"
+    }
+  ],
+  "limits": [
+    {
+      "id": "l-send",
+      "says": "It does not send on the real Peppol network; that needs a certified Access Point",
+      "file": "README.md",
+      "quote": "That requires a certified Access Point"
+    },
+    {
+      "id": "l-france",
+      "says": "French profile rules are not implemented",
+      "file": "README.md",
+      "quote": "was offline during this work, so neither was implemented"
+    },
+    {
+      "id": "l-live",
+      "says": "The Romanian and Polish clients have not talked to the real services",
+      "file": "README.md",
+      "quote": "The ANAF and KSeF clients have not talked to the real services"
+    }
+  ],
+  "scene": "A bookkeeper at a desk on New Year's Eve drops in a supplier's invoice; the total written on it is 18 euros more than its lines add up to."
+}

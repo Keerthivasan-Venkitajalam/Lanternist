@@ -25,7 +25,7 @@ export default (kit) => {
     rows.forEach((r, i) => { const y = H * (0.3 + i * 0.14); c.fillStyle = i ? '#17323a' : '#c8352b'; c.font = `600 ${W * 0.062}px ${kit.fonts.body}`; c.fillText(r[0], W * 0.08, y); c.fillText(r[1], W * 0.47, y); c.textAlign = 'right'; c.fillText(r[2], W * 0.92, y); c.textAlign = 'left'; c.fillStyle = '#d9d6cc'; c.fillRect(W * 0.08, y + H * 0.035, W * 0.84, 3); });
   }, { colour: '#fffdf7', curl: 0.05 });
   place(slip, [-1.72, 0.03, 0.12], [-90, 0, 12]);
-  const shelf = place(box(12, 0.16, 7, wood, 0.03), [0, -0.08, -1.5]);
+  const shelf = place(box(12, 0.16, 8, wood, 0.03), [0, -0.08, -1.5]);
   kit.set('shelf', hero, ...others, red, ...rest, slip, shelf);
   return { hero, others, chambers, red, rest, slip, shelf,
     place: { set: 'shelf', thing: hero, light: 'window', room: { kind: 'cove', colour: '#cfe0dc' } },

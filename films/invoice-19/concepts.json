@@ -1,0 +1,1218 @@
+{
+  "concepts": [
+    {
+      "id": "tape",
+      "source": "case",
+      "person": "the bookkeeper of a small brewery",
+      "needs": "to pay a supplier invoice tonight, and the right amount",
+      "without": "pays the figure at the foot, 18 euros too much",
+      "cost": "18 euros of the firm's money, and a wrong book entry at year end",
+      "with": "drops the file in and reads that its lines add up to 2468.56",
+      "sentence": "A bookkeeper on the last evening of the year is an adding machine's last user, because both are only right when the total is what the lines add up to, not what somebody wrote.",
+      "maps": [
+        {
+          "picture": "a supplier invoice on the desk",
+          "means": "the received file"
+        },
+        {
+          "picture": "the figure written at its foot, 2486.56",
+          "means": "the stated amount due"
+        },
+        {
+          "picture": "a long strip of adding-machine tape",
+          "means": "the engine adding the lines again"
+        },
+        {
+          "picture": "the last printed line of the tape, 2468.56",
+          "means": "the computed payable"
+        },
+        {
+          "picture": "six sheets rising from one",
+          "means": "one JSON invoice in six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "gift",
+          "sets": "the two figures shown: 2486.56 written, 2468.56 on the tape"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the desk calendar turns to 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one invoice falls into light and comes back as six sheets, one per country"
+        },
+        {
+          "fact": "check",
+          "shown": "the supplier invoice is added up again on the tape"
+        },
+        {
+          "fact": "plain",
+          "shown": "one plain sentence beside the wrong figure: the file says 2486.56, its lines add up to 2468.56"
+        },
+        {
+          "fact": "free",
+          "shown": "a small MIT label on the last page"
+        },
+        {
+          "fact": "studio",
+          "shown": "the invoice as the customer sees it, on a screen with the real words Every rule passes"
+        },
+        {
+          "fact": "offline",
+          "shown": "the screen with its cable pulled out keeps working"
+        }
+      ],
+      "turn": "The invoice looks tidy and finished; the tape adds its lines and lands 18 euros below the figure at the foot.",
+      "wonder": "The printed lines lift off the invoice, fall through the tape and one by one add up to a different number than the one at the foot; the wrong figure is struck through.",
+      "object": {
+        "what": "the invoice's lines, printed on a long adding-machine tape",
+        "is": "the engine's own sum of the received invoice, with its two real lines 1900.00 and 159.96 and 2468.56",
+        "known": "shop receipts and grandmother's adding machine",
+        "does": "the tape runs out line by line and ends in its own total; when the file claims otherwise the two numbers stand side by side and one is struck",
+        "why": "a tape never takes anybody's word for a total: it adds what is on it"
+      },
+      "rule": "Only the tape may state a total.",
+      "breaks": "An adding tape does not know tax rules or XML.",
+      "first": "New Year's Eve: a calendar on 31 December and one invoice to pay.",
+      "limit": "One line of small print under the last page: not sent over the real Peppol network by itself.",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "paper",
+        "steel",
+        "wood"
+      ]
+    },
+    {
+      "id": "newhire",
+      "source": "case",
+      "person": "an accounts trainee",
+      "needs": "to invoice customers in six countries today",
+      "without": "sends a plain PDF that is refused",
+      "cost": "six unpaid invoices and a month without money",
+      "with": "types one invoice and gets the format each country asks for",
+      "sentence": "A trainee on the first day is a clerk asked for six countries' invoices, because both must get every total to be what the lines add up to.",
+      "maps": [
+        {
+          "picture": "a new desk",
+          "means": "first day"
+        },
+        {
+          "picture": "one order slip",
+          "means": "the JSON invoice"
+        },
+        {
+          "picture": "six labelled trays",
+          "means": "six formats"
+        },
+        {
+          "picture": "a red flag on one tray",
+          "means": "a broken rule in plain words"
+        }
+      ],
+      "data": [
+        {
+          "fact": "germany",
+          "sets": "the calendar on the wall"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one slip goes in and six filled trays stand there"
+        },
+        {
+          "fact": "check",
+          "shown": "a returned envelope is opened and added up"
+        },
+        {
+          "fact": "plain",
+          "shown": "a red flag with a sentence, not a code"
+        },
+        {
+          "fact": "free",
+          "shown": "a price tag with nothing on it"
+        },
+        {
+          "fact": "studio",
+          "shown": "the trainee's screen shows the finished invoice"
+        },
+        {
+          "fact": "offline",
+          "shown": "the desk lamp stays on with the phone line cut"
+        }
+      ],
+      "turn": "The trainee thinks one invoice file fits every country; each tray takes another.",
+      "wonder": "One order slip splits down the middle again and again until six different sheets lie in six trays.",
+      "object": {
+        "what": "six wire in-trays on a desk",
+        "is": "the six output formats",
+        "known": "every office",
+        "does": "one slip dropped above them lands as six",
+        "why": "trays are where paper is sorted by destination"
+      },
+      "rule": "One slip, six trays.",
+      "breaks": "Trays sort, they do not rewrite.",
+      "first": "Six empty trays.",
+      "limit": "The French tray stays half filled.",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "wire",
+        "paper"
+      ]
+    },
+    {
+      "id": "shop",
+      "source": "case",
+      "person": "a shopkeeper",
+      "needs": "to close the books before going home",
+      "without": "pays the written figure without adding the lines",
+      "cost": "money taken out of the drawer for nothing",
+      "with": "sees which figure the lines do not add up to",
+      "sentence": "A shopkeeper on a Friday evening is a cashier with a drawer that must balance, because both must find the figure that does not add up before going home.",
+      "maps": [
+        {
+          "picture": "a shop counter",
+          "means": "the Studio"
+        },
+        {
+          "picture": "a cash drawer",
+          "means": "the books"
+        },
+        {
+          "picture": "one invoice with a wrong foot",
+          "means": "the received file"
+        },
+        {
+          "picture": "coins stacked per line",
+          "means": "totals"
+        }
+      ],
+      "data": [
+        {
+          "fact": "gift",
+          "sets": "a stack 18 coins too short"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same coins are poured into six moulds, one per market"
+        },
+        {
+          "fact": "check",
+          "shown": "the stacks are counted against the written figure"
+        },
+        {
+          "fact": "plain",
+          "shown": "a chalk sentence on the counter"
+        },
+        {
+          "fact": "free",
+          "shown": "a free sample sign"
+        },
+        {
+          "fact": "studio",
+          "shown": "the drawer shows the invoice as the customer sees it"
+        },
+        {
+          "fact": "offline",
+          "shown": "the shop shutter down and the counting goes on"
+        }
+      ],
+      "turn": "The drawer looks balanced until the coins are stacked beside the figure.",
+      "wonder": "Coins stack by line beside the written figure and the stack stops visibly short.",
+      "object": {
+        "what": "towers of euro coins",
+        "is": "It stands for the line totals of the project",
+        "known": "known from every till",
+        "does": "the towers grow and fall short of the mark",
+        "why": "money is what is at stake"
+      },
+      "rule": "Height is amount.",
+      "breaks": "Coins do not carry VAT codes.",
+      "first": "A lit counter after closing.",
+      "limit": "A coin with a question mark: nothing sent to the real network.",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "brass",
+        "wood"
+      ]
+    },
+    {
+      "id": "veteran",
+      "source": "case",
+      "person": "a senior bookkeeper",
+      "needs": "to clear the year's last invoices",
+      "without": "skims past two swapped digits and pays",
+      "cost": "money and a correction in January",
+      "with": "is stopped at the two swapped digits",
+      "sentence": "A bookkeeper of twenty years is a proofreader by habit, because both skim the total they have seen a thousand times.",
+      "maps": [
+        {
+          "picture": "reading glasses",
+          "means": "the habit of skimming"
+        },
+        {
+          "picture": "two swapped digits",
+          "means": "2486 for 2468"
+        },
+        {
+          "picture": "a magnifier",
+          "means": "the check"
+        },
+        {
+          "picture": "a ruler under each line",
+          "means": "rule by rule"
+        }
+      ],
+      "data": [
+        {
+          "fact": "gift",
+          "sets": "the two swapped digits 68 and 86"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the page under the magnifier is repeated in six languages of the law"
+        },
+        {
+          "fact": "check",
+          "shown": "the magnifier stops at the foot"
+        },
+        {
+          "fact": "plain",
+          "shown": "a margin note in plain words"
+        },
+        {
+          "fact": "free",
+          "shown": "a pencil left free on the desk"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page redrawn clean on a screen"
+        },
+        {
+          "fact": "offline",
+          "shown": "the magnifier works by candlelight with the power off"
+        }
+      ],
+      "turn": "Experience says the figure is familiar, and it is two digits swapped.",
+      "wonder": "The two digits 8 and 6 trade places in front of us and the total becomes right.",
+      "object": {
+        "what": "the two digits of the total as solid metal type",
+        "is": "the stated amount",
+        "known": "printing type and house numbers",
+        "does": "they turn round each other into the right order",
+        "why": "the fault is exactly a swap"
+      },
+      "rule": "Red digits are swapped, black are right.",
+      "breaks": "The tool does not fix the received file.",
+      "first": "Two metal digits standing on a desk.",
+      "limit": "A third digit stays grey.",
+      "medium": "page",
+      "odds": 0.1,
+      "materials": [
+        "steel",
+        "paper"
+      ]
+    },
+    {
+      "id": "teaset",
+      "source": "object",
+      "sentence": "A JSON invoice is a teapot, because both fill every cup from one pot, and what is in the pot is what the cups add up to.",
+      "maps": [
+        {
+          "picture": "the teapot",
+          "means": "the one invoice"
+        },
+        {
+          "picture": "six cups of different shapes",
+          "means": "six formats"
+        },
+        {
+          "picture": "the tea level",
+          "means": "the amounts"
+        },
+        {
+          "picture": "a cracked cup",
+          "means": "a broken rule"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six cups"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one pot fills six cups"
+        },
+        {
+          "fact": "check",
+          "shown": "a cup poured back shows its level"
+        },
+        {
+          "fact": "plain",
+          "shown": "a card under the cracked cup says why"
+        },
+        {
+          "fact": "free",
+          "shown": "an open sugar bowl anybody may take from"
+        },
+        {
+          "fact": "studio",
+          "shown": "a tray that shows what the guest gets"
+        },
+        {
+          "fact": "offline",
+          "shown": "a pot needs no wires"
+        }
+      ],
+      "turn": "The six cups look equally full, until one is poured back and comes up short of what was claimed. We see the picture that looked right break apart in front of us, and the true figure or shape stay standing.",
+      "wonder": "Tea arcs from one spout into six differently shaped cups and settles at one level.",
+      "object": {
+        "what": "a porcelain tea set",
+        "is": "invoice and formats",
+        "known": "known from every home",
+        "does": "the pot pours into six cups",
+        "why": "one source, many shapes"
+      },
+      "rule": "One level in all cups.",
+      "breaks": "Tea does not carry rules.",
+      "first": "A pot and six empty cups.",
+      "limit": "One cup unfilled for France.",
+      "medium": "page",
+      "odds": 0.04,
+      "materials": [
+        "ceramic",
+        "wood"
+      ]
+    },
+    {
+      "id": "clockmaker",
+      "source": "trade",
+      "sentence": "An e-invoice engine is a clockmaker, because both take a total to be whatever the wheels and lines add up to.",
+      "maps": [
+        {
+          "picture": "the wheels",
+          "means": "the lines"
+        },
+        {
+          "picture": "the hands",
+          "means": "the total"
+        },
+        {
+          "picture": "six dials",
+          "means": "six formats"
+        },
+        {
+          "picture": "a glued hand",
+          "means": "a written total that disagrees"
+        }
+      ],
+      "data": [
+        {
+          "fact": "gift",
+          "sets": "the hand stands 18 minutes ahead of the wheels"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one movement drives six dials"
+        },
+        {
+          "fact": "check",
+          "shown": "a clock that shows the wrong hour is opened"
+        },
+        {
+          "fact": "plain",
+          "shown": "a label on the stuck wheel"
+        },
+        {
+          "fact": "free",
+          "shown": "the back of the case open to all"
+        },
+        {
+          "fact": "studio",
+          "shown": "the dial is what the customer reads"
+        },
+        {
+          "fact": "offline",
+          "shown": "it runs on a spring with no mains"
+        }
+      ],
+      "turn": "The hand says one time, the wheels another.",
+      "wonder": "A glued hand snaps off and springs to where the wheels say.",
+      "object": {
+        "what": "a brass wall clock with an open back",
+        "is": "It stands for the engine of the project",
+        "known": "every hallway",
+        "does": "the hand is pulled to where the wheels put it",
+        "why": "a hand cannot honestly disagree with its wheels"
+      },
+      "rule": "Hands follow wheels.",
+      "breaks": "Sums are not time.",
+      "first": "A clock at five to midnight.",
+      "limit": "One dial stays blank.",
+      "medium": "page",
+      "odds": 0.06,
+      "materials": [
+        "brass",
+        "steel"
+      ]
+    },
+    {
+      "id": "quarry",
+      "source": "object",
+      "sentence": "A received invoice is a zip fastener, because both close only when every tooth, like every line, adds up to the next.",
+      "maps": [
+        {
+          "picture": "the two rows of teeth",
+          "means": "lines and total"
+        },
+        {
+          "picture": "the slider",
+          "means": "the engine doing the sums"
+        },
+        {
+          "picture": "a missing tooth",
+          "means": "a figure that disagrees"
+        },
+        {
+          "picture": "the zip label",
+          "means": "the plain sentence"
+        }
+      ],
+      "data": [
+        {
+          "fact": "gift",
+          "sets": "the needle stops short of the note"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six zips of six countries open from one slider"
+        },
+        {
+          "fact": "check",
+          "shown": "the slider runs up the received file and jams"
+        },
+        {
+          "fact": "plain",
+          "shown": "the zip label says why it jams in one sentence"
+        },
+        {
+          "fact": "free",
+          "shown": "the coat carries no price tag at all"
+        },
+        {
+          "fact": "studio",
+          "shown": "the coat as the customer sees it on a hanger"
+        },
+        {
+          "fact": "offline",
+          "shown": "a zip works with no power or network"
+        }
+      ],
+      "turn": "The zip looks closed from a distance, until the slider reaches one line and the two halves spring open there.",
+      "wonder": "The slider runs up line by line and jams, and the two halves of the invoice spring apart at that place.",
+      "object": {
+        "what": "a long brass zip fastener on a coat",
+        "is": "the lines of the received invoice and their total",
+        "known": "every winter coat and school bag",
+        "does": "the slider runs up and stops at the tooth that does not fit",
+        "why": "a zip cannot pretend to be closed"
+      },
+      "rule": "Closed means the lines add up.",
+      "breaks": "A zip holds no tax codes.",
+      "first": "A closed zip on a dark coat.",
+      "limit": "One road coned off.",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "brass",
+        "cloth"
+      ]
+    },
+    {
+      "id": "lock",
+      "source": "place",
+      "sentence": "A format conversion is a canal lock, because both raise the same boat to whatever level the next water has.",
+      "maps": [
+        {
+          "picture": "the boat",
+          "means": "the invoice"
+        },
+        {
+          "picture": "the water levels",
+          "means": "countries' rules"
+        },
+        {
+          "picture": "gates",
+          "means": "validation"
+        },
+        {
+          "picture": "the lock keeper",
+          "means": "the engine"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six gates"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same barge leaves through six gates"
+        },
+        {
+          "fact": "check",
+          "shown": "a barge coming back is measured"
+        },
+        {
+          "fact": "plain",
+          "shown": "a plank reads why the gate stays shut"
+        },
+        {
+          "fact": "free",
+          "shown": "the towpath is open"
+        },
+        {
+          "fact": "studio",
+          "shown": "a model on the keeper's table shows the boat"
+        },
+        {
+          "fact": "offline",
+          "shown": "worked by hand, no power"
+        }
+      ],
+      "turn": "The gate looks open but the water is at the wrong level.",
+      "wonder": "Water rises and the same barge floats level with a new canal.",
+      "object": {
+        "what": "a wooden model lock",
+        "is": "It stands for the validator of the project",
+        "known": "picture books",
+        "does": "water rises or the gate stays shut",
+        "why": "levels must match exactly"
+      },
+      "rule": "Level water opens the gate.",
+      "breaks": "Boats do not turn into six.",
+      "first": "A barge below a tall gate.",
+      "limit": "One gate chained.",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "wood",
+        "glass"
+      ]
+    },
+    {
+      "id": "starchart",
+      "source": "genre",
+      "sentence": "Six national formats are six constellations, because both take the total shape from what the lines add up to.",
+      "maps": [
+        {
+          "picture": "stars",
+          "means": "the fields of one invoice"
+        },
+        {
+          "picture": "lines between stars",
+          "means": "a format"
+        },
+        {
+          "picture": "the names",
+          "means": "countries"
+        },
+        {
+          "picture": "a missing star",
+          "means": "a missing field"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six figures"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six figures drawn through one set of stars"
+        },
+        {
+          "fact": "check",
+          "shown": "a foreign figure is traced back to stars"
+        },
+        {
+          "fact": "plain",
+          "shown": "a note by the missing star"
+        },
+        {
+          "fact": "free",
+          "shown": "the sky belongs to all"
+        },
+        {
+          "fact": "studio",
+          "shown": "the chart as a viewer sees it"
+        },
+        {
+          "fact": "offline",
+          "shown": "a chart needs no network"
+        }
+      ],
+      "turn": "The sky looks random until the lines are drawn.",
+      "wonder": "One field of points is joined six different ways into six figures.",
+      "object": {
+        "what": "a printed star chart",
+        "is": "the invoice fields",
+        "known": "school atlases",
+        "does": "lines join the stars six ways",
+        "why": "same data, six shapes"
+      },
+      "rule": "Gold lines join, red star is missing.",
+      "breaks": "Stars have no sums.",
+      "first": "A dark chart with unjoined dots.",
+      "limit": "One faint figure unfinished.",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "paper",
+        "wood"
+      ]
+    },
+    {
+      "id": "popup",
+      "source": "genre",
+      "sentence": "A JSON invoice is a pop-up book, because both raise only what the lines add up to.",
+      "maps": [
+        {
+          "picture": "flat page",
+          "means": "JSON"
+        },
+        {
+          "picture": "pop-ups",
+          "means": "formats"
+        },
+        {
+          "picture": "a tab to pull",
+          "means": "the send button"
+        },
+        {
+          "picture": "a torn flap",
+          "means": "a broken rule"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six spreads"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six spreads, six shapes"
+        },
+        {
+          "fact": "check",
+          "shown": "a returned book is opened and measured"
+        },
+        {
+          "fact": "plain",
+          "shown": "a label by the torn flap"
+        },
+        {
+          "fact": "free",
+          "shown": "a library stamp"
+        },
+        {
+          "fact": "studio",
+          "shown": "the page facing the reader"
+        },
+        {
+          "fact": "offline",
+          "shown": "a book needs no power"
+        }
+      ],
+      "turn": "A flat page looks like it holds nothing, until it is opened and a standing invoice rises with a wrong figure on it. We see the picture that looked right break apart in front of us, and the true figure or shape stay standing.",
+      "wonder": "A flat sheet rises into a standing invoice with one page turn.",
+      "object": {
+        "what": "a pop-up book",
+        "is": "the engine output",
+        "known": "known from childhood",
+        "does": "pages raise six shapes",
+        "why": "one paper, many forms"
+      },
+      "rule": "Flat is data, raised is a document.",
+      "breaks": "A book does not check.",
+      "first": "A closed book.",
+      "limit": "One spread stays flat.",
+      "medium": "page",
+      "odds": 0.09,
+      "materials": [
+        "card",
+        "paper"
+      ]
+    },
+    {
+      "id": "artefact",
+      "source": "artefact",
+      "sentence": "The XML the engine writes is a recipe card, because both state the parts and only then the sum.",
+      "maps": [
+        {
+          "picture": "the XML lines",
+          "means": "the fields"
+        },
+        {
+          "picture": "tags",
+          "means": "names"
+        },
+        {
+          "picture": "the PayableAmount line",
+          "means": "the total"
+        },
+        {
+          "picture": "indentation",
+          "means": "the structure"
+        }
+      ],
+      "data": [
+        {
+          "fact": "gift",
+          "sets": "PayableAmount 2486.56 glows red against 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same XML pane swaps its tags into six dialects"
+        },
+        {
+          "fact": "check",
+          "shown": "a received XML is added up line by line"
+        },
+        {
+          "fact": "plain",
+          "shown": "the faulty tag is read out in words"
+        },
+        {
+          "fact": "free",
+          "shown": "the licence line at the top"
+        },
+        {
+          "fact": "studio",
+          "shown": "the XML folds back into the invoice picture"
+        },
+        {
+          "fact": "offline",
+          "shown": "it is a file on a disk"
+        }
+      ],
+      "turn": "Valid-looking XML seems correct to a reader, until its lines are added and the payable figure turns red. We see the picture that looked right break apart in front of us, and the true figure or shape stay standing.",
+      "wonder": "A wall of XML folds itself into one readable invoice.",
+      "object": {
+        "what": "the real CII file as a long printed listing",
+        "is": "It stands for the output of the project",
+        "known": "computer paper",
+        "does": "it folds into a page",
+        "why": "it is the product itself"
+      },
+      "rule": "Red tag is false.",
+      "breaks": "Nobody reads XML.",
+      "first": "A wall of tags.",
+      "limit": "A tag left empty.",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "paper",
+        "wood"
+      ]
+    },
+    {
+      "id": "lifeguard",
+      "source": "trade",
+      "sentence": "A rule checker is a lifeguard, because both never take a total on trust and check what the lines add up to.",
+      "maps": [
+        {
+          "picture": "swimmers",
+          "means": "fields"
+        },
+        {
+          "picture": "the tower",
+          "means": "the engine"
+        },
+        {
+          "picture": "a whistle",
+          "means": "an error in words"
+        },
+        {
+          "picture": "lane ropes",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "tests",
+          "sets": "415 whistles practised"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one swimmer crosses six lanes in six caps"
+        },
+        {
+          "fact": "check",
+          "shown": "a stranger swimming in is counted"
+        },
+        {
+          "fact": "plain",
+          "shown": "the whistle comes with a sentence"
+        },
+        {
+          "fact": "free",
+          "shown": "a public pool"
+        },
+        {
+          "fact": "studio",
+          "shown": "the tower view of the pool"
+        },
+        {
+          "fact": "offline",
+          "shown": "the guard needs no phone"
+        }
+      ],
+      "turn": "Calm water looks safe, until the whistle blows and one swimmer is lifted out before going under. We see the picture that looked right break apart in front of us, and the true figure or shape stay standing.",
+      "wonder": "The whistle blows and one swimmer in forty is lifted out before going under.",
+      "object": {
+        "what": "a bath-toy pool with figures",
+        "is": "the invoice fields",
+        "known": "every summer",
+        "does": "one figure is lifted out",
+        "why": "checking while typing"
+      },
+      "rule": "Lifted means wrong.",
+      "breaks": "People are not fields.",
+      "first": "A still pool.",
+      "limit": "One lane closed.",
+      "medium": "page",
+      "odds": 0.03,
+      "materials": [
+        "plastic",
+        "glass"
+      ]
+    },
+    {
+      "id": "till",
+      "source": "name",
+      "sentence": "An invoice for the EU is a passport, because both take a total only as what the lines add up to.",
+      "maps": [
+        {
+          "picture": "a passport",
+          "means": "the invoice"
+        },
+        {
+          "picture": "stamps",
+          "means": "formats"
+        },
+        {
+          "picture": "border desk",
+          "means": "validation"
+        },
+        {
+          "picture": "a refused stamp",
+          "means": "a broken rule"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six stamps"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one page collects six stamps"
+        },
+        {
+          "fact": "check",
+          "shown": "an arriving passport is inspected"
+        },
+        {
+          "fact": "plain",
+          "shown": "the officer writes why"
+        },
+        {
+          "fact": "free",
+          "shown": "shown as no fee"
+        },
+        {
+          "fact": "studio",
+          "shown": "the holder sees the page"
+        },
+        {
+          "fact": "offline",
+          "shown": "a passport works offline"
+        }
+      ],
+      "turn": "The passport page looks complete, until the border desk refuses a stamp and shows why. We see the picture that looked right break apart in front of us, and the true figure or shape stay standing.",
+      "wonder": "Six rubber stamps come down in turn and one page fills with six countries.",
+      "object": {
+        "what": "a passport with six rubber stamps",
+        "is": "the invoice and formats",
+        "known": "known from holidays",
+        "does": "stamps come down",
+        "why": "borders each want their own"
+      },
+      "rule": "Stamp means accepted.",
+      "breaks": "Invoices are not people.",
+      "first": "An empty visa page.",
+      "limit": "No stamp for France.",
+      "medium": "page",
+      "odds": 0.25,
+      "materials": [
+        "leather",
+        "paper"
+      ]
+    },
+    {
+      "id": "hourglass",
+      "source": "object",
+      "sentence": "An invoice total is the sand in an hourglass, because both can only hold what the lines add up to and nothing more.",
+      "maps": [
+        {
+          "picture": "the XML lines",
+          "means": "the fields"
+        },
+        {
+          "picture": "tags",
+          "means": "names"
+        },
+        {
+          "picture": "the PayableAmount line",
+          "means": "the total"
+        },
+        {
+          "picture": "indentation",
+          "means": "the structure"
+        }
+      ],
+      "data": [
+        {
+          "fact": "gift",
+          "sets": "PayableAmount 2486.56 glows red against 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same XML pane swaps its tags into six dialects"
+        },
+        {
+          "fact": "check",
+          "shown": "a received XML is added up line by line"
+        },
+        {
+          "fact": "plain",
+          "shown": "the faulty tag is read out in words"
+        },
+        {
+          "fact": "free",
+          "shown": "the licence line at the top"
+        },
+        {
+          "fact": "studio",
+          "shown": "the XML folds back into the invoice picture"
+        },
+        {
+          "fact": "offline",
+          "shown": "it is a file on a disk"
+        }
+      ],
+      "turn": "The painted mark looks like the level, until the sand stops short of it and we see the gap.",
+      "wonder": "All the sand runs from the top glass into the lower one and stops visibly below the line painted for the written figure.",
+      "object": {
+        "what": "a tall glass hourglass with sand",
+        "is": "the lines of the invoice running into the total",
+        "known": "every kitchen and board game",
+        "does": "the sand runs down and fills exactly to what was poured in",
+        "why": "sand cannot be added by writing a number"
+      },
+      "rule": "Red tag is false.",
+      "breaks": "Nobody reads XML.",
+      "first": "A wall of tags.",
+      "limit": "A tag left empty.",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "paper",
+        "wood"
+      ]
+    },
+    {
+      "id": "pdfcut",
+      "source": "artefact",
+      "sentence": "The Factur-X PDF is a sealed envelope, because both carry the data inside whose lines add up to the figure outside.",
+      "maps": [
+        {
+          "picture": "the XML lines",
+          "means": "the fields"
+        },
+        {
+          "picture": "tags",
+          "means": "names"
+        },
+        {
+          "picture": "the PayableAmount line",
+          "means": "the total"
+        },
+        {
+          "picture": "indentation",
+          "means": "the structure"
+        }
+      ],
+      "data": [
+        {
+          "fact": "gift",
+          "sets": "PayableAmount 2486.56 glows red against 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same XML pane swaps its tags into six dialects"
+        },
+        {
+          "fact": "check",
+          "shown": "a received XML is added up line by line"
+        },
+        {
+          "fact": "plain",
+          "shown": "the faulty tag is read out in words"
+        },
+        {
+          "fact": "free",
+          "shown": "the licence line at the top"
+        },
+        {
+          "fact": "studio",
+          "shown": "the XML folds back into the invoice picture"
+        },
+        {
+          "fact": "offline",
+          "shown": "it is a file on a disk"
+        }
+      ],
+      "turn": "The PDF looks like a picture for people only, until it opens and the machine data comes out of it.",
+      "wonder": "The printed page lifts apart into layers and the hidden XML file slides out of its middle, holding the very figures on top.",
+      "object": {
+        "what": "the real Factur-X PDF page, opened in layers",
+        "is": "the drawn invoice with the XML file inside it",
+        "known": "sealed letters and layered cakes",
+        "does": "the page comes apart and the data file is found inside",
+        "why": "this project really puts the XML inside the PDF"
+      },
+      "rule": "Red tag is false.",
+      "breaks": "Nobody reads XML.",
+      "first": "A wall of tags.",
+      "limit": "A tag left empty.",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "paper",
+        "wood"
+      ]
+    },
+    {
+      "id": "foundry",
+      "source": "place",
+      "sentence": "A JSON invoice in a foundry is molten metal, because both fill each mould only with what the lines add up to.",
+      "maps": [
+        {
+          "picture": "the XML lines",
+          "means": "the fields"
+        },
+        {
+          "picture": "tags",
+          "means": "names"
+        },
+        {
+          "picture": "the PayableAmount line",
+          "means": "the total"
+        },
+        {
+          "picture": "indentation",
+          "means": "the structure"
+        }
+      ],
+      "data": [
+        {
+          "fact": "gift",
+          "sets": "PayableAmount 2486.56 glows red against 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same XML pane swaps its tags into six dialects"
+        },
+        {
+          "fact": "check",
+          "shown": "a received XML is added up line by line"
+        },
+        {
+          "fact": "plain",
+          "shown": "the faulty tag is read out in words"
+        },
+        {
+          "fact": "free",
+          "shown": "the licence line at the top"
+        },
+        {
+          "fact": "studio",
+          "shown": "the XML folds back into the invoice picture"
+        },
+        {
+          "fact": "offline",
+          "shown": "it is a file on a disk"
+        }
+      ],
+      "turn": "The six moulds look alike from above, until the metal runs in and we see six quite different plates come out.",
+      "wonder": "One glowing stream splits into six channels in the floor and six different plates cool from red to grey.",
+      "object": {
+        "what": "a crucible and six sand moulds on a foundry floor",
+        "is": "the one invoice and the six formats it is cast into",
+        "known": "picture books about bells and knights",
+        "does": "the metal pours and each mould fills to the same weight",
+        "why": "what is poured is what comes out, no more"
+      },
+      "rule": "Red tag is false.",
+      "breaks": "Nobody reads XML.",
+      "first": "A wall of tags.",
+      "limit": "A tag left empty.",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "paper",
+        "wood"
+      ]
+    }
+  ],
+  "out": []
+}

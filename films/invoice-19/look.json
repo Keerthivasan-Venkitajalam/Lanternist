@@ -1,0 +1,70 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "page",
+  "colours": {
+    "blotter": "#1f4a45",
+    "tape": "#f4f5f2",
+    "ribbonred": "#ff6a4d",
+    "ledgergreen": "#8fe0a8",
+    "steel": "#9aa4a8",
+    "oak": "#8a5a34"
+  },
+  "ink": "#f4f8f6",
+  "quiet": "#b4cbc5",
+  "accent": "#ff6a4d",
+  "ground": "#0c1b19",
+  "fonts": {
+    "head": "Archivo",
+    "body": "Hanken Grotesk",
+    "code": "IBM Plex Mono"
+  },
+  "weights": {
+    "head": 750,
+    "body": 450
+  },
+  "light": {
+    "from": "lamp",
+    "key": {
+      "yaw": -38,
+      "pitch": 46,
+      "size": 0.45,
+      "power": 1.5,
+      "colour": "#ffeed2"
+    },
+    "sky": {
+      "power": 0.45
+    },
+    "exposure": 1
+  },
+  "room": {
+    "kind": "table",
+    "colour": "#1f4a45",
+    "surface": "wood",
+    "wall": "#0c1b19"
+  },
+  "materials": [
+    "adding-machine paper",
+    "painted steel",
+    "oak desk",
+    "green felt blotter"
+  ],
+  "hero": "A desk adding machine of painted steel with a paper roll on top; its white tape, 8 cm wide, hangs over the front edge in a slight curl, printed in black with one red line.",
+  "rule": "Only the tape may state a total: what the tape prints is right, what was merely written is struck in red.",
+  "instruments": [
+    "marimba",
+    "felt"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "dorian"
+  },
+  "way": {
+    "lens": "normal",
+    "clock": "smooth",
+    "camera": "breathes",
+    "words": "fade",
+    "music": "canon",
+    "size": "real"
+  }
+}

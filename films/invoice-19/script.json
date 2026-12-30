@@ -1,0 +1,374 @@
+{
+ "title": "The lines do the sum",
+ "bpm": 96,
+ "silent": "From 1 January German firms must send e-invoices. Lotte is about to pay 2486.56, 18 euros too much. eu-einvoice adds the lines itself and gets 2468.56, shows the problem in a real program, writes one invoice in every format, and 415 tests check it.",
+ "scenes": [
+  {
+   "id": "eve",
+   "beats": 12,
+   "job": "open",
+   "sees": "The oak desk with a green blotter under a lamp: a desk calendar showing 31 December, the supplier invoice lying flat, the steel adding machine with its white tape at rest.",
+   "changes": "The calendar leaf turns over to 1 January.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "Lotte keeps the books for a brewery."
+    },
+    {
+     "at": 3,
+     "text": "From January, bigger German firms must send e-invoices.",
+     "fact": [
+      "germany"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "1 January 2027",
+     "from": 3.2,
+     "to": 7.2,
+     "at": "top-left",
+     "role": "display"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "sound": "tick"
+    },
+    {
+     "at": 3.2,
+     "sound": "page"
+    }
+   ]
+  },
+  {
+   "id": "foot",
+   "beats": 14,
+   "link": "but tonight one last supplier invoice waits to be paid",
+   "job": "break",
+   "sees": "The same desk, camera close over the foot of the invoice where 2486.56 is written large; a payment slip pen beside it.",
+   "changes": "The camera closes on the written total until it fills the frame.",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "Tonight, one last invoice is waiting."
+    },
+    {
+     "at": 2.95,
+     "text": "It looks tidy, so she would pay it."
+    },
+    {
+     "at": 5.8,
+     "text": "It asks eighteen euros too much.",
+     "fact": [
+      "eighteen"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Pay 2,486.56?",
+     "from": 1,
+     "to": 5.6,
+     "at": "top-left",
+     "role": "title"
+    },
+    {
+     "text": "18 euros too much",
+     "from": 6,
+     "to": 8.6,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 5.7,
+     "sound": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "beats": 8,
+   "link": "but eu-einvoice does not take a written total on trust",
+   "job": "name",
+   "sees": "The same desk, the invoice moves under the adding machine, whose tape starts to feed.",
+   "changes": "The invoice slides to the machine.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "But eu-einvoice adds every line itself.",
+     "say": "But E U e-invoice adds every line itself.",
+     "fact": [
+      "sums"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice adds it up",
+     "from": 0.6,
+     "to": 4.8,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "sound": "paper"
+    }
+   ]
+  },
+  {
+   "id": "sum",
+   "beats": 22,
+   "link": "so the printed lines go through the tape, one by one",
+   "job": "turn",
+   "sees": "The same desk: the printed lines lift off the invoice as grains, fall into the adding tape, and the tape prints each and then its own total 2468.56; the written 2486.56 on the invoice is struck in red.",
+   "changes": "The lines become the tape, and the written total is struck out.",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "Watch the lines, not the foot."
+    },
+    {
+     "at": 6.6,
+     "text": "They add up to another number.",
+     "fact": [
+      "gift"
+     ]
+    },
+    {
+     "at": 9.8,
+     "text": "Her own invoices get summed too, in any format.",
+     "fact": [
+      "formats",
+      "sums"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "The lines say 2,468.56",
+     "from": 6.8,
+     "to": 13.4,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1.4,
+     "sound": "whoosh"
+    },
+    {
+     "at": 3.4,
+     "sound": "key",
+     "times": 4,
+     "every": 0.6
+    },
+    {
+     "at": 6.4,
+     "sound": "chime"
+    },
+    {
+     "at": 8,
+     "sound": "scratch"
+    }
+   ]
+  },
+  {
+   "id": "screen",
+   "beats": 14,
+   "link": "so the program says what is wrong, in plain words",
+   "job": "proof",
+   "sees": "A tablet standing on the same desk, showing the real Invoice Studio: the received file and the problem panel, then close on the sentence about 2486.56 and 2468.56.",
+   "changes": "The camera moves from the whole screen to the problem sentence.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "Lotte drops the file into a web page.",
+     "fact": [
+      "check"
+     ]
+    },
+    {
+     "at": 3.8,
+     "text": "It tells her why, in plain words.",
+     "fact": [
+      "gift"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "One problem found",
+     "from": 0.8,
+     "to": 8.4,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "sound": "drop"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "six",
+   "beats": 26,
+   "link": "so the same adding up writes her own invoices in every format",
+   "job": "whole",
+   "sees": "The same desk: one invoice sheet falls into light and comes back as six sheets of the same paper, one per format, each with real lines of its file.",
+   "changes": "One invoice becomes six sheets.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "When the brewery bills, one invoice becomes them all.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 5,
+     "text": "Peppol, XRechnung, Factur-X, and Croatia, Romania and Poland.",
+     "say": "Peppol, X Rechnung, Factur X, and Croatia, Romania and Poland.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 10.2,
+     "text": "The page checks as she types, even with no network.",
+     "fact": [
+      "plain",
+      "offline",
+      "studio"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "One invoice, every format",
+     "from": 0.8,
+     "to": 15.6,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1.2,
+     "sound": "whoosh"
+    },
+    {
+     "at": 3.4,
+     "sound": "page",
+     "times": 6,
+     "every": 1.5
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "beats": 18,
+   "link": "but can a bookkeeper believe what it prints",
+   "job": "proof",
+   "sees": "The six sheets stand in a row on the desk; a thread of light runs along them and ticks each one.",
+   "changes": "Each sheet gets its tick.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "Sending on the real Peppol network needs a certified partner.",
+     "fact": [
+      "l-send"
+     ]
+    },
+    {
+     "at": 5,
+     "text": "But 415 tests hold it to the official files.",
+     "fact": [
+      "tests"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "415 tests",
+     "from": 5,
+     "to": 10.8,
+     "at": "top",
+     "role": "display"
+    }
+   ],
+   "cues": [
+    {
+     "at": 5.2,
+     "sound": "tick",
+     "times": 6,
+     "every": 0.5
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "beats": 18,
+   "link": "so Lotte pays the right amount and goes home",
+   "job": "return",
+   "sees": "The desk again with the struck figure and the tape at 2,468.56, the calendar at 1 January; then the project icon gathers out of light, the name, one line, the address.",
+   "changes": "The desk gives way to the logo gathered from light.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "Lotte pays what the lines say."
+    },
+    {
+     "at": 3.2,
+     "text": "Never trust a total. Add it up.",
+     "fact": [
+      "sums"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 5.6,
+     "to": 11.2,
+     "at": "centre",
+     "role": "display"
+    },
+    {
+     "text": "EU e-invoices, added up line by line",
+     "from": 6.2,
+     "to": 11.2,
+     "at": "bottom",
+     "role": "line"
+    },
+    {
+     "text": "keerthivasan-venkitajalam.github.io/eu-einvoice",
+     "from": 7,
+     "to": 11.2,
+     "at": "bottom",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.4,
+     "sound": "stamp"
+    },
+    {
+     "at": 5.4,
+     "sound": "chime"
+    }
+   ]
+  }
+ ]
+}

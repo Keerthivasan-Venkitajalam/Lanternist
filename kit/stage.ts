@@ -161,6 +161,9 @@ const paper = document.createElement('canvas'),
   glass = document.createElement('canvas'),
   night = document.createElement('div');
 
+/** How far below zero the things of a set reach. */
+const deep = new Map<string, number>();
+
 async function load(f: Film) {
   film = f;
   useWay(f.look.way);
@@ -195,6 +198,18 @@ async function load(f: Film) {
       }
   };
   world = ((await (await bring('world.mjs')).default(kit)) ?? {}) as World;
+  // A table of its own stands on the floor of the room. Both at the same height, and they flicker through each other.
+  deep.clear();
+  studio.root.updateMatrixWorld(true);
+  for (const g of studio.root.children) {
+    let low = 0;
+    g.traverse((o) => {
+      if (!(o instanceof THREE.Mesh)) return;
+      const y = new THREE.Box3().setFromObject(o).min.y;
+      if (y > -3 && y < low) low = y;
+    });
+    if (low < -0.02) deep.set(g.name, low);
+  }
   // The light of the window falls where the thing of the film stands before anything has moved.
   const thing = (world.place as Behind | undefined)?.thing as THREE.Object3D | undefined;
   studio.pane.set(0, 0, 0);
@@ -304,6 +319,7 @@ const inksOf = (shot: Shot): Inks => {
 };
 /** Puts the room of a scene around it. */
 const dress = (shot: Shot) => {
+  studio.room.position.y = 0;
   if (studio.build(shot.room ? { ...film.look.room, ...shot.room } : film.look.room)) studio.mirror(studio.room, film.look.light.shine);
   const k = inksOf(shot);
   studio.press.ink = k.ink;
@@ -364,7 +380,7 @@ export interface Info {
   subject?: { x: number; y: number; w: number; h: number; inside: number };
   view?: { yaw: number; pitch: number; wide: number; at: [number, number, number]; set: string };
   prints?: { text: string; high: number; cut?: number }[];
-  photos?: { file: string; sharp: number; wide?: number }[];
+  photos?: { file: string; sharp: number; wide?: number; near?: number }[];
   hero?: number;
   /** Of a page: the colour behind it, how many of its texts are faded away, and whether it is seen from an angle. */
   ground?: string;
@@ -386,6 +402,8 @@ export interface Info {
   laid?: string;
   /** Words that lie on something printed. */
   over?: string;
+  /** A card or a window of html that floats in front of a real place. */
+  pasted?: string;
   /** Words with a painted box behind them, in a real place. */
   boxed?: string;
   frame?: { x: number; y: number; w: number; h: number };
@@ -485,6 +503,7 @@ function around(path: Path | View, t: number, how: Behind, w: number, h: number)
   studio.build(room);
   studio.mirror(studio.room, light.shine);
   only(how.set);
+  studio.room.position.y = room.kind === 'cove' || room.kind === 'table' ? (deep.get(`set:${how.set ?? ''}`) ?? 0) : 0;
   const keys = (Array.isArray(path) ? path : [[0, path]]) as Path;
   if (!keys.length || keys.some((k) => !Array.isArray(k) || typeof k[0] !== 'number' || !k[1]))
     throw new Error('p.room(t, views): give it one view, or a list like [[0, kit.see(w.desk, { fill: 0.6 })], [4, kit.see(w.bell, { fill: 0.8 })]]');
@@ -517,16 +536,16 @@ function around(path: Path | View, t: number, how: Behind, w: number, h: number)
     view: { yaw: goes.yaw, pitch: goes.pitch, wide: goes.wide, at: goes.at.toArray() as [number, number, number], set: how.set ?? '' },
     /** The pictures of the real program that stand in the place, and how large they are seen. */
     photos: () => {
-      const found: { file: string; sharp: number; wide: number }[] = [];
+      const found: { file: string; sharp: number; wide: number; near: number }[] = [];
       studio.root.traverseVisible((o) => {
-        const f = o.userData.photo as { file: string; px: number; w: number } | undefined;
+        const f = o.userData.photo as { file: string; px: number; w: number; dense: number } | undefined;
         if (!f) return;
         const l = to(o.localToWorld(new THREE.Vector3(-f.w / 2, 0, 0))),
           r = to(o.localToWorld(new THREE.Vector3(f.w / 2, 0, 0))),
           x = (l.x + r.x) / 2,
           y = (l.y + r.y) / 2,
           long = Math.hypot(r.x - l.x, r.y - l.y);
-        if (x > 0 && x < film.W && y > 0 && y < 1080) found.push({ file: f.file, sharp: long / f.px, wide: long / film.W });
+        if (x > 0 && x < film.W && y > 0 && y < 1080) found.push({ file: f.file, sharp: long / f.px, wide: long / film.W, near: (long / f.px) * f.dense });
       });
       return found;
     },
@@ -659,6 +678,7 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     if (r.covered) info.covered = r.covered;
     if (r.over) info.over = r.over;
     if (r.boxed) info.boxed = r.boxed;
+    if (r.pasted) info.pasted = r.pasted;
     if (r.view) info.view = r.view;
     if (r.whites) info.whites = r.whites;
     if (r.plan) info.plan = true;

@@ -1,0 +1,60 @@
+{
+  "chords": [
+    1,
+    4,
+    6,
+    5
+  ],
+  "scenes": {
+    "eve": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "foot": {
+      "play": [
+        "felt"
+      ],
+      "energy": 0
+    },
+    "name": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "sum": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 2
+    },
+    "screen": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "six": {
+      "play": [
+        "marimba",
+        "felt"
+      ],
+      "energy": 3
+    },
+    "trust": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "end": {
+      "play": [
+        "felt",
+        "marimba"
+      ],
+      "energy": 2
+    }
+  }
+}

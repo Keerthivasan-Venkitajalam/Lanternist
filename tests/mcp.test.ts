@@ -16,7 +16,7 @@ beforeAll(async () => {
 afterAll(() => client.close());
 it('offers seven tools, each with a description', async () => {
   const { tools } = await client.listTools();
-  expect(tools.map((t) => t.name)).toEqual(['start', 'next', 'submit', 'look', 'guide', 'render', 'status']);
+  expect(tools.map((t) => t.name)).toEqual(['start', 'next', 'submit', 'look', 'photograph', 'guide', 'render', 'status']);
   for (const t of tools) expect(t.description!.length).toBeGreaterThan(20);
   expect(client.getInstructions()!.length).toBeLessThan(1000);
 });

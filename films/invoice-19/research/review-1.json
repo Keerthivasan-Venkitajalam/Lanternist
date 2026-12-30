@@ -1,0 +1,29 @@
+{
+  "does": "It adds up the lines of an invoice itself, flags a written total that disagrees, and writes one invoice in the national e-invoice formats.",
+  "does_not": "It does not send on the real Peppol network by itself; that needs a certified partner.",
+  "remember": "The printed lines flying as white grains into the adding-machine tape, which ends in a different total from the one written.",
+  "bored": {
+    "scene": "screen",
+    "why": "The tablet holds still for nine seconds after it lands."
+  },
+  "advert": "Never trust a total. Add it up.",
+  "untrue": "none found: 2,486.56 is always the written figure and 2,468.56 always the sum; the voice line Its own invoices should say Her own, and Tonight one last invoice is due should say waiting, since the invoice gives 30 days.",
+  "weakest": [
+    {
+      "scene": "screen",
+      "why": "Mostly empty felt around a tablet that barely moves.",
+      "change": "Calmer blotter, so the panel is the one thing."
+    },
+    {
+      "scene": "sum",
+      "why": "Grainy felt and a voice line that says Its own invoices.",
+      "change": "Smooth blotter, say Her own invoices."
+    },
+    {
+      "scene": "end",
+      "why": "A shrunken desk floats behind the logo and touches it.",
+      "change": "Let the desk leave the picture as the logo gathers."
+    }
+  ],
+  "by": "myself"
+}

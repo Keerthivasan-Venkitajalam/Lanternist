@@ -131,12 +131,12 @@ export class Page {
     printed: (b: Rect) => number;
     box: (o: never) => Rect;
     view: Seen;
-    photos: () => { file: string; sharp: number; wide: number }[];
+    photos: () => { file: string; sharp: number; wide: number; near?: number }[];
   };
   /** How much of a part of the picture is taken by printed things of the place. */
   private printed?: (b: Rect) => number;
   private seenFrom?: Seen;
-  private shows?: () => { file: string; sharp: number; wide: number }[];
+  private shows?: () => { file: string; sharp: number; wide: number; near?: number }[];
   /** The place of the film: what world.mjs gives back as `place`. */
   home: Behind & { views?: object } = {};
   /** Photographs a solid thing alone. The stage gives it to every page. */
@@ -569,6 +569,8 @@ export class Page {
   speak(t: number, said: Said) {
     const now = said.lines.findLast((l) => t >= l.from - 0.05 && t < l.to + 1.1);
     for (const e of this.stage.querySelectorAll<HTMLElement>('[data-voice]')) {
+      // Most people read the film. In front of a place the sentence is never smaller than this.
+      if (this.printed && Number.parseFloat(getComputedStyle(e).fontSize) < 46) e.style.fontSize = '46px';
       // The line at their side belongs to words that begin at the left.
       if (!/^(start|left|justify)/.test(getComputedStyle(e).textAlign)) Object.assign(e.style, { borderLeft: '0', paddingLeft: '0' });
       if (!now) {
@@ -1004,6 +1006,19 @@ export class Page {
       place.after(c);
     }
   }
+  /** In a real place things are solid. A card of html in front of it is another film. */
+  private pasted(o: DOMRect): string | undefined {
+    if (!this.printed) return undefined;
+    for (const e of this.stage.querySelectorAll<HTMLElement>('.glass, .sheet, .window, .panel, .paper, .card, .parade > *, table, img')) {
+      const b = e.getBoundingClientRect(),
+        wide = Math.min(b.right, o.right) - Math.max(b.left, o.left),
+        high = Math.min(b.bottom, o.bottom) - Math.max(b.top, o.top);
+      if (wide <= 0 || high <= 0 || wide * high < o.width * o.height * 0.02 || !e.checkVisibility() || Number(getComputedStyle(e).opacity) < 0.3) continue;
+      if (/(logo|icon|mark)/i.test(`${e.className} ${e.getAttribute('src') ?? ''}`)) continue;
+      return e.id ? `#${e.id}` : `.${e.classList[0] ?? e.tagName.toLowerCase()}`;
+    }
+    return undefined;
+  }
   /** In a real place words stand free. A painted box behind them is a sticker on a photograph. */
   private boxed(o: DOMRect): string | undefined {
     if (!this.printed) return undefined;
@@ -1211,7 +1226,7 @@ export class Page {
         meant: boolean;
         from: Element;
       }[] = [],
-      photos: { file: string; sharp: number; wide: number }[] = [],
+      photos: { file: string; sharp: number; wide: number; near?: number }[] = [],
       seen = (e: Element) => {
         let v = 1;
         for (let q: Element | null = e; q && q !== this.stage; q = q.parentElement) {
@@ -1344,6 +1359,7 @@ export class Page {
       over,
       boxed: this.boxed(o),
       view: this.seenFrom,
+      pasted: this.pasted(o),
       shape: this.shape(o),
       covered: this.covered(o),
       whites: this.whites(o),

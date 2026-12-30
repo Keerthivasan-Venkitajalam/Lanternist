@@ -143,19 +143,24 @@ export function makeKit(
       if (!r.ok) throw new Error(`film/assets/${file} is not there`);
       return r.text();
     },
-    /** The real program on a tablet that lies or stands in the place: a picture from film/assets, or a part of it, on a lit screen with glass over it. `w` is the width of the screen. */
-    async tablet(file: string, w: number, how: { crop?: [number, number, number, number]; colour?: string } = {}) {
-      const screen = await kit.photo(file, w, { thick: 0.002, paper: false, ...(how.crop ? { crop: how.crop } : {}) }),
-        f = screen.children.at(-1) as THREE.Mesh<THREE.PlaneGeometry>,
-        h = f.geometry.parameters.height,
+    /** The real program on a tablet that lies or stands in the place. Give it one picture from film/assets, or several, and `t.show(1)` in play changes to the second. `w` is the width of the screen. */
+    async tablet(files: string | string[], w: number, how: { crop?: [number, number, number, number]; colour?: string } = {}) {
+      const screens = await Promise.all([files].flat().map((f) => kit.photo(f, w, { thick: 0.002, paper: false, ...(how.crop ? { crop: how.crop } : {}) }))),
+        h = Math.max(...screens.map((s) => (s.children.at(-1) as THREE.Mesh<THREE.PlaneGeometry>).geometry.parameters.height)),
         e = Math.min(0.06, w * 0.045),
-        glass = new THREE.Mesh(new THREE.PlaneGeometry(w + e * 1.5, h + e * 1.5), materials.surface('glass', '#ffffff', { see: 0.05 }));
-      screen.position.z = 0.016;
+        glass = new THREE.Mesh(new THREE.PlaneGeometry(w + e * 1.5, h + e * 1.5), materials.surface('glass', '#ffffff', { see: 0.05 })),
+        show = (n: number) => {
+          screens.forEach((s, i) => {
+            s.visible = i === Math.max(0, Math.min(screens.length - 1, Math.floor(n)));
+          });
+        };
+      for (const s of screens) s.position.z = 0.016;
       glass.position.z = 0.021;
       glass.castShadow = false;
+      show(0);
       return Object.assign(
-        props.group(props.box(w + e * 2, h + e * 2, 0.03, materials.surface('plastic', how.colour ?? '#16181c', { rough: 0.3 }), 0.014), screen, glass),
-        { screen: f },
+        props.group(props.box(w + e * 2, h + e * 2, 0.03, materials.surface('plastic', how.colour ?? '#16181c', { rough: 0.3 }), 0.014), ...screens, glass),
+        { show, high: h },
       );
     },
     /** A picture from film/assets, `w` wide, or a part of it: crop is [x, y, width, height] in its own pixels. */
@@ -186,7 +191,8 @@ export function makeKit(
       }
       const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
       f.userData.printed = true;
-      f.userData.photo = { file, px: cw, w };
+      // A window of 1440 pixels photographed with three pixels for one is 4320 wide.
+      f.userData.photo = { file, px: cw, w, dense: Math.max(1, Math.round(i.width / 1440)) };
       f.receiveShadow = true;
       f.userData.real = true;
       f.position.z = thick / 2 + 0.0006;

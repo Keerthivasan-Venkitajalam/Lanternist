@@ -12,7 +12,7 @@ Look for the reason why somebody should care NOW: a law with a date, a cost, a n
 
 Look for the reason to BELIEVE it: checked against an official tool, a number of tests, a measured result. Put its id in `whole.trust`.
 
-Open the pictures of the project at work: its page, its window, its result. Name the best ones in `pictures`, with what a stranger sees on them. They are the proof of the film. If there are none and you can run the project and take one, save it under `film/assets`.
+Open the pictures of the project at work: its page, its window, its result. Name the best ones in `pictures`, with what a stranger sees on them. They are the proof of the film. Then take your own with the tool `photograph`, if the project has a page (an html file, a built demo, a server you can start on this computer): the program at work on the case of the film, two to five pictures, from the empty field to the result, the mistake as well. It is quick, they are three times as sharp, and films without the real program large in them were never published by any judge.
 
 Then step back. `whole` is what a visitor has to know when the film is over: what goes in, what comes out, for whom, and everything it is good for. The rule makes a film memorable; the whole makes somebody use the project. Name in `main` the one ability the project exists for; the film is about that one, and the others come after it. A film that showed only its clever rule was remembered by every judge, and not one would have published it.
 

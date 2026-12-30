@@ -85,7 +85,8 @@ export function extent(o: THREE.Object3D, yaw: number, pitch: number) {
   return { mid, w, h, any };
 }
 export function full(v: View, aspect: number): Full {
-  const yaw = v.yaw ?? 20,
+  // From above, a sheet that lies straight is seen straight.
+  const yaw = v.yaw ?? ((v.pitch ?? 0) >= 50 ? 0 : 20),
     pitch = v.pitch ?? 12;
   let at = new THREE.Vector3(0, 0.5, 0),
     wide = v.wide ?? 3;

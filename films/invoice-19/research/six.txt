@@ -1,0 +1,6 @@
+peppol 200 5301   <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID> |     <cbc:PayableAmount currencyID="EUR">2468.56</cbc:PayableAmount>
+xrechnung 200 5515   <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:xeinkauf.de:kosit:xrechnung_3.0</cbc:CustomizationID> |     <cbc:PayableAmount currencyID="EUR">2468.56</cbc:PayableAmount>
+facturx 200 631451 %PDF-1.7
+ro 200 5488   <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:efactura.mfinante.ro:CIUS-RO:1.0.1</cbc:CustomizationID> |     <cbc:PayableAmount currencyID="EUR">2468.56</cbc:PayableAmount>
+hr 200 5453   <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:mfin.gov.hr:cius-2025:1.0#conformant#urn:mfin.gov.hr:ext-2025:1.0</cbc:CustomizationID> |     <cbc:PayableAmount currencyID="EUR">2574.95</cbc:PayableAmount>
+ksef 200 2402     <KodFormularza kodSystemowy="FA (3)" wersjaSchemy="1-0E">FA</KodFormularza> |     <P_15>2509.76</P_15>

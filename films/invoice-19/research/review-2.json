@@ -1,0 +1,30 @@
+{
+  "does": "It adds up the lines of an invoice itself, flags a written total that disagrees, and writes one invoice in the national e-invoice formats.",
+  "does_not": "It does not send on the real Peppol network by itself; that needs a certified partner.",
+  "remember": "The printed lines flying as white grains into the adding-machine tape, which ends in a different total from the one written.",
+  "bored": {
+    "scene": "trust",
+    "why": "Six tall cards wait, half empty, for five seconds before the ticks come."
+  },
+  "advert": "Never trust a total. Add it up.",
+  "untrue": "none found: 2,486.56 is always the written figure and 2,468.56 always the sum. The eRacun and KSeF cards show no amount on purpose, because those runs used other VAT rates.",
+  "weakest": [
+    {
+      "scene": "trust",
+      "why": "Cards are half empty until the ticks.",
+      "change": "Shorter cards."
+    },
+    {
+      "scene": "six",
+      "why": "The adding machine is absent and the closing row has tiny text.",
+      "change": "Larger closing row."
+    },
+    {
+      "scene": "screen",
+      "why": "The one problem sentence is the smallest text that matters.",
+      "change": "Larger panel."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The story reads with the sound off, the figures agree everywhere, and nothing measurable is wrong; what is left is polish. The voice is this computer's and is for timing only."
+}

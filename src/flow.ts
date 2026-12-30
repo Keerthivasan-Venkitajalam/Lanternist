@@ -34,6 +34,7 @@ import { alive, checkConcepts, ConceptsSchema, draw, matches, rank, type Concept
 import { checkFacts, FactsSchema, mainOf, type Facts } from './steps/facts.ts';
 import { alike, fault, wordsOf, type Fault } from './words.ts';
 import { layVoice, toRead } from './voice.ts';
+import { photograph as shootProgram, type Asked } from './real.ts';
 
 export interface Answer {
   text: string;
@@ -440,7 +441,7 @@ const real = (film: Film) => (facts(film).pictures ?? []).map((x) => ({ name: ba
 const realCard = (film: Film) => {
   const r = real(film);
   return r.length
-    ? `\n## The real thing, ready in film/assets\n${r.map((x) => `${x.name}: ${x.shows}`).join('\n')}\nAt least one has to be in the film, large, half the picture wide and for five seconds: \`await kit.tablet('${r[0]!.name}', 1.4, { crop: [x, y, w, h] })\` is a tablet with the real program on it, that lies in the place beside the thing and shows the same case, \`await kit.photo('${r[0]!.name}', 1.2)\` is a printed sheet, \`kit.screen(1.2, 0.75, await kit.asset('${r[0]!.name}'))\` a lit screen. They keep their own colours in every kind of picture. Go close to the part that matters. This is what makes a viewer believe the rest.\n`
+    ? `\n## The real thing, ready in film/assets\n${r.map((x) => `${x.name}: ${x.shows}`).join('\n')}\nThey have to be in the film, large, in two scenes: once where the program solves the case, once where somebody works with it. \`await kit.tablet(['${r[0]!.name}', …], 1.6)\` is a tablet with the real program on it that lies in the place beside the thing; \`.show(1)\` in play changes to its second picture. Are they small, old, or do they show another case than the film? Take new ones with the tool \`photograph\`: it opens the program, clicks and types what you say, and gives pictures sharp enough to go close to, with the figures of your case. In a film of solid things \`await kit.photo('${r[0]!.name}', 1.2)\` is a printed sheet. This is what makes a viewer believe the rest.\n`
     : '';
 };
 /** Whether a file of the film names one of these pictures. */
@@ -670,7 +671,7 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
                 fault(
                   'look: medium',
                   `"${l.medium}" is only for a person who asked for it`,
-                  '"page": it has the depth, the dust, the glass and the light. The real place with its solid things stands behind every page, and the words are perfectly sharp in front of it',
+                  '"page": the real place with its solid things and its light stands behind every page, and the words are perfectly sharp in front of it',
                 ),
               ]
             : []),
@@ -1149,7 +1150,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
         fault(
           me.id,
           `A thing on one side, words on the other: that is how ${side.join(', ')} are built`,
-          'Build this one in another way: ONE number or word alone in the middle (class "huge" in a "middle"), the camera inside the real thing so that it fills the picture, or things that pass by (p.parade)',
+          'Build this one in another way: ONE number or word alone in the middle (class "huge" in a "middle"), the camera inside the real thing so that it fills the picture, or many solid things of one kind that pass under the camera',
         ),
       );
     s.plans = Object.fromEntries(Object.entries(s.plans ?? {}).filter(([k]) => k !== me.id && scenes.some((x) => x.id === k)));
@@ -1165,13 +1166,23 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           'Leave the headline out here and let the thing fill the picture, or leave the data-voice out and let the headline say it',
         ),
       );
-    const small = pages.flatMap((x) => x.info.photos ?? []).find((x) => (x.wide ?? 0) > 0.55 && x.sharp < 1.9 && !/(icon|logo|mark)/i.test(x.file));
+    // The whole window may be seen, if the camera then goes to the part that matters.
+    const near = (x: { file: string; sharp: number; near?: number }) =>
+        Math.max(
+          ...pages
+            .flatMap((q) => q.info.photos ?? [])
+            .filter((q) => q.file === x.file)
+            .map((q) => q.near ?? q.sharp),
+        ),
+      small = pages.flatMap((x) => x.info.photos ?? []).find((x) => (x.wide ?? 0) > 0.55 && near(x) < 1.9 && !/(icon|logo|mark)/i.test(x.file));
     if (small)
       f.push(
         fault(
           me.id,
-          `${small.file} is a picture of a whole window: its letters are about ${Math.round(14 * small.sharp)} pixels high here`,
-          'Nobody reads that. Build the two or three fields that matter in html with their real words, 40 pixels and more, in a <div class="window">, and let something happen in them',
+          `${small.file} is a picture of a whole window: its letters are about ${Math.round(14 * near(small))} pixels high here`,
+          placed
+            ? 'Nobody reads that. The whole window first, and then the camera goes close to the part that matters, three times as near, in the same scene. For that take the picture with the tool `photograph`: it has three pixels for one'
+            : 'Nobody reads that. Build the two or three fields that matter in html with their real words, 40 pixels and more, in a <div class="window">, and let something happen in them',
         ),
       );
     // The last page is the one that stays on the screen when the film is over.
@@ -1215,14 +1226,24 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           'The object lower or smaller, or the words beside it. Nothing stands on the one thing people should remember',
         ),
       );
-    // A film that never shows the program looks like a film about paper.
-    s.product = { ...s.product, [me.id]: Math.max(0, ...pages.flatMap((x) => x.info.photos ?? []).map((x) => x.wide ?? 0)) };
-    if (thing && real(film).length && scenes.every((x) => s.product![x.id] !== undefined) && !scenes.some((x) => s.product![x.id]! >= 0.4))
+    const pasted = pages.find((x) => x.info.pasted);
+    if (pasted && !(me.job === 'return' && /logo|icon|mark/i.test(pasted.info.pasted!)))
       f.push(
         fault(
           me.id,
-          'In no scene is the real program seen large',
-          `Every judge of the last film missed it: "a viewer cannot tell whether this is an app or a paper product". In the turn, or right after it, kit.tablet('${real(film)[0]!.name}', 1.4, { crop }) lies beside the thing, in the same light, at least half the picture wide, for five seconds, and it shows the same figures as the thing`,
+          `${pasted.info.pasted} floats in front of the place`,
+          'Cards and windows of html over a table are another film, said four judges out of four. What it shows is built solid in world.mjs and lies there with the rest: a sheet with those lines (kit.sheet), the real screen (kit.tablet). In front of a place stand only the headline, a number and the sentence of the voice',
+        ),
+      );
+    // A film that never shows the program looks like a film about paper.
+    s.product = { ...s.product, [me.id]: Math.max(0, ...pages.flatMap((x) => x.info.photos ?? []).map((x) => x.wide ?? 0)) };
+    const seenIn = scenes.filter((x) => (s.product![x.id] ?? 0) >= 0.4).map((x) => x.id);
+    if (thing && real(film).length && scenes.every((x) => s.product![x.id] !== undefined) && seenIn.length < 2)
+      f.push(
+        fault(
+          me.id,
+          `The real program is seen large in ${seenIn.length ? `one scene only (${seenIn[0]})` : 'no scene'}`,
+          `Two at least, five seconds each: once where it solves the case, and once where somebody works with it, from the empty field to the finished result. "A viewer cannot tell whether this is an app or a paper product": for that alone three films lost. kit.tablet(['${real(film)[0]!.name}', …], 1.6) lies beside the thing in the same light, .show(1) changes the picture, and the camera goes from the whole window to the part that matters`,
         ),
       );
     const over = pages.find((x) => x.info.over);
@@ -1524,6 +1545,19 @@ function review(film: Film, s: State, data: Data): Answer {
 }
 
 /** Any moment, a scene, or the film on one sheet. */
+/** Opens the real program and photographs it at work, three pixels for one. */
+export async function photograph(project: string, ask: Asked): Promise<Answer> {
+  const film = open(project),
+    got = await shootProgram(film, ask);
+  if (existsSync(film.path('facts.json')) && got.made.length) {
+    const all = facts(film),
+      old = (all.pictures ?? []).filter((x) => !got.made.some((q) => basename(q.file) === basename(x.file)));
+    film.write('facts.json', { ...all, pictures: [...old, ...got.made] });
+  }
+  const text = `${got.wrong ? `It stopped at ${got.wrong}. The last picture shows where.\n` : ''}${got.made.length ? `Saved, ${got.size.join(' x ')} pixels: ${got.made.map((x) => x.file).join(', ')}. ${existsSync(film.path('facts.json')) ? 'They are in the pictures of the film now' : 'Name them in "pictures" when you hand in the facts'}: kit.tablet(['${basename(got.made[0]!.file)}'], 1.6).\n` : ''}On the page now: ${got.names.join(', ') || 'nothing that can be used'}`,
+    p = keep(film, 'program.jpg', got.jpeg);
+  return got.wrong ? refuse(text, [p]) : ok(text, [p]);
+}
 export async function look(project: string, at: { seconds?: number[]; scene?: string; film?: boolean; large?: boolean }): Promise<Answer> {
   const film = open(project),
     { th, missing } = await theatre(film),

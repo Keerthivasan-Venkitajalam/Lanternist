@@ -111,7 +111,7 @@ export interface Info {
   /** Real text on things in the picture, and how high its letters are, as a share of the picture. */
   prints?: { text: string; high: number; cut?: number }[];
   /** Pictures of the real thing: how many pixels of the film one of theirs gets, along a line. */
-  photos?: { file: string; sharp: number; wide?: number }[];
+  photos?: { file: string; sharp: number; wide?: number; near?: number }[];
   /** How large the hero stands in the picture. */
   hero?: number;
   /** Of a page: the colour behind it, how many of its texts are faded away, and whether it is seen from an angle. */
@@ -131,6 +131,7 @@ export interface Info {
   laid?: string;
   over?: string;
   boxed?: string;
+  pasted?: string;
   /** Where the thing of the film stands in the picture, in shares of it. */
   frame?: { x: number; y: number; w: number; h: number };
   deep?: boolean;
@@ -162,6 +163,11 @@ export class Theatre {
   problems: string[] = [];
   constructor(readonly film: Film) {}
   /** Any browser of the Chrome family that is installed. The film needs nothing newer. */
+  /** A browser without the stage in it. */
+  async bare() {
+    this.browser = await this.launch();
+    return this.browser;
+  }
   private async launch() {
     const args = [
       '--ignore-gpu-blocklist',

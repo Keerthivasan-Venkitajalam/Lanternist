@@ -6,6 +6,7 @@ import { fileURLToPath } from 'node:url';
 import { pathOf } from './tools.ts';
 import { z } from 'zod';
 import * as flow from './flow.ts';
+import { Asked } from './real.ts';
 
 declare const __VERSION__: string;
 export const VERSION = typeof __VERSION__ === 'string' ? __VERSION__ : 'dev';
@@ -125,6 +126,17 @@ export function build(): McpServer {
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
     (a) => say(() => inTurn(async () => flow.look(await folder(server, a.project), a))),
+  );
+  server.registerTool(
+    'photograph',
+    {
+      title: 'Photograph the real program',
+      description:
+        'Opens the project\'s own page (an html file in it, or http://localhost:<port> if you have started it), clicks and types what you say, and saves sharp pictures of it in film/assets. For the film: the program at work on the very case the film tells. An answer names everything on the page that can be clicked or filled in. Example: { "page": "dist/index.html", "pictures": [{ "name": "empty", "shows": "The empty form" }, { "name": "done", "shows": "The total, worked out", "steps": [{ "fill": "Price", "with": "950" }, { "click": "Check" }] }] }',
+      inputSchema: { project, ...Asked.shape },
+      annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
+    },
+    ({ project: at, ...ask }) => say(() => inTurn(async () => flow.photograph(await folder(server, at), ask))),
   );
   server.registerTool(
     'guide',

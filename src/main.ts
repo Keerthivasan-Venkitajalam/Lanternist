@@ -72,6 +72,8 @@ async function main() {
             : '{}';
       return print(await flow.submit(folder(), { ...JSON.parse(text), ...(seen ? { seen } : {}), ...(because ? { because } : {}) }, scene));
     }
+    case 'photograph':
+      return print(await flow.photograph(folder(), JSON.parse(readFileSync(resolve(rest[1] ?? ''), 'utf8').replace(/^\ufeff/, ''))));
     case 'look': {
       const scene = flag('scene'),
         film = has('film'),
