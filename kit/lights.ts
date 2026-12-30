@@ -13,6 +13,8 @@ export interface Light {
   shine: number;
   exposure: number;
   haze: number;
+  /** How much the light falls off around the subject: 0 is an even light. */
+  pool?: number;
 }
 const lamp = (yaw: number, pitch: number, size: number, power: number, colour: string): Lamp => ({ yaw, pitch, size, power, colour });
 export const LIGHTS: Record<string, Light & Record<string, unknown>> = {
@@ -23,6 +25,7 @@ export const LIGHTS: Record<string, Light & Record<string, unknown>> = {
     shine: 0.55,
     exposure: 1,
     haze: 0,
+    pool: 0.75,
   },
   noon: {
     key: lamp(35, 58, 0.03, 1.5, '#fff6e6'),
@@ -31,6 +34,7 @@ export const LIGHTS: Record<string, Light & Record<string, unknown>> = {
     shine: 0.6,
     exposure: 0.95,
     haze: 0,
+    pool: 0.3,
   },
   studio: {
     key: lamp(-35, 48, 0.55, 0.95, '#ffffff'),
@@ -39,6 +43,7 @@ export const LIGHTS: Record<string, Light & Record<string, unknown>> = {
     shine: 0.8,
     exposure: 1,
     haze: 0,
+    pool: 0.6,
   },
   overcast: {
     key: lamp(-20, 70, 1.2, 0.45, '#f2f5f8'),
@@ -47,6 +52,7 @@ export const LIGHTS: Record<string, Light & Record<string, unknown>> = {
     shine: 0.5,
     exposure: 1,
     haze: 0,
+    pool: 0.3,
   },
   evening: {
     key: lamp(-72, 14, 0.12, 1.4, '#ffb56b'),
@@ -55,6 +61,7 @@ export const LIGHTS: Record<string, Light & Record<string, unknown>> = {
     shine: 0.6,
     exposure: 1.05,
     haze: 0,
+    pool: 0.85,
   },
   night: {
     key: lamp(50, 52, 0.35, 0.42, '#bcd2ff'),
@@ -63,6 +70,7 @@ export const LIGHTS: Record<string, Light & Record<string, unknown>> = {
     shine: 0.7,
     exposure: 1.1,
     haze: 0.4,
+    pool: 0.9,
   },
   lamp: {
     key: lamp(20, 64, 0.16, 1.7, '#ffd8a0'),
@@ -71,6 +79,7 @@ export const LIGHTS: Record<string, Light & Record<string, unknown>> = {
     shine: 0.5,
     exposure: 1,
     haze: 0,
+    pool: 1,
   },
   stage: {
     key: lamp(-12, 66, 0.08, 1.9, '#fff3df'),
@@ -79,5 +88,6 @@ export const LIGHTS: Record<string, Light & Record<string, unknown>> = {
     shine: 0.7,
     exposure: 1,
     haze: 0.7,
+    pool: 1,
   },
 };

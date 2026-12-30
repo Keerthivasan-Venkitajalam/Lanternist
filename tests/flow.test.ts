@@ -107,7 +107,7 @@ describe('a film from beginning to end', () => {
           r = await flow.submit(dir, take === 2 ? seen : {}, s.id);
         if (take === 1) continue;
         // Nobody can have seen pictures that were not made yet.
-        expect(r.text, r.text).toContain('nobody can have looked');
+        expect(r.text, r.text).toContain('these pictures are new');
         expect((await flow.submit(dir, seen, s.id)).text).toContain('is kept');
       }
     expect(step()).toBe('sound');

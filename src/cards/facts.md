@@ -10,10 +10,10 @@ Look for a gift: one real case in the data, the tests or the output that is alre
 
 Open the pictures of the project at work: its page, its window, its result. Name the best ones in `pictures`, with what a stranger sees on them. They are the proof of the film. If there are none and you can run the project and take one, save it under `film/assets`.
 
-Then step back. `whole` is what a visitor has to know when the film is over: what goes in, what comes out, for whom, and everything it is good for. The rule makes a film memorable; the whole makes somebody use the project. A film that showed only its clever rule was remembered by every judge, and not one would have published it.
+Then step back. `whole` is what a visitor has to know when the film is over: what goes in, what comes out, for whom, and everything it is good for. The rule makes a film memorable; the whole makes somebody use the project. Name in `main` the one ability the project exists for; the film is about that one, and the others come after it. A film that showed only its clever rule was remembered by every judge, and not one would have published it.
 
 Write down what it does NOT do. At least two limits, with evidence. One or two will be said aloud. They are what makes the rest believable.
 
 Every fact carries a quotation, copied word for word from a file. The engine opens the file and looks. Facts that cannot be found are refused.
 
-Submit: { product, address, mechanism: { input, decision, at: "file:line", output, usual, surprise, verb }, whole: { now: "why somebody needs it today", does: "one sentence", can: ["fact-id", … 3 to 8] }, facts: [{ id, says, number?, file, quote }] (6 or more, 3 with numbers), pictures: [{ file, shows }], limits: [{ id, says, file, quote }] (2 or more), scene }
+Submit: { product, address, mechanism: { input, decision, at: "file:line", output, usual, surprise, verb }, whole: { now: "why somebody needs it today", does: "one sentence", main: "fact-id", can: ["fact-id", … 3 to 8] }, facts: [{ id, says, number?, file, quote }] (6 or more, 3 with numbers), pictures: [{ file, shows }], limits: [{ id, says, file, quote }] (2 or more), scene }

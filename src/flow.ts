@@ -29,7 +29,7 @@ import { history, scout, tell } from './scout.ts';
 import { INSTRUMENTS, NOISES } from './sound.ts';
 import { hash, loadState, newState, print, saveState, STEPS, type State, type Step } from './state.ts';
 import { alive, checkConcepts, ConceptsSchema, draw, matches, rank, type Concept, type Match, type Result } from './steps/concepts.ts';
-import { checkFacts, FactsSchema, type Facts } from './steps/facts.ts';
+import { checkFacts, FactsSchema, mainOf, type Facts } from './steps/facts.ts';
 import { alike, fault, wordsOf, type Fault } from './words.ts';
 import { layVoice, toRead } from './voice.ts';
 
@@ -138,7 +138,7 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean,
           fault(
             `${at(s.info)}, "${b.text}"`,
             `Its contrast is ${b.contrast} : 1`,
-            `At least ${need}. Put it over a calm place, set "wash": true, or choose the other ink`,
+            `At least ${need}. Move it to a calm place or choose the other ink; "wash": true also softens what is behind it`,
           ),
         );
       if (b.x < -2 || b.y < -2 || b.x + b.w > ASPECT[film.look.aspect] + 2 || b.y + b.h > 1082)
@@ -151,6 +151,16 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean,
             `${at(s.info)}, "${b.text}"`,
             'Something runs behind it: an edge, a line or other letters',
             'Move it to a calm place, or set "wash": true. If it belongs on that thing, say so with "on": true',
+          ),
+        );
+      // The last page is the one that stays on the screen. Nothing may touch its words.
+      if (!meant && (b.over ?? 0) <= 0.02 && (b.near ?? 0) > 0.012 && film.scenes().at(-1)?.id === s.info.scene && s.info.t > film.length() - 3)
+        once(
+          `n${b.text}`,
+          fault(
+            `${at(s.info)}, "${b.text}"`,
+            'A thing nearly touches these words',
+            'The last page needs air: move the things down or aside, make them smaller, or leave some out',
           ),
         );
       for (const o of s.info.boxes)
@@ -212,11 +222,11 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean,
         ),
       );
   for (const [file, p] of photos)
-    if (p.sharp < 0.8)
+    if (p.sharp < 0.8 && !/(^|[/_-])(icon|logo|mark)/i.test(file))
       f.push(
         fault(
           `${where}, ${file}`,
-          `This picture is never shown larger than ${Math.round(p.sharp * 100)} % of its size, so nobody can read what is on it`,
+          `This picture is never shown larger than ${Math.round(p.sharp * 100)} % of its size, so nobody can read what is on it. At least 80 %`,
           `Show the part that matters: kit.photo('${file}', 1.2, { crop: [x, y, width, height] }) in pixels of the file, or bring the camera close to it`,
         ),
       );
@@ -309,7 +319,7 @@ function card(film: Film, s: State): string {
         const d = draw(s.seed),
           p = past(),
           f = facts(film);
-        return `${conceptsCard}\n## The decision to make visible\n${f.mechanism.decision} (${f.mechanism.at}) Verb: ${f.mechanism.verb}. Abilities to carry: ${f.whole.can.join(', ')}. What a stranger guesses wrong: ${f.mechanism.surprise}\nFacts: ${f.facts.map((x) => `${x.id} (${x.says})`).join('; ')}\nLimits: ${f.limits.map((x) => `${x.id} (${x.says})`).join('; ')}\n\n## Drawn for you\n${Object.entries(
+        return `${conceptsCard}\n## The decision to make visible\n${f.mechanism.decision} (${f.mechanism.at}) Verb: ${f.mechanism.verb}. It exists for: ${mainOf(f)}; the turn has to show this one. Abilities to carry: ${f.whole.can.join(', ')}. What a stranger guesses wrong: ${f.mechanism.surprise}\nFacts: ${f.facts.map((x) => `${x.id} (${x.says})`).join('; ')}\nLimits: ${f.limits.map((x) => `${x.id} (${x.says})`).join('; ')}\n\n## Drawn for you\n${Object.entries(
           d,
         )
           .map(([k, v]) => `${k}: ${v.join(', ')}`)
@@ -342,7 +352,8 @@ function card(film: Film, s: State): string {
       case 'script': {
         const c = chosen(film, s),
           f = facts(film);
-        return `${scriptCard}\n## The concept\n${c.sentence}\n${c.source === 'case' ? `Who: ${c.person}. Needs: ${c.needs}\nWithout: ${c.without}\nWith: ${c.with}\nThe job "break" is the moment without, large and long enough to hurt. The first "proof" is the SAME moment with it.\n` : ''}What means what: ${c.maps.map((m) => `${m.picture} = ${m.means}`).join('; ')}\nNumbers: ${c.data.map((d) => `${d.fact} sets ${d.sets}`).join('; ')}\nTurn: ${c.turn}\nFirst picture: ${c.first}\nLimit in the picture: ${c.limit}\nReal case: ${f.scene}\nWhy today: ${f.whole.now}\nHow the abilities look in this world:\n${c.carries.map((x) => `- ${x.fact}: ${x.shown}`).join('\n')}\nThe whole job, for the scene "whole": ${f.whole.does} It can: ${f.whole.can.join(', ')}\n\n## Facts you may use\n${[...f.facts, ...f.limits].map((x) => `${x.id}: ${x.says} ("${x.quote.slice(0, 140)}")`).join('\n')}\nAddress: ${f.address}\n${realCard(film)}\nNoises: ${Object.keys(NOISES).join(', ')}\n\nSubmit the whole of script.json as data.`;
+        return `${scriptCard}\n## The concept\n${c.sentence}\n${c.source === 'case' ? `Who: ${c.person}. Needs: ${c.needs}\nWithout: ${c.without}\nWith: ${c.with}\nThe job "break" is the moment without, large and long enough to hurt. The first "proof" is the SAME moment with it.\n` : ''}What means what: ${c.maps.map((m) => `${m.picture} = ${m.means}`).join('; ')}\nNumbers: ${c.data.map((d) => `${d.fact} sets ${d.sets}`).join('; ')}\nTurn: ${c.turn}\nFirst picture: ${c.first}\nLimit in the picture: ${c.limit}\nReal case: ${f.scene}\nWhy today: ${f.whole.now}\nHow the abilities look in this world:\n${c.carries.map((x) => `- ${x.fact}: ${x.shown}`).join('\n')}\nWhat the project exists for, and what the film is about: ${mainOf(f)}
+The whole job, for the scene "whole": ${f.whole.does} It can: ${f.whole.can.join(', ')}\n\n## Facts you may use\n${[...f.facts, ...f.limits].map((x) => `${x.id}: ${x.says} ("${x.quote.slice(0, 140)}")`).join('\n')}\nAddress: ${f.address}\n${realCard(film)}\nNoises: ${Object.keys(NOISES).join(', ')}\n\nSubmit the whole of script.json as data.`;
       }
       case 'world':
         return `${worldCard}\n## Needed by the script\n${film.script.scenes.map((x) => `${x.id}: ${x.sees}`).join('\n')}\nHero: ${film.look.hero}\nColours: ${JSON.stringify(film.look.colours)}\nMedium: ${film.look.medium}\n${realCard(film)}\n${madeCard}\n\n## A complete small example\n${beginning('world.mjs')}`;
@@ -776,7 +787,15 @@ async function world(film: Film, s: State, data: Data): Promise<Answer> {
       ),
     );
   shots.forEach((x, i) => {
-    const y = shots.slice(0, i).find((q) => q.parts === x.parts && q.stuffs === x.stuffs && Math.abs(q.size - x.size) < x.size * 0.002);
+    const y = shots
+      .slice(0, i)
+      .find(
+        (q) =>
+          q.name.replace(/\W.*$/, '') !== x.name.replace(/\W.*$/, '') &&
+          q.parts === x.parts &&
+          q.stuffs === x.stuffs &&
+          Math.abs(q.size - x.size) < x.size * 0.002,
+      );
     if (y) f.push(fault(x.name, `It seems to be a copy of "${y.name}"`, 'One thing can play in many scenes. Do not build it once for every scene', false));
     if (x.low < -0.02)
       f.push(fault(x.name, `It goes ${Math.abs(x.low).toFixed(2)} m under the floor`, 'Its lowest point should be at y = 0, unless something holds it', false));
@@ -937,12 +956,12 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
   saveState(film, s);
   const not = !seen
     ? ''
-    : bad
-      ? 'NOT KEPT: something measured is still wrong.\n'
-      : takes.length < 2 && !s.draft
-        ? 'NOT KEPT YET: a scene is kept from its second take on. Change the weakest thing in the file first.\n'
-        : !shownBefore
-          ? 'NOT KEPT YET: these pictures are new, and nobody can have looked at them. Look at them now, then say what they show.\n'
+    : !shownBefore
+      ? 'NOT KEPT YET: the file has changed, so these pictures are new. Look at them now, then say what they show.\n'
+      : bad
+        ? `NOT KEPT: something measured is still wrong. Change it; a reason ("because") counts from take 5 on, this is take ${takes.length}.\n`
+        : takes.length < 2 && !s.draft
+          ? 'NOT KEPT YET: a scene is kept from its second take on. Change the weakest thing in the file first.\n'
           : '';
   return (bad ? refuse : ok)(
     `${not}Take ${now.n} of "${me.id}", at ${measured}${worse}\n\nIt should show: ${me.sees}\nIt should change: ${me.changes}\n\nLook at the pictures as a stranger, sound off. 1. What is this, in five words? 2. Is the right thing the largest and the lightest? 3. Where does it look cheap: too empty, too small, floating, everything grey, everything in the middle? 4. Does the last picture differ from the first in what it MEANS?\n${
@@ -1041,7 +1060,7 @@ function review(film: Film, s: State, data: Data): Answer {
   if (!/^\W*(none|no|nothing)\b/i.test(p.data.untrue)) {
     s.weakest = { ...s.weakest };
     return refuse(
-      `Something untrue must go before anything else: ${p.data.untrue}\nCorrect it in the script, the world or the shot, make a new draft, and review that one.`,
+      `Something untrue must go before anything else: ${p.data.untrue}\nCorrect it in the script, the world or the shot, make a new draft, and review that one. "untrue" is about the draft you just saw: if it is right there already, write "none".`,
     );
   }
   // The first question decides: a film that is remembered and not understood sells nothing.
@@ -1136,6 +1155,10 @@ export async function ready(project: string, quality: 'draft' | 'final'): Promis
     free = (disk.bavail * disk.bsize) / 1e9;
   if (quality === 'final' && free < 1.5)
     return refuse(`There are only ${free.toFixed(1)} GB free on this disk. The final film needs about 1.5 GB while it is made. Ask the person to make room.`);
+  const low =
+    quality === 'draft' && free < 2
+      ? `There are only ${free.toFixed(1)} GB free on this disk. The draft fits; the final film will need about 1.5 GB. Tell the person now.\n`
+      : '';
   const lost = film.script.scenes.filter((x) => !film.has(`shots/${x.id}.mjs`));
   if (lost.length || !film.has('score.json'))
     return refuse(`Still missing: ${[...lost.map((x) => `shots/${x.id}.mjs`), ...(film.has('score.json') ? [] : ['score.json'])].join(', ')}`);
@@ -1161,7 +1184,7 @@ export async function ready(project: string, quality: 'draft' | 'final'): Promis
       }
     }
   }
-  return ok(again);
+  return ok(low + again);
 }
 export async function render(project: string, quality: 'draft' | 'final'): Promise<Answer> {
   const film = open(project),

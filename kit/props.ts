@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { canvas, surface } from './materials.ts';
+import { asItIs, canvas, surface } from './materials.ts';
 
 type V3 = [number, number, number];
 type Mat = THREE.Material | THREE.Material[];
@@ -245,7 +245,7 @@ export function screen(w: number, h: number, show: THREE.Texture | Draw, how: { 
   const t = show instanceof THREE.Texture ? show : picture(w, h, show, how.px ?? 1600),
     e = how.edge ?? 0.02,
     g = group(box(w + e * 2, h + e * 2, 0.03, how.frame ?? surface('iron', '#15171a'), 0.012));
-  const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), new THREE.MeshBasicMaterial({ map: t, color: new THREE.Color().setScalar(how.power ?? 1.1) }));
+  const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), asItIs(t, how.power ?? 1));
   f.position.z = 0.0165;
   if (show instanceof THREE.Texture) f.userData.real = true;
   g.add(f);

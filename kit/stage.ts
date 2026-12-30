@@ -290,7 +290,7 @@ export interface Ask {
 export interface Info {
   t: number;
   scene: string;
-  boxes: (Box & { contrast?: number; over?: number })[];
+  boxes: (Box & { contrast?: number; over?: number; near?: number })[];
   subject?: { x: number; y: number; w: number; h: number; inside: number };
   view?: { yaw: number; pitch: number; wide: number; at: [number, number, number]; set: string };
   prints?: { text: string; high: number; cut?: number }[];
@@ -345,7 +345,18 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
     t0 = T0 - s0.start;
   if (!flat) dress(shot);
   if (shot.enter === 'black') black = 1 - ease(t0, 0, shot.enterSeconds ?? 0.8);
-  studio.develop(f, light, black, ask.frame ?? 0, w, h, !flat && film.look.way.size === 'miniature', flat);
+  const seen = flat ? undefined : viewAt(s0, t0);
+  studio.develop(
+    f,
+    light,
+    black,
+    ask.frame ?? 0,
+    w,
+    h,
+    !flat && film.look.way.size === 'miniature',
+    flat,
+    seen && { x: 0.5 + seen.side, y: 0.5 + seen.lift, yaw: seen.yaw },
+  );
   if (paper.width !== w || paper.height !== h) Object.assign(paper, { width: w, height: h });
   const c = paper.getContext('2d', { alpha: false, willReadFrequently: true }) as C2;
   c.setTransform(1, 0, 0, 1, 0, 0);
@@ -380,6 +391,8 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
     for (const b of boxes) {
       b.contrast = contrast(now, b, w, h, k);
       b.over = crossed(behind, b, w, h, k);
+      const air = b.size * 0.4;
+      b.near = crossed(behind, { ...b, x: b.x - air, y: b.y - air, w: b.w + air * 2, h: b.h + air * 2 }, w, h, k);
     }
   }
   const prints: { text: string; high: number; cut: number }[] = [],

@@ -3,7 +3,7 @@
 One unit is one metre. The floor is y = 0. x is right, y is up, z comes towards the camera.
 
 ## World
-kit.add(thing, …)              put things in the room; returns the first
+kit.add(thing, …)              put things in the room; returns the first. They are seen in EVERY shot, also in those with a set
 kit.set('name', thing, …)      a place of its own: only shots with `set: 'name'` see it. Use one set per place, all at the middle
 kit.lamp([x, y, z], '#ffd9a0', power 0.2 to 3, size)   a small lamp, casts shadows. Its .intensity can be moved in play
 

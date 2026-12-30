@@ -112,7 +112,10 @@ export class Film {
     return out.sort();
   }
   get script() {
-    return this.read<Script>('script.json');
+    const s = this.read<Script>('script.json');
+    // Written by hand, the fact of a sentence is often one word instead of a list.
+    for (const x of s.scenes ?? []) for (const p of x.says ?? []) if (typeof p.fact === 'string') p.fact = [p.fact];
+    return s;
   }
   get look() {
     return this.read<LookFile>('look.json');

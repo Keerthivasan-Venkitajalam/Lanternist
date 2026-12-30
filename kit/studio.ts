@@ -101,17 +101,20 @@ export class Studio {
       film: { value: 1 },
       haze: { value: 0 },
       tilt: { value: 0 },
+      pool: { value: 0 },
+      mid: { value: new THREE.Vector2(0.5, 0.5) },
+      from: { value: new THREE.Vector2() },
       lo: { value: new THREE.Color('#808080') },
       hi: { value: new THREE.Color('#808080') },
       air: { value: new THREE.Color() },
     },
     vertexShader: vs,
     depthTest: false,
-    fragmentShader: `uniform sampler2D t,b;uniform float n,seed,black,aspect,exposure,grain,vig,bloom,contrast,colour,film,haze,tilt;uniform vec3 lo,hi,air;varying vec2 u;
+    fragmentShader: `uniform sampler2D t,b;uniform float n,seed,black,aspect,exposure,grain,vig,bloom,contrast,colour,film,haze,tilt,pool;uniform vec2 mid,from;uniform vec3 lo,hi,air;varying vec2 u;
     vec3 s(vec3 c){return mix(c*12.92,1.055*pow(max(c,0.),vec3(1./2.4))-.055,step(.0031308,c));}vec3 tone(vec3 x){x*=.72;return clamp((x*(2.51*x+.03))/(x*(2.43*x+.59)+.14),0.,1.);}
     float h(vec2 p){vec3 q=fract(vec3(p.xyx)*.1031+seed*.137);q+=dot(q,q.yzx+33.33);return fract((q.x+q.y)*q.z);}
     vec3 seen(){float r=tilt*pow(smoothstep(.09,.5,abs(u.y-.5)),1.2);if(r<.0004)return texture2D(t,u).rgb;vec3 s=vec3(0.);float a=h(gl_FragCoord.xy)*6.283;for(int i=0;i<48;i++){float f=sqrt((float(i)+.5)/48.)*r,g=float(i)*2.39996+a;s+=min(texture2D(t,u+vec2(cos(g)/aspect,sin(g))*f).rgb/n,vec3(6.));}return s/48.*n;}
-    void main(){vec3 c=seen()/n*exposure;vec3 g=texture2D(b,u).rgb;c+=g*.5*bloom+air*haze*.05;vec2 q=(u-.5)*vec2(aspect,1.);c*=1.-.3*vig*smoothstep(.3,1.05,length(q));c=film>.5?s(tone(c)):s(clamp(c,0.,1.));
+    void main(){vec3 c=seen()/n*exposure;vec3 g=texture2D(b,u).rgb;c+=g*.5*bloom+air*haze*.05;vec2 q=(u-.5)*vec2(aspect,1.);c*=1.-.3*vig*smoothstep(.3,1.05,length(q));vec2 o=(u-mid)*vec2(aspect,1.);c*=mix(1.,(.46+.64*exp(-dot(o,o)*1.9))*(1.+.22*dot(q,from)),pool);c=film>.5?s(tone(c)):s(clamp(c,0.,1.));
     float l=dot(c,vec3(.2126,.7152,.0722));c=mix(vec3(l),c,colour);c=clamp(mix(vec3(.5),c,contrast),0.,1.);c+=(lo-.5019)*.5*(1.-l)*(1.-l)+(hi-.5019)*.5*l*l;float d=h(gl_FragCoord.xy)+h(gl_FragCoord.xy+17.3)-1.;c+=d*(.006+.035*grain*(.35+.65*(1.-abs(l*2.-1.))));gl_FragColor=vec4(c*(1.-black),1.);}`,
   });
   constructor() {
@@ -477,7 +480,17 @@ export class Studio {
     this.add.uniforms.t!.value = this.paper;
     this.pass(this.add, this.sum!, false);
   }
-  develop(f: Finish, light: Light, black: number, frame: number, w: number, h: number, model = false, drawn = false) {
+  develop(
+    f: Finish,
+    light: Light,
+    black: number,
+    frame: number,
+    w: number,
+    h: number,
+    model = false,
+    drawn = false,
+    mid: { x: number; y: number; yaw: number } = { x: 0.5, y: 0.5, yaw: 0 },
+  ) {
     if (this.press.kind && !drawn) return this.printed(light, black, frame % 97, w, h);
     const u = this.show.uniforms,
       b = this.blur.uniforms;
@@ -507,9 +520,14 @@ export class Studio {
       film: f.film ? 1 : 0,
       haze: light.haze,
       tilt: model ? 0.022 : 0,
+      pool: drawn ? 0 : (light.pool ?? 0.6),
     }).forEach(([k, v]) => {
       u[k]!.value = v;
     });
+    // The light falls off around the thing the camera looks at, and away from the lamp: an empty wall is never one flat colour.
+    u.mid!.value.set(Math.min(0.85, Math.max(0.15, mid.x)), Math.min(0.8, Math.max(0.2, mid.y)));
+    const d = towards(light.key.yaw - mid.yaw, light.key.pitch);
+    u.from!.value.set(d.x, d.y * 0.6);
     u.lo!.value.set(f.shadows ?? '#808080').convertLinearToSRGB();
     u.hi!.value.set(f.lights ?? '#808080').convertLinearToSRGB();
     u.air!.value.set(light.rim.colour);

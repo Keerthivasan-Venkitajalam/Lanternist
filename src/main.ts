@@ -26,7 +26,12 @@ The same steps by hand:
 
 It needs Chrome or Edge, and ffmpeg. No account, no key.`;
 const print = (a: flow.Answer) => {
-  console.log(a.text);
+  // The cards speak to an agent with tools. Here the same thing has another name.
+  console.log(
+    a.text
+      .replace(/Call `render` with quality "(\w+)", then `status` until it is done/g, 'Run `lanternist film <project> $1`; it waits until it is done')
+      .replace(/render the final once more/g, 'run `lanternist film <project> final` once more'),
+  );
   for (const p of a.pictures ?? []) console.log(`\nPicture: ${p.file}`);
   if (a.failed) process.exitCode = 1;
 };

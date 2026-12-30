@@ -89,7 +89,7 @@ export function makeKit(studio: Studio, look: { inks: Inks; colours: Record<stri
       return r.text();
     },
     /** A picture from film/assets, `w` wide, or a part of it: crop is [x, y, width, height] in its own pixels. */
-    async photo(file: string, w: number, how: number | { thick?: number; crop?: [number, number, number, number]; lit?: number } = {}) {
+    async photo(file: string, w: number, how: number | { thick?: number; crop?: [number, number, number, number]; paper?: boolean; lit?: number } = {}) {
       const o = typeof how === 'number' ? { thick: how } : how,
         thick = o.thick ?? 0.006,
         all = await kit.asset(file),
@@ -105,12 +105,13 @@ export function makeKit(studio: Studio, look: { inks: Inks; colours: Record<stri
       }
       const h = (w * ch) / cw,
         g = props.sheet(w, h, null, { thick }),
-        m = materials.surface('paper', '#fff', { bump: 0.15 });
-      m.map = t;
-      // A picture is there to be read: it gives a little light of its own, so that its white stays white.
-      m.emissiveMap = t;
-      m.emissive.set('#fff');
-      m.emissiveIntensity = o.lit ?? 0.42;
+        // A page or a window looks like itself in any light. With `paper` it is a print that lies in the light of the room.
+        m = o.paper || o.lit !== undefined ? materials.surface('paper', '#fff', { bump: 0.15 }) : materials.asItIs(t);
+      if (m instanceof THREE.MeshStandardMaterial) {
+        m.map = m.emissiveMap = t;
+        m.emissive.set('#fff');
+        m.emissiveIntensity = o.lit ?? 0.42;
+      }
       const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
       f.userData.photo = { file, px: cw, w };
       f.receiveShadow = true;

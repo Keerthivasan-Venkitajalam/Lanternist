@@ -21,6 +21,7 @@ export const FACTS = {
   whole: {
     now: 'Every signal counts, so one guest becomes a crowd in the books',
     does: 'Counts how often somebody rings a desk bell, one stroke for each press',
+    main: 'one',
     can: ['one', 'gap', 'forty'],
   },
   facts: [
@@ -173,6 +174,18 @@ export const SCRIPT = {
       [['counts somebody once', 1, 4]],
     ),
     scene(
+      'count',
+      24,
+      'part',
+      'One single stroke of wax is pressed into paper',
+      [
+        [0.8, 'Now slowly: one ring.', ['one']],
+        [5, 'Eighty milliseconds decide.', ['gap']],
+        [8.8, 'It cannot tell you who rang.', ['who']],
+      ],
+      [['the metal has to be still', 5, 7.6]],
+    ),
+    scene(
       'all',
       16,
       'whole',
@@ -183,18 +196,6 @@ export const SCRIPT = {
         [5, 'And it loses nobody.', ['forty']],
       ],
       [['one stroke for each press', 1, 6]],
-    ),
-    scene(
-      'count',
-      24,
-      'part',
-      'One single stroke of wax is pressed into paper',
-      [
-        [0.8, 'Now slowly.'],
-        [5, 'Eighty milliseconds decide.', ['gap']],
-        [8.8, 'It cannot tell you who rang.', ['who']],
-      ],
-      [['the metal has to be still', 5, 7.6]],
     ),
     scene(
       'test',

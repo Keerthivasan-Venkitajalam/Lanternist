@@ -34,6 +34,7 @@ export const FactsSchema = z.object({
     .object({
       now: z.string().min(12).describe('Why somebody needs it today: what costs them time, money or trust without it'),
       does: z.string().describe('One plain sentence for a stranger: what goes in, what comes out, for whom. Here the category may be named'),
+      main: z.string().optional().describe('The id of the ONE fact in `can` the project exists for: without it there would be no project'),
       can: z.array(z.string()).min(3).max(8).describe('Ids of the facts that together show everything it is good for, not only the rule above'),
     })
     .describe('What a visitor has to know when the film is over'),
@@ -47,6 +48,8 @@ export const FactsSchema = z.object({
   scene: z.string().describe('Who needs this, and one real case from the project, with real names and numbers, that a stranger can follow in ten seconds'),
 });
 export type Facts = z.infer<typeof FactsSchema>;
+/** What the project exists for. Facts from before this question was asked name it first. */
+export const mainOf = (f: Facts) => f.whole.main ?? f.whole.can[0]!;
 const flat = (s: string) =>
   s
     .replace(/[\s*_`>#|]+/g, ' ')
@@ -119,7 +122,14 @@ export function checkFacts(project: string, f: Facts): Fault[] {
   else if (!line || line > code.split('\n').length) out.push(fault('mechanism.at', `${m.at} is not a line of that file`, 'file:line'));
   else if (/\.(md|txt|rst)$/i.test(file)) out.push(fault('mechanism.at', 'That is a text about the code', 'Read the code. The rule that decides is there'));
   const c = CATEGORY.exec(m.decision);
-  if (c) out.push(fault('mechanism.decision', `"${c[0]}" is the name of a category`, 'Say what happens: "when time runs out, visitors take a number"'));
+  // A sentence that says what happens may name the thing that does it. A category alone may not stand for the rule.
+  if (
+    c &&
+    (wordsOf(m.decision).length < 8 || (/^\W*(it|this|an?|the [\w-]+) (is|are)?\b/i.test(m.decision.slice(0, c.index)) && wordsOf(m.decision).length < 12))
+  )
+    out.push(fault('mechanism.decision', `"${c[0]}" is the name of a category`, 'Say what happens: "when time runs out, visitors take a number"'));
+  if (f.whole.main && !f.whole.can.includes(f.whole.main))
+    out.push(fault('whole.main', `"${f.whole.main}" is not in whole.can`, 'The id of the ability the project exists for'));
   for (const i of f.whole.can)
     if (!f.facts.some((x) => x.id === i)) out.push(fault('whole.can', `There is no fact "${i}"`, `Known: ${f.facts.map((x) => x.id).join(', ')}`));
   const n = wordsOf(f.whole.does).length;

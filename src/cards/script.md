@@ -6,12 +6,13 @@ Order of jobs:
 - "open": a thing anybody can see. No product. (to 8 %)
 - "break": what everybody believes, or the usual way, fails. (to 20 %)
 - "name": the name, once, with a verb. (to 30 %)
-- "whole": everything it is good for, on one picture, in the language of the concept. Name each thing, short. After this a stranger could tell a friend what the project does. (8 to 20 %)
-- "part": the rule at work, one part and one number per scene. (to 65 %)
+- "turn" or "proof": the SAME case, solved in front of the camera by what the project exists for: the real thing goes in, the real result comes out, both large enough to read. (to 50 %)
+- "whole": and that is not all. Everything else it is good for, on one picture, with the things that are already there. Name each, short. After this a stranger could tell a friend what the project does. (8 to 20 %)
+- "part": at most two or three scenes that go deeper, one part and one number each. (to 75 %)
 - What it does not do: one plain sentence of the voice, where it fits, with the id of the limit as its fact. Never a scene of its own: it stops the story, and every judge named it the worst fault.
 - "proof": the real thing. If there are pictures of it, show those: its page, its window, its result. Otherwise real output or data, large enough to read. A line of code proves nothing to a stranger. (20 % or more; also set "proof": true on other scenes that show it)
 - "return": the first picture again, changed by what happened. The name, large ("display"), with the logo of the project if it has one, one line that says what it is, the address. Nothing else. It has to look like the last page of something expensive.
-"turn" is a second surprise, if there is one.
+Never put the list before the solution: in four comparisons the judges named a list in the middle of the story the worst fault. And the film is about what the project exists for (`whole.main`), not about its cleverest side: a film about a side ability was remembered by everybody and published by nobody.
 
 How it sounds: said across a table to a stranger. Five to seven words, fourteen at most. Concrete noun, plain verb. "This is the line for a small website." Not "Introducing smart queueing." Dry humour once, at the product's own expense. A sentence with a number or a large word (all, never, every, only, any, nothing, first, best, most) names its fact.
 
@@ -19,7 +20,7 @@ Leave room. Two thirds of the film at most is spoken. After something surprising
 
 The words on screen never repeat the voice. They are a label, a unit, a quotation, an address. Eleven words at most. Most people watch without sound: read only the words on screen, in order. They have to say what is wrong today, what this is, and what it does, in plain words of three to seven a scene. Labels and code do not count. One headline a scene, large ("title" or "display"), in one place; small words scattered in corners look like slides.
 
-The middle is where films die. After "whole", at most three scenes before the proof, and each goes deeper into the SAME case instead of opening a new subject. The cause of what broke at the beginning is told right there, not half a minute later.
+The middle is where films die. Each scene goes deeper into the SAME case instead of opening a new subject. The cause of what broke at the beginning is told right there, not half a minute later.
 
 One thread. Every scene after the first has "link", and it begins with "but" or "so": "but the slip says another number", "so it adds up every line itself". A scene that could stand anywhere goes out. The hero of the concept plays in every scene except the proof, and one more. New abilities are shown by what the SAME things do, not by a new prop: films that began with a strong picture and then turned into a list of props lost every comparison.
 
@@ -32,5 +33,5 @@ Last, read your words on screen in order, as somebody without sound, and write d
   "cues": [ { "at": 1.2, "sound": "stamp", "loud": 1, "times": 3, "every": 0.4 } ] } ] }
 
 All times (at, from, to) are seconds from the start of the scene, not beats. A beat is 60 / bpm seconds; use beats in fours.
-"at" for words: left, right, top, bottom, centre, top-left, top-right, bottom-left, bottom-right. "role": display, title, line, small, number, code. "on": true if the words are meant to lie on a thing. "wash": true makes the picture soft behind the words; 1.4 is stronger, 0.6 is less.
+"at" for words: left, right, top, bottom, centre, top-left, top-right, bottom-left, bottom-right. "role": display, title, line, small, number, code. "on": true if the words are meant to lie on a thing. "wash": true makes the picture soft and darker right behind the words, also what is worth seeing there, so first look for a calm place.
 A noise belongs to something that happens in the picture at that moment.

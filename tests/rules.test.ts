@@ -284,6 +284,17 @@ describe('a script', () => {
     expect(words('title')).not.toMatch(/only small words|does not show|places at once/);
     expect(words('title', ['top', 'left', 'bottom'])).toContain('in 3 places at once');
   });
+  it('solves its case before it lists what else it can do, and is about what the project exists for', () => {
+    expect(says(base)).not.toContain('stands between');
+    const early = structuredClone(base),
+      i = early.scenes.findIndex((x) => x.job === 'whole'),
+      [list] = early.scenes.splice(i, 1);
+    early.scenes.splice(3, 0, list!);
+    expect(says(early)).toContain('stands between');
+    const aside = structuredClone(base);
+    for (const x of aside.scenes) if (x.job !== 'whole') for (const p of x.says) p.fact = p.fact?.filter((q) => q !== 'one');
+    expect(says(aside)).toContain('What the project exists for');
+  });
   it('comes from an idea that carries every ability', () => {
     const ask = (c: object) => JSON.stringify(checkConcepts([{ ...CONCEPTS[0]!, ...c }] as never, FACTS as never, []));
     expect(ask({})).not.toContain('would look in this world');

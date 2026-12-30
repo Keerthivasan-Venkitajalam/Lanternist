@@ -3,6 +3,7 @@ Judge each pair as a stranger who has seen a thousand product films. Ask, in thi
 1. Truth. Is every thing in the picture a part of the mechanism, or is it a mood? (counts double)
 2. Turn. Does the picture itself force the surprise? (counts double)
 3. Reach. Do the same few things show every ability of the project, or only the clever one? An idea that needs a new prop for each ability loses. (counts double)
+3b. Is the thing that happens in the turn what the project exists for (its main ability), or a clever one on the side? On the side, it loses. (counts double)
 4. Would I understand it with the sound off?
 5. Is there a real material I would like to look at?
 6. Could another product use this film unchanged? Then it loses.

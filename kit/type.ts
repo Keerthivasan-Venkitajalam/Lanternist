@@ -197,14 +197,16 @@ export class Type {
     const { c, W, H } = this;
     if (k <= 0) return;
     const side = slot === 'left' || slot === 'right' || (/-/.test(slot) && W > 1200),
-      w = side ? Math.min(W * 0.72, wide * 1.25 + 420) : W,
-      h = side ? H : Math.min(H, high + 380),
+      w = side ? Math.min(W * 0.72, W * 0.06 + wide + 300) : W,
+      // Full as far as the words reach, and gone soon after them.
+      full = side ? Math.min(0.8, (W * 0.06 + wide) / w) : 0.38,
+      h = side ? H : Math.min(H, high + 260),
       right = /right/.test(slot),
       low = /bottom/.test(slot),
       g = side ? c.createLinearGradient(right ? W : 0, 0, right ? W - w : w, 0) : c.createLinearGradient(0, low ? H : 0, 0, low ? H - h : h);
     for (let i = 0; i <= 14; i++) {
       const q = i / 14;
-      g.addColorStop(q, `rgba(0,0,0,${k * (q < 0.38 ? 1 : 0.5 + 0.5 * Math.cos(((q - 0.38) / 0.62) * Math.PI))})`);
+      g.addColorStop(q, `rgba(0,0,0,${k * (q < full ? 1 : 0.5 + 0.5 * Math.cos(((q - full) / (1 - full)) * Math.PI))})`);
     }
     // The picture itself, very soft and a little nearer to the ground colour: the room stays, only its detail goes.
     const own = c.canvas,
@@ -221,6 +223,24 @@ export class Type {
     l.setTransform(layer.width / W, 0, 0, layer.height / H, 0, 0);
     l.fillStyle = g;
     l.fillRect(0, 0, W, H);
+    if (side) {
+      // Above and below the words the picture stays as it is.
+      const my = H * 0.075,
+        y = /top/.test(slot) ? my : low ? H - my - high : (H - high) / 2,
+        v = l.createLinearGradient(0, y - 190, 0, y + high + 190),
+        edge = 170 / (high + 380);
+      for (const [q, a] of [
+        [0, 0],
+        [edge / 2, 0.5],
+        [edge, 1],
+        [1 - edge, 1],
+        [1 - edge / 2, 0.5],
+        [1, 0],
+      ] as const)
+        v.addColorStop(q, `rgba(0,0,0,${a})`);
+      l.fillStyle = v;
+      l.fillRect(0, 0, W, H);
+    }
     l.setTransform(1, 0, 0, 1, 0, 0);
     c.save();
     c.imageSmoothingQuality = 'high';

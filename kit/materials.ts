@@ -199,3 +199,17 @@ function woodMap(colour: string, every: number) {
 /** Light itself: a colour that is as bright as you say, whatever shines on it. */
 export const light = (colour: string, power = 2) => new THREE.MeshBasicMaterial({ color: new THREE.Color(colour).multiplyScalar(power) });
 export { canvas };
+
+/** A real picture, a page or a window, as it is: the film curve is taken back beforehand, so that its white stays white and its greys keep their distance. */
+export function asItIs(map: THREE.Texture, power = 1) {
+  const m = new THREE.MeshBasicMaterial({ map, color: new THREE.Color().setScalar(power) });
+  m.onBeforeCompile = (p) => {
+    p.fragmentShader = p.fragmentShader.replace(
+      '#include <map_fragment>',
+      `#include <map_fragment>
+      { vec3 y=min(diffuseColor.rgb*.84,vec3(.9)),a=2.51-2.43*y,b=.03-.59*y;diffuseColor.rgb=(-b+sqrt(b*b+.56*a*y))/(2.*a)/.72; }`,
+    );
+  };
+  m.customProgramCacheKey = () => 'as-it-is';
+  return m;
+}

@@ -61,7 +61,20 @@ export interface Picture {
 export interface Info {
   t: number;
   scene: string;
-  boxes: { text: string; role: string; x: number; y: number; w: number; h: number; size: number; ink: string; k: number; contrast?: number; over?: number }[];
+  boxes: {
+    text: string;
+    role: string;
+    x: number;
+    y: number;
+    w: number;
+    h: number;
+    size: number;
+    ink: string;
+    k: number;
+    contrast?: number;
+    over?: number;
+    near?: number;
+  }[];
   subject?: { x: number; y: number; w: number; h: number; inside: number };
   /** Where the camera stands, in a solid scene. */
   view?: { yaw: number; pitch: number; wide: number; at: [number, number, number]; set: string };

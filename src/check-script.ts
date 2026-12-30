@@ -1,6 +1,6 @@
 // Holds the script and the timeline against the limits, before a single picture is made.
 import type { Script } from './film.ts';
-import type { Facts } from './steps/facts.ts';
+import { mainOf, type Facts } from './steps/facts.ts';
 import { NOISES } from './sound.ts';
 import { alike, bag, fault, plain, quantile, shared, speech, sweeping, tone, wordsOf, type Fault } from './words.ts';
 
@@ -128,7 +128,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
   for (const [j, why] of [
     ['open', 'a first picture without the product'],
     ['break', 'the moment something believed turns out wrong'],
-    ['whole', 'everything it is good for, on one picture, soon after the name'],
+    ['whole', 'everything it is good for, on one picture, right after the case is solved'],
     ['proof', 'the real thing: real output, real pixels, real data'],
     ['return', 'the first picture again, changed'],
   ] as const)
@@ -197,8 +197,30 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
         ),
       );
     if (part('whole') < 0.07) f.push(fault('script', `What it does gets ${Math.round(part('whole') * 100)} % of the film`, 'At least 8 %'));
-    if (at('whole') > s.scenes.length * 0.62) f.push(fault('script', 'What it does comes too late', 'Soon after the name'));
+    // A list in the middle of a story kills both. First the case is solved, then everything else it can do.
+    const broke = Math.max(at('break'), 0),
+      solved = s.scenes.findIndex((x, i) => i > broke && ['turn', 'proof', 'part'].includes(x.job));
+    if (solved < 0 || at('whole') < solved)
+      f.push(
+        fault(
+          'script',
+          'The list of everything it does stands between the fault and its solution',
+          'Order: open, break, name, then the SAME case solved ("turn" or "proof"), and only then "whole". Every judge named a list in the middle of the story the worst fault',
+        ),
+      );
+    if (at('whole') > s.scenes.length * 0.8) f.push(fault('script', 'What it does comes too late', 'Right after the case is solved'));
   }
+  const main = mainOf(facts),
+    shows = s.scenes.map((x, i) => ({ x, long: scenes[i]!.seconds })).filter(({ x }) => x.says.some((p) => p.fact?.includes(main))),
+    long = shows.reduce((n, q) => n + q.long, 0) / total;
+  if (!shows.some(({ x }) => ['turn', 'proof', 'part'].includes(x.job)) || long < 0.25)
+    f.push(
+      fault(
+        'script',
+        `What the project exists for ("${main}") is told in ${Math.round(long * 100)} % of the film`,
+        'At least 25 %, and in the scene that solves the case. A film about a clever side ability was remembered and not published. Name this fact at the sentences that show it',
+      ),
+    );
   const end = s.scenes.at(-1)!.words.map((w) => w.text);
   if (!end.some((t) => plain(t).includes(plain(facts.address)) || plain(facts.address).includes(plain(t))))
     f.push(fault('script', 'The address is not on the last picture', `Show "${facts.address}" in the last scene`));
@@ -222,6 +244,15 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
           `${l.id}, on screen: "${l.text}"`,
           'This is code, and a stranger reads it as noise',
           'Say what it means in plain words, or give it the role "code" and add a line in plain words',
+        ),
+      );
+  for (const l of lines)
+    if (/\b(open[ -]?source|(mit|apache|bsd|gpl)\b.{0,3}licen[cs]e|licen[cs]e|for free|it.s free)\b|^\W*free\b/i.test(l.text))
+      f.push(
+        fault(
+          `${l.id}, on screen: "${l.text}"`,
+          'A licence or a price is no headline',
+          'Say what somebody can do with it. The licence stands in the repository',
         ),
       );
   if (!s.silent || wordsOf(s.silent).length < 14)
