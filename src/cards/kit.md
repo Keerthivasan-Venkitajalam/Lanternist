@@ -50,3 +50,13 @@ export default { draw(ink, t, w, kit, length) { … } }   The picture is ink.W w
 ink.ground(colour)   ink.shape([[x, y], …], soft)   ink.round(x, y, rx, ry) points of an oval
 ink.plate(n, (c) => { … }, { off, worn }) one ink of a print, laid over the others, a little out of place.   ink.cut(shape, colour, { high }) a piece of cut paper with a shadow
 ink.line(points, colour, width, k) drawn by hand as far as k.   ink.dots(shape, colour, dark) halftone.   ink.hatch(shape, colour, every, angle)   ink.at(x, y, (c) => …, turn, size)   ink.fibres(0.5) last
+
+## A shot, a page
+export default { page: { html: `…` or (w, kit) => `…`, css: `…`, play(t, p, w, kit, length) { … } } }   Real html and css, laid out by the browser. The picture is kit.W wide and 1080 high. Scripts, animations and transitions do not run: play says how the page is at second t. It is put back as it was built before every picture.
+Colours of the look are css variables under their names (`var(--linoleum)`), also --ground --ink --quiet --accent --head --body --code. Classes that are there: display, title, line, small, code. The background belongs to `.stage`: `.stage { background: var(--bond); color: var(--inkwell) }`. Pictures: `<img src="assets/page.png">`, inline svg for shapes and logos. `data-hero` marks the thing the film is about. The class "fixed" (outermost elements only) stays while the camera moves.
+A text of the script gets its place with `<h2 class="title fixed" data-word="0"></h2>`: the engine fills in text 0 of the scene and shows it at its time. Lay the page out around it. Without a place it lies over the page.
+p.$('#total') one element   p.all('tr')   p.box('#total') { x, y, w, h } in the page
+p.arrive(t, 'tr', 0.4, { every: 0.12, y: 40 })   p.leave(t, '.old', 5)   p.write(t, '.quote', 1, { by: 'word' | 'letter' })   p.count(t, '#sum', 2, 4, 450, { digits: 2 })
+p.put('.card', { x, y, scale, turn, fade, blur })   p.mark('#total', kit.ease(t, 4, 4.6), { kind: 'ring' | 'frame' | 'under', colour, fill })   p.trace(['#a', '#b', '#sum'], kit.ease(t, 1, 3), { colour, bend: 0.18, side: 'right' }) a line drawn past the things
+p.camera(t, [[0, { at: '.bill', fill: 0.95 }], [3, {}], [8, { at: '#total', fill: 0.35, side: 0.15 }]]) looks at each place at its second and is on its way the two seconds before
+The best thing it can do is SHOW A CHANGE OF THE REAL THING: rows that change their order, a wrong number struck out and the right one written, a path that jumps across the page in red and runs straight in green. Fill the picture: a page that floats small in the middle of a coloured ground is a slide. Text of the real thing at 34 pixels and more, what matters at 90 and more.

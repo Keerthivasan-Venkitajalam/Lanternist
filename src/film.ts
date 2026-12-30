@@ -44,7 +44,7 @@ export interface Script {
 export interface LookFile {
   aspect: '16:9' | '4:5' | '1:1' | '9:16' | '4:3';
   fps: number;
-  medium: 'studio' | 'print';
+  medium: 'studio' | 'print' | 'page';
   colours: Record<string, string>;
   ink: string;
   quiet: string;

@@ -208,7 +208,18 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
           'Order: open, break, name, then the SAME case solved ("turn" or "proof"), and only then "whole". Every judge named a list in the middle of the story the worst fault',
         ),
       );
-    if (at('whole') > s.scenes.length * 0.8) f.push(fault('script', 'What it does comes too late', 'Right after the case is solved'));
+    // The second half of a film is where the list used to be. After everything has been named, only the last page is left to show.
+    const behind = s.scenes.length - 2 - s.scenes.findLastIndex((x) => x.job === 'whole');
+    if (behind > 1)
+      f.push(
+        fault(
+          'script',
+          `${behind} more scenes come after the one that names everything it does`,
+          'One at most. What goes deeper into the case belongs before it, where it is still a story. In the last test every judge called the second half a list',
+        ),
+      );
+    if (part('whole') > 0.2)
+      f.push(fault('script', `The list of what it does takes ${Math.round(part('whole') * 100)} % of the film`, 'At most 20 %, better 12 %'));
   }
   const main = mainOf(facts),
     shows = s.scenes.map((x, i) => ({ x, long: scenes[i]!.seconds })).filter(({ x }) => x.says.some((p) => p.fact?.includes(main))),

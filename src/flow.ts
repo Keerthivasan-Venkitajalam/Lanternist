@@ -118,6 +118,8 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean,
     at = (i: Info) => `${where} at ${(i.t - (film.scenes().find((s) => s.id === i.scene)?.start ?? 0)).toFixed(1)} s`,
     said = new Set<string>(),
     photos = new Map<string, { sharp: number }>(),
+    // Letters of a page are measured to their edge, those over a picture with the air below them.
+    low = shots.every((x) => !x.info.triangles) ? 0.98 : 0.8,
     once = (key: string, x: Fault) => {
       if (!said.has(key)) f.push(x);
       said.add(key);
@@ -164,7 +166,7 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean,
           ),
         );
       for (const o of s.info.boxes)
-        if (o !== b && o.k > 0.85 && b.x < o.x + o.w - 6 && o.x < b.x + b.w - 6 && b.y < o.y + o.h * 0.8 && o.y < b.y + b.h * 0.8 && b.text < o.text)
+        if (o !== b && o.k > 0.85 && b.x < o.x + o.w - 6 && o.x < b.x + b.w - 6 && b.y < o.y + o.h * low && o.y < b.y + b.h * low && b.text < o.text)
           once(`l${b.text}${o.text}`, fault(`${at(s.info)}, "${b.text}"`, `It lies on "${o.text}"`, 'Another place, or another time'));
       const q = s.info.subject,
         W = { '16:9': 1920, '4:5': 864, '1:1': 1080, '9:16': 607.5, '4:3': 1440 }[film.look.aspect];
@@ -298,7 +300,7 @@ const dealt = (film: Film, s: State) => {
       past()
         .filter((x) => x.film !== s.film)
         .map((x) => x.way),
-      /print|paper|draw/i.test(chosen(film, s).medium),
+      /print|paper|draw|page/i.test(chosen(film, s).medium),
     );
     saveState(film, s);
   }
@@ -373,7 +375,9 @@ The whole job, for the scene "whole": ${f.whole.does} It can: ${f.whole.can.join
       case 'review':
         return s.draft !== print(film)
           ? '# Step 10 of 10. The draft\n\nCall `render` with quality "draft", then `status` until it is done. You get the film on sheets and everything that was measured.'
-          : reviewCard;
+          : `${reviewCard}
+## Numbers on the screen, scene by scene. Does the same thing have the same number everywhere?
+${film.script.scenes.map((x) => `${x.id}: ${s.numbers?.[x.id]?.join(' | ') || 'none'}`).join('\n')}`;
       case 'done':
         return '# Everything is approved\n\nCall `render` with quality "final", then `status` until it is done. The files will be in film/out. Show the person the film, and film/WHY.md.';
     }
@@ -724,7 +728,7 @@ function back(film: Film, s: State, to: string): Answer {
 
 /** Every thing of the world on a page of its own, as an inventory. */
 async function world(film: Film, s: State, data: Data): Promise<Answer> {
-  const flat = film.look.medium === 'print';
+  const flat = film.look.medium !== 'studio';
   // A trial film: one still per thing, taken by the kit itself.
   const dir = film.path('build', 'trial');
   mkdirSync(join(dir, 'shots'), { recursive: true });
@@ -868,10 +872,15 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
   } catch (e) {
     return refuse(`The scene does not run:\n${(e as Error).message}\n\nCorrect it and submit again. guide("kit") has every function.`);
   }
-  const flat = /\bdraw\s*[(:]/.test(readFileSync(file, 'utf8')),
+  const flat = /\b(draw|page)\s*[(:]/.test(readFileSync(file, 'utf8')),
     bright: number[][] = [],
     f = await judge(film, pictures, me.id, flat, bright),
     view = pictures[Math.floor(pictures.length / 2)]!.info.view;
+  // The same thing with two numbers is found by nobody who looks at one scene at a time.
+  s.numbers = Object.fromEntries(Object.entries(s.numbers ?? {}).filter(([k]) => scenes.some((x) => x.id === k)));
+  s.numbers[me.id] = [...new Set([...me.words.map((x) => x.text), ...pictures.flatMap((x) => (x.info.prints ?? []).map((q) => q.text))])]
+    .filter((x) => /\d/.test(x))
+    .slice(0, 14);
   // The film is about one thing. When it is gone, the idea is gone, and what is left is a list.
   const heroes = pictures.map((x) => x.info.hero).filter((x) => x !== undefined);
   s.away = (s.away ?? []).filter((x) => x !== me.id && scenes.some((q) => q.id === x));
@@ -1114,7 +1123,7 @@ export async function look(project: string, at: { seconds?: number[]; scene?: st
       : (at.seconds ?? [0]).slice(0, 12);
   const shots: Picture[] = [];
   for (const t of times) shots.push(await th.shoot({ times: [t], width: at.large ? 1600 : 960, samples: at.film ? 24 : 48, measure: true }));
-  const f = await judge(film, shots, one?.id ?? 'film', film.look.medium === 'print'),
+  const f = await judge(film, shots, one?.id ?? 'film', film.look.medium !== 'studio' || shots.every((x) => !x.info.triangles)),
     jpeg =
       shots.length === 1
         ? shots[0]!.jpeg
@@ -1223,7 +1232,7 @@ export async function filming(project: string, quality: 'draft' | 'final', say: 
       final = {
         width: { '16:9': 1920, '4:5': 1080, '1:1': 1080, '9:16': 1080, '4:3': 1440 }[l.aspect],
         samples: 128,
-        moments: l.medium === 'print' ? 4 : 8,
+        moments: l.medium === 'studio' ? 8 : 4,
         crf: 14,
         fps: l.fps,
       },

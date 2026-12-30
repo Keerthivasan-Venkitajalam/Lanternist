@@ -1,5 +1,5 @@
 Judge each pair as a stranger who has seen a thousand product films. Ask, in this order:
-0. Does somebody feel why it matters? Is there one person who needs something, or a fault that a stranger can see or hear for themselves? (counts double)
+0. Does somebody feel why it matters? Is there one person who needs something, or a fault that a stranger can see or hear for themselves? What does it cost that person? If nobody loses anything, it loses. (counts double)
 1. Truth. Is every thing in the picture a part of the mechanism, or is it a mood? (counts double)
 2. Turn. Does the picture itself force the surprise? (counts double)
 3. Reach. Do the same few things show every ability of the project, or only the clever one? An idea that needs a new prop for each ability loses. (counts double)

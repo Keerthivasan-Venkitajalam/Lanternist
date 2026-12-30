@@ -98,6 +98,7 @@ export const CONCEPTS = [
     person,
     needs,
     without: 'the book shows fourteen strokes for a single guest',
+    cost: 'the hotel sends her home early, because the night looks fully staffed',
     with: 'the same press leaves one stroke in the book',
   })),
 ];

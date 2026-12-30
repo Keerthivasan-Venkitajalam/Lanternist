@@ -10,8 +10,10 @@ Describe the hero: the one object this film is about. How is it built, how thick
 
 Shape: 4:5 for feeds on phones, 16:9 for websites and YouTube, 9:16 for stories.
 
+With the medium "page" there is no room and no lamp: "room": { "kind": "none", "colour": the ground }, and "light" is not used, any name will do. All the care goes into type, white space, one accent and two or three grounds that change with the story (a light one, a dark one, one full of colour). Name at least two of these grounds under "colours". Pages with a white sheet, a grey shadow and a sans-serif look like a slide: take the real paper, the real form, the real screen, at its real proportions.
+
 look.json:
-{ "aspect": "16:9", "fps": 30, "medium": "studio",
+{ "aspect": "16:9", "fps": 30, "medium": "studio | print | page",
   "colours": { "tin": "#8d959c", "wick": "#ffb347", "soot": "#2a2623" },   // 3 to 6, named after things
   "ink": "#…", "quiet": "#…", "accent": "#…", "ground": "#…",              // words, small words, the pointing colour, what words stand on
   "fonts": { "head": "…", "body": "…", "code": "…" }, "weights": { "head": 600, "body": 450 },

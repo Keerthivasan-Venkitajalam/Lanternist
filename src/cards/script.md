@@ -7,8 +7,8 @@ Order of jobs:
 - "break": what everybody believes, or the usual way, fails. (to 20 %)
 - "name": the name, once, with a verb. (to 30 %)
 - "turn" or "proof": the SAME case, solved in front of the camera by what the project exists for: the real thing goes in, the real result comes out, both large enough to read. (to 50 %)
-- "whole": and that is not all. Everything else it is good for, on one picture, with the things that are already there. Name each, short. After this a stranger could tell a friend what the project does. (8 to 20 %)
-- "part": at most two or three scenes that go deeper, one part and one number each. (to 75 %)
+- "part": at most two or three scenes that go deeper into this same case: why it broke, how it is caught, one number each. (to 75 %)
+- "whole": and that is not all. Everything else it is good for, on one picture, with the things that are already there. Name each, short. After this a stranger could tell a friend what the project does. (8 to 20 %) Behind it stands one more scene at most, and then the end.
 - What it does not do: one plain sentence of the voice, where it fits, with the id of the limit as its fact. Never a scene of its own: it stops the story, and every judge named it the worst fault.
 - "proof": the real thing. If there are pictures of it, show those: its page, its window, its result. Otherwise real output or data, large enough to read. A line of code proves nothing to a stranger. (20 % or more; also set "proof": true on other scenes that show it)
 - "return": the first picture again, changed by what happened. The name, large ("display"), with the logo of the project if it has one, one line that says what it is, the address. Nothing else. It has to look like the last page of something expensive.
@@ -21,6 +21,8 @@ Leave room. Two thirds of the film at most is spoken. After something surprising
 The words on screen never repeat the voice. They are a label, a unit, a quotation, an address. Eleven words at most. Most people watch without sound: read only the words on screen, in order. They have to say what is wrong today, what this is, and what it does, in plain words of three to seven a scene. Labels and code do not count. One headline a scene, large ("title" or "display"), in one place; small words scattered in corners look like slides.
 
 The middle is where films die. Each scene goes deeper into the SAME case instead of opening a new subject. The cause of what broke at the beginning is told right there, not half a minute later.
+
+One truth. A thing that is shown twice has the same number, name and date both times. In one film a file had 10 faults on one screen and showed 1 left, and 2 left on the next: nobody believed either.
 
 One thread. Every scene after the first has "link", and it begins with "but" or "so": "but the slip says another number", "so it adds up every line itself". A scene that could stand anywhere goes out. The hero of the concept plays in every scene except the proof, and one more. New abilities are shown by what the SAME things do, not by a new prop: films that began with a strong picture and then turned into a list of props lost every comparison.
 

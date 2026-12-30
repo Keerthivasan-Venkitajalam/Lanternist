@@ -61,7 +61,7 @@ describe('a film', () => {
     expect(e.message).toContain('"socket":"closed"');
   });
 });
-describe('what a scene is told about itself', () => {
+describe('what a scene is told about itself', { concurrent: true }, () => {
   const make = (world: string, shot: string) => {
     const f = new Film(mkdtempSync(join(tmpdir(), 'lanternist-q-')));
     f.write('look.json', LOOK);
@@ -291,6 +291,9 @@ describe('a script', () => {
       [list] = early.scenes.splice(i, 1);
     early.scenes.splice(3, 0, list!);
     expect(says(early)).toContain('stands between');
+    const late = structuredClone(base);
+    late.scenes.splice(i + 1, 0, { ...late.scenes[3]!, id: 'more' }, { ...late.scenes[3]!, id: 'still-more' });
+    expect(says(late)).toContain('come after the one that names everything');
     const aside = structuredClone(base);
     for (const x of aside.scenes) if (x.job !== 'whole') for (const p of x.says) p.fact = p.fact?.filter((q) => q !== 'one');
     expect(says(aside)).toContain('What the project exists for');

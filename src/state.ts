@@ -38,6 +38,7 @@ export interface State {
   /** The mean colour of each scene, 0 to 1. */
   bright?: Record<string, number[]>;
   /** Where the camera stands in the middle of each scene. */
+  numbers?: Record<string, string[]>;
   views?: Record<string, NonNullable<Info['view']>>;
   /** What the last review found weak and nobody changed. It goes into WHY.md. */
   known?: string[];

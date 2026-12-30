@@ -10,6 +10,10 @@ const Card = z.object({
   person: z.string().optional().describe('For a "case": who it happens to. One human being, not "users"'),
   needs: z.string().optional().describe('For a "case": what this person has to know or do, today'),
   without: z.string().optional().describe('For a "case": what they see or hear, and how it goes wrong'),
+  cost: z
+    .string()
+    .optional()
+    .describe('For a "case": what it costs this person when it goes wrong: money, a date, their health, their job. "Annoying" costs nothing'),
   with: z.string().optional().describe('For a "case": the SAME moment once more, after the project did its work'),
   sentence: z
     .string()
@@ -31,7 +35,9 @@ const Card = z.object({
   breaks: z.string().describe('Where the comparison stops being true'),
   first: z.string().describe('The first picture, so that somebody could draw it'),
   limit: z.string().describe('How a limit of the product is part of the main picture'),
-  medium: z.enum(['studio', 'print']),
+  medium: z
+    .enum(['studio', 'print', 'page'])
+    .describe('studio = solid things in light, print = ink and cut paper, page = real type and tables, flat and sharp'),
   odds: z.number().min(0).max(1).optional().describe('How likely another writer would have this same idea'),
   materials: z.array(z.string()).min(2).max(4),
 });
@@ -270,9 +276,17 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
   for (const [i, c] of list.entries()) {
     const real = c.source === 'case';
     if (real)
-      for (const k of ['person', 'needs', 'without', 'with'] as const)
+      for (const k of ['person', 'needs', 'without', 'cost', 'with'] as const)
         if (wordsOf(c[k] ?? '').length < (k === 'person' ? 2 : 5))
-          f.push(fault(c.id, `"${k}" is not told`, 'A case is one person, what they need, how it goes without, and the same moment with it'));
+          f.push(
+            fault(
+              c.id,
+              `"${k}" is not told`,
+              k === 'cost'
+                ? 'What does this person lose? Nobody loses anything over an annual report: then take another document, another hour, another person'
+                : 'A case is one person, what they need, how it goes without, what that costs them, and the same moment with it',
+            ),
+          );
     if (used.has(c.id)) f.push(fault(c.id, 'Two concepts have this id', 'Give each its own'));
     used.add(c.id);
     const all = plain(`${c.sentence} ${c.first}`),

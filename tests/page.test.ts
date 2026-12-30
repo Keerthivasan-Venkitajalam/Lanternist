@@ -1,0 +1,57 @@
+// A shot that is a page: real html, laid out by the browser, photographed and measured.
+import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { tmpdir } from 'node:os';
+import { join } from 'node:path';
+import { afterAll, beforeAll, expect, it } from 'vitest';
+import { Theatre } from '../src/browser.ts';
+import { Film } from '../src/film.ts';
+import { LOOK, SCRIPT } from './sample.ts';
+
+const dir = mkdtempSync(join(tmpdir(), 'lanternist-p-')),
+  first = SCRIPT.scenes[0]!,
+  put = (play: string, more = '') =>
+    writeFileSync(
+      join(dir, 'film', 'shots', `${first.id}.mjs`),
+      `export default { page: { html: '<table data-hero><tr id="a"><td>one ring</td></tr><tr id="b"><td>two</td></tr></table><p id="n" class="display">0</p><h2 class="title fixed" data-word="0"></h2>${more}', css: '.stage{background:#fff;color:#111} table{margin:300px 200px 40px;font-size:60px} p{margin-left:200px} h2{position:absolute;right:80px;bottom:80px}', play(t, p, w, kit) { ${play} } } };`,
+    );
+let th: Theatre;
+beforeAll(async () => {
+  mkdirSync(join(dir, 'film', 'shots'), { recursive: true });
+  writeFileSync(join(dir, 'film', 'look.json'), JSON.stringify(LOOK));
+  writeFileSync(
+    join(dir, 'film', 'script.json'),
+    JSON.stringify({ ...SCRIPT, scenes: [{ ...first, words: [{ text: 'Counted once', from: 0, to: 60, role: 'title' }] }] }),
+  );
+  writeFileSync(join(dir, 'film', 'world.mjs'), 'export default () => ({});');
+  put(
+    "p.arrive(t, 'tr', 0.2); p.count(t, '#n', 1, 2, 1400); if (t > 1.5) p.$('#a').remove(); p.mark('#b', t / 2); p.camera(t, [[0, {}], [3, { at: '#b', fill: 0.5 }]]);",
+  );
+  th = new Theatre(new Film(dir));
+  await th.open();
+});
+afterAll(async () => {
+  await th.close();
+  rmSync(dir, { recursive: true, force: true, maxRetries: 3 });
+});
+const at = (t: number) => th.shoot({ times: [t], width: 640, samples: 1, measure: true });
+it('is the same picture whenever it is asked for', async () => {
+  const a = await at(1),
+    late = await at(2.9),
+    b = await at(1);
+  expect(late.jpeg.equals(a.jpeg)).toBe(false);
+  expect(b.jpeg.equals(a.jpeg)).toBe(true);
+});
+it('knows what can be read, how large, and what a running number says in the end', async () => {
+  const { info } = await at(1.3),
+    all = info.prints!.map((x) => x.text);
+  expect(all).toEqual(expect.arrayContaining(['one ring', 'two', '1,400', 'Counted once']));
+  expect(info.boxes.find((x) => x.text === 'Counted once')!.contrast).toBeGreaterThan(10);
+  expect(info.hero).toBeGreaterThan(0.05);
+});
+it('says what is wrong with a selector, a script and a picture that is not there', async () => {
+  put("p.arrive(t, '.rows', 0);");
+  await th.load();
+  await expect(at(1)).rejects.toThrow(/nothing in the html is ".rows"/);
+  put('', '<img src="assets/none.png">');
+  await expect(th.load()).rejects.toThrow(/none\.png is not there/);
+});

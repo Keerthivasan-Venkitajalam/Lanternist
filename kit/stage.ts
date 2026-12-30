@@ -4,6 +4,7 @@ import { along, useWay, between, extent, full, type Full, type Path } from './ca
 import { PRESSES } from './press.ts';
 import { Ink, type C2 } from './ink.ts';
 import { makeKit, type Kit } from './kit.ts';
+import { Page, type PageShot } from './page.ts';
 import { LIGHTS, Studio, type Finish, type Light, type Room } from './studio.ts';
 import { clamp, ease } from './time.ts';
 import { Type, type Box, type Inks, type Role, type Slot } from './type.ts';
@@ -20,6 +21,8 @@ interface Shot {
   enter?: 'cut' | 'dissolve' | 'black' | 'travel';
   enterSeconds?: number;
   play?: (t: number, w: World, kit: Kit, live: { light: Light; length: number }) => void;
+  /** A flat page of html instead of a room: sharp type, real tables, lines that are drawn over them. */
+  page?: PageShot;
   draw?: (ink: Ink, t: number, w: World, kit: Kit, length: number) => void;
   words?: (type: Type, t: number, w: World, kit: Kit, length: number) => void;
   subject?: (w: World) => THREE.Object3D | THREE.Object3D[];
@@ -148,9 +151,12 @@ const lit = (base: Light, more?: string | Partial<Light>): Light => {
   return c;
 };
 
-let film: Film, studio: Studio, kit: Kit, world: World, shots: Map<string, Shot>, restore: Kept, views: Map<string, [number, Full][]>;
+let film: Film, studio: Studio, kit: Kit, world: World, shots: Map<string, Shot>, pages: Map<string, Page>, restore: Kept, views: Map<string, [number, Full][]>;
 const paper = document.createElement('canvas'),
-  page = document.createElement('canvas');
+  page = document.createElement('canvas'),
+  /** Over a page of html: the words of the script, on glass. */
+  glass = document.createElement('canvas'),
+  night = document.createElement('div');
 
 async function load(f: Film) {
   film = f;
@@ -186,10 +192,44 @@ async function load(f: Film) {
   studio.mirror(studio.root, look.light.shine);
   studio.mirror(studio.room, look.light.shine);
   restore = remember(studio.root);
+  pages = new Map();
+  for (const s of f.scenes) {
+    const q = shots.get(s.id)!.page;
+    if (!q) continue;
+    if (!q.html) throw new Error(`shots/${s.id}.mjs: page has no html`);
+    const say = (x: PageShot['css'] | PageShot['html']) => (typeof x === 'function' ? x(world, kit) : (x ?? '')),
+      { inks, colours } = look,
+      p = new Page(
+        s.id,
+        say(q.html),
+        say(q.css),
+        {
+          '--ground': inks.ground,
+          '--ink': inks.ink,
+          '--quiet': inks.quiet,
+          '--accent': inks.accent,
+          '--head': `"${inks.fonts.head}"`,
+          '--body': `"${inks.fonts.body}"`,
+          '--code': `"${inks.fonts.code}"`,
+          '--head-weight': String(inks.weights?.head ?? 600),
+          '--body-weight': String(inks.weights?.body ?? 450),
+          ...Object.fromEntries(Object.entries(colours).map(([k, v]) => [`--${k}`, v])),
+        },
+        f.W,
+        f.base,
+      );
+    p.host.style.display = 'none';
+    document.body.append(p.host);
+    await p.ready();
+    pages.set(s.id, p);
+  }
+  night.style.cssText = 'position:absolute;inset:0;background:#000;display:none';
+  glass.style.cssText = 'position:absolute;left:0;top:0;display:none';
+  if (pages.size) document.body.append(glass, night);
   views = new Map();
   for (const s of f.scenes) {
     const shot = shots.get(s.id)!;
-    if (shot.draw) continue;
+    if (shot.draw || shot.page) continue;
     restore();
     only(shot.set);
     const keys = typeof shot.camera === 'function' ? shot.camera(world, kit) : shot.camera;
@@ -298,7 +338,97 @@ export interface Info {
   hero?: number;
   triangles: number;
 }
-async function render(ask: Ask): Promise<{ url: string; info: Info }> {
+/** A page is not drawn here: it is laid out and stands in the window, and the browser is photographed from outside. */
+function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }; info: Info } {
+  const w = ask.width,
+    h = Math.round((w * 1080) / film.W / 2) * 2,
+    T = RATE[film.look.way.clock] ? posed(ask.times[0]!) : ask.times[0]!,
+    s = sceneAt(T),
+    t = T - s.start,
+    shot = shots.get(s.id)!,
+    i = film.scenes.indexOf(s),
+    before = film.scenes[i - 1],
+    k = shot.enter === 'dissolve' && before && pages.has(before.id) ? ease(t, 0, shot.enterSeconds ?? 0.6) : 1;
+  studio.renderer.domElement.style.display = 'none';
+  const show = (x: Scene, at: number, opacity: number, z: number) => {
+    const p = pages.get(x.id)!;
+    p.host.style.display = 'block';
+    p.host.style.transform = `scale(${w / film.W})`;
+    p.host.style.opacity = String(opacity);
+    p.host.style.zIndex = String(z);
+    p.reset();
+    // A text of the script that has a place in the html stands there, at its time. The others lie over the page.
+    for (const [i, e] of p.homes) {
+      const q = x.words?.[i];
+      if (!q) throw new Error(`shots/${x.id}.mjs: data-word="${i}", but the scene has ${x.words?.length ?? 0} texts in the script, counted from 0`);
+      e.textContent = q.text;
+      e.style.opacity = words ? String(ease(at, q.from, q.from + 0.35) * (q.to > x.seconds - 0.3 ? 1 : 1 - ease(at, q.to - 0.3, q.to))) : '0';
+    }
+    shots.get(x.id)!.page!.play?.(at, p, world, kit, x.seconds);
+    return p;
+  };
+  for (const p of pages.values()) p.host.style.display = 'none';
+  if (k < 1) show(before!, before!.seconds + t, 1, 1);
+  const p = show(s, t, k, 2);
+  Object.assign(glass, { width: w, height: h });
+  glass.style.display = 'block';
+  glass.style.zIndex = '3';
+  night.style.zIndex = '4';
+  night.style.display = shot.enter === 'black' && t < (shot.enterSeconds ?? 0.8) ? 'block' : 'none';
+  night.style.opacity = String(1 - ease(t, 0, shot.enterSeconds ?? 0.8));
+  const c = glass.getContext('2d')!;
+  c.scale(w / film.W, h / 1080);
+  const type = new Type(c, film.look.inks, film.W, (q) => ({ x: q.x, y: q.y, z: 0 }), film.look.way.words, false);
+  type.silent = !words;
+  written(
+    type,
+    t,
+    (s.words ?? []).filter((_, n) => !p.homes.has(n)),
+  );
+  shot.words?.(type, t, world, kit, s.seconds);
+  const info: Info = { t: T, scene: s.id, boxes: type.boxes, triangles: 0 };
+  if (ask.measure) {
+    // Marked: these lie on the page and have to be weighed against it.
+    for (const b of info.boxes) b.over = 1;
+    const r = p.read();
+    info.prints = r.texts.map((x) => ({
+      text: x.text,
+      high: x.size / 1080,
+      cut: x.k < 0.6 ? 0 : Math.max(0, -x.x, x.x + x.w - film.W) / Math.max(1, x.w),
+    }));
+    if (r.photos.length) info.photos = r.photos;
+    if (r.hero !== undefined) info.hero = r.hero;
+    for (const x of r.texts)
+      if (x.size > 23 && x.x >= 0 && x.y >= 0 && x.x + x.w <= film.W && x.y + x.h <= 1080)
+        info.boxes.push({ text: x.text, role: x.head ? 'display' : 'page', x: x.x, y: x.y, w: x.w, h: x.h, size: x.size, ink: x.ink, k: x.k });
+  }
+  return { url: '', dom: { w, h }, info };
+}
+/** Measures the words on photographs of the window: one without the words of the script, one with them. */
+async function weigh(boxes: Info['boxes'], bare: string, full: string) {
+  const look = async (url: string) => {
+      const b = await createImageBitmap(await (await fetch(url)).blob()),
+        c = new OffscreenCanvas(b.width, b.height).getContext('2d')!;
+      c.drawImage(b, 0, 0);
+      return c.getImageData(0, 0, b.width, b.height);
+    },
+    [a, z] = await Promise.all([look(bare), look(full)]),
+    k = z.width / film.W;
+  for (const b of boxes) {
+    b.contrast = contrast(z.data, b, z.width, z.height, k);
+    // The letters of a page belong to it. Only the words that lie over it can lie on something.
+    if (!b.over) continue;
+    b.over = crossed(a.data, b, a.width, a.height, k);
+    const air = b.size * 0.4;
+    b.near = crossed(a.data, { ...b, x: b.x - air, y: b.y - air, w: b.w + air * 2, h: b.h + air * 2 }, a.width, a.height, k);
+  }
+  return boxes;
+}
+async function render(ask: Ask): Promise<{ url: string; dom?: { w: number; h: number }; info: Info }> {
+  if (shots.get(sceneAt(ask.times[0]!).id)!.page) return lay(ask, true);
+  studio.renderer.domElement.style.display = '';
+  glass.style.display = night.style.display = 'none';
+  for (const p of pages.values()) p.host.style.display = 'none';
   const w = ask.width,
     h = Math.round((w * 1080) / film.W / 2) * 2,
     f = film.look.finish;
@@ -619,7 +749,7 @@ function crossed(d: Uint8ClampedArray, b: Box, w: number, h: number, k: number) 
 }
 declare global {
   interface Window {
-    stage: { load: typeof load; render: typeof render; thing: typeof thing; lost: () => boolean };
+    stage: { load: typeof load; render: typeof render; lay: typeof lay; weigh: typeof weigh; thing: typeof thing; lost: () => boolean };
   }
 }
-window.stage = { load, render, thing, lost: () => studio.renderer.getContext().isContextLost() };
+window.stage = { load, render, lay, weigh, thing, lost: () => studio.renderer.getContext().isContextLost() };

@@ -3,7 +3,7 @@ import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
 import { createServer, type Server } from 'node:http';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
-import { chromium, type Browser, type Page } from 'playwright-core';
+import { chromium, type Browser, type CDPSession, type Page } from 'playwright-core';
 import FONTS from './fonts.json' with { type: 'json' };
 import { ASPECT, forStage, type Film } from './film.ts';
 
@@ -39,7 +39,7 @@ const inside = (root: string, p: string) => {
 
 // On every answer, because a worker or a frame brings its own rules. WebSockets do not pass through the route below; this closes them too.
 const CLOSED =
-  "default-src 'self' data: blob:; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; worker-src blob:; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; sandbox allow-scripts allow-same-origin";
+  "default-src 'self' data: blob:; connect-src 'self' data: blob:; img-src 'self' data: blob:; script-src 'self' blob:; style-src 'self' 'unsafe-inline'; worker-src blob:; frame-src 'none'; object-src 'none'; form-action 'none'; base-uri 'none'; sandbox allow-scripts allow-same-origin";
 /** Waits for the page, but not for ever: a film with an endless loop in it must not hold up everything else. */
 const within = <T>(work: Promise<T>, seconds: number, what: string) => {
   let t: NodeJS.Timeout;
@@ -86,6 +86,11 @@ export interface Info {
   hero?: number;
   triangles: number;
 }
+interface Drawn {
+  url: string;
+  dom?: { w: number; h: number };
+  info: Info;
+}
 export interface Shoot {
   times: number[];
   width: number;
@@ -98,6 +103,7 @@ export interface Shoot {
 export class Theatre {
   private browser?: Browser;
   private page?: Page;
+  private lens?: CDPSession;
   private server?: Server;
   gpu = '?';
   problems: string[] = [];
@@ -163,6 +169,8 @@ export class Theatre {
       return okay ? route.continue() : route.abort();
     });
     this.page = await context.newPage();
+    await this.page.setViewportSize({ width: 1920, height: 1920 });
+    this.lens = await context.newCDPSession(this.page);
     this.page.on('pageerror', (e) => this.problems.push(e.message));
     this.page.on('console', (m) => {
       // The shader compiler of Windows talks about its own rounding on every start.
@@ -215,7 +223,7 @@ export class Theatre {
       let wait: NodeJS.Timeout | undefined;
       const r = await Promise.race([
         this.page!.evaluate(async (a) => {
-          const s = (window as unknown as { stage: { render(a: unknown): Promise<{ url: string; info: Info }>; lost(): boolean } }).stage;
+          const s = (window as unknown as { stage: { render(a: unknown): Promise<Drawn>; lost(): boolean } }).stage;
           const x = await s.render(a);
           return s.lost() ? null : x;
         }, ask),
@@ -228,11 +236,39 @@ export class Theatre {
           throw new Error(this.clean(e));
         })
         .finally(() => clearTimeout(wait));
+      if (r?.dom) return this.photograph(ask, r);
       if (r) return { jpeg: Buffer.from(r.url.slice(r.url.indexOf(',') + 1), 'base64'), info: r.info };
       if (tries > 3) throw new Error(`The graphics card gave no picture at second ${ask.times[0]}. Fewer samples or fewer things may help.`);
       await this.close();
       await this.open();
     }
+  }
+  /** A page of html stands in the window. It is photographed as it is, and measured on the photographs. */
+  private async photograph(ask: Shoot, r: Drawn): Promise<Picture> {
+    const { w, h } = r.dom!,
+      take = async (quality: number) => {
+        const { data } = await within(
+          this.lens!.send('Page.captureScreenshot', { format: 'jpeg', quality, clip: { x: 0, y: 0, width: w, height: h, scale: 1 }, optimizeForSpeed: true }),
+          30,
+          'A photograph of the page',
+        );
+        return data;
+      },
+      full = await take(Math.round((ask.quality ?? 0.95) * 100));
+    if (ask.measure) {
+      await this.page!.evaluate((a) => (window as unknown as { stage: { lay(a: unknown, words: boolean): unknown } }).stage.lay(a, false), ask);
+      const bare = await take(90);
+      r.info.boxes = await this.page!.evaluate(
+        ([b, x, y]) =>
+          (window as unknown as { stage: { weigh(b: unknown, x: string, y: string): Promise<Info['boxes']> } }).stage.weigh(
+            b,
+            `data:image/jpeg;base64,${x}`,
+            `data:image/jpeg;base64,${y}`,
+          ),
+        [r.info.boxes, bare, full] as const,
+      );
+    }
+    return { jpeg: Buffer.from(full, 'base64'), info: r.info };
   }
   /** Every thing the world returned, by itself. */
   async inventory(most = 12): Promise<{ name: string; parts: number; stuffs: number; blank: boolean; size: number; low: number; jpeg: Buffer }[]> {
