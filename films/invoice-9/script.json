@@ -1,0 +1,382 @@
+{
+ "title": "Behind the page",
+ "bpm": 80,
+ "silent": "An ordinary PDF invoice has nothing behind it that software can read. eu-einvoice writes real e-invoices from one JSON, six national formats, adds up the ones you receive and refuses a wrong total, and lets you type one and be told what is wrong.",
+ "scenes": [
+  {
+   "id": "sheet",
+   "beats": 8,
+   "job": "open",
+   "sees": "One ordinary A4 invoice from Atelier Lumière, filling the frame, a degree off straight, the date 28 December 2026 readable.",
+   "changes": "The sheet slides in and settles.",
+   "says": [
+    {
+     "at": 0.8,
+     "text": "Lea sends an invoice as a PDF."
+    },
+    {
+     "at": 3.4,
+     "text": "It looks perfectly fine."
+    }
+   ],
+   "words": [
+    {
+     "text": "An ordinary PDF invoice",
+     "from": 1,
+     "to": 5.8,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.5,
+     "sound": "paper"
+    }
+   ]
+  },
+  {
+   "id": "empty",
+   "beats": 16,
+   "link": "but the software at the other end cannot read a picture",
+   "job": "break",
+   "sees": "The same PDF page. It swings aside to show its back: nothing stands behind it. The customer software beside it reads the fields: lines, VAT, total, each stays empty.",
+   "changes": "The page turns and the empty fields are tried one by one.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "Her customer in Gent opens it."
+    },
+    {
+     "at": 3,
+     "text": "Their software looks for the lines, and finds a page, not data."
+    },
+    {
+     "at": 7.6,
+     "text": "In Belgium, that stopped counting on 1 January 2026.",
+     "fact": [
+      "belgium",
+      "plainpdf"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Nothing behind it to read",
+     "from": 3,
+     "to": 11.8,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 3.4,
+     "sound": "tick"
+    },
+    {
+     "at": 5,
+     "sound": "tick"
+    },
+    {
+     "at": 6.4,
+     "sound": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "beats": 6,
+   "link": "so the engine writes the part behind the page",
+   "job": "name",
+   "sees": "The same invoice, and from behind it a blue sheet slides out carrying the same lines as XML. The name eu-einvoice beside it.",
+   "changes": "The blue sheet slides out.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "So eu-einvoice writes what a machine reads."
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice writes e-invoices",
+     "from": 0.4,
+     "to": 4.4,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "whoosh"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "beats": 20,
+   "link": "so the same case goes through as data",
+   "job": "turn",
+   "sees": "The real JSON of this invoice on the left goes in; the PDF page in the middle and behind it the real Peppol UBL in blue come out. One line at a time lights in both; no total is in the JSON, the total is summed down the column.",
+   "changes": "Lines light in both sheets one by one and the total is added up.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "The same invoice goes in as plain data."
+    },
+    {
+     "at": 4.2,
+     "text": "No total in it: the engine adds up every line.",
+     "fact": [
+      "computes"
+     ]
+    },
+    {
+     "at": 9,
+     "text": "Out comes a Peppol invoice, line for line.",
+     "fact": [
+      "formats"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "One JSON in, a real e-invoice out",
+     "from": 0.4,
+     "to": 14.6,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "paper"
+    },
+    {
+     "at": 5,
+     "sound": "tick"
+    },
+    {
+     "at": 5.8,
+     "sound": "tick"
+    },
+    {
+     "at": 7,
+     "sound": "chime"
+    },
+    {
+     "at": 9.2,
+     "sound": "whoosh"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "check",
+   "beats": 18,
+   "link": "but an invoice can also arrive with a wrong total",
+   "job": "part",
+   "sees": "The real screenshot of the Studio checking a received CII file, large; then close on the panel: 1 problem found, the file says 2486.56, its lines add up to 2468.56.",
+   "changes": "The camera goes in on the problem.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "But a file can arrive saying anything."
+    },
+    {
+     "at": 3.6,
+     "text": "This one asks for 2486.56.",
+     "fact": [
+      "caught"
+     ]
+    },
+    {
+     "at": 8.3,
+     "text": "Its lines add up to 2468.56, so it is refused.",
+     "fact": [
+      "caught"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "It adds up what you receive",
+     "from": 0.4,
+     "to": 13,
+     "at": "bottom-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 3.8,
+     "sound": "paper"
+    },
+    {
+     "at": 7,
+     "sound": "wrong"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "studio",
+   "beats": 10,
+   "link": "so Lea can also type it and see it pass",
+   "job": "proof",
+   "sees": "The real Studio screenshot with the form on the left and the same finished invoice on the right, going close to the green line: every rule passes.",
+   "changes": "The camera goes to the green line.",
+   "says": [
+    {
+     "at": 0.9,
+     "text": "And typing by hand, every rule is checked.",
+     "fact": [
+      "studio"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Or type it, and be told",
+     "from": 0.4,
+     "to": 7.2,
+     "at": "bottom-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 2.6,
+     "sound": "chime"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "whole",
+   "beats": 20,
+   "link": "so the same sheet does the other jobs too",
+   "job": "whole",
+   "sees": "The one invoice fills the frame five times in turn: fanned into blue format sheets for Peppol, XRechnung, Croatia, Romania, Poland; then a received file sliding in and marked; then a sum walking down its lines; then the Factur-X PDF with factur-x.xml clipped to it; then the Studio form line turning green. A grey Send stamp says sandbox.",
+   "changes": "One picture follows the other, each the same invoice doing one more thing.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "One invoice, from Brussels to Warsaw.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 3,
+     "text": "It reads what comes back, and adds it up.",
+     "fact": [
+      "inbound",
+      "computes"
+     ]
+    },
+    {
+     "at": 6.2,
+     "text": "A PDF with the data inside.",
+     "fact": [
+      "pdf"
+     ]
+    },
+    {
+     "at": 8.6,
+     "text": "A studio that checks as you type.",
+     "fact": [
+      "studio"
+     ]
+    },
+    {
+     "at": 11.4,
+     "text": "Real Peppol sending needs a certified access point.",
+     "fact": [
+      "sandbox"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Write, read, add up, PDF, Studio",
+     "from": 0.4,
+     "to": 14.6,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.8,
+     "sound": "page"
+    },
+    {
+     "at": 3.2,
+     "sound": "tick"
+    },
+    {
+     "at": 6.4,
+     "sound": "clack"
+    },
+    {
+     "at": 8.8,
+     "sound": "chime"
+    },
+    {
+     "at": 11.6,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "id": "end",
+   "beats": 8,
+   "link": "so the first page now has something behind it",
+   "job": "return",
+   "sees": "The first invoice again, now with the blue sheet behind it; eu-einvoice large, one line, the address.",
+   "changes": "The blue sheet settles behind the page.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "This time, her customer's software can read it."
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 0.4,
+     "to": 6,
+     "at": "left",
+     "role": "display"
+    },
+    {
+     "text": "One JSON in, EU e-invoices out",
+     "from": 1.2,
+     "to": 6,
+     "at": "bottom-left",
+     "role": "line"
+    },
+    {
+     "text": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+     "from": 1.8,
+     "to": 6,
+     "at": "bottom-left",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "paper"
+    },
+    {
+     "at": 2,
+     "sound": "chime"
+    }
+   ]
+  }
+ ]
+}

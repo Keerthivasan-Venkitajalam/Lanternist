@@ -1,0 +1,882 @@
+{
+  "concepts": [
+    {
+      "id": "inside",
+      "source": "case",
+      "person": "Lea, who bills for a small design studio",
+      "needs": "to send an invoice the customer's software accepts",
+      "without": "a PDF that looks right and carries no data",
+      "cost": "A 2,468 euro invoice the customer cannot process, so it is paid late and Lea is blamed",
+      "with": "one JSON becomes the e-invoice, totals added up from its lines",
+      "sentence": "Lea needs to send an invoice their customer may legally require from 1 January, because both a plain PDF and an e-invoice look the same but only one has the lines inside as data.",
+      "maps": [
+        {
+          "picture": "a PDF page",
+          "means": "the invoice a person reads"
+        },
+        {
+          "picture": "the XML slid out from behind the page",
+          "means": "the invoice a machine reads"
+        },
+        {
+          "picture": "a line of the table lighting in both",
+          "means": "the same fact in two forms"
+        },
+        {
+          "picture": "the total computed under the column",
+          "means": "no total is typed"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals 2486.56 and 2468.56"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar line, 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the one JSON fans out into Peppol, XRechnung, Factur-X, Croatian, Romanian, Polish sheets"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received file slides in and its lines are added again"
+        },
+        {
+          "fact": "computes",
+          "shown": "a running sum walks down the lines"
+        },
+        {
+          "fact": "pdf",
+          "shown": "the page turns over and factur-x.xml is clipped to it"
+        },
+        {
+          "fact": "studio",
+          "shown": "the Studio line turns green as the last field is filled"
+        }
+      ],
+      "turn": "Two pages look identical; behind one there is nothing, behind the other every line stands as data.",
+      "rule": "Whatever a machine can read stands behind the page in blue; a plain PDF has no blue behind it.",
+      "breaks": "A real XML is not a second sheet of paper.",
+      "first": "One ordinary invoice, filling the frame, with 31 December beside it.",
+      "limit": "A stamp slot Send stays grey: sandbox only, no real Peppol.",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "paper white",
+        "ink",
+        "one blue"
+      ]
+    },
+    {
+      "id": "eighteen",
+      "source": "case",
+      "person": "somebody in accounts payable",
+      "needs": "to pay the right amount",
+      "without": "18 euros too much goes out",
+      "cost": "18 euros paid too much, and their name on the payment run",
+      "with": "the file is refused with the two numbers",
+      "sentence": "Somebody in accounts needs to pay a supplier and two swapped digits stand in the way, because both the eye and the payment run read the total while the engine adds up the lines.",
+      "maps": [
+        {
+          "picture": "the received invoice",
+          "means": "the file"
+        },
+        {
+          "picture": "the amount field 2486.56",
+          "means": "what the file claims"
+        },
+        {
+          "picture": "the lines added one by one",
+          "means": "the check"
+        },
+        {
+          "picture": "the red 18.00 between the two sums",
+          "means": "the fault"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals 2486.56 and 2468.56"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar line, 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the corrected invoice leaves in six formats"
+        },
+        {
+          "fact": "inbound",
+          "shown": "the received file is the case itself"
+        },
+        {
+          "fact": "computes",
+          "shown": "the sum is run down the lines"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a Factur-X PDF arrives and opens"
+        },
+        {
+          "fact": "studio",
+          "shown": "the Studio shows 1 problem found"
+        }
+      ],
+      "turn": "A tidy invoice says 2486.56; the lines add up to 2468.56.",
+      "rule": "Claimed numbers are red, added numbers are black.",
+      "breaks": "The engine does not pay or block payment.",
+      "first": "A large amount to pay, alone.",
+      "limit": "The fix is left to the supplier: nothing is sent over real Peppol.",
+      "medium": "page",
+      "odds": 0.6,
+      "materials": [
+        "paper white",
+        "ink",
+        "red"
+      ]
+    },
+    {
+      "id": "firstday",
+      "source": "case",
+      "person": "a new bookkeeper",
+      "needs": "to issue two invoices in two countries",
+      "without": "rejected files and rule codes",
+      "cost": "The invoice bounces on the first day and the money arrives a month late",
+      "with": "the Studio says what to fill in",
+      "sentence": "A new bookkeeper on their first day needs to send a Belgian and a German invoice and two rulebooks stand in the way, because both want the same facts written differently.",
+      "maps": [
+        {
+          "picture": "one filled form",
+          "means": "the JSON"
+        },
+        {
+          "picture": "two finished files",
+          "means": "the formats"
+        },
+        {
+          "picture": "a red field name",
+          "means": "a missing rule"
+        },
+        {
+          "picture": "the sum under the lines",
+          "means": "computed totals"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals 2486.56 and 2468.56"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar line, 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one form, a tab per country"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a supplier file is dropped on the form"
+        },
+        {
+          "fact": "computes",
+          "shown": "the total field cannot be typed"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a PDF button"
+        },
+        {
+          "fact": "studio",
+          "shown": "plain-words problems beside fields"
+        }
+      ],
+      "turn": "The same form sent to Germany is refused for one missing reference, in plain words.",
+      "rule": "A field with a problem has a red edge.",
+      "breaks": "Real Studio has more fields.",
+      "first": "An empty form and a deadline.",
+      "limit": "Send says rehearsal.",
+      "medium": "page",
+      "odds": 0.45,
+      "materials": [
+        "ui white",
+        "ink",
+        "green"
+      ]
+    },
+    {
+      "id": "press",
+      "source": "object",
+      "sentence": "The engine is a pressure cooker, because both never trust what is written on a sealed lid: every ingredient, like every line, is added up again.",
+      "maps": [
+        {
+          "picture": "the lid",
+          "means": "validation"
+        },
+        {
+          "picture": "the valve",
+          "means": "a rule id"
+        },
+        {
+          "picture": "ingredients",
+          "means": "invoice lines"
+        },
+        {
+          "picture": "steam",
+          "means": "a finished file"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals 2486.56 and 2468.56"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar line, 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six spouts of the pressure cooker pour six formats"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a sealed jar arrives, its lid is opened and the ingredients weighed"
+        },
+        {
+          "fact": "computes",
+          "shown": "the ingredients are added on the lid one by one"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a spout fills a tin with its label and contents"
+        },
+        {
+          "fact": "studio",
+          "shown": "the valve gauge shows words while the lid closes"
+        }
+      ],
+      "turn": "The lid will not close on a wrong sum.",
+      "rule": "Nothing leaves while a gauge is red.",
+      "breaks": "Cooking changes contents; the engine does not.",
+      "first": "A closed pot.",
+      "limit": "One spout is capped: real Peppol.",
+      "medium": "studio",
+      "odds": 0.02,
+      "materials": [
+        "steel",
+        "brass"
+      ]
+    },
+    {
+      "id": "tea",
+      "source": "trade",
+      "sentence": "The engine is a tea blender, because both weigh every ingredient and never trust the label on the tin.",
+      "maps": [
+        {
+          "picture": "tins",
+          "means": "lines"
+        },
+        {
+          "picture": "the scale",
+          "means": "the addition"
+        },
+        {
+          "picture": "the tin label",
+          "means": "stated total"
+        },
+        {
+          "picture": "packets",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals 2486.56 and 2468.56"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar line, 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one blend, six packets"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a returned tin is weighed"
+        },
+        {
+          "fact": "computes",
+          "shown": "grams summed"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a gift tin with the list inside"
+        },
+        {
+          "fact": "studio",
+          "shown": "the scale needle moves while filling"
+        }
+      ],
+      "turn": "You believe the tin label, then the scale needle stops short of it and the label is shown to claim more than is inside.",
+      "rule": "The scale outranks the label.",
+      "breaks": "Money is not weight.",
+      "first": "A brass scale.",
+      "limit": "The shop door stays shut: no real network.",
+      "medium": "studio",
+      "odds": 0.03,
+      "materials": [
+        "brass",
+        "kraft paper"
+      ]
+    },
+    {
+      "id": "ferry",
+      "source": "place",
+      "sentence": "Sending is a ferry landing, because both never take the written total on trust: tickets and heads are added up again.",
+      "maps": [
+        {
+          "picture": "tickets",
+          "means": "invoices"
+        },
+        {
+          "picture": "the gangway",
+          "means": "validation"
+        },
+        {
+          "picture": "boats",
+          "means": "country formats"
+        },
+        {
+          "picture": "the moored empty berth",
+          "means": "real Peppol"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals 2486.56 and 2468.56"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar line, 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six boats of country formats leave the gangway"
+        },
+        {
+          "fact": "inbound",
+          "shown": "arriving tickets are counted at the gangway again"
+        },
+        {
+          "fact": "computes",
+          "shown": "heads on the boats are added line by line"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a ticket with a stub inside goes on the boats"
+        },
+        {
+          "fact": "studio",
+          "shown": "the gangway validation says which tickets are missing"
+        }
+      ],
+      "turn": "The manifest says one more than the heads.",
+      "rule": "Count heads, not the manifest.",
+      "breaks": "Invoices are not passengers.",
+      "first": "A landing with one ticket.",
+      "limit": "A berth with no boat.",
+      "medium": "print",
+      "odds": 0.08,
+      "materials": [
+        "cut paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "winter",
+      "source": "place",
+      "sentence": "Deadlines are a greenhouse in winter, because both have rows that must be ready on their own date.",
+      "maps": [
+        {
+          "picture": "rows",
+          "means": "countries"
+        },
+        {
+          "picture": "labels",
+          "means": "dates"
+        },
+        {
+          "picture": "seed packet",
+          "means": "one JSON"
+        },
+        {
+          "picture": "shoots",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals 2486.56 and 2468.56"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar line, 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six rows of formats grow from one seed packet"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a bought plant in the rows has its labels checked"
+        },
+        {
+          "fact": "computes",
+          "shown": "shoots in the rows are added against the labels"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a seed packet with its labels inside the pot"
+        },
+        {
+          "fact": "studio",
+          "shown": "labels in the rows turn to words as the seed packet is filled"
+        }
+      ],
+      "turn": "A full row counted again has one too many on its tag.",
+      "rule": "Tags are checked against plants.",
+      "breaks": "Plants grow; files do not.",
+      "first": "Frost on glass.",
+      "limit": "An empty bed: Spain.",
+      "medium": "print",
+      "odds": 0.05,
+      "materials": [
+        "cut paper",
+        "glass"
+      ]
+    },
+    {
+      "id": "leaflet",
+      "source": "genre",
+      "sentence": "The film is an instruction leaflet, because both show one action per step: every line is added up again.",
+      "maps": [
+        {
+          "picture": "step panel 1",
+          "means": "JSON in"
+        },
+        {
+          "picture": "panel 2",
+          "means": "totals added"
+        },
+        {
+          "picture": "panel 3",
+          "means": "format out"
+        },
+        {
+          "picture": "a crossed panel",
+          "means": "refused file"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals 2486.56 and 2468.56"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar line, 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "step panel 1 JSON in, then panel 3 format out six ways"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a crossed panel shows a refused file at step panel 2"
+        },
+        {
+          "fact": "computes",
+          "shown": "panel 2 totals added line by line in the step panel"
+        },
+        {
+          "fact": "pdf",
+          "shown": "panel 3 format out draws a page with a tab inside"
+        },
+        {
+          "fact": "studio",
+          "shown": "step panel 1 lights each box as a finger fills it"
+        }
+      ],
+      "turn": "Panel 2 shows the sum differing from the printed one.",
+      "rule": "Crossed means refused.",
+      "breaks": "Leaflets have no live state.",
+      "first": "Panel 1, one hand, one file.",
+      "limit": "A panel crossed: no real sending.",
+      "medium": "page",
+      "odds": 0.1,
+      "materials": [
+        "paper",
+        "line art"
+      ]
+    },
+    {
+      "id": "tapestry",
+      "source": "genre",
+      "sentence": "The rules are a tapestry, because both never take the hem total on trust: every thread, like every line, is added up again.",
+      "maps": [
+        {
+          "picture": "threads",
+          "means": "lines"
+        },
+        {
+          "picture": "the hem number",
+          "means": "total"
+        },
+        {
+          "picture": "weavers",
+          "means": "formats"
+        },
+        {
+          "picture": "a red thread",
+          "means": "a fault"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals 2486.56 and 2468.56"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar line, 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "weavers make six formats from the same threads"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a foreign cloth arrives and its threads are counted"
+        },
+        {
+          "fact": "computes",
+          "shown": "the threads are added against the hem number"
+        },
+        {
+          "fact": "pdf",
+          "shown": "the weavers line the cloth with a second layer of threads"
+        },
+        {
+          "fact": "studio",
+          "shown": "the hem number changes while threads are woven"
+        }
+      ],
+      "turn": "The hem claims more threads than the cloth has.",
+      "rule": "Count the threads.",
+      "breaks": "Cloth is not data.",
+      "first": "A loom close up.",
+      "limit": "A frayed edge: not covered.",
+      "medium": "print",
+      "odds": 0.03,
+      "materials": [
+        "wool paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "xray",
+      "source": "artefact",
+      "sentence": "The invoice is an X-ray, because both do not trust the surface: every line under it is added up again to check the written total.",
+      "maps": [
+        {
+          "picture": "the PDF page",
+          "means": "surface"
+        },
+        {
+          "picture": "the XML beneath",
+          "means": "inside"
+        },
+        {
+          "picture": "a scan line",
+          "means": "the reader"
+        },
+        {
+          "picture": "red on the total",
+          "means": "mismatch"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals 2486.56 and 2468.56"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar line, 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the insides rewrite themselves per country"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a foreign page is scanned"
+        },
+        {
+          "fact": "computes",
+          "shown": "the scan line adds"
+        },
+        {
+          "fact": "pdf",
+          "shown": "the XML sits within the PDF"
+        },
+        {
+          "fact": "studio",
+          "shown": "fields light as you type"
+        }
+      ],
+      "turn": "The surface is perfect; inside, the sum does not hold.",
+      "rule": "Inside is shown only under the scan line.",
+      "breaks": "A PDF is not flesh.",
+      "first": "A page under a scan line.",
+      "limit": "Plain PDF shows nothing inside.",
+      "medium": "page",
+      "odds": 0.25,
+      "materials": [
+        "paper",
+        "blue"
+      ]
+    },
+    {
+      "id": "cut",
+      "source": "artefact",
+      "sentence": "The product is its own output pulled apart, because both show the total written in the file beside every line added up again.",
+      "maps": [
+        {
+          "picture": "the total 2468.56",
+          "means": "one number"
+        },
+        {
+          "picture": "the lines it comes from",
+          "means": "source"
+        },
+        {
+          "picture": "its place in each XML",
+          "means": "formats"
+        },
+        {
+          "picture": "a different number",
+          "means": "a received fault"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals 2486.56 and 2468.56"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar line, 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the number flies into six XML tags"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a received tag is read back"
+        },
+        {
+          "fact": "computes",
+          "shown": "lines converge into it"
+        },
+        {
+          "fact": "pdf",
+          "shown": "the number printed on the PDF"
+        },
+        {
+          "fact": "studio",
+          "shown": "the number follows typing"
+        }
+      ],
+      "turn": "You believe the big total is right, then the lines it comes from add up to less and it splits into two numbers.",
+      "rule": "One number, one colour.",
+      "breaks": "Tags differ per format.",
+      "first": "A huge 2468.56.",
+      "limit": "A tag not written: Spain.",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "ink",
+        "blue"
+      ]
+    },
+    {
+      "id": "bee",
+      "source": "trade",
+      "sentence": "The engine is a beekeeper counting frames, because both never take the written total on the hive on trust: every frame, like every line, is added up again.",
+      "maps": [
+        {
+          "picture": "frames",
+          "means": "invoice lines"
+        },
+        {
+          "picture": "the chalk total on the hive",
+          "means": "stated total"
+        },
+        {
+          "picture": "jars",
+          "means": "formats"
+        },
+        {
+          "picture": "a red chalk ring",
+          "means": "a fault"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals 2486.56 and 2468.56"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar line, 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one comb of frames fills six jars"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a neighbour hive arrives and its frames are counted"
+        },
+        {
+          "fact": "computes",
+          "shown": "frames are added to a chalk total"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a jar with a label inside"
+        },
+        {
+          "fact": "studio",
+          "shown": "the chalk total follows the frames as they go in"
+        }
+      ],
+      "turn": "You believe the chalk total on the hive until the frames are lifted out and there is one fewer than it says.",
+      "rule": "Chalk is a claim, frames are facts.",
+      "breaks": "Honey is not money.",
+      "first": "A hive with a chalk number.",
+      "limit": "An empty jar: no real Peppol.",
+      "medium": "studio",
+      "odds": 0.02,
+      "materials": [
+        "wood",
+        "glass"
+      ]
+    }
+  ],
+  "out": [
+    {
+      "id": "contact",
+      "source": "object",
+      "sentence": "The formats are a photographic contact sheet, because both are many prints of one negative.",
+      "maps": [
+        {
+          "picture": "the negative",
+          "means": "the JSON"
+        },
+        {
+          "picture": "frames",
+          "means": "formats"
+        },
+        {
+          "picture": "the loupe",
+          "means": "validation"
+        },
+        {
+          "picture": "a crossed frame",
+          "means": "a rejected file"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "the two totals 2486.56 and 2468.56"
+        },
+        {
+          "fact": "germany",
+          "sets": "the date on the calendar line, 1 January 2027"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six frames of one negative"
+        },
+        {
+          "fact": "inbound",
+          "shown": "a stranger print is held to the light"
+        },
+        {
+          "fact": "computes",
+          "shown": "frame numbers summed"
+        },
+        {
+          "fact": "pdf",
+          "shown": "one frame enlarged to a page"
+        },
+        {
+          "fact": "studio",
+          "shown": "the darkroom tray develops as you type"
+        }
+      ],
+      "turn": "One frame says 2486.56 although its negative cannot.",
+      "rule": "Every frame shows the same lines.",
+      "breaks": "Formats are not crops.",
+      "first": "One negative on a light table.",
+      "limit": "An empty last frame: Spain.",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "film",
+        "light"
+      ]
+    }
+  ]
+}

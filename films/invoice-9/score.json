@@ -1,0 +1,75 @@
+{
+  "chords": [
+    1,
+    4,
+    6,
+    5
+  ],
+  "scenes": {
+    "sheet": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "empty": {
+      "play": [
+        "strings"
+      ],
+      "energy": 1,
+      "chords": [
+        6,
+        6,
+        4,
+        4
+      ]
+    },
+    "name": {
+      "play": [
+        "felt"
+      ],
+      "energy": 2
+    },
+    "turn": {
+      "play": [
+        "felt",
+        "strings"
+      ],
+      "energy": 2
+    },
+    "check": {
+      "play": [
+        "strings"
+      ],
+      "energy": 1,
+      "chords": [
+        2,
+        6
+      ]
+    },
+    "studio": {
+      "play": [
+        "felt"
+      ],
+      "energy": 2
+    },
+    "whole": {
+      "play": [
+        "felt",
+        "strings"
+      ],
+      "energy": 3
+    },
+    "end": {
+      "play": [
+        "felt",
+        "strings"
+      ],
+      "energy": 1,
+      "chords": [
+        4,
+        1
+      ]
+    }
+  }
+}

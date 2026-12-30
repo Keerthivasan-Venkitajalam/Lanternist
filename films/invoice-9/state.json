@@ -1,0 +1,443 @@
+{
+  "film": "eu-einvoice",
+  "seed": 3854879980,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 1,
+    "script": 1,
+    "seen-empty": 1,
+    "seen-sheet": 1,
+    "seen-name": 1,
+    "seen-turn": 1,
+    "seen-studio": 1,
+    "seen-check": 1,
+    "seen-whole": 0,
+    "seen-end": 1,
+    "sound": 1,
+    "review": 3
+  },
+  "takes": {
+    "sheet": [
+      {
+        "n": 1,
+        "hash": "df8eace257b7",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "59d6f7d3e716",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "86fb018f57d2",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "empty": [
+      {
+        "n": 1,
+        "hash": "29faa305b3b7",
+        "hard": 21,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "42eb375546f6",
+        "hard": 13,
+        "soft": 3
+      },
+      {
+        "n": 3,
+        "hash": "26321ba4ef59",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 4,
+        "hash": "32f8e2de98f0",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "4481677d733c",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "c72a75824611",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "526e8c8deb5a",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "turn": [
+      {
+        "n": 1,
+        "hash": "24b728326f4e",
+        "hard": 0,
+        "soft": 3
+      },
+      {
+        "n": 2,
+        "hash": "b50be8cb91ea",
+        "hard": 0,
+        "soft": 4
+      },
+      {
+        "n": 3,
+        "hash": "e08930f9f988",
+        "hard": 0,
+        "soft": 3
+      }
+    ],
+    "check": [
+      {
+        "n": 1,
+        "hash": "26d2ca3d1adb",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "095c19956746",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "34fa55c8c666",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "4bb754b99549",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "570736cbe397",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "studio": [
+      {
+        "n": 1,
+        "hash": "fb43ff92d9d2",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "2ee7f2b531c4",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 3,
+        "hash": "917603902c6a",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "ace401b3a2f0",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "6aeeaa88f4c5",
+        "hard": 32,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "40a2022ff699",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 3,
+        "hash": "783345470c0f",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "e2bd07eceed1",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "7ce0faf2ca32",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "2acd29c449dd",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 7,
+        "hash": "847a44d7be02",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "empty": "32f8e2de98f0",
+    "check": "570736cbe397",
+    "studio": "917603902c6a",
+    "end": "847a44d7be02",
+    "sheet": "86fb018f57d2",
+    "turn": "e08930f9f988",
+    "name": "526e8c8deb5a",
+    "whole": "ace401b3a2f0"
+  },
+  "results": [],
+  "let": [
+    {
+      "where": "check at 2.8 s",
+      "says": "43 % of it is full of small detail, most of it middle centre",
+      "why": "none was given"
+    }
+  ],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "inside",
+  "dealt": [
+    {
+      "row": "music",
+      "not": "song",
+      "but": "drone"
+    },
+    {
+      "row": "words",
+      "not": "set",
+      "but": "wiped"
+    }
+  ],
+  "numbers": {
+    "sheet": [
+      "Rue de la Loi 161000 Brussel",
+      "INV-2026-004228 Dec 2026Due 27 Jan 2027",
+      "2",
+      "21%",
+      "1 900.00",
+      "4",
+      "6%",
+      "159.96",
+      "2 468.56 EUR"
+    ],
+    "empty": [
+      "Rue de la Loi 161000 Brussel",
+      "INV-2026-004228 Dec 2026Due 27 Jan 2027",
+      "2",
+      "21%",
+      "1 900.00",
+      "4",
+      "6%",
+      "159.96",
+      "2 059.96",
+      "408.60",
+      "2 468.56 EUR",
+      "In Belgium, that stopped counting on 1 January 2026."
+    ],
+    "name": [
+      "2",
+      "21%",
+      "1 900.00",
+      "4",
+      "6%",
+      "159.96",
+      "2 468.56 EUR",
+      "UBL · Peppol BIS 3.0",
+      "1900.00",
+      "2059.96",
+      "2468.56"
+    ],
+    "turn": [
+      "\"quantity\": 2, \"unitPrice\": 950,",
+      "\"vat\": {\"category\": \"S\", \"rate\": 21}},",
+      "\"quantity\": 4, \"unitPrice\": 39.99,",
+      "\"vat\": {\"category\": \"S\", \"rate\": 6}}",
+      "2",
+      "21%",
+      "1 900.00",
+      "4",
+      "6%",
+      "159.96",
+      "2 468.56 EUR",
+      "1 900.00+ 159.96= 2 059.96",
+      "UBL · Peppol BIS 3.0",
+      "1900.00"
+    ],
+    "check": [
+      "1 problem found",
+      "The file says 2486.56,but its lines add up to 2468.56.",
+      "BR-CO-16",
+      "This one asks for 2486.56.",
+      "Its lines add up to 2468.56, so it is refused."
+    ],
+    "studio": [
+      "€2,468.56"
+    ],
+    "whole": [
+      "urn:fdc:peppol.eu:2017:poacc:billing:3.0",
+      "2 486.56",
+      "Workshop, VAT 21%",
+      "2 299.00",
+      "Books, VAT 6%",
+      "169.56",
+      "2 468.56",
+      "2 468.56 EUR"
+    ],
+    "end": [
+      "2",
+      "21%",
+      "1 900.00",
+      "4",
+      "6%",
+      "159.96",
+      "2 468.56 EUR"
+    ]
+  },
+  "away": [],
+  "grounds": {
+    "sheet": "rgb(18, 53, 47)",
+    "empty": "rgb(18, 53, 47)",
+    "name": "rgb(18, 53, 47)",
+    "turn": "rgb(18, 53, 47)",
+    "check": "rgb(18, 53, 47)",
+    "studio": "rgb(18, 53, 47)",
+    "whole": "rgb(18, 53, 47)",
+    "end": "rgb(18, 53, 47)"
+  },
+  "deep": {
+    "sheet": false,
+    "empty": false,
+    "name": false,
+    "turn": true,
+    "check": false,
+    "studio": false,
+    "whole": false,
+    "end": false
+  },
+  "frames": {
+    "sheet": [
+      0.43407564163208007,
+      0.17457252785011573,
+      0.5386463165283203,
+      1.273489945023148
+    ],
+    "empty": [
+      0.36387812296549477,
+      0.08005440323441117,
+      0.35635350545247396,
+      0.8404760290075232
+    ],
+    "name": [
+      0.3427965799967448,
+      0.21782095167371962,
+      0.3457728703816732,
+      0.8080630267107928
+    ],
+    "turn": [
+      0.5242048581441243,
+      0.19965541980884693,
+      0.3326945940653483,
+      0.7931386876989294
+    ],
+    "end": [
+      0.5377597173055013,
+      0.19570671364113137,
+      0.3728752136230469,
+      0.5733506944444444
+    ]
+  },
+  "lit": {
+    "sheet": true,
+    "empty": true,
+    "name": true,
+    "turn": false,
+    "check": true,
+    "studio": true,
+    "whole": false,
+    "end": false
+  },
+  "bright": {
+    "sheet": [
+      0.4427142678829685,
+      0.5145514932824822,
+      0.5189572667029821
+    ],
+    "empty": [
+      0.23785946577705938,
+      0.30403909086781394,
+      0.3002239015976605
+    ],
+    "name": [
+      0.19543032861290274,
+      0.2968965028140722,
+      0.3379452500908018
+    ],
+    "turn": [
+      0.1966436092955605,
+      0.3065690359477408,
+      0.29526899509807236
+    ],
+    "end": [
+      0.2354471337145564,
+      0.35298693945170173,
+      0.3749041961692475
+    ],
+    "check": [
+      0.40239106753807863,
+      0.44220315904130686,
+      0.4423373275235429
+    ],
+    "studio": [
+      0.34905288897964465,
+      0.4028690881444769,
+      0.4039406658496843
+    ],
+    "whole": [
+      0.27443595679007016,
+      0.3815373093681833,
+      0.3733518518518974
+    ]
+  },
+  "views": {},
+  "draft": "59254f7b6590",
+  "weakest": {},
+  "reviewed": "59254f7b6590",
+  "known": [
+    "turn: Long, with little movement.",
+    "whole: Country formats are shown only as identifier strings.",
+    "name: The blue sheet comes from the frame edge rather than from behind the invoice."
+  ]
+}

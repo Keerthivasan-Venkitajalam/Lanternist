@@ -569,6 +569,37 @@ export const FILMS = [
     ],
   },
   {
+    id: 'invoice-9',
+    engine: 9,
+    name: 'eu-einvoice, a page is not data',
+    about: 'Writes and checks invoices for Europe. Made by Claude Sonnet with the engine, from one sentence',
+    day: '30 Dec',
+    verdict: 'lost',
+    paper: 'buff',
+    blind: 9,
+    lesson: 'Clear is not enough. It explains the problem better than the other film, and nobody remembers a picture from it.',
+    slides: [
+      [
+        15,
+        'Nothing behind it to read',
+        'The invoice turns round and its back is empty. Beside it the customer’s software looks for lines and finds none. All four judges understood that without sound.',
+        'Kept: show who has the problem, and what is missing.',
+      ],
+      [
+        36,
+        'Cards on a wall',
+        'Data goes in, an invoice comes out, line for line. It is all true and all flat. “Neat animated slides”, said a judge.',
+        'A film needs one thing you can only see here.',
+      ],
+      [
+        62,
+        'A list used as a headline',
+        'Write, read, add up, PDF, Studio. Five cards pass by, and Lea, who had the problem, is gone until the last line.',
+        'What it can do has to happen inside the story.',
+      ],
+    ],
+  },
+  {
     id: 'plain-invoice',
     name: 'eu-einvoice, without the engine',
     about: 'The same model, the same project, no lanternist',
@@ -627,12 +658,12 @@ export const STEPS = [
 ];
 // How four judges voted, engine to plain film. From docs/blind-*.
 export const VOTES = [
-  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4]],
-  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0]],
-  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0]],
-  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1]],
-  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1]],
-  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0]],
+  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4]],
+  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0]],
+  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0]],
+  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0]],
+  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0]],
 ];
 // The pictures that went with the films and the posts: file, repository, what is on it.
 export const STILLS = [
@@ -644,7 +675,7 @@ export const STILLS = [
   ['project-root', 'critwall', 'You only see the front: a web page taken apart into its layers.'],
 ];
 // One column for each round of the vote.
-export const ROUNDS = ['Invoice 1', 'Invoice 2', 'Invoice 3', 'Invoice 4', 'ClearTag 1', 'ClearTag 2', 'ClearTag 3', 'ClearTag 4'];
+export const ROUNDS = ['Invoice 1', 'Invoice 2', 'Invoice 3', 'Invoice 4', 'ClearTag 1', 'ClearTag 2', 'ClearTag 3', 'ClearTag 4', 'Invoice 5'];
 // The film that stands in the gate first.
 export const FIRST = 'critwall';
 // What the server really answered on the way to the newest film, word for word.
@@ -656,7 +687,7 @@ export const SENT_BACK = {
 };
 // The two films of the vote on the page.
 export const JURY = {
-  engine: 'cleartag-8',
-  plain: 'plain-cleartag',
-  said: 'All four judges understood the engine’s film without sound. All four would rather have published the other one.',
+  engine: 'invoice-9',
+  plain: 'plain-invoice',
+  said: 'All four judges understood the engine’s film better without sound. All four would rather have published the other one.',
 };

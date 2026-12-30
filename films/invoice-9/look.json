@@ -1,0 +1,57 @@
+{
+ "aspect": "16:9",
+ "fps": 30,
+ "medium": "page",
+ "colours": {
+  "sheet": "#fbfbf8",
+  "ink": "#17202b",
+  "machine blue": "#2f6bea",
+  "night desk": "#12352f",
+  "wrong red": "#e2503f",
+  "chalk": "#e8efe9"
+ },
+ "ink": "#f2f5f1",
+ "quiet": "#a9bfb6",
+ "accent": "#5b93ff",
+ "ground": "#12352f",
+ "fonts": {
+  "head": "Bricolage Grotesque",
+  "body": "Hanken Grotesk",
+  "code": "IBM Plex Mono"
+ },
+ "weights": {
+  "head": 700,
+  "body": 450
+ },
+ "light": "window",
+ "room": {
+  "kind": "none",
+  "colour": "#12352f"
+ },
+ "materials": [
+  "paper white",
+  "ink",
+  "one blue"
+ ],
+ "hero": "One A4 invoice from Atelier Lumi\u00e8re to Brouwerij De Kroon, a single sheet with fine ruled lines and a blue amount-due bar, lying a degree off straight; behind it, offset, a second sheet in blue that holds the same lines as factur-x XML.",
+ "rule": "Whatever a machine can read stands behind the page in blue; a plain PDF has no blue behind it.",
+ "instruments": [
+  "felt",
+  "strings"
+ ],
+ "key": {
+  "root": "D",
+  "mode": "dorian"
+ },
+ "way": {
+  "lens": "long",
+  "clock": "smooth",
+  "camera": "still",
+  "words": "wiped",
+  "music": "drone",
+  "size": "real"
+ },
+ "finish": {
+  "grain": 0
+ }
+}

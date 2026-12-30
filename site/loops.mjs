@@ -36,6 +36,7 @@ export const BEST = {
   'cleartag-6': 20,
   'cleartag-7': 20,
   'cleartag-8': 9,
+  'invoice-9': 9,
   'plain-invoice': 20,
   'plain-cleartag': 30,
 };

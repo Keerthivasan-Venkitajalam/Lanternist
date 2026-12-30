@@ -162,7 +162,7 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean,
       const b = photos.get(p.file) ?? { sharp: 0 };
       photos.set(p.file, { sharp: Math.max(b.sharp, p.sharp) });
     }
-    for (const x of judgeStill(at(s.info), m.one[i]!, flat)) once(x.says.replace(/\d+/g, ''), x);
+    for (const x of judgeStill(at(s.info), m.one[i]!, flat, film.look.medium === 'page')) once(x.says.replace(/\d+/g, ''), x);
     for (const b of s.info.boxes) {
       if (b.k < 0.85) continue;
       const need = b.role === 'display' || b.role === 'number' ? 3 : 4.5;
@@ -262,6 +262,7 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean,
           file,
           `${file} is stretched to ${Math.round(p.sharp * 100)} % of its size, and looks blurred`,
           'Show it at 100 % or less, take a larger picture of the real thing, or build the part that matters in html with its real words. Blurred windows were the worst fault in two comparisons',
+          film.look.medium === 'page' || p.sharp > 1.6,
         ),
       );
     else if (p.sharp < 0.8 && !/(^|[/_-])(icon|logo|mark)/i.test(file))
@@ -547,7 +548,6 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
   const film = open(project),
     s = loadState(film),
     why = typeof data.because === 'string' ? data.because : undefined;
-  if (data.back) return back(film, s, String(data.back));
   // The real thing is often made later than the first step, and its numbers need evidence too.
   if (Array.isArray(data.more_facts) && s.step !== 'facts') {
     const was = facts(film),
@@ -557,8 +557,11 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
     const f = hard(checkFacts(film.project, p.data));
     if (f.length) return refuse(show(f));
     film.write('facts.json', p.data);
-    return ok(`${data.more_facts.length} more fact${data.more_facts.length > 1 ? 's' : ''}, every quotation was found. Go on with "${s.step}".`);
+    // With "back" in the same call both are done, the facts first.
+    if (!data.back)
+      return ok(`${data.more_facts.length} more fact${data.more_facts.length > 1 ? 's' : ''}, every quotation was found. Go on with "${s.step}".`);
   }
+  if (data.back) return back(film, s, String(data.back));
   scene ??= typeof data.scene === 'string' ? data.scene : undefined;
   if (s.step === 'shots' && data.finished && film.script.scenes.every((x) => kept(film, s, x.id)))
     return go(film, s, s.draft ? 'review' : 'sound', 'All scenes are done.');
@@ -1533,7 +1536,7 @@ export async function status(project: string, wait = 30): Promise<Answer> {
       listen(file),
       flashes(file, fps),
     ]),
-    f = [...judgeFilm(m), ...judgeSound(a)];
+    f = [...judgeFilm(m, film.look.medium === 'page'), ...judgeSound(a)];
   if (fl.length)
     f.unshift(
       fault('film', `It flashes more than three times in a second at ${fl.slice(0, 5).join(', ')} s`, 'This can cause seizures. Slower, smaller, or softer'),

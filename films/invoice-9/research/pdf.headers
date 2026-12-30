@@ -1,0 +1,21 @@
+HTTP/1.1 200 OK
+content-disposition: attachment; filename="INV-2026-0042.pdf"
+content-type: application/pdf
+cross-origin-opener-policy: same-origin
+cross-origin-resource-policy: same-origin
+origin-agent-cluster: ?1
+referrer-policy: no-referrer
+strict-transport-security: max-age=15552000; includeSubDomains
+x-content-type-options: nosniff
+x-dns-prefetch-control: off
+x-download-options: noopen
+x-frame-options: SAMEORIGIN
+x-invoice-warnings: FX-DELIVERY-DATE
+x-permitted-cross-domain-policies: none
+x-request-id: 0b4e6e2c-87dc-4db5-8333-1d7c514de1bc
+x-xss-protection: 0
+Content-Length: 631355
+Date: Wed, 30 Dec 2026 12:47:17 GMT
+Connection: keep-alive
+Keep-Alive: timeout=5
+

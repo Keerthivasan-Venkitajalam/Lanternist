@@ -1,0 +1,134 @@
+{
+  "product": "eu-einvoice",
+  "address": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+  "mechanism": {
+    "input": "an e-invoice file that states its own total",
+    "decision": "The total written in the file is never taken on trust: every line is added up again",
+    "at": "src/app.ts:326",
+    "output": "the invoice as a page, and whether the amount to pay matches its lines",
+    "usual": "software reads the amount field and pays it",
+    "surprise": "two digits swapped, 18 euros more, and the file still looks perfectly in order",
+    "verb": "adds up"
+  },
+  "whole": {
+    "now": "Germany makes larger businesses issue e-invoices from 1 January 2027; Belgium already does",
+    "does": "Turns one JSON invoice into EU e-invoice formats, and adds up the ones you receive.",
+    "main": "formats",
+    "can": [
+      "formats",
+      "inbound",
+      "computes",
+      "pdf",
+      "studio"
+    ]
+  },
+  "facts": [
+    {
+      "id": "caught",
+      "says": "A received invoice whose amount to pay was raised from 2468.56 to 2486.56 is refused: the lines add up to 2468.56",
+      "number": "2486.56",
+      "file": "film/research/check.txt",
+      "quote": "The file says 2486.56, but its lines add up to 2468.56."
+    },
+    {
+      "id": "clean",
+      "says": "The same file unchanged is valid",
+      "file": "film/research/check-ok.txt",
+      "quote": "\"valid\":true,\"errors\":[],\"warnings\":[]"
+    },
+    {
+      "id": "computes",
+      "says": "The engine computes every total and the VAT breakdown with exact decimal arithmetic",
+      "file": "README.md",
+      "quote": "the engine computes every total and the VAT breakdown with exact decimal arithmetic"
+    },
+    {
+      "id": "formats",
+      "says": "One JSON invoice becomes every format the EU mandates that is covered here: Peppol, XRechnung, Factur-X, Croatian, Romanian, Polish",
+      "file": "README.md",
+      "quote": "### One JSON invoice, every format the EU mandates"
+    },
+    {
+      "id": "inbound",
+      "says": "Received UBL, CII or Factur-X PDFs are turned into the invoice, rules and recomputed totals",
+      "file": "README.md",
+      "quote": "UBL, CII or a Factur-X / ZUGFeRD PDF → JSON, rules and recomputed totals"
+    },
+    {
+      "id": "pdf",
+      "says": "It makes Factur-X / ZUGFeRD PDFs: a designed A4 invoice with the XML attached",
+      "file": "README.md",
+      "quote": "Factur-X / ZUGFeRD PDF: a designed A4 invoice in Inter, PDF/A-3b, with `factur-x.xml` attached."
+    },
+    {
+      "id": "studio",
+      "says": "An Invoice Studio checks every rule while you type, in plain words",
+      "file": "README.md",
+      "quote": "**Every rule is checked while you type.**"
+    },
+    {
+      "id": "tests",
+      "says": "415 tests check generated invoices against the official artefacts",
+      "number": "415",
+      "file": "README.md",
+      "quote": "The test suite (415 tests) checks generated invoices against the official artefacts, not just against itself"
+    },
+    {
+      "id": "germany",
+      "says": "In Germany businesses above 800,000 euros turnover must issue e-invoices from 1 January 2027",
+      "number": "2027",
+      "file": "README.md",
+      "quote": "Issuing from 1 January 2027 above €800,000 turnover in the year before"
+    },
+    {
+      "id": "belgium",
+      "says": "Belgium: structured invoices between businesses since 1 January 2026",
+      "number": "2026",
+      "file": "README.md",
+      "quote": "Structured invoices between businesses [since 1 January 2026]"
+    },
+    {
+      "id": "mit",
+      "says": "Open source under the MIT licence",
+      "file": "README.md",
+      "quote": "MIT. Third-party components are listed in"
+    },
+    {
+      "id": "plainpdf",
+      "says": "A plain PDF is not a structured e-invoice; in Germany it is still allowed until 31 December 2026",
+      "file": "README.md",
+      "quote": "paper and plain PDF still allowed until 31 December 2026"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "docs/studio-check-light.png",
+      "shows": "A received invoice: 1 problem found, the file says 2486.56 but its lines add up to 2468.56"
+    },
+    {
+      "file": "docs/studio-light.png",
+      "shows": "The Studio: a form on the left, the finished invoice on the right, every rule passes"
+    }
+  ],
+  "limits": [
+    {
+      "id": "sandbox",
+      "says": "It does not send over the real Peppol network: that needs a certified Access Point, only a sandbox ships",
+      "file": "README.md",
+      "quote": "Only a sandbox ships."
+    },
+    {
+      "id": "croatia",
+      "says": "It does not sign or send Croatian invoices",
+      "file": "README.md",
+      "quote": "it does not sign it, send it or report it to the Tax Administration"
+    },
+    {
+      "id": "advice",
+      "says": "It is not tax advice",
+      "file": "README.md",
+      "quote": "This is a summary for developers, not tax advice."
+    }
+  ],
+  "scene": "Somebody in accounts is about to pay an invoice that arrived as a file. The amount to pay says 2486.56. The lines on it add up to 2468.56."
+}

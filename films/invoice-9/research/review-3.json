@@ -1,0 +1,30 @@
+{
+  "does": "Turns one invoice written as data into EU e-invoice formats, checks received files by adding up their lines, and has a web studio.",
+  "does_not": "It does not send over the real Peppol network.",
+  "remember": "The received file asking for 2486.56 while its lines add up to 2468.56.",
+  "bored": {
+    "scene": "turn",
+    "why": "Fifteen seconds of the same panels with little movement."
+  },
+  "advert": "One JSON in, a real e-invoice out",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "turn",
+      "why": "Long, with little movement.",
+      "change": "Shorten it in a next version."
+    },
+    {
+      "scene": "whole",
+      "why": "Country formats are shown only as identifier strings.",
+      "change": "Show a few real lines of each file."
+    },
+    {
+      "scene": "name",
+      "why": "The blue sheet comes from the frame edge rather than from behind the invoice.",
+      "change": "Let it slide out from behind."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "Every number on screen is the engine's own output and agrees across scenes, the story reads with the sound off, and the draft now measures no fault."
+}

@@ -1,0 +1,26 @@
+Lea sends an invoice as a PDF.
+It looks perfectly fine.
+
+Her customer in Gent opens it.
+Their software looks for the lines, and finds a page, not data.
+In Belgium, that stopped counting on 1 January 2026.
+
+So eu-einvoice writes what a machine reads.
+
+The same invoice goes in as plain data.
+No total in it: the engine adds up every line.
+Out comes a Peppol invoice, line for line.
+
+But a file can arrive saying anything.
+This one asks for 2486.56.
+Its lines add up to 2468.56, so it is refused.
+
+And typing by hand, every rule is checked.
+
+One invoice, from Brussels to Warsaw.
+It reads what comes back, and adds it up.
+A PDF with the data inside.
+A studio that checks as you type.
+Real Peppol sending needs a certified access point.
+
+This time, her customer's software can read it.

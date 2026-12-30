@@ -56,6 +56,9 @@ describe('a film from beginning to end', () => {
     expect((await flow.submit(dir, { more_facts: [{ ...f, quote: 'nobody wrote this' }] })).failed).toBe(true);
     expect((await flow.submit(dir, { more_facts: [f] })).text).toContain('1 more fact,');
     expect(step()).toBe('concepts');
+    // Together with "back" the facts are not lost, whatever becomes of going back.
+    await flow.submit(dir, { more_facts: [{ ...f, id: 'both' }], back: 'look' });
+    expect(readFileSync(join(dir, 'film', 'facts.json'), 'utf8')).toContain('"both"');
   });
   it('sends twelve ideas through two rounds of pairs', async () => {
     const a = await flow.submit(dir, { concepts: CONCEPTS });

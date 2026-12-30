@@ -9,4 +9,4 @@ For a print film the world returns drawing functions and data instead of things.
 
 A thing plays in many scenes. Do not build one thing for each scene.
 
-Submit without data. You get a picture of every thing you returned.
+Submit without data. You get a picture of every thing you returned. (A print or a page film has no things to photograph: it is only checked that the file can be built, and you see everything in the shots.)

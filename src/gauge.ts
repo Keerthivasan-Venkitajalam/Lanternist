@@ -246,11 +246,15 @@ export function whole(f: Frames, fps: number): Film {
     luma: q('luma'),
   };
 }
-export function judgeFilm(m: Film): Fault[] {
+/** A page is made of letters, and letters are small detail: it may have more of it than a thing in a room. */
+const most = (page: boolean) => (page ? 0.44 : 0.31);
+export function judgeFilm(m: Film, page = false): Fault[] {
   const f: Fault[] = [],
     p = (x: number) => `${Math.round(x * 100)} %`;
-  if (m.busy > 0.31)
-    f.push(fault('film', `${p(m.busy)} of the usual picture is full of small detail`, 'At most 31 %. One thing to look at, larger, and quiet around it'));
+  if (m.busy > most(page))
+    f.push(
+      fault('film', `${p(m.busy)} of the usual picture is full of small detail`, `At most ${p(most(page))}. One thing to look at, larger, and quiet around it`),
+    );
   if (m.flat < 0.36) f.push(fault('film', `Only ${p(m.flat)} of the usual picture is calm`, 'At least 40 %. Take things away, or move closer'));
   if (m.whip > 0.08)
     f.push(fault('film', 'The picture changes too fast: the camera whips', 'Longer moves, shorter ways. Let it arrive before the next one starts'));
@@ -270,24 +274,24 @@ export function judgeFilm(m: Film): Fault[] {
   return f;
 }
 /** One still picture. These are the faults a small model does not see for itself. */
-export function judgeStill(where: string, x: One, flatInk = false): Fault[] {
+export function judgeStill(where: string, x: One, flatInk = false, page = false): Fault[] {
   const f: Fault[] = [],
     p = (v: number) => `${Math.round(v * 100)} %`;
   if (x.edge < 0.004) f.push(fault(where, 'The picture is empty', 'Is the thing in front of the camera, and is it lit?'));
-  if (x.busy > 0.42)
+  if (x.busy > (page ? 0.55 : 0.42))
     f.push(
       fault(
         where,
         `${p(x.busy)} of it is full of small detail, most of it ${x.crowd}`,
-        'At most 42 % in one picture. Move closer to one thing, or take things away there',
+        `At most ${page ? 55 : 42} % in one picture. Move closer to one thing, or take things away there`,
       ),
     );
-  else if (x.busy > 0.32)
+  else if (x.busy > most(page) + 0.01)
     f.push(
       fault(
         where,
         `${p(x.busy)} of it is full of small detail, most of it ${x.crowd}`,
-        'Allowed here, but the usual picture of the whole film may have 30 %, and that is measured on the draft',
+        `Allowed here, but the usual picture of the whole film may have ${p(most(page) - 0.01)}, and that is measured on the draft`,
         false,
       ),
     );
