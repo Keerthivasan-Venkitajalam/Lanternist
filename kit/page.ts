@@ -41,6 +41,9 @@ export interface PageShot {
   html: string | ((w: Record<string, unknown>, kit: unknown) => string);
   css?: string | ((w: Record<string, unknown>, kit: unknown) => string);
   play?: (t: number, p: Page, w: Record<string, unknown>, kit: unknown, length: number) => void;
+  /** Where the camera of the place is, second by second. The place stands behind every page that does not say `place: false`. */
+  views?: object | ((w: Record<string, unknown>, kit: unknown) => object);
+  place?: false | Behind;
 }
 type Kept = [Element, [string, string][], ChildNode[]] | [CharacterData, string];
 
@@ -121,6 +124,8 @@ export class Page {
     t: number,
     how: Behind,
   ) => { picture: HTMLCanvasElement; at: (p: never) => [number, number]; box: (o: never) => { x: number; y: number; w: number; h: number } };
+  /** The place of the film: what world.mjs gives back as `place`. */
+  home: Behind & { views?: object } = {};
   /** Photographs a solid thing alone. The stage gives it to every page. */
   take?: (
     thing: object,
@@ -392,13 +397,24 @@ export class Page {
     const p = this.path(d, how.colour ?? 'var(--accent)', how.width ?? 6, Math.min(1, k), how.fill);
     if (how.fill) p.setAttribute('fill-opacity', String(0.22 * clamp(k)));
   };
+  /** Where the letters in it are. A line of text is as wide as the page, but nobody sees that. */
+  private letters(what: string | Element): Rect {
+    const e = this.$(what);
+    if (e.querySelector('img, svg, canvas') || !e.textContent?.trim() || getComputedStyle(e).display === 'inline') return this.box(e);
+    const own = getComputedStyle(e);
+    if (own.boxShadow !== 'none' || !/, 0\)$|transparent/.test(own.backgroundColor)) return this.box(e);
+    const r = document.createRange();
+    r.selectNodeContents(e);
+    const a = this.where(r);
+    return a.w > 1 && a.h > 1 ? a : this.box(e);
+  }
   /** The light over the page: [[0, {}], [2, { at: '#total', dim: 0.6 }], [5, {}]]. It moves to each place at its second. What stands in it is bright, the rest steps back. */
   light = (t: number, keys: [number, PageLight][], over = 0.7) => {
     const whole = { x: -400, y: -400, w: this.W + 800, h: 1880, dim: 0, round: 14, soft: 60 },
       of = (l: PageLight) => {
         if (l.at === undefined) return whole;
         const place = typeof l.at === 'object' && 'w' in l.at ? l.at : undefined,
-          b = place ?? this.box(l.at as string | Element),
+          b = place ?? this.letters(l.at as string | Element),
           own = place ? undefined : getComputedStyle(this.$(l.at as string | Element)),
           // A card is cut out along its own edge. Round a line of text there is a little air, or a lighter frame would stand in the dark.
           card = !!own && (own.boxShadow !== 'none' || Number.parseFloat(own.borderRadius) > 8) && !/, 0\)$|transparent/.test(own.backgroundColor),
@@ -406,8 +422,9 @@ export class Page {
           solid = !place && 'object' in (this.$(l.at as string | Element) as HTMLElement).dataset,
           a = card ? 0 : (l.air ?? (solid ? 50 : 14));
         return {
-          round: card ? Number.parseFloat(own!.borderRadius) || 0 : solid ? 900 : 14,
-          soft: card ? 4 : solid ? 190 : 26,
+          round: card ? Number.parseFloat(own!.borderRadius) || 0 : solid ? 900 : Math.min(b.w, b.h) / 2 + a,
+          // A sharp edge on a dark ground is a band, and a band looks like a mistake.
+          soft: card ? 4 : solid ? 190 : Math.min(170, 40 + b.h * 0.6),
           x: b.x - a,
           y: b.y - a,
           w: b.w + 2 * a,
@@ -998,8 +1015,9 @@ export class Page {
    * A real place behind the page: what world.mjs put there with kit.add or kit.set, in real light, with a camera that travels.
    * Move its parts before this call. Gives back a function: where a thing or a point [x, y, z] of the room is on the page.
    */
-  room = (t: number, views: object, how: Behind = {}) => {
-    const s = this.behind!(views, t, how),
+  room = (t: number, views: object, more: Behind = {}) => {
+    const how = { ...this.home, ...more },
+      s = this.behind!(views, t, how),
       c = s.picture;
     c.style.cssText = `position:absolute;left:0;top:0;width:${this.W}px;height:1080px;z-index:-1`;
     c.className = 'place';

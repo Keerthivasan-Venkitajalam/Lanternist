@@ -68,37 +68,22 @@ p.follow(t, '.item' or [elements in ANY order], from, { every: 0.4, colour, line
 IN THE AIR, what makes a page film a film. Every one of these is more than any card that slides in:
 p.become(t, '.old', '.new' or [several], 1, { seconds: 2.6 }) the first thing falls into thousands of grains in its own colours, they fly, and are the other thing. One page becomes six, a heap becomes one line. Both stand in the html at their own places, the engine hides what is not there yet. Nothing else moves meanwhile, and nothing lies over the way of the grains. This is mostly the wonder of the film: once, in the middle, large.
 p.spread(t, '.sheet', '.card', 0.8, { every: 1.5 }) THE GREAT SHOT, whole, in one call: one thing falls into light, the light becomes a row of cards on one thread of light, every card comes to the front, large, for `every` seconds, and at the end all stand together. Takes 3.5 s + every x cards + 1. In html: `<div class="parade">` with a `<div class="glass card" style="--c:…;width:560px;height:640px">` for each: the name at 60 px, one line of what it is, and four to eight lines of the REAL result at 26 px and more (`<pre class="code">`). An empty card is worse than none. The headline stands at the top (`left:0; right:0; top:60px; text-align:center`). Use it for everything the project makes, reads or supports, and leave the camera alone meanwhile.
-THE OBJECT of your concept is a real solid thing in real light: brass, steel, wood, glass, with its shadow and its reflection on the dark floor. A flat drawing of it was called "clip art" by three of four judges. Built once in film/world.mjs from the parts under "Things" and "Surfaces" above, in metres, standing on y = 0, its front towards +z. It is given back by world.mjs and NOT given to kit.add:
+THE PLACE. It stands behind EVERY page by itself: solid things in real light, and the camera travels through it. world.mjs builds it and gives it back as `place`; the complete example of the step "world" shows how:
 ```
-function toaster(kit) {
-  const { group, box, rod, surface, place } = kit, t = group();
-  const steel = surface('steel', '#c9ced6', { rough: 0.22 }), red = surface('ceramic', '#b3261e'), black = surface('plastic', '#101214', { rough: 0.3 }), crust = surface('cloth', '#8a4f1d'), crumb = surface('cloth', '#e9c58c');
-  t.add(place(box(1.5, 0.08, 0.86, black, 0.03), [0, 0.04, 0]));                                          // the foot
-  t.add(place(box(1.42, 0.86, 0.78, red, 0.16), [0, 0.51, 0]), place(box(1.46, 0.1, 0.82, steel, 0.04), [0, 0.2, 0]));   // the body, and a band of steel
-  for (const z of [-0.16, 0.16]) t.add(place(box(1.08, 0.03, 0.17, black, 0.01), [0, 0.935, z]));          // two slots
-  const slices = [-0.16, 0.16].map((z) => group(place(box(0.92, 0.8, 0.09, crust, 0.04), [0, 0, 0]), place(box(0.82, 0.7, 0.1, crumb, 0.04), [0, 0, 0])));
-  slices.forEach((s, i) => t.add(place(s, [0, 0.52, i ? 0.16 : -0.16])));
-  const lever = group(place(box(0.05, 0.05, 0.2, steel, 0.02), [0, 0, 0]), place(box(0.12, 0.09, 0.26, black, 0.03), [0.07, 0, 0])); t.add(place(lever, [0.74, 0.78, 0]));
-  // A drawing that can change: the scale of a dial, a figure on a drum, a lit display. show(value) draws it anew
-  const dial = kit.face(0.34, 0.34, (c, W, H, v) => { c.translate(W / 2, H / 2); c.fillStyle = '#f4f1e8'; c.beginPath(); c.arc(0, 0, W * 0.49, 0, 7); c.fill(); c.fillStyle = '#14181c'; c.font = `700 ${W * 0.16}px ${kit.fonts.head}`; c.textAlign = 'center'; c.textBaseline = 'middle'; for (let n = 1; n < 7; n++) c.fillText(n, W * 0.36 * Math.cos(n * 0.8 - 4), W * 0.36 * Math.sin(n * 0.8 - 4)); c.rotate(v * 0.8 - 4); c.fillStyle = '#c62f22'; c.fillRect(0, -W * 0.02, W * 0.26, W * 0.04); }, { px: 512 });
-  t.add(place(rod(0.19, 0.04, steel), [-0.4, 0.55, 0.39], [90, 0, 0]), place(dial, [-0.4, 0.55, 0.412]));
-  return Object.assign(t, { slices, lever, dial });
-}
-export default async (kit) => ({ toaster: toaster(kit), css: `…` });
+kit.set('shelf', hero, others, table);
+return { hero, …, place: { set: 'shelf', thing: hero, light: 'window', room: { kind: 'cove', colour: '#cfe0dc' } } };
 ```
-In a shot: `html: '<div class="obj"></div>'`, css `.obj { position: absolute; left: 160px; top: 200px; width: 900px; height: 720px }`, and in play first the parts, then the picture:
+In a shot, `views` says where the camera is, second by second, and play moves the things. That is all a scene needs:
 ```
-const up = kit.settle(t, 1.6, 0.6, 0.4);
-w.toaster.slices.forEach((s) => { s.position.y = 0.52 + 0.36 * up; });   w.toaster.lever.position.y = 0.34 + 0.44 * up;   w.toaster.dial.show(1 + 4 * kit.ease(t, 0, 1.4));
-const at = p.solid(t, '.obj', w.toaster, { yaw: -26 + 3 * t, pitch: 16 });      // yaw below 0 shows its left side. It turns slowly, all the time
+export default { page: {
+  html: '<h2 class="title t fixed" data-word="0"></h2>', css: (w) => w.css,
+  views: (w, kit) => [[0, kit.see(w.slip, { fill: 0.85, yaw: -6, pitch: 58, side: 0.16 })], [4, kit.see(w.hero, { fill: 0.62, yaw: -16, pitch: 30, side: 0.1 })]],
+  play(t, p, w, kit) { w.red.position.x = kit.mix(-1.5, 0, kit.ease(t, 3.6, 4.8)); },
+} };
 ```
-`at([x, y, z])` says where a point of the thing (in its own metres) is on the page: for a mark, a beam, for what goes through it.
-The toaster is the example, not your object. Yours has 20 to 60 parts too, rounded edges, at least two materials, one part that MOVES when the project does its work, and one that does something else when the input is wrong. kit.made has some ready: scales() lamp() clock() stamper() key() hourglass() jar() lantern() gauge() index() cabinet() crate(). Look at it alone first and ask what a child would say it is. It stands 550 to 900 pixels high; a headline never lies on it.
-A REAL PLACE behind the page, the strongest picture there is: the object, its table, what goes in and what comes out, all solid, in one light, with a camera that travels. In world.mjs `kit.set('desk', table, toaster, bread, ...)` (these stay out of p.solid). In play, first move the things, then:
-```
-const at = p.room(t, [[0, kit.see(w.bread, { fill: 0.5, yaw: -30, pitch: 14 })], [4, kit.see(w.toaster, { fill: 0.6, yaw: -12, pitch: 10, side: 0.14 })]], { set: 'desk', light: 'studio', room: { kind: 'cove', colour: '#e9eaec' }, thing: w.toaster, through: w.bread });
-```
-The html stands in front of it: a headline in the empty part, a mark at `at(w.bread)` or `at([x, y, z])`. The real text goes ON the things: kit.face(w, h, draw) is a sheet, a label, a ticket with real lines. `room.kind`: cove (bright or coloured, no horizon), wet (dark, with a reflection), table, dark. Take the SAME place and light in every scene, and only move the camera: near, then far, then from the other side. The ground of the look has to be the colour of the room, so that words can be read on it. What has to look level, straight or in line is seen from the front: yaw between -6 and 6. A level balance seen from the side looked tilted to every judge. Many of one thing in a row, and one that is different, is worth more than any effect.
+Its light or room in one scene: `place: { light: { from: 'window', exposure: 0.6 } }`, or, when it changes while we look, in play: `const at = p.room(t, this.views(w, kit), { light: { from: 'window', exposure: 1 - 0.5 * kit.ease(t, 2, 3) }, through: w.bill })`. `at(w.thing)` or `at([x, y, z])` is where something stands on the page, for a mark or a label. A page of html alone, without the place: `place: false`, at most in one scene of four, for the real screen of the program.
+How it gets good: build the thing from 10 and more parts, with an edge, a thickness and rounded corners, two or three materials, and put its REAL lines on it with kit.sheet(w, h, (c, W, H) => …) or kit.face (which draws after .show(value)). Letters on things are read by strangers: 4 to 6 large lines, no more. The camera comes close (wide: 1 to 2 m) and goes back again. Things fall, open, slide, tear, unroll, in 0.5 to 1.5 seconds, with kit.drop, kit.settle and kit.ease. Many of the same (place(week(), [0, 0, -1.2 * i])) with one that is different says more than any effect. Words stand in the empty upper left, always in the same place, two short lines. What has to look level or straight is seen from the front: yaw between -6 and 6.
+One thing beside html, in a page without a place: p.solid(t, '.obj', w.thing, { yaw, pitch }) photographs a thing that is not in a set.
 Only when the thing is light itself: p.object(t, [{ lathe | box | plate | rod … }], { at: [960, 480], … }), lines and clear glass.
 Through it: `p.become(t, '.old', '.new', 1, { by: at([0, 1.4, 0]) })` and `p.spread(t, '.sheet', '.card', 1, { by: at([0, 1.4, 0]) })`: the grains of the one thing fly into this place and leave it as the other. The object stands in the upper middle, the cards come out below it. This is the picture of the film.
 p.approve(t, '.card', 1, { seconds: 2.6 }) somebody checks them all: the thread runs on under the row, and what it reaches is lit and gets its tick (leave the lower half of these cards empty for it). For the reason to believe it, on the same cards as before, smaller, with the name of who checks under each.

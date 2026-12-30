@@ -434,6 +434,23 @@ function alone(thing: THREE.Object3D, yaw: number, pitch: number, lit: number, s
     c.clearRect(0, 0, S, base);
     c.globalCompositeOperation = 'source-over';
     c.drawImage(studio.renderer.domElement, 0, 0, S, S);
+    // Its shadow runs out softly. Cut off at the edge of the picture it was a dark box on the floor.
+    c.globalCompositeOperation = 'destination-in';
+    for (const [x0, y0, x1, y1] of [
+      [0, 0, S, 0],
+      [0, 0, 0, S],
+    ] as const) {
+      const g = c.createLinearGradient(x0, y0, x1, y1);
+      for (const [k, a] of [
+        [0, 0],
+        [0.13, 1],
+        [0.87, 1],
+        [1, 0],
+      ] as const)
+        g.addColorStop(k, `rgba(0,0,0,${a})`);
+      c.fillStyle = g;
+      c.fillRect(0, 0, S, S);
+    }
     if (s.shots.size > 6) s.shots.delete(s.shots.keys().next().value!);
     s.shots.set(key, picture);
   }
@@ -518,6 +535,7 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     p.reset();
     for (const q of solids.values()) q.back();
     restore();
+    p.home = (world.place as Behind) ?? {};
     p.behind = (path, second, how) => around(path as Path, second, how, w, h);
     p.take = (thing, yaw, pitch, lit) => {
       const o = thing as THREE.Object3D;
@@ -530,7 +548,14 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
       e.textContent = q.text;
       e.style.opacity = words ? String(ease(at, q.from, q.from + 0.35) * (q.to > x.seconds - 0.3 ? 1 : 1 - ease(at, q.to - 0.3, q.to))) : '0';
     }
-    shots.get(x.id)!.page!.play?.(at, p, world, kit, x.seconds);
+    const own = shots.get(x.id)!.page!;
+    own.play?.(at, p, world, kit, x.seconds);
+    if (world.place && own.place !== false && !p.did.has('room')) {
+      const v = typeof own.views === 'function' ? own.views(world, kit) : (own.views ?? p.home.views);
+      if (!v)
+        throw new Error(`shots/${x.id}.mjs: where is the camera? views: (w, kit) => [[0, kit.see(w.hero, { fill: 0.6 })]], or views in the place of world.mjs`);
+      p.room(at, v, own.place);
+    }
     p.rest(at);
     if (x.said) p.speak(at, x.said);
     return p;
@@ -879,6 +904,9 @@ async function thing(
     own.add(p);
     p.visible = true;
   }
+  // One that stands in no room is taken into this one for the picture.
+  const loose = !o.parent;
+  if (loose) studio.root.add(o);
   studio.root.traverse((x) => {
     if (!own.has(x)) x.visible = false;
   });
@@ -919,6 +947,7 @@ async function thing(
   g.lineJoin = 'round';
   g.strokeText(name, h * 0.05, h * 0.1);
   g.fillText(name, h * 0.05, h * 0.1);
+  if (loose) o.removeFromParent();
   restore();
   return {
     name,

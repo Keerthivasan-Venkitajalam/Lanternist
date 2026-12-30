@@ -668,7 +668,7 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
                 fault(
                   'look: medium',
                   `"${l.medium}" is only for a person who asked for it`,
-                  '"page": it has the depth, the dust, the glass and the light. The object is a solid thing that stands in it, with p.solid',
+                  '"page": it has the depth, the dust, the glass and the light. The real place with its solid things stands behind every page, and the words are perfectly sharp in front of it',
                 ),
               ]
             : []),
@@ -837,14 +837,19 @@ async function world(film: Film, s: State, data: Data): Promise<Answer> {
   });
   writeFileSync(
     join(dir, 'shots', 'inventory.mjs'),
-    flat ? 'export default { draw(ink, t, w, kit) { ink.ground(kit.inks.ground); } };' : 'export default { camera: [[0, { at: [0, 1, 0], wide: 3 }]] };',
+    film.look.medium === 'page'
+      ? "export default { page: { html: '', views: (w, kit) => { const h = w.place?.thing ?? w.hero; return [[0, kit.see(h, { fill: 0.34, yaw: -24, pitch: 24 })], [6, kit.see(h, { fill: 0.75, yaw: 14, pitch: 16 })]]; } } };"
+      : flat
+        ? 'export default { draw(ink, t, w, kit) { ink.ground(kit.inks.ground); } };'
+        : 'export default { camera: [[0, { at: [0, 1, 0], wide: 3 }]] };',
   );
   if (existsSync(film.path('assets'))) {
     cpSync(film.path('assets'), join(dir, 'assets'), { recursive: true });
   }
   const { th, world: names } = await theatre(trial);
   film.write('build/world.txt', names.join(', '));
-  if (flat) {
+  const page = film.look.medium === 'page';
+  if (flat && !page) {
     s.step = 'shots';
     saveState(film, s);
     return ok(`The world was built. It returns: ${names.join(', ') || 'nothing'}\n\n${card(film, s)}`);
@@ -863,6 +868,17 @@ async function world(film: Film, s: State, data: Data): Promise<Answer> {
           .join(', ')}`,
       ),
     );
+  const rooms = page && names.includes('place');
+  if (page && !rooms)
+    f.push(
+      fault(
+        'world',
+        'It gives back no `place`',
+        "Put the things of the film into one set and say where it is: kit.set('desk', hero, table, …); return { hero, …, place: { set: 'desk', thing: hero, light: 'window', room: { kind: 'cove', colour: '#…' } } }",
+      ),
+    );
+  const wide: Buffer[] = [];
+  if (rooms) for (const t of [1, 7]) wide.push((await th.shoot({ times: [t], width: 960, samples: 16 })).jpeg);
   if (!hero) f.push(fault('world', 'Nothing in it is called "hero"', `Return the main thing as "hero": ${film.look.hero}`));
   else {
     if (hero.parts < 5)
@@ -899,17 +915,9 @@ async function world(film: Film, s: State, data: Data): Promise<Answer> {
       f.push(fault(x.name, `It goes ${Math.abs(x.low).toFixed(2)} m under the floor`, 'Its lowest point should be at y = 0, unless something holds it', false));
     if (x.size > 30) f.push(fault(x.name, `It is ${x.size.toFixed(0)} m large`, 'One unit is a metre', false));
   });
-  const p = keep(
-      film,
-      'world.jpg',
-      await sheet(
-        shots.map((x) => x.jpeg),
-        Math.min(4, shots.length),
-        1400,
-      ),
-    ),
+  const p = keep(film, 'world.jpg', await sheet([...wide, ...shots.map((x) => x.jpeg)], Math.min(4, shots.length + wide.length), 1400)),
     list = shots.map((x, i) => `${i + 1}. ${x.name}: ${x.parts} parts, ${x.size.toFixed(2)} m`).join('\n');
-  const text = `The things, from left to right, row by row:\n${list}${f.length ? `\n${show(f)}` : ''}${th.problems.length ? `\nThe browser said: ${th.problems.slice(0, 3).join(' | ')}` : ''}`;
+  const text = `${wide.length ? 'First the place from far and from near, without any words. ' : ''}The things, from left to right, row by row:\n${list}${f.length ? `\n${show(f)}` : ''}${th.problems.length ? `\nThe browser said: ${th.problems.slice(0, 3).join(' | ')}` : ''}`;
   const bad = hard(f).length > 0,
     made = hash(film.path('world.mjs'), ...film.sources().map((x) => film.path(x)));
   if (typeof data.seen === 'string' && wordsOf(data.seen).length > 7 && (s.tries.world ?? 0) > 1 && s.worldShown === made && (!bad || s.tries.world! > 4)) {
@@ -1085,7 +1093,9 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
       s.frames[me.id] = now;
     }
     s.lit = { ...s.lit, [me.id]: pages.some((x) => x.info.lit) };
-    if (Object.keys(s.lit).length > 2 && Object.values(s.lit).filter(Boolean).length < 2)
+    // In a real place light, depth and the plan of the picture come from the place.
+    const placed = pages.some((x) => x.info.did?.includes('room'));
+    if (!placed && Object.keys(s.lit).length > 2 && Object.values(s.lit).filter(Boolean).length < 2)
       f.push(
         fault(
           me.id,
@@ -1094,7 +1104,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           Object.keys(s.lit).length > 3,
         ),
       );
-    if (Object.keys(s.deep).length > 3 && !Object.values(s.deep).some(Boolean))
+    if (!placed && Object.keys(s.deep).length > 3 && !Object.values(s.deep).some(Boolean))
       f.push(
         fault(
           me.id,
@@ -1128,11 +1138,11 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
     const kinds = pages.map((x) => x.info.shape).filter((x) => x !== undefined),
       kind = kinds.length ? (kinds.some((x) => x !== 'beside') ? kinds.find((x) => x !== 'beside')! : 'beside') : undefined;
     s.shapes = Object.fromEntries(Object.entries(s.shapes ?? {}).filter(([k]) => k !== me.id && scenes.some((x) => x.id === k)));
-    if (kind) s.shapes[me.id] = kind;
+    if (kind && !placed) s.shapes[me.id] = kind;
     const side = Object.entries(s.shapes)
       .filter(([, x]) => x === 'beside')
       .map(([k]) => k);
-    if (kind === 'beside' && side.length > Math.max(2, scenes.length * 0.34))
+    if (!placed && kind === 'beside' && side.length > Math.max(2, scenes.length * 0.34))
       f.push(
         fault(
           me.id,
@@ -1141,7 +1151,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
         ),
       );
     s.plans = Object.fromEntries(Object.entries(s.plans ?? {}).filter(([k]) => k !== me.id && scenes.some((x) => x.id === k)));
-    s.plans[me.id] = pages.some((x) => x.info.plan);
+    s.plans[me.id] = !placed && pages.some((x) => x.info.plan);
     const slides = Object.entries(s.plans)
       .filter(([, x]) => x)
       .map(([k]) => k);
@@ -1169,12 +1179,21 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
         fault(
           me.id,
           'The project has a logo, and it is not on the last page',
-          `Copy ${logo} to film/assets, put it into <div class="ending"><img class="logo" …>, and let it come together out of light: p.gather(t, '.logo', 0.3)`,
+          `Copy ${logo} to film/assets, put it into <div class="ending"><img class="logo" …>, and let it come in quietly, beside the thing: p.arrive(t, '.logo', 0.3)`,
         ),
       );
     // In the main scene, not in a side one: a title that dissolves is an effect, and the film stays what it was.
     const main = scenes.some((x) => x.job === 'turn') ? me.job === 'turn' : me.job === 'proof',
       thing = film.look.medium === 'page' ? chosen(film, s).object : undefined;
+    const bare = scenes.filter((x) => s.did?.[x.id] && !s.did[x.id]!.includes('room')).map((x) => x.id);
+    if (thing && !placed && bare.length > Math.max(1, scenes.length / 4))
+      f.push(
+        fault(
+          me.id,
+          `${bare.join(', ')}: ${bare.length} scenes outside the place of the film`,
+          'It stands behind every page by itself: leave out `place: false`, give the scene `views`, and let it happen there, to the things',
+        ),
+      );
     const stood = Math.max(0, ...pages.map((x) => x.info.stood ?? 0)),
       least = main ? 0.5 : 0.34;
     if (thing && stood && stood < least)
@@ -1194,7 +1213,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           'The object lower or smaller, or the words beside it. Nothing stands on the one thing people should remember',
         ),
       );
-    if (main && thing && s.did[me.id]!.includes('object') && !s.did[me.id]!.includes('through'))
+    if (!placed && main && thing && s.did[me.id]!.includes('object') && !s.did[me.id]!.includes('through'))
       f.push(
         fault(
           me.id,
@@ -1233,7 +1252,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
         fault(
           me.id,
           `The object of the film (${thing.what}) is not in the main scene`,
-          `${thing.does}. Build it in world.mjs from solid parts, stand it in the page with const at = p.solid(t, '.obj', w.thing, { yaw, pitch }), and let the real thing go through it: p.become(t, '.before', '.after', 1, { by: at([0, 0, 0]) })`,
+          `${thing.does}. It is the \`thing\` of the place in world.mjs: look at it with views, and let this happen to it`,
         ),
       );
     if (me.job === 'return' && thing && !s.did[me.id]!.includes('object'))
@@ -1244,7 +1263,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           'It stands there, still and lit, beside or above the name. The logo of the project may stand on it, in it or under it',
         ),
       );
-    if (main && !s.did[me.id]!.some((y) => y === 'become' || y === 'spread' || y === 'beam' || y === 'apart' || y === 'through'))
+    if (!placed && main && !s.did[me.id]!.some((y) => y === 'become' || y === 'spread' || y === 'beam' || y === 'apart' || y === 'through'))
       f.push(
         fault(
           me.id,

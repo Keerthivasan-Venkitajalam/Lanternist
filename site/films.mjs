@@ -781,6 +781,32 @@ export const FILMS = [
     ],
   },
   {
+    id: 'invoice-16',
+    engine: 16,
+    name: 'eu-einvoice, the coin slot',
+    about: 'Writes and checks invoices for Europe. Made by Claude Sonnet with the engine, from one sentence',
+    day: '30 Dec',
+    verdict: 'lost',
+    paper: 'blue',
+    blind: 16,
+    lesson: 'A machine that stands beside the story has to be explained. Nobody did.',
+    slides: [
+      [
+        24,
+        'What is this machine?',
+        'A brass coin slot adds the bill up again. Three of four judges never learned why it is there.',
+        'The thing of the film is the real thing now, made solid.',
+      ],
+      [
+        36,
+        'A band behind the number',
+        'The light took the whole line and not the letters in it. Two judges saw the edge.',
+        'Our fault, not the model’s. Light has no edge any more.',
+      ],
+      [70, 'It stands there', 'The formats do the work, and the machine watches.', 'More of the same thing comes to stand in the same place.'],
+    ],
+  },
+  {
     id: 'plain-invoice',
     name: 'eu-einvoice, without the engine',
     about: 'The same model, the same project, no lanternist',
@@ -839,12 +865,12 @@ export const STEPS = [
 ];
 // How four judges voted, engine to plain film. From docs/blind-*.
 export const VOTES = [
-  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4]],
-  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2]],
-  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
-  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4]],
-  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0]],
-  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0]],
+  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2]],
+  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4]],
+  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
+  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3]],
+  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0]],
+  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1]],
 ];
 // The pictures that went with the films and the posts: file, repository, what is on it.
 export const STILLS = [
@@ -872,6 +898,7 @@ export const ROUNDS = [
   'Invoice 9',
   'Invoice 10',
   'Invoice 11',
+  'Invoice 12',
 ];
 // The film that stands in the gate first.
 export const FIRST = 'critwall';

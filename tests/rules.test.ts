@@ -310,11 +310,13 @@ describe('a script', () => {
     expect(ask({ carries: CONCEPTS[0]!.carries.slice(1) })).toContain('how one would look');
     expect(ask({ carries: CONCEPTS[0]!.carries.map((x) => ({ ...x, shown: 'a calendar turns its leaf' })) })).toContain('no word of these');
   });
-  it('wants one object that is not the page itself, and not the one everybody takes', () => {
+  it('wants the real thing with its make, and not the one everybody takes', () => {
     const ask = (...what: string[]) =>
       JSON.stringify(checkConcepts(what.map((w, i) => ({ ...CONCEPTS[i]!, object: { ...CONCEPTS[i]!.object, what: w } })) as never, FACTS as never, []));
-    expect(ask('an old clock')).not.toMatch(/of its own|every second film|from the card|taken already/);
-    expect(ask('the invoice page')).toContain('not an object of its own');
+    expect(ask('an old clock')).not.toMatch(/made of|every second film|from the card|taken already/);
+    expect(ask('the invoice page')).toContain('does not say what it is made of');
+    expect(ask('the invoice, printed on a long till roll')).not.toContain('made of');
+    expect(ask('a two-pan balance')).toContain('everybody thinks of first');
     expect(ask('a set of gears')).toContain('every second film');
     expect(ask('a loom')).toContain('an example from the card');
     expect(ask('an old clock', 'an old clock')).toContain('taken already');

@@ -1,0 +1,1128 @@
+{
+  "concepts": [
+    {
+      "id": "friday-18",
+      "source": "case",
+      "person": "whoever pays the invoices at Brouwerij De Kroon",
+      "needs": "to pay exactly what was bought, before Friday evening",
+      "without": "the printed total is believed and 2486.56 is paid",
+      "cost": "18 euros paid too much and an afternoon of chasing the supplier for a credit note",
+      "with": "the file is dropped in and the two numbers stand side by side",
+      "sentence": "The one who has to sign is about to pay 18 euros too much, because the lines of the invoice add up to 2468.56 and the file says 2486.56.",
+      "maps": [
+        {
+          "picture": "the received invoice page",
+          "means": "the CII file that arrived"
+        },
+        {
+          "picture": "coins for each line of the bill",
+          "means": "stated line totals"
+        },
+        {
+          "picture": "the big number at the foot",
+          "means": "PayableAmount"
+        },
+        {
+          "picture": "the red line beside it",
+          "means": "rule BR-CO-16"
+        },
+        {
+          "picture": "the 18 euros that drop off",
+          "means": "the difference found"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "2486.56 and 2468.56 are the two numbers, 18 the height of the difference"
+        },
+        {
+          "fact": "official",
+          "sets": "415 ticks on the margin"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "one",
+          "shown": "the corrected bill folds into the format the buyer asks for"
+        },
+        {
+          "fact": "formats",
+          "shown": "the same bill gets a Belgian, German, French, Croatian dress"
+        },
+        {
+          "fact": "studio",
+          "shown": "the payer types one number and the red line appears while typing"
+        },
+        {
+          "fact": "check",
+          "shown": "the received page is opened and compared with its own lines"
+        },
+        {
+          "fact": "run",
+          "shown": "18 euros drop off the total"
+        },
+        {
+          "fact": "offline",
+          "shown": "the whole thing happens on a laptop with its cable pulled out"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a PDF page with the XML tucked inside it"
+        }
+      ],
+      "turn": "The bill looks perfect and sums are trusted; then the lines are added again and two digits have changed places.",
+      "wonder": "The digits 8 and 6 of the total lift off the page, turn round each other and land the right way, while 18 euro coins fall out from under them.",
+      "object": {
+        "what": "a coin slot of a vending machine",
+        "known": "at every station and school",
+        "does": "takes only the coin of the right size and weight",
+        "why": "a false sum drops into the return tray"
+      },
+      "rule": "What the lines say is white; what the file claims is amber until it matches.",
+      "breaks": "A balance compares weights once; the engine compares five totals, each with its rule id.",
+      "first": "A clean bill on a dark table, its total glowing at the foot.",
+      "limit": "The balance stands on a sandbox of sand: nothing is sent on the real network.",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "paper",
+        "glass",
+        "brass"
+      ]
+    },
+    {
+      "id": "new-year-rules",
+      "source": "case",
+      "person": "the owner of a German business above 800,000 euros turnover",
+      "needs": "to be paid for work done in January",
+      "without": "the plain PDF is no e-invoice and comes back",
+      "cost": "the January payment arrives weeks late because the bill comes back",
+      "with": "the same data leaves as XRechnung that passes the official rules",
+      "sentence": "A German shop owner needs to send a bill after New Year, because from 1 January 2027 large sellers may no longer send a plain PDF.",
+      "maps": [
+        {
+          "picture": "a calendar leaf",
+          "means": "the date 1 January 2027"
+        },
+        {
+          "picture": "the plain PDF",
+          "means": "what was allowed until 31 December 2026"
+        },
+        {
+          "picture": "the returned envelope",
+          "means": "a rejected invoice"
+        },
+        {
+          "picture": "the structured page",
+          "means": "XRechnung XML"
+        },
+        {
+          "picture": "the stamp",
+          "means": "official rule check"
+        }
+      ],
+      "data": [
+        {
+          "fact": "next",
+          "sets": "the calendar turns to 1 January 2027"
+        },
+        {
+          "fact": "now",
+          "sets": "31 December 2026 is the last leaf"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "one",
+          "shown": "one typed bill leaves as XML"
+        },
+        {
+          "fact": "formats",
+          "shown": "a drawer of dresses, one per country"
+        },
+        {
+          "fact": "studio",
+          "shown": "the owner types and missing fields are listed"
+        },
+        {
+          "fact": "check",
+          "shown": "the answer that comes back is opened and checked"
+        },
+        {
+          "fact": "run",
+          "shown": "a swapped total is named before it goes"
+        },
+        {
+          "fact": "offline",
+          "shown": "it runs on the shop laptop with no network"
+        },
+        {
+          "fact": "pdf",
+          "shown": "the PDF keeps its face and gets XML inside"
+        }
+      ],
+      "turn": "The PDF looks like an invoice to a person and is nothing to a machine; we see it go grey.",
+      "wonder": "The midnight calendar leaf falls and every printed PDF on the table turns blank, except the one with lines of data showing through.",
+      "object": {
+        "what": "a wall calendar with tear-off leaves",
+        "known": "in every kitchen",
+        "does": "tears off 31 December",
+        "why": "the old kind of invoice stops counting on that leaf"
+      },
+      "rule": "Data is visible as fine lines under paper; paper without it is empty.",
+      "breaks": "The law differs by company size and country.",
+      "first": "A calendar showing 31 December.",
+      "limit": "The French leaf stays unwritten.",
+      "medium": "page",
+      "odds": 0.35,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "read-aloud",
+      "source": "case",
+      "person": "a bookkeeper who hears the screen",
+      "needs": "to know which field is wrong",
+      "without": "a rule number with no words is read out",
+      "cost": "the bookkeeper misses the payment date and the supplier charges for lateness",
+      "with": "plain words that link to the field",
+      "sentence": "A blind bookkeeper needs to approve a bill by ear, because a screen reader in the Studio can only check the file and speak what is written in words.",
+      "maps": [
+        {
+          "picture": "a voice line",
+          "means": "the screen reader"
+        },
+        {
+          "picture": "the focused field",
+          "means": "the link from the message"
+        },
+        {
+          "picture": "the rule number whispered",
+          "means": "official rule id"
+        },
+        {
+          "picture": "the plain sentence",
+          "means": "the Studio message"
+        },
+        {
+          "picture": "the list of empty fields",
+          "means": "to fill in"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "the voice says 2486.56 then 2468.56"
+        },
+        {
+          "fact": "official",
+          "sets": "415 checks heard as ticks"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "one",
+          "shown": "the approved bill leaves as XML"
+        },
+        {
+          "fact": "formats",
+          "shown": "the voice names the country format"
+        },
+        {
+          "fact": "studio",
+          "shown": "each keystroke changes what is heard"
+        },
+        {
+          "fact": "check",
+          "shown": "a received file is read as sentences"
+        },
+        {
+          "fact": "run",
+          "shown": "the sentence says the two amounts"
+        },
+        {
+          "fact": "offline",
+          "shown": "the page is silent about any network because there is none"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a PDF is made to carry it"
+        }
+      ],
+      "turn": "The code BR-CO-16 means nothing; the sentence after it means everything.",
+      "wonder": "A dry rule code breaks into grains and reassembles as one spoken sentence the listener nods to.",
+      "object": {
+        "what": "a tuning fork",
+        "known": "in every school music and science room",
+        "does": "gives one clean tone for a right total",
+        "why": "a wrong sum makes it buzz"
+      },
+      "rule": "Every sound has one picture.",
+      "breaks": "The film cannot test a real screen reader.",
+      "first": "A dark screen with no network light and a single PDF page, only the voice.",
+      "limit": "The bell is not wired to anything: only a sandbox sends.",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "glass",
+        "brass"
+      ]
+    },
+    {
+      "id": "coin-slot",
+      "source": "object",
+      "sentence": "An invoice is a coin in a coin slot, because both are accepted only when the total computed again from the lines equals the stated total.",
+      "maps": [
+        {
+          "picture": "the coin",
+          "means": "the invoice"
+        },
+        {
+          "picture": "the slot",
+          "means": "the rules of the Studio, one click to check the file"
+        },
+        {
+          "picture": "the return tray",
+          "means": "a stated total that is named when it runs wrong"
+        },
+        {
+          "picture": "six drawers below",
+          "means": "six formats, one PDF or XML per market, run offline"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "weights sized 1900, 159.96, 399 and 9.60; the claim 2486.56"
+        },
+        {
+          "fact": "official",
+          "sets": "415 marks engraved on the beam"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "one",
+          "shown": "one coin goes in the slot and the invoice in a drawer comes out"
+        },
+        {
+          "fact": "formats",
+          "shown": "the same coin opens six drawers, one per format"
+        },
+        {
+          "fact": "studio",
+          "shown": "in the Studio the slot checks while each line is typed"
+        },
+        {
+          "fact": "check",
+          "shown": "a coin that came from outside is run through the slot"
+        },
+        {
+          "fact": "run",
+          "shown": "the return tray gives back the coin that claims 18 too much"
+        },
+        {
+          "fact": "offline",
+          "shown": "the slot works with no network wire behind it"
+        },
+        {
+          "fact": "pdf",
+          "shown": "one drawer holds a PDF with XML inside"
+        }
+      ],
+      "turn": "Both pans look heavy enough and the bill looks right; the beam will not lie level.",
+      "wonder": "The level beam releases the single sheet, and it splits into six sheets that fly to six places.",
+      "object": {
+        "what": "a coin slot with a return tray",
+        "known": "on every vending machine at a station",
+        "does": "keeps the true coin and returns the false one",
+        "why": "a wrong sum falls back out"
+      },
+      "rule": "Nothing moves on until the beam is level.",
+      "breaks": "Money is not weight: the sum is exact decimal arithmetic.",
+      "first": "A coin slot in a dark room, a PDF page beside it, no network cable anywhere.",
+      "limit": "The sixth sheet stops at a closed door marked sandbox.",
+      "medium": "page",
+      "odds": 0.25,
+      "materials": [
+        "glass",
+        "brass",
+        "paper"
+      ]
+    },
+    {
+      "id": "loom",
+      "source": "object",
+      "sentence": "An e-invoice is a cloth, because both are whole only when every thread is counted.",
+      "maps": [
+        {
+          "picture": "loose threads",
+          "means": "the fields of the JSON"
+        },
+        {
+          "picture": "the loom",
+          "means": "the engine"
+        },
+        {
+          "picture": "the woven cloth",
+          "means": "the UBL document"
+        },
+        {
+          "picture": "a thread one too many",
+          "means": "a wrong total"
+        },
+        {
+          "picture": "six patterns",
+          "means": "six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "totals",
+          "sets": "one thread per cent"
+        },
+        {
+          "fact": "official",
+          "sets": "415 rows"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "one",
+          "shown": "threads become cloth"
+        },
+        {
+          "fact": "formats",
+          "shown": "the same threads give six patterns"
+        },
+        {
+          "fact": "studio",
+          "shown": "the pattern shows while threads are added"
+        },
+        {
+          "fact": "check",
+          "shown": "a finished cloth is unpicked and recounted"
+        },
+        {
+          "fact": "run",
+          "shown": "an extra thread sticks out"
+        },
+        {
+          "fact": "offline",
+          "shown": "the loom stands alone with no wires"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a cloth with a second layer inside"
+        }
+      ],
+      "turn": "The cloth looks even until one row is counted.",
+      "wonder": "Loose threads of text pull tight into a page of cloth in one stroke of the beam.",
+      "object": {
+        "what": "a small hand loom",
+        "known": "in school craft lessons",
+        "does": "weaves fields into a document",
+        "why": "a miscounted thread leaves a knot"
+      },
+      "rule": "Threads are white, knots amber.",
+      "breaks": "XML has order rules a loom does not.",
+      "first": "Threads lying loose.",
+      "limit": "One loom frame stays empty: France platform.",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "thread",
+        "wood"
+      ]
+    },
+    {
+      "id": "sorter",
+      "source": "trade",
+      "sentence": "The engine is a postal sorter, because both check the file and decide from what is written in which wrapper it goes, at a Studio desk with no network wire.",
+      "maps": [
+        {
+          "picture": "one letter",
+          "means": "the JSON invoice"
+        },
+        {
+          "picture": "pigeon holes",
+          "means": "markets"
+        },
+        {
+          "picture": "wrappers",
+          "means": "formats"
+        },
+        {
+          "picture": "the weighing on the sorter scale",
+          "means": "the total check"
+        },
+        {
+          "picture": "the returned letter",
+          "means": "a 422 with rule ids"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six pigeon holes"
+        },
+        {
+          "fact": "official",
+          "sets": "415 letters on the table"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "one",
+          "shown": "one letter leaves in the right wrapper"
+        },
+        {
+          "fact": "formats",
+          "shown": "six pigeon holes"
+        },
+        {
+          "fact": "studio",
+          "shown": "the address is checked as it is written"
+        },
+        {
+          "fact": "check",
+          "shown": "incoming post is opened and checked"
+        },
+        {
+          "fact": "run",
+          "shown": "an overweight letter is stopped"
+        },
+        {
+          "fact": "offline",
+          "shown": "a sorting table with no telephone"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a window envelope with data inside"
+        }
+      ],
+      "turn": "Every letter looks alike until it is weighed.",
+      "wonder": "One white letter passes six pigeon holes and leaves a differently coloured twin in each.",
+      "object": {
+        "what": "a coin sorting machine",
+        "known": "at banks and supermarket counters",
+        "does": "sends each piece to the one hole that fits",
+        "why": "a wrong one stays on the rim"
+      },
+      "rule": "Shape of wrapper means country.",
+      "breaks": "Nothing is really delivered.",
+      "first": "A hallway of letter boxes.",
+      "limit": "The slots are painted on a board: sandbox only.",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "paper",
+        "card",
+        "PDF windows"
+      ]
+    },
+    {
+      "id": "referee",
+      "source": "trade",
+      "sentence": "The validator is a referee, because both check one file against the rule book and name the breach, in a Studio or on a field with no network.",
+      "maps": [
+        {
+          "picture": "the whistle",
+          "means": "an error"
+        },
+        {
+          "picture": "the card",
+          "means": "the rule id"
+        },
+        {
+          "picture": "the replay",
+          "means": "the recomputation"
+        },
+        {
+          "picture": "the pitch lines",
+          "means": "the invoice lines"
+        },
+        {
+          "picture": "the scoreboard",
+          "means": "the totals"
+        },
+        {
+          "picture": "six league rule books",
+          "means": "six formats of one match"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "scoreboard 2486.56 then 2468.56"
+        },
+        {
+          "fact": "official",
+          "sets": "a rule book of 415 pages"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "one",
+          "shown": "the goal counts and the sheet leaves"
+        },
+        {
+          "fact": "formats",
+          "shown": "six leagues with six rule books"
+        },
+        {
+          "fact": "studio",
+          "shown": "the flag goes up while play runs"
+        },
+        {
+          "fact": "check",
+          "shown": "a game played elsewhere is reviewed"
+        },
+        {
+          "fact": "run",
+          "shown": "the scoreboard is corrected"
+        },
+        {
+          "fact": "offline",
+          "shown": "the referee needs no radio"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a match programme with data inside"
+        }
+      ],
+      "turn": "The scoreboard is trusted by the crowd; the replay shows otherwise.",
+      "wonder": "The scoreboard digits roll backwards as the whistle blows.",
+      "object": {
+        "what": "a referee whistle",
+        "known": "in every school gym",
+        "does": "sounds at the broken rule",
+        "why": "silent when all is right"
+      },
+      "rule": "Red means stopped.",
+      "breaks": "A referee judges; rules here are exact.",
+      "first": "A scoreboard beside one invoice page, a PDF programme on the bench.",
+      "limit": "The away ground is closed: no real network.",
+      "medium": "page",
+      "odds": 0.09,
+      "materials": [
+        "chrome",
+        "grass"
+      ]
+    },
+    {
+      "id": "quarry",
+      "source": "place",
+      "sentence": "A country's law is a quarry face, because both are cut in layers and each block has to fit its wall exactly.",
+      "maps": [
+        {
+          "picture": "the raw block",
+          "means": "the JSON"
+        },
+        {
+          "picture": "the saws",
+          "means": "writers"
+        },
+        {
+          "picture": "the cut stones",
+          "means": "formats"
+        },
+        {
+          "picture": "the template gauge",
+          "means": "official schema"
+        },
+        {
+          "picture": "the rejected stone",
+          "means": "a failed rule"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six walls"
+        },
+        {
+          "fact": "official",
+          "sets": "415 gauge marks"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "one",
+          "shown": "one block gives six stones"
+        },
+        {
+          "fact": "formats",
+          "shown": "each stone fits one wall"
+        },
+        {
+          "fact": "studio",
+          "shown": "the gauge is held up while cutting"
+        },
+        {
+          "fact": "check",
+          "shown": "a stone from elsewhere is measured"
+        },
+        {
+          "fact": "run",
+          "shown": "a stone 18 units too big sticks out"
+        },
+        {
+          "fact": "offline",
+          "shown": "the saw runs without mains"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a stone with a core inside"
+        }
+      ],
+      "turn": "The stone looks square until the gauge is held to it.",
+      "wonder": "One block falls apart into six differently shaped stones that each drop into a gap in a wall.",
+      "object": {
+        "what": "a child's shape sorter box",
+        "known": "in every nursery",
+        "does": "accepts only the piece that fits",
+        "why": "a wrong piece will not pass the hole"
+      },
+      "rule": "A fit is silent, a misfit glows.",
+      "breaks": "Formats are not cut from one solid.",
+      "first": "A block in dust.",
+      "limit": "One gap has no saw: France.",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "stone",
+        "wood"
+      ]
+    },
+    {
+      "id": "cold-store",
+      "source": "place",
+      "sentence": "An archive of invoices is a cold store, because both keep what was sent unchanged and know whether it was sent before.",
+      "maps": [
+        {
+          "picture": "labelled crates",
+          "means": "stored UBL"
+        },
+        {
+          "picture": "the door seal",
+          "means": "idempotency key"
+        },
+        {
+          "picture": "the thermometer",
+          "means": "delivery status"
+        },
+        {
+          "picture": "the inspector",
+          "means": "the check"
+        },
+        {
+          "picture": "the second identical crate turned away",
+          "means": "no double send"
+        }
+      ],
+      "data": [
+        {
+          "fact": "official",
+          "sets": "415 crates"
+        },
+        {
+          "fact": "run",
+          "sets": "a crate weighing 18 too much"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "one",
+          "shown": "one crate packed from one list"
+        },
+        {
+          "fact": "formats",
+          "shown": "six labels of the film"
+        },
+        {
+          "fact": "studio",
+          "shown": "the label is checked while written"
+        },
+        {
+          "fact": "check",
+          "shown": "an incoming crate is opened"
+        },
+        {
+          "fact": "run",
+          "shown": "a crate with the wrong weight stays outside"
+        },
+        {
+          "fact": "offline",
+          "shown": "a store with its own power"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a crate with a manifest inside"
+        }
+      ],
+      "turn": "Two crates look the same; only one may go in.",
+      "wonder": "Frost clears from a crate and shows the true weight under the painted one.",
+      "object": {
+        "what": "a fridge",
+        "known": "in every kitchen",
+        "does": "keeps the sent copy",
+        "why": "its door stays shut to a second copy"
+      },
+      "rule": "Blue kept, amber held.",
+      "breaks": "Storage is SQLite, not cold.",
+      "first": "A closed door with mist.",
+      "limit": "The loading dock is a painted sandbox.",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "steel",
+        "ice"
+      ]
+    },
+    {
+      "id": "leaflet",
+      "source": "genre",
+      "sentence": "The project is an instruction leaflet, because both turn one product into the same steps in every national language.",
+      "maps": [
+        {
+          "picture": "the flat-pack parts",
+          "means": "invoice fields"
+        },
+        {
+          "picture": "numbered step drawings",
+          "means": "rules"
+        },
+        {
+          "picture": "the columns of languages",
+          "means": "formats"
+        },
+        {
+          "picture": "the leftover screw",
+          "means": "the extra 18 euros"
+        },
+        {
+          "picture": "the finished stool",
+          "means": "a valid invoice"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "18 spare screws"
+        },
+        {
+          "fact": "formats",
+          "sets": "six columns"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "one",
+          "shown": "parts become one stool"
+        },
+        {
+          "fact": "formats",
+          "shown": "six language columns"
+        },
+        {
+          "fact": "studio",
+          "shown": "a tick appears at each step"
+        },
+        {
+          "fact": "check",
+          "shown": "someone else's stool is checked against the leaflet"
+        },
+        {
+          "fact": "run",
+          "shown": "a leftover part is counted"
+        },
+        {
+          "fact": "offline",
+          "shown": "assembled with no power tools"
+        },
+        {
+          "fact": "pdf",
+          "shown": "the leaflet folds inside the box"
+        }
+      ],
+      "turn": "The stool stands, and yet a screw is left over.",
+      "wonder": "All parts click together and one screw keeps rolling, amber, across the floor.",
+      "object": {
+        "what": "a flat-pack stool",
+        "known": "in every home",
+        "does": "assembles from listed parts",
+        "why": "it wobbles if the count is wrong"
+      },
+      "rule": "Line drawing only, one amber part.",
+      "breaks": "Invoices are not furniture.",
+      "first": "A parts sheet.",
+      "limit": "One step says ask your Access Point.",
+      "medium": "page",
+      "odds": 0.06,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "same-data",
+      "source": "artefact",
+      "sentence": "The JSON is a seed, because both hold everything that the six documents grow into.",
+      "maps": [
+        {
+          "picture": "the JSON text enlarged",
+          "means": "the input"
+        },
+        {
+          "picture": "its number fields",
+          "means": "the lines"
+        },
+        {
+          "picture": "six documents rising",
+          "means": "the formats"
+        },
+        {
+          "picture": "a red digit",
+          "means": "a wrong total"
+        },
+        {
+          "picture": "the PDF opened in two layers",
+          "means": "Factur-X"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six documents"
+        },
+        {
+          "fact": "pdf",
+          "sets": "two layers"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "one",
+          "shown": "one text rises into six documents"
+        },
+        {
+          "fact": "formats",
+          "shown": "each with its real header"
+        },
+        {
+          "fact": "studio",
+          "shown": "the form and preview side by side"
+        },
+        {
+          "fact": "check",
+          "shown": "a file read back into the text"
+        },
+        {
+          "fact": "run",
+          "shown": "the digit is named"
+        },
+        {
+          "fact": "offline",
+          "shown": "everything inside one browser window"
+        },
+        {
+          "fact": "pdf",
+          "shown": "the PDF splits into page and XML"
+        }
+      ],
+      "turn": "The six look unrelated; one edit changes all of them at once.",
+      "wonder": "The page of a PDF lifts and underneath it lies the same invoice written as code.",
+      "object": {
+        "what": "a waffle iron",
+        "known": "in kitchens and at every fairground",
+        "does": "presses one batter into a fixed pattern",
+        "why": "a wrong measure spills over the edge"
+      },
+      "rule": "Code is blue, paper white.",
+      "breaks": "The formats differ in more than copies.",
+      "first": "Seven lines of JSON.",
+      "limit": "The bottom copy stays in the pad: not sent.",
+      "medium": "page",
+      "odds": 0.12,
+      "materials": [
+        "paper",
+        "carbon"
+      ]
+    },
+    {
+      "id": "digits",
+      "source": "artefact",
+      "sentence": "A total is a claim, because both can be tested against what they are made of.",
+      "maps": [
+        {
+          "picture": "the big printed total",
+          "means": "PayableAmount"
+        },
+        {
+          "picture": "its digits as glass blocks",
+          "means": "the number"
+        },
+        {
+          "picture": "the lines above",
+          "means": "the evidence"
+        },
+        {
+          "picture": "streams from each line into a sum",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the rule id",
+          "means": "BR-CO-16"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "digits 2486.56 against 2468.56"
+        },
+        {
+          "fact": "totals",
+          "sets": "streams of 1900, 159.96, 399, 9.60"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "one",
+          "shown": "the true sum writes the document"
+        },
+        {
+          "fact": "formats",
+          "shown": "six documents carry that sum"
+        },
+        {
+          "fact": "studio",
+          "shown": "the sum follows each keystroke"
+        },
+        {
+          "fact": "check",
+          "shown": "an outside file gets its own sum"
+        },
+        {
+          "fact": "run",
+          "shown": "two blocks change places"
+        },
+        {
+          "fact": "offline",
+          "shown": "no stream leaves the page"
+        },
+        {
+          "fact": "pdf",
+          "shown": "the sum is printed and embedded"
+        }
+      ],
+      "turn": "Both numbers use the same digits, so the eye passes it.",
+      "wonder": "Every line pours its amount downward as grains that stack into digits, and they do not match the printed ones.",
+      "object": {
+        "what": "an hourglass",
+        "known": "in board games and kitchens",
+        "does": "lets the line amounts run down into the total",
+        "why": "grains left over show a wrong claim"
+      },
+      "rule": "Grains are white, leftovers amber.",
+      "breaks": "Sand is not exact; the engine is.",
+      "first": "A total alone in the dark.",
+      "limit": "The grains stop at the edge of the glass: nothing is sent.",
+      "medium": "page",
+      "odds": 0.09,
+      "materials": [
+        "glass",
+        "sand"
+      ]
+    },
+    {
+      "id": "field-guide",
+      "source": "genre",
+      "sentence": "The six formats are a field guide to birds, because both tell one family apart by markings and check a sighting against them.",
+      "maps": [
+        {
+          "picture": "one plate per bird",
+          "means": "one format per country"
+        },
+        {
+          "picture": "the marking arrows",
+          "means": "official rules"
+        },
+        {
+          "picture": "the egg",
+          "means": "the JSON input"
+        },
+        {
+          "picture": "the misidentified bird",
+          "means": "a wrong total"
+        },
+        {
+          "picture": "the sketchbook",
+          "means": "the Studio"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six plates"
+        },
+        {
+          "fact": "official",
+          "sets": "415 sightings"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "one",
+          "shown": "one egg hatches into a bird of each kind"
+        },
+        {
+          "fact": "formats",
+          "shown": "six plates, one per country"
+        },
+        {
+          "fact": "studio",
+          "shown": "the sketch is checked while it is drawn"
+        },
+        {
+          "fact": "check",
+          "shown": "a bird from outside is identified"
+        },
+        {
+          "fact": "run",
+          "shown": "a feather count that is off is circled"
+        },
+        {
+          "fact": "offline",
+          "shown": "the book is read with no network"
+        },
+        {
+          "fact": "pdf",
+          "shown": "a plate is a PDF with data in its spine"
+        }
+      ],
+      "turn": "Two birds look alike until the feathers are counted.",
+      "wonder": "One egg cracks and six differently marked birds unfold out of it onto six plates.",
+      "object": {
+        "what": "an archaeologist’s brush",
+        "known": "every school has such paint brushes",
+        "does": "sweeps off the dust until the true marking shows",
+        "why": "under it a false feather shows"
+      },
+      "rule": "Arrows point at what decides.",
+      "breaks": "Birds do not have schemas.",
+      "first": "An open book under a lamp.",
+      "limit": "The French plate is blank.",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    }
+  ],
+  "out": []
+}

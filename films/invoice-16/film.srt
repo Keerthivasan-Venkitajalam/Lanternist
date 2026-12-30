@@ -1,0 +1,75 @@
+1
+00:00:00,500 --> 00:00:03,040
+Jan pays the bills at a brewery.
+
+2
+00:00:03,600 --> 00:00:07,130
+In Belgium, invoices now arrive as data.
+
+3
+00:00:10,400 --> 00:00:12,670
+Jan reads the number at the foot.
+
+4
+00:00:13,200 --> 00:00:15,430
+It says Jan owes a bit more.
+
+5
+00:00:16,600 --> 00:00:19,450
+It looks fine, so Jan pays it.
+
+6
+00:00:20,300 --> 00:00:23,020
+eu-einvoice adds up every line.
+
+7
+00:00:25,300 --> 00:00:27,610
+So the same invoice goes in.
+
+8
+00:00:34,600 --> 00:00:37,090
+Two digits had changed places.
+
+9
+00:00:37,900 --> 00:00:40,620
+The Studio shows Jan both numbers.
+
+10
+00:00:41,100 --> 00:00:44,340
+It also names the official rule that was broken.
+
+11
+00:00:44,900 --> 00:00:46,980
+So Jan knows what to pay.
+
+12
+00:00:47,900 --> 00:00:50,600
+One invoice goes in as plain data.
+
+13
+00:00:51,300 --> 00:00:55,440
+Out come Peppol, XRechnung, Factur-X and more.
+
+14
+00:00:55,700 --> 00:00:58,720
+It checks the files you receive, too.
+
+15
+00:00:59,100 --> 00:01:01,370
+Much of it runs offline too.
+
+16
+00:01:02,800 --> 00:01:06,080
+Sending on the real network needs an Access Point.
+
+17
+00:01:07,500 --> 00:01:11,199
+Its 415 tests use the official rules.
+
+18
+00:01:13,000 --> 00:01:15,770
+Jan pays 2,468.56 and goes home.
+
+19
+00:01:18,100 --> 00:01:19,869
+Pay what the lines say.

@@ -1,0 +1,143 @@
+{
+  "product": "eu-einvoice",
+  "address": "https://keerthivasan-venkitajalam.github.io/eu-einvoice/",
+  "mechanism": {
+    "input": "an invoice: one JSON, or a file that arrived (UBL, CII or Factur-X PDF)",
+    "decision": "every total is computed again from the lines; a stated total that differs is named, with both numbers",
+    "at": "src/app.ts:326",
+    "output": "a valid e-invoice in the format of the country, or the sentence: the file says X, but its lines add up to Y",
+    "usual": "the total printed on a file is believed",
+    "surprise": "two swapped digits, 2486.56 for 2468.56, are caught from the lines",
+    "verb": "add up"
+  },
+  "whole": {
+    "now": "Structured e-invoices are becoming law country by country; in Germany paper and plain PDF are allowed only until 31 December 2026, and large sellers must issue e-invoices from 1 January 2027.",
+    "does": "Turns one JSON invoice into the format each market asks for, and checks the ones you receive",
+    "main": "one",
+    "trust": "official",
+    "can": [
+      "one",
+      "formats",
+      "studio",
+      "check",
+      "run",
+      "offline",
+      "pdf"
+    ]
+  },
+  "facts": [
+    {
+      "id": "one",
+      "says": "One JSON invoice becomes every format the EU mandates that the project covers",
+      "file": "README.md",
+      "quote": "### One JSON invoice, every format the EU mandates"
+    },
+    {
+      "id": "now",
+      "says": "In Germany paper and plain PDF are still allowed only until 31 December 2026",
+      "number": "31 December 2026",
+      "file": "README.md",
+      "quote": "paper and plain PDF still allowed until 31 December 2026"
+    },
+    {
+      "id": "next",
+      "says": "Germany: issuing from 1 January 2027 above 800,000 euros turnover",
+      "number": "1 January 2027",
+      "file": "README.md",
+      "quote": "Issuing from 1 January 2027 above €800,000 turnover"
+    },
+    {
+      "id": "formats",
+      "says": "Peppol, XRechnung, Factur-X/ZUGFeRD, Croatia, Romania and Poland",
+      "file": "README.md",
+      "quote": "Peppol BIS, XRechnung, Factur-X/ZUGFeRD, Croatia's eRačun, Romania's CIUS-RO and Poland's KSeF FA(3), checked against the official validators"
+    },
+    {
+      "id": "totals",
+      "says": "The engine computes every total and the VAT breakdown with exact decimal arithmetic",
+      "file": "README.md",
+      "quote": "the engine computes every total and the VAT breakdown with exact decimal arithmetic"
+    },
+    {
+      "id": "studio",
+      "says": "The Studio checks every rule while you type",
+      "file": "README.md",
+      "quote": "**Every rule is checked while you type.**"
+    },
+    {
+      "id": "check",
+      "says": "A received file is shown as an invoice and its totals are compared with its lines",
+      "file": "README.md",
+      "quote": "see the invoice itself, whether it follows the rules, and whether its totals match its lines"
+    },
+    {
+      "id": "run",
+      "says": "An amount due changed from 2468.56 to 2486.56 is reported by rule BR-CO-16",
+      "number": "2486.56",
+      "file": "film/research/run.txt",
+      "quote": "The file says 2486.56, but its lines add up to 2468.56."
+    },
+    {
+      "id": "pdf",
+      "says": "Factur-X / ZUGFeRD PDF with the XML inside",
+      "file": "README.md",
+      "quote": "a designed A4 invoice in Inter, PDF/A-3b, with `factur-x.xml` attached"
+    },
+    {
+      "id": "offline",
+      "says": "A one-file Studio that makes no network requests",
+      "number": "1 MB",
+      "file": "README.md",
+      "quote": "It is one file of about 1 MB (a quarter of it the Croatian product codes) that makes no network requests"
+    },
+    {
+      "id": "official",
+      "says": "415 tests check the output against the official artefacts",
+      "number": "415",
+      "file": "README.md",
+      "quote": "The test suite (415 tests) checks generated invoices against the official artefacts, not just against itself"
+    },
+    {
+      "id": "belgium",
+      "says": "In Belgium structured invoices between businesses are compulsory since 1 January 2026",
+      "number": "1 January 2026",
+      "file": "README.md",
+      "quote": "Structured invoices between businesses [since 1 January 2026]"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "docs/studio-check-light.png",
+      "shows": "A received invoice opened in the Studio; on the right \"1 problem found\": the file says 2486.56, but its lines add up to 2468.56"
+    },
+    {
+      "file": "docs/studio-light.png",
+      "shows": "The form on the left, the finished invoice on the right, \"Every rule passes. This invoice is ready.\""
+    },
+    {
+      "file": "docs/studio-croatia.png",
+      "shows": "A Croatian invoice: product codes found by Croatian words, and what is still missing"
+    }
+  ],
+  "limits": [
+    {
+      "id": "sandbox",
+      "says": "It does not send on the real Peppol network; that needs a certified Access Point, and only a sandbox ships",
+      "file": "README.md",
+      "quote": "That requires a certified Access Point: OpenPeppol membership"
+    },
+    {
+      "id": "live",
+      "says": "The Romanian and Polish clients have never talked to the real services",
+      "file": "README.md",
+      "quote": "The ANAF and KSeF clients have not talked to the real services"
+    },
+    {
+      "id": "france",
+      "says": "The French platform connection and French-specific rules are not implemented",
+      "file": "README.md",
+      "quote": "French invoices must travel through an accredited platform (Plateforme Agréée)."
+    }
+  ],
+  "scene": "An invoice arrives whose amount to pay has two digits swapped; the lines are added up again and the difference of 18 euros appears."
+}

@@ -215,7 +215,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
       fault(
         'script',
         `${heads.length} headlines in the scene "whole": ${heads.map((w) => `"${w.text}"`).join(', ')}`,
-        'One headline, one shot. The kinds of result come out of the one thing and pass by, large (p.spread). An ability that does not fit into that shot is shown in the story, or said by the voice and not drawn',
+        'One headline, one shot. The kinds of result come out of the one thing, as more of the same solid kind in the same place. An ability that does not fit into that shot is shown in the story, or said by the voice and not drawn',
       ),
     );
   if (whole.length) {

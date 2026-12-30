@@ -1,0 +1,500 @@
+{
+  "film": "eu-einvoice",
+  "seed": 1247351290,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 3,
+    "script": 1,
+    "seen-open": 1,
+    "seen-name": 1,
+    "seen-turn": 1,
+    "seen-break": 1,
+    "seen-whole": 1,
+    "seen-trust": 0,
+    "seen-return": 1,
+    "review": 2,
+    "seen-part": 0
+  },
+  "takes": {
+    "open": [
+      {
+        "n": 1,
+        "hash": "6fd3f6bd202c",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "dd286d146d22",
+        "hard": 2,
+        "soft": 2
+      },
+      {
+        "n": 3,
+        "hash": "cb1cf59601d1",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "dc154aad2e6b",
+        "hard": 5,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "91adac79965b",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "break": [
+      {
+        "n": 1,
+        "hash": "ec8fd2760a8e",
+        "hard": 8,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "75829cadb2d3",
+        "hard": 5,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "8b90b8f5e229",
+        "hard": 4,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "536e113438d3",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "e639f7c23926",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "5edf7a6a0b15",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "a2f0a518fc90",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "45e2e794a6db",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "turn": [
+      {
+        "n": 1,
+        "hash": "c0bc0cc4b8af",
+        "hard": 3,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "e44c61b75730",
+        "hard": 5,
+        "soft": 4
+      },
+      {
+        "n": 3,
+        "hash": "413a70f54372",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "58e17d2489aa",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "6b56613eecc1",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "part": [
+      {
+        "n": 1,
+        "hash": "625a577f6b12",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "d43ff0508c9a",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "6e7b6bba2918",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "0f5c4cee8f77",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "f13af960e88f",
+        "hard": 6,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "e2d0474869ee",
+        "hard": 16,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "7f5b4a5adb55",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "b8627d6a666e",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 6,
+        "hash": "ffaba36a5583",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "trust": [
+      {
+        "n": 1,
+        "hash": "50b6f48d4ffd",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "return": [
+      {
+        "n": 1,
+        "hash": "5a29992c45e0",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "5cda0c00ca5a",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "c42b57075994",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "open": "91adac79965b",
+    "break": "5edf7a6a0b15",
+    "turn": "6b56613eecc1",
+    "whole": "ffaba36a5583",
+    "return": "c42b57075994",
+    "name": "45e2e794a6db",
+    "trust": "50b6f48d4ffd",
+    "part": "6e7b6bba2918"
+  },
+  "results": [],
+  "let": [
+    {
+      "where": "part",
+      "says": "studio-problem.png is a picture of a whole window: its letters are about 14 pixels high here",
+      "why": "studio-problem.png is a 418 by 106 pixel crop of the real Studio taken at 3.4 times scale and shown at its own size, not a whole window; its body letters are about 33 pixels high and readable in the pictures."
+    }
+  ],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "friday-18",
+  "dealt": [
+    {
+      "row": "words",
+      "not": "set",
+      "but": "fade"
+    },
+    {
+      "row": "music",
+      "not": "song",
+      "but": "machine"
+    }
+  ],
+  "numbers": {
+    "open": [
+      "E-invoices: law since 1 January 2026",
+      "InvoiceINV-2026-0042",
+      "Brand identity workshop, 2 days",
+      "1,900.00",
+      "Design books, 4 pieces",
+      "159.96",
+      "VAT 21 %",
+      "399.00",
+      "VAT 6 %",
+      "9.60",
+      "€2,486.56"
+    ],
+    "break": [
+      "Jan pays 2,486.56",
+      "€2,486.56"
+    ],
+    "name": [],
+    "turn": [
+      "The lines say 2,468.56",
+      "InvoiceINV-2026-0042",
+      "Brand identity workshop, 2 days",
+      "1,900.00",
+      "Design books, 4 pieces",
+      "159.96",
+      "VAT 21 %",
+      "399.00",
+      "VAT 6 %",
+      "9.60",
+      "€2,486.56",
+      "2",
+      "4",
+      "8"
+    ],
+    "part": [],
+    "whole": [
+      "InvoiceINV-2026-0042",
+      "Brand identity workshop, 2 days",
+      "1,900.00",
+      "Design books, 4 pieces",
+      "159.96",
+      "VAT 21 %",
+      "399.00",
+      "VAT 6 %",
+      "9.60",
+      "€2,468.56",
+      "billing:3.0",
+      "xrechnung_3.0",
+      "cius-2025:1.0",
+      "CIUS-RO:1.0.1"
+    ],
+    "trust": [
+      "415 tests against official rules",
+      "415",
+      "FA(3) schema"
+    ],
+    "return": [
+      "InvoiceINV-2026-0042",
+      "Brand identity workshop, 2 days",
+      "1,900.00",
+      "Design books, 4 pieces",
+      "159.96",
+      "VAT 21 %",
+      "399.00",
+      "VAT 6 %",
+      "9.60",
+      "€2,468.56",
+      "Jan pays 2,468.56 and goes home."
+    ]
+  },
+  "away": [],
+  "grounds": {
+    "open": "rgb(23, 14, 8)",
+    "break": "rgb(23, 14, 8)",
+    "name": "rgb(23, 14, 8)",
+    "turn": "rgb(23, 14, 8)",
+    "part": "rgb(23, 14, 8)",
+    "whole": "rgb(23, 14, 8)",
+    "trust": "rgb(23, 14, 8)",
+    "return": "rgb(23, 14, 8)"
+  },
+  "deep": {
+    "open": true,
+    "break": false,
+    "name": false,
+    "turn": false,
+    "part": false,
+    "whole": false,
+    "trust": false,
+    "return": false
+  },
+  "frames": {
+    "turn": [
+      0.3312430699666341,
+      -0.0062730630238850916,
+      0.3373671849568685,
+      0.6187603420681423
+    ],
+    "break": [
+      0.39453926086425783,
+      0.4812605116102431,
+      0.21075770060221355,
+      0.5062123616536458
+    ],
+    "return": [
+      0.5946197509765625,
+      0.15422357629846645,
+      0.3255048116048177,
+      0.7295003820348669
+    ],
+    "whole": [
+      0.39455833435058596,
+      0.2749323809588397,
+      0.21094500223795573,
+      0.5809415464048032
+    ],
+    "name": [
+      0.26401491165161134,
+      0.016412729687160916,
+      0.4706866264343262,
+      0.7725665622287327
+    ],
+    "part": [
+      0.10866102377573648,
+      0.3123283103660301,
+      0.7799091974894206,
+      0.39420149061414933
+    ]
+  },
+  "lit": {
+    "open": true,
+    "break": true,
+    "name": false,
+    "turn": true,
+    "part": false,
+    "whole": false,
+    "trust": true,
+    "return": false
+  },
+  "did": {
+    "open": [],
+    "break": [
+      "object",
+      "mood"
+    ],
+    "name": [
+      "object",
+      "mood"
+    ],
+    "turn": [
+      "mood",
+      "object",
+      "become",
+      "through"
+    ],
+    "part": [
+      "mood"
+    ],
+    "whole": [
+      "mood",
+      "become",
+      "through",
+      "object"
+    ],
+    "trust": [
+      "mood"
+    ],
+    "return": [
+      "mood",
+      "object",
+      "gather"
+    ]
+  },
+  "shapes": {
+    "turn": "middle",
+    "break": "middle",
+    "return": "beside",
+    "open": "middle",
+    "whole": "middle",
+    "name": "middle",
+    "trust": "middle",
+    "part": "middle"
+  },
+  "plans": {
+    "turn": false,
+    "break": false,
+    "return": false,
+    "open": false,
+    "whole": false,
+    "name": false,
+    "trust": false,
+    "part": false
+  },
+  "bright": {
+    "turn": [
+      0.21247081517792013,
+      0.2043860861474147,
+      0.16511137209513435
+    ],
+    "break": [
+      0.20266758578432867,
+      0.13837108523965977,
+      0.09994377496364536
+    ],
+    "return": [
+      0.25183563680100035,
+      0.2710289351851885,
+      0.2227168323347731
+    ],
+    "open": [
+      0.2817379947349308,
+      0.26294966412492005,
+      0.24713175154321088
+    ],
+    "whole": [
+      0.21412858569353532,
+      0.2203784495279557,
+      0.1971689701343584
+    ],
+    "name": [
+      0.18013530319535354,
+      0.14446811456066405,
+      0.09724455337687617
+    ],
+    "trust": [
+      0.1988992488198924,
+      0.2027223697349426,
+      0.17262072213143817
+    ],
+    "part": [
+      0.41232502723304737,
+      0.3467161742010929,
+      0.32554903095491566
+    ]
+  },
+  "views": {},
+  "draft": "c60e47e17a80",
+  "weakest": {},
+  "reviewed": "c60e47e17a80",
+  "known": [
+    "open: The small made-up label is hard to read.",
+    "part: A small panel on a large ground.",
+    "trust: Small checker names under a very large number."
+  ]
+}

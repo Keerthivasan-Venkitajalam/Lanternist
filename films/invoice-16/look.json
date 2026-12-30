@@ -1,0 +1,56 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "page",
+  "colours": {
+    "malt": "#170e08",
+    "paper": "#f3eee2",
+    "brass": "#c4974a",
+    "claim": "#f0a21c",
+    "fits": "#6fc79a",
+    "dust": "#a8978a"
+  },
+  "ink": "#f3eee2",
+  "quiet": "#a8978a",
+  "accent": "#f0a21c",
+  "ground": "#170e08",
+  "fonts": {
+    "head": "Bricolage Grotesque",
+    "body": "Instrument Sans",
+    "code": "IBM Plex Mono"
+  },
+  "weights": {
+    "head": 700,
+    "body": 450
+  },
+  "light": "lamp",
+  "room": {
+    "kind": "none",
+    "colour": "#170e08"
+  },
+  "materials": [
+    "invoice paper",
+    "clear glass",
+    "worn brass"
+  ],
+  "hero": "The coin slot of a vending machine: a brass plate 6 mm thick with rounded corners, a narrow slot worn bright at its lips from years of coins, four screws not quite turned to the same angle, and under it a glass chute and a dented return tray.",
+  "rule": "What the lines add up to is white; what the file merely claims is amber until it matches, and green once it does.",
+  "instruments": [
+    "marimba",
+    "pluck",
+    "bells"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "dorian"
+  },
+  "way": {
+    "picture": "film",
+    "lens": "long",
+    "clock": "smooth",
+    "camera": "still",
+    "words": "fade",
+    "music": "machine",
+    "size": "real"
+  }
+}

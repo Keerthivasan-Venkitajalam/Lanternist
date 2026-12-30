@@ -296,6 +296,31 @@ it('stands a real thing in the page: turned by its parts, the same whenever it i
   expect(done.did).toContain('through');
   world('export default () => ({});');
 });
+it('stands every page in the place of the film, unless it says no: with the example that every agent is shown', async () => {
+  const world = join(dir, 'film', 'world.mjs'),
+    before = readFileSync(world, 'utf8'),
+    shot = join(dir, 'film', 'shots', `${first.id}.mjs`);
+  writeFileSync(world, readFileSync('examples/page/world.mjs', 'utf8'));
+  // Every scene of the example is filmed, as it is printed on the card.
+  const scenes = readFileSync('examples/page/shots.mjs', 'utf8')
+    .split(/^\/\/ film\/shots\/.*$/m)
+    .slice(1);
+  expect(scenes.length).toBe(4);
+  for (const x of scenes) {
+    writeFileSync(shot, x);
+    await th.load();
+    const { info } = await at(2.5);
+    expect(info.did).toEqual(expect.arrayContaining(['room', 'object']));
+    expect(info.stood).toBeGreaterThan(0.2);
+  }
+  writeFileSync(shot, "export default { page: { html: '<p>x</p>', place: false } };");
+  await th.load();
+  expect((await at(1)).info.did ?? []).not.toContain('room');
+  writeFileSync(shot, "export default { page: { html: '' } };");
+  await th.load();
+  await expect(at(1)).rejects.toThrow(/where is the camera/);
+  writeFileSync(world, before);
+});
 it('takes what a shot imports as it is now, not as it was', async () => {
   const other = join(dir, 'film', 'other.mjs'),
     shot = join(dir, 'film', 'shots', `${first.id}.mjs`),

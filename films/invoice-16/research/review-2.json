@@ -1,0 +1,30 @@
+{
+  "does": "It adds up an e-invoice's lines, names a wrong total with both numbers, and writes one invoice model in six formats.",
+  "does_not": "It does not send on the real Peppol network by itself.",
+  "remember": "The invoice bursting into grains into the coin slot and coming out as its four lines, with 8 and 6 trading places.",
+  "bored": {
+    "scene": "trust",
+    "why": "Five seconds of a large 415 before anything moves."
+  },
+  "advert": "eu-einvoice adds up every line",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "open",
+      "why": "The small made-up label is hard to read.",
+      "change": "Make it larger."
+    },
+    {
+      "scene": "part",
+      "why": "A small panel on a large ground.",
+      "change": "Show the panel larger."
+    },
+    {
+      "scene": "trust",
+      "why": "Small checker names under a very large number.",
+      "change": "Make the names larger."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The story reads with the sound off, every number agrees between scenes, the screen text is real output, and the engine finds nothing measurable wrong in the draft."
+}

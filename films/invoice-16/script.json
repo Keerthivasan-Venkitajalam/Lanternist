@@ -1,0 +1,375 @@
+{
+  "title": "Eighteen euros",
+  "bpm": 96,
+  "silent": "Invoices in Belgium arrive as data now. Jan is about to pay 2486.56, which is 18 euros too much. eu-einvoice adds up the lines, finds the swapped digits and shows 2468.56. One invoice model goes out as Peppol, XRechnung, Factur-X, eRacun, CIUS-RO and KSeF. It is checked against official rules. Pay what the lines say.",
+  "scenes": [
+    {
+      "id": "open",
+      "beats": 16,
+      "job": "open",
+      "sees": "A dark brown table. One invoice sheet of the brewery lies there, its lines and its total 2486.56 glowing. A coin slot plate stands dark at the right, closed.",
+      "changes": "The camera comes slowly closer to the total.",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "Jan pays the bills at a brewery."
+        },
+        {
+          "at": 3.6,
+          "text": "In Belgium, invoices now arrive as data.",
+          "fact": [
+            "belgium"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "E-invoices: law since 1 January 2026",
+          "from": 3.6,
+          "to": 9.6,
+          "at": "top-left",
+          "role": "title"
+        },
+        {
+          "text": "Made-up invoice, real engine",
+          "from": 0.8,
+          "to": 9.6,
+          "at": "bottom-left",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.5,
+          "sound": "paper"
+        }
+      ]
+    },
+    {
+      "id": "break",
+      "beats": 16,
+      "link": "but the number at the foot is wrong, and Jan cannot see it",
+      "job": "break",
+      "sees": "The same invoice close. The total 2486.56 is amber and large; coins pour out of Jan’s purse tray, one stack per euro, and 18 coins too many roll away.",
+      "changes": "The money leaves for the wrong total.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "Jan reads the number at the foot."
+        },
+        {
+          "at": 3.2,
+          "text": "It says Jan owes a bit more."
+        },
+        {
+          "at": 6.6,
+          "text": "It looks fine, so Jan pays it."
+        }
+      ],
+      "words": [
+        {
+          "text": "Jan pays 2,486.56",
+          "from": 1.2,
+          "to": 9.6,
+          "at": "top-left",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 5.4,
+          "sound": "coin",
+          "times": 6,
+          "every": 0.16
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "beats": 8,
+      "link": "but one program does not believe the foot of a page",
+      "job": "name",
+      "sees": "The brass coin slot comes forward beside the same invoice; its slot lights.",
+      "changes": "The coin slot arrives.",
+      "says": [
+        {
+          "at": 0.3,
+          "text": "eu-einvoice adds up every line.",
+          "say": "e u e-invoice adds up every line.",
+          "fact": [
+            "totals",
+            "one"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "eu-einvoice adds up every line",
+          "from": 0.3,
+          "to": 4.9,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.2,
+          "sound": "metal"
+        }
+      ]
+    },
+    {
+      "id": "turn",
+      "beats": 20,
+      "link": "so the same file goes into the slot before anyone pays",
+      "job": "turn",
+      "sees": "The invoice slides into the coin slot. Out of it, the lines 1900.00, 159.96, 399.00 and 9.60 rise and add up beneath the amber 2486.56. The 8 and the 6 lift off, swap places and land white-green as 2468.56, while 18 coins fall into the return tray.",
+      "changes": "Two digits trade places and 18 euros fall out.",
+      "says": [
+        {
+          "at": 0.3,
+          "text": "So the same invoice goes in.",
+          "fact": [
+            "one"
+          ]
+        },
+        {
+          "at": 9.6,
+          "text": "Two digits had changed places.",
+          "fact": [
+            "run"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "The lines say 2,468.56",
+          "from": 6.6,
+          "to": 12.3,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.8,
+          "sound": "whoosh"
+        },
+        {
+          "at": 2.2,
+          "sound": "tick",
+          "times": 4,
+          "every": 0.55
+        },
+        {
+          "at": 6.4,
+          "sound": "chime"
+        },
+        {
+          "at": 6.8,
+          "sound": "coin",
+          "times": 9,
+          "every": 0.12
+        }
+      ]
+    },
+    {
+      "id": "part",
+      "beats": 16,
+      "link": "so it names both numbers and the rule that was broken",
+      "job": "proof",
+      "sees": "The real screen of the Studio with the received file, large, the panel “1 problem found” close: the file says 2486.56, but its lines add up to 2468.56.",
+      "changes": "The camera goes from the whole screen to the red line.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "The Studio shows Jan both numbers.",
+          "fact": [
+            "check"
+          ]
+        },
+        {
+          "at": 3.6,
+          "text": "It also names the official rule that was broken.",
+          "fact": [
+            "run"
+          ]
+        },
+        {
+          "at": 7.4,
+          "text": "So Jan knows what to pay.",
+          "fact": [
+            "one"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "The file says one thing. The lines another.",
+          "from": 0.5,
+          "to": 9.6,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.4,
+          "sound": "tick"
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "beats": 24,
+      "link": "so once the lines agree, the same invoice can travel",
+      "job": "whole",
+      "sees": "Out of the coin slot comes the same invoice again and again, each copy a large card with its format name and its real specification identifier: Peppol, XRechnung, Factur-X with its PDF, Croatia, Romania, Poland.",
+      "changes": "One sheet becomes many, one after another out of the slot.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "One invoice goes in as plain data.",
+          "fact": [
+            "one"
+          ]
+        },
+        {
+          "at": 3.8,
+          "text": "Out come Peppol, XRechnung, Factur-X and more.",
+          "fact": [
+            "formats"
+          ]
+        },
+        {
+          "at": 8.2,
+          "text": "It checks the files you receive, too.",
+          "fact": [
+            "check"
+          ]
+        },
+        {
+          "at": 11.6,
+          "text": "Much of it runs offline too.",
+          "fact": [
+            "offline"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "One invoice model, six formats",
+          "from": 0.4,
+          "to": 14.4,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.4,
+          "sound": "page",
+          "times": 6,
+          "every": 1.4
+        }
+      ]
+    },
+    {
+      "id": "trust",
+      "beats": 16,
+      "link": "but it does not send on the real Peppol network itself",
+      "job": "proof",
+      "sees": "The same cards in a row beside the coin slot; a green check goes over them one after another, each naming who checked: OASIS schema, CEN rules, KoSIT, Mustang.",
+      "changes": "Green checks land one by one.",
+      "says": [
+        {
+          "at": 0.3,
+          "text": "Sending on the real network needs an Access Point.",
+          "fact": [
+            "sandbox"
+          ]
+        },
+        {
+          "at": 5,
+          "text": "Its 415 tests use the official rules.",
+          "say": "Its four hundred fifteen tests use the official rules.",
+          "fact": [
+            "official"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "415 tests against official rules",
+          "from": 4.6,
+          "to": 9.6,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 5.2,
+          "sound": "stamp",
+          "times": 4,
+          "every": 0.7
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "beats": 16,
+      "link": "so Jan drops the right number into the same slot",
+      "job": "return",
+      "sees": "The first picture again: the same invoice on the table, its total now 2468.56 in green, one coin going into the slot. Then the name eu-einvoice large out of the light, one line, the address.",
+      "changes": "The total is right and the name appears.",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "Jan pays 2,468.56 and goes home.",
+          "say": "Jan pays the right amount and goes home.",
+          "fact": [
+            "run"
+          ]
+        },
+        {
+          "at": 5.6,
+          "text": "Pay what the lines say."
+        }
+      ],
+      "words": [
+        {
+          "text": "eu-einvoice",
+          "from": 4.4,
+          "to": 9.9,
+          "at": "centre",
+          "role": "display"
+        },
+        {
+          "text": "E-invoices in, checked and out",
+          "from": 4.9,
+          "to": 7.4,
+          "at": "bottom",
+          "role": "line"
+        },
+        {
+          "text": "keerthivasan-venkitajalam.github.io/eu-einvoice",
+          "from": 7.6,
+          "to": 9.9,
+          "at": "bottom",
+          "role": "code"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.2,
+          "sound": "coin"
+        },
+        {
+          "at": 4.4,
+          "sound": "chime"
+        }
+      ]
+    }
+  ]
+}

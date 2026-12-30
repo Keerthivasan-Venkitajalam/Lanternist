@@ -1,0 +1,63 @@
+{
+  "chords": [
+    1,
+    4,
+    6,
+    5
+  ],
+  "scenes": {
+    "open": {
+      "play": [
+        "pluck"
+      ],
+      "energy": 1
+    },
+    "break": {
+      "play": [
+        "pluck"
+      ],
+      "energy": 2
+    },
+    "name": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "turn": {
+      "play": [
+        "marimba",
+        "bells"
+      ],
+      "energy": 2
+    },
+    "part": {
+      "play": [
+        "pluck",
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "whole": {
+      "play": [
+        "marimba",
+        "pluck",
+        "bells"
+      ],
+      "energy": 3
+    },
+    "trust": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "return": {
+      "play": [
+        "bells",
+        "marimba"
+      ],
+      "energy": 2
+    }
+  }
+}

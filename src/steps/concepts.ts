@@ -42,7 +42,10 @@ const Card = z.object({
       what: z
         .string()
         .min(3)
-        .describe('ONE physical thing somebody could put on a table, that is not part of the project: a loom, a scale, a bell. Never a page, a file, a screen'),
+        .describe(
+          'The real thing the project works on, made solid, WITH its make: "the bill, printed on a long till roll". Not something the project is only like',
+        ),
+      is: z.string().min(16).describe('Which real thing of the project it is, and which of its real lines stand on it'),
       known: z.string().min(12).describe('Where a ten-year-old has seen it, and by what outline they name it in one second'),
       does: z.string().min(16).describe('What it does to the thing of the case, in front of the eye: the same as the decision of the mechanism'),
       why: z.string().min(16).describe('Why it is this object and not any other'),
@@ -310,12 +313,20 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
           );
       }
     const what = plain(c.object.what);
-    if (/\b(page|paper|document|invoice|file|screen|card|form|table|list|website|window|browser|code|sheet|letter)s?\b/.test(what))
+    // A bare "invoice" says nothing about what it is made of, and becomes a white box.
+    if (
+      !what
+        .replace(
+          /\b(an?|the|its?|real|digital|electronic|page|document|invoice|bill|file|screen|form|website|window|browser|code|data|xml|json|pdf|text)s?\b/g,
+          '',
+        )
+        .trim()
+    )
       f.push(
         fault(
           c.id,
-          `"${c.object.what}" is the thing the project works on, not an object of its own`,
-          'What stands between before and after, and does in the world of things what the project does? It weighs, sorts, weaves, strikes, locks, tunes',
+          `"${c.object.what}" does not say what it is made of`,
+          'Right thing, and now its make: as what solid thing, that everybody has held, does it stand on the table? A roll, a ticket, a note, a box with lids, a folded map, a label on a jar',
         ),
       );
     if (/\b(prism|gear|cog|light ?bulb|magnifying glass|rocket|puzzle|shield|robot|brain|bridge|key|funnel|conveyor)s?\b/.test(what))
@@ -327,10 +338,10 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
         fault(
           c.id,
           `"${c.object.what}" is what everybody thinks of first when something is checked`,
-          'It was understood and remembered, and two of four judges called it the expected picture. What else in the world cannot be cheated? A coin slot, a lock with teeth, a turnstile, a mould: from the trade that was drawn for you',
+          'It was understood and remembered, and two of four judges called it the expected picture. Not a machine beside the thing: the thing itself, made solid',
         ),
       );
-    if (/^(an? |the )?(loom|scale|bell|toaster)s?$/.test(what))
+    if (/^(an? |the )?(loom|scale|bell|toaster)s?$|\b(banknote|pill ?box|strip of (paper )?tickets)\b/.test(what))
       f.push(fault(c.id, `"${c.object.what}" is an example from the card`, 'Find the one that belongs to this project alone'));
     if (things.has(what)) f.push(fault(c.id, `The object "${c.object.what}" is taken already`, 'Every concept has its own'));
     things.add(what);
