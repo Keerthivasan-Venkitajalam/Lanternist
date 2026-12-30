@@ -1,10 +1,12 @@
 // A shot that is a page: real html, laid out by the browser, photographed and measured.
-import { mkdirSync, mkdtempSync, rmSync, writeFileSync } from 'node:fs';
+import { mkdirSync, mkdtempSync, readdirSync, rmSync, writeFileSync } from 'node:fs';
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, expect, it } from 'vitest';
 import { Theatre } from '../src/browser.ts';
 import { Film } from '../src/film.ts';
+import { posters } from '../src/posters.ts';
+import { dimensions } from '../src/scout.ts';
 import { LOOK, SCRIPT } from './sample.ts';
 
 const dir = mkdtempSync(join(tmpdir(), 'lanternist-p-')),
@@ -47,6 +49,16 @@ it('knows what can be read, how large, and what a running number says in the end
   expect(all).toEqual(expect.arrayContaining(['one ring', 'two', '1,400', 'Counted once']));
   expect(info.boxes.find((x) => x.text === 'Counted once')!.contrast).toBeGreaterThan(10);
   expect(info.hero).toBeGreaterThan(0.05);
+});
+it('gives a picture for a link and one for a feed, and leaves no browser behind', async () => {
+  mkdirSync(join(dir, 'film', 'out'), { recursive: true });
+  const two = await posters(new Film(dir), 'x', 'Dingdong');
+  expect(two.map((f) => dimensions(f))).toEqual([
+    [1200, 630],
+    [1080, 1350],
+  ]);
+  const left = readdirSync(join(tmpdir(), 'lanternist-browsers')).filter((d) => d.startsWith(`${process.pid}-`));
+  expect(left).toHaveLength(1);
 });
 it('says what is wrong with a selector, a script and a picture that is not there', async () => {
   put("p.arrive(t, '.rows', 0);");

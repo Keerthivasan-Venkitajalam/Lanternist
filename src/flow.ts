@@ -1,7 +1,8 @@
 // The way from a project to a film. Every step has a card, a check, and one next step. A step that fails its check does not let go.
 import { spawn } from 'node:child_process';
-import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, statfsSync, writeFileSync } from 'node:fs';
-import { basename, isAbsolute, join, resolve } from 'node:path';
+import { appendFileSync, copyFileSync, cpSync, existsSync, mkdirSync, readFileSync, rmSync, statfsSync, statSync, writeFileSync } from 'node:fs';
+import { homedir } from 'node:os';
+import { basename, dirname, isAbsolute, join, resolve } from 'node:path';
 import { z } from 'zod';
 import { home, Theatre, type Info, type Picture } from './browser.ts';
 import { board } from './board.ts';
@@ -17,6 +18,7 @@ import scriptCard from './cards/script.md';
 import shotsCard from './cards/shots.md';
 import soundCard from './cards/sound.md';
 import worldCard from './cards/world.md';
+import { missing } from './tools.ts';
 import { deal, ROWS, WAYS, wayOf } from './way.ts';
 import { checkLook, past, remember, shelf, signature } from './check-look.ts';
 import { checkScript } from './check-script.ts';
@@ -424,6 +426,16 @@ const own = (film: Film, s: State) => {
   appendFileSync(join(shelf(), 'begun.txt'), `${s.seed} ${film.dir}\n`);
 };
 export function start(project: string, wish?: string, again = false): Answer {
+  const root = resolve(project);
+  if (existsSync(root) && !statSync(root).isDirectory()) return refuse(`${root} is a file. Give the folder of the project.`);
+  if (root === resolve(homedir()) || dirname(root) === root)
+    return refuse(`${root} is not a project but everything on this computer. Give the folder of one project, as "project".`);
+  // Said once and before any work, not halfway through.
+  const lost = missing();
+  if (lost.length)
+    return refuse(
+      `This computer has not got everything a film needs yet:\n${lost.map((x) => `- ${x}`).join('\n')}\n\nAsk the person once whether you may run ${lost.length > 1 ? 'these' : 'this'}, then call start again.`,
+    );
   const film = open(project);
   if (film.has('state.json') && !again) {
     const s = loadState(film);
@@ -1244,7 +1256,7 @@ export async function filming(project: string, quality: 'draft' | 'final', say: 
     });
     let out: string[];
     if (quality === 'final') {
-      out = await finish(film, files, final, loadState(film).film, (what) => put({ what, share: 0.95 }));
+      out = await finish(film, files, final, loadState(film).film, facts(film).product, (what) => put({ what, share: 0.95 }));
       writeFileSync(film.path('WHY.md'), why(film));
       const s = loadState(film);
       remember(signature(film.look, s.film, chosen(film, s)?.sentence ?? ''));
@@ -1282,7 +1294,19 @@ export async function filming(project: string, quality: 'draft' | 'final', say: 
     throw e;
   }
 }
-export async function status(project: string, wait = 25): Promise<Answer> {
+/** What nobody has to ask for: when everything for a draft or for the finished film is there, filming begins. */
+export async function goOn(project: string): Promise<string> {
+  const film = open(project);
+  if (!film.has('state.json')) return '';
+  const s = loadState(film),
+    j = readJob(film),
+    mark = ['review', 'done'].includes(s.step) ? print(film) : '';
+  const want = s.step === 'review' && s.draft !== mark ? 'draft' : s.step === 'done' && s.reviewed === mark ? 'final' : null;
+  if (!want || (j && j.print === mark && j.quality === want && (j.state === 'done' || (j.state === 'working' && alivePid(j.pid))))) return '';
+  const r = await render(project, want);
+  return `\n\n${r.failed ? 'It could not be filmed yet:' : `The ${want === 'draft' ? 'draft' : 'finished film'} is being filmed now, you do not have to call render.`} ${r.text}`;
+}
+export async function status(project: string, wait = 45): Promise<Answer> {
   const film = open(project);
   for (let i = 0; i < wait * 2; i++) {
     const j = readJob(film);
@@ -1312,7 +1336,8 @@ export async function status(project: string, wait = 25): Promise<Answer> {
   film.write(`build/measured-${j.quality}.json`, { ...m, ...a, flashes: fl, faults: f });
   if (j.quality === 'final')
     return (fl.length ? refuse : ok)(
-      `${f.some((x) => x.hard) ? 'The film is written, but it measures worse than the draft in one place. Repair what is marked ✗ and render the final once more; finished scenes are kept' : 'Finished'}:\n${j.files!.join('\n')}\n${film.path('WHY.md')}\n\n${numbers}${f.length ? `\n${show(f)}` : ''}\n\nTell the person where the film is, in one sentence what it shows, and what was let through (film/WHY.md).`,
+      `${f.some((x) => x.hard) ? 'The film is written, but it measures worse than the draft in one place. Repair what is marked ✗ and render the final once more; finished scenes are kept' : 'Finished'}:\n${j.files!.join('\n')}\n${film.path('WHY.md')}\n\n${numbers}${f.length ? `\n${show(f)}` : ''}\n\nThis is the end. Tell the person, short: where the film is and where the pictures are, in one sentence what the film shows, and what was let through (film/WHY.md). Show the pictures if you can. If they want a person's voice instead of the computer's: film/voice.txt is the text to record, and the recording goes in with submit { "back": "sound" }.`,
+      j.files!.filter((x) => x.endsWith('.jpg') && existsSync(x)).map((file) => ({ file, jpeg: readFileSync(file) })),
     );
   // Two pictures a scene, at least one every four seconds: that is what a stranger sees when somebody shows them the film quickly.
   const grab = async (t: number) => ffmpeg(['-ss', t.toFixed(2), '-i', file, '-frames:v', '1', '-q:v', '3', '-f', 'mjpeg', '-']),

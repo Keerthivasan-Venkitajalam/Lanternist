@@ -72,8 +72,17 @@ export function makeKit(studio: Studio, look: { inks: Inks; colours: Record<stri
             t.anisotropy = 16;
             return t;
           },
-          () => {
-            throw new Error(`film/assets/${file} is not there`);
+          async () => {
+            // A picture can also fail because the computer is out of memory. Then it is there, and saying otherwise sends people the wrong way.
+            const there = await fetch(`${base}assets/${file}`, { method: 'HEAD' }).then(
+              (r) => r.ok,
+              () => null,
+            );
+            throw new Error(
+              there === false
+                ? `film/assets/${file} is not there`
+                : `film/assets/${file} could not be opened. ${there ? 'It is there, but it is no picture a browser can read' : 'This computer is short of memory or disk: close other programs and try again'}`,
+            );
           },
         );
         cache.set(file, p);

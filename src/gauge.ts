@@ -1,17 +1,16 @@
 // What can be said about pictures by measuring them. The method and the limits are in docs/craft.md; `npm run gauge` holds them against finished films.
 import { spawn } from 'node:child_process';
+import { ffmpeg as program } from './tools.ts';
 import { fault, quantile, type Fault } from './words.ts';
 
 export const GRID = 320;
 /** Runs ffmpeg and gives back what it writes. */
 export function ffmpeg(args: string[], input?: Buffer | Buffer[]): Promise<Buffer> {
   return new Promise((ok, no) => {
-    const p = spawn('ffmpeg', ['-v', 'error', '-nostdin', '-y', ...args], { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true }),
+    const p = spawn(program(), ['-v', 'error', '-nostdin', '-y', ...args], { stdio: ['pipe', 'pipe', 'pipe'], windowsHide: true }),
       out: Buffer[] = [],
       err: Buffer[] = [];
-    p.on('error', (e) =>
-      no((e as NodeJS.ErrnoException).code === 'ENOENT' ? new Error('ffmpeg is not installed, or not on the PATH. See https://ffmpeg.org/download.html') : e),
-    );
+    p.on('error', no);
     p.stdout.on('data', (b) => out.push(b));
     p.stderr.on('data', (b) => err.push(b));
     p.stdin.on('error', () => {});
@@ -293,7 +292,7 @@ export interface Sound {
 }
 export async function listen(file: string): Promise<Sound> {
   const log = await new Promise<string>((ok, no) => {
-      const p = spawn('ffmpeg', ['-hide_banner', '-nostats', '-nostdin', '-i', file, '-vn', '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-'], {
+      const p = spawn(program(), ['-hide_banner', '-nostats', '-nostdin', '-i', file, '-vn', '-af', 'ebur128=peak=true:framelog=quiet', '-f', 'null', '-'], {
         stdio: ['ignore', 'ignore', 'pipe'],
         windowsHide: true,
       });

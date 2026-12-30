@@ -1,10 +1,13 @@
 // Opens the browser that is on this computer, with one film in it, and gives back pictures.
-import { createReadStream, existsSync, readFileSync, statSync } from 'node:fs';
+import { createReadStream, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync } from 'node:fs';
+import { rm } from 'node:fs/promises';
+import { tmpdir } from 'node:os';
 import { createServer, type Server } from 'node:http';
 import { dirname, extname, join, resolve, sep } from 'node:path';
 import { fileURLToPath } from 'node:url';
 import { chromium, type Browser, type CDPSession, type Page } from 'playwright-core';
 import FONTS from './fonts.json' with { type: 'json' };
+import { browsers, noBrowser } from './tools.ts';
 import { ASPECT, forStage, type Film } from './film.ts';
 
 const TYPES: Record<string, string> = {
@@ -54,6 +57,26 @@ const within = <T>(work: Promise<T>, seconds: number, what: string) => {
   ]).finally(() => clearTimeout(t));
 };
 
+// A browser writes a profile of up to 50 MB. It goes into a folder that carries the number of this process, so that nothing of a run that was cut off stays for ever.
+const DENS = join(tmpdir(), 'lanternist-browsers');
+let dens = 0;
+function sweep() {
+  try {
+    for (const d of readdirSync(DENS)) {
+      const pid = Number(d.split('-')[0]),
+        old = Date.now() - statSync(join(DENS, d)).mtimeMs > 2 * 864e5;
+      let lives = pid === process.pid;
+      if (!lives)
+        try {
+          process.kill(pid, 0);
+          lives = true;
+        } catch (e) {
+          lives = (e as NodeJS.ErrnoException).code === 'EPERM';
+        }
+      if (!lives || old) rmSync(join(DENS, d), { recursive: true, force: true });
+    }
+  } catch {}
+}
 export interface Picture {
   jpeg: Buffer;
   info: Info;
@@ -98,6 +121,8 @@ export interface Shoot {
   frame?: number;
   quality?: number;
   measure?: boolean;
+  /** false: without the words of the script. */
+  words?: boolean;
 }
 
 export class Theatre {
@@ -105,6 +130,7 @@ export class Theatre {
   private page?: Page;
   private lens?: CDPSession;
   private server?: Server;
+  private den?: string;
   gpu = '?';
   problems: string[] = [];
   constructor(readonly film: Film) {}
@@ -112,18 +138,38 @@ export class Theatre {
   private async launch() {
     const args = ['--ignore-gpu-blocklist', '--enable-gpu', '--force_high_performance_gpu', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])];
     const tried: string[] = [];
+    sweep();
+    this.den = join(DENS, `${process.pid}-${++dens}`);
+    mkdirSync(this.den, { recursive: true });
+    const names = ['TEMP', 'TMP', 'TMPDIR'] as const,
+      before = names.map((n) => process.env[n]),
+      real = tmpdir();
+    for (const n of names) process.env[n] = this.den;
+    try {
+      return await this.any(args, tried);
+    } finally {
+      names.forEach((n, i) => {
+        // Two that open at the same time must not leave each other's folder behind.
+        const was = before[i]?.startsWith(DENS) ? real : before[i];
+        if (was === undefined) delete process.env[n];
+        else process.env[n] = was.startsWith(DENS) ? dirname(DENS) : was;
+      });
+    }
+  }
+  private async any(args: string[], tried: string[]) {
     for (const how of [
       ...(process.env.LANTERNIST_BROWSER ? [{ executablePath: process.env.LANTERNIST_BROWSER }] : []),
       { channel: 'chrome' },
       { channel: 'msedge' },
       {},
+      ...browsers().map((executablePath) => ({ executablePath })),
     ])
       try {
         return await chromium.launch({ ...how, args });
       } catch (e) {
         tried.push((e as Error).message.split('\n')[0]!);
       }
-    throw new Error(`No browser could be opened. Install Chrome or Edge, or name one in LANTERNIST_BROWSER.\n${tried.join('\n')}`);
+    throw new Error(noBrowser(tried));
   }
   async open() {
     const dir = resolve(this.film.dir),
@@ -270,6 +316,16 @@ export class Theatre {
     }
     return { jpeg: Buffer.from(full, 'base64'), info: r.info };
   }
+  /** A picture that goes with the film. */
+  async poster(p: { w: number; h: number } & Record<string, unknown>): Promise<Buffer> {
+    await within(
+      this.page!.evaluate((x) => (window as unknown as { stage: { poster(x: unknown): Promise<void> } }).stage.poster(x), p),
+      30,
+      'A poster',
+    );
+    const { data } = await this.lens!.send('Page.captureScreenshot', { format: 'jpeg', quality: 93, clip: { x: 0, y: 0, width: p.w, height: p.h, scale: 1 } });
+    return Buffer.from(data, 'base64');
+  }
   /** Every thing the world returned, by itself. */
   async inventory(most = 12): Promise<{ name: string; parts: number; stuffs: number; blank: boolean; size: number; low: number; jpeg: Buffer }[]> {
     const out: { name: string; parts: number; stuffs: number; blank: boolean; size: number; low: number; jpeg: Buffer }[] = [];
@@ -306,6 +362,7 @@ export class Theatre {
     await Promise.race([b?.close().catch(() => {}), new Promise((ok) => setTimeout(ok, 4000).unref())]);
     s?.closeAllConnections();
     s?.close();
+    if (this.den) await rm(this.den, { recursive: true, force: true, maxRetries: 4, retryDelay: 120 }).catch(() => {});
   }
 }
 export const readText = (p: string) => readFileSync(p, 'utf8');

@@ -326,6 +326,7 @@ export interface Ask {
   frame?: number;
   quality?: number;
   measure?: boolean;
+  words?: boolean;
 }
 export interface Info {
   t: number;
@@ -424,8 +425,57 @@ async function weigh(boxes: Info['boxes'], bare: string, full: string) {
   }
   return boxes;
 }
+/** A picture for a link or a feed: a moment of the film, and beside or under it what this is. It stands in the window and is photographed. */
+async function poster(p: {
+  kind: 'wide' | 'tall';
+  w: number;
+  h: number;
+  whole: boolean;
+  at: number[];
+  picture: string;
+  name: string;
+  line: string;
+  address: string;
+}) {
+  const { inks } = film.look,
+    d = document.createElement('div'),
+    wide = p.kind === 'wide',
+    word = (text: string, css: string) => {
+      const e = document.createElement('p');
+      e.textContent = text;
+      e.style.cssText = `margin:0;overflow-wrap:anywhere;${css}`;
+      return e;
+    },
+    img = new Image(),
+    text = document.createElement('div'),
+    [mw, room] = wide ? [p.w * 0.42, p.w * 0.42 - 100] : [p.w, p.w - 140],
+    // A page is shown whole. A room can lose its sides, as long as the thing stays in.
+    ph = wide ? p.h : p.whole ? Math.round((p.w * 1080) / film.W) : Math.round(p.h * 0.62);
+  d.style.cssText = `position:absolute;left:0;top:0;width:${p.w}px;height:${p.h}px;z-index:9;background:${inks.ground};color:${inks.ink};display:flex;flex-direction:${wide ? 'row' : 'column'};overflow:hidden`;
+  img.src = p.picture;
+  await img.decode();
+  const bw = wide ? p.w - mw : p.w,
+    bh = Math.min(ph, p.h * 0.7),
+    cover = Math.max(bw / img.width, bh / img.height),
+    // The thing in the middle of the box, as far as the picture reaches.
+    off = (c: number, size: number, box: number) => (size - box < 1 ? 50 : clamp((c * size - box / 2) / (size - box)) * 100);
+  img.style.cssText = `display:block;order:${wide ? 2 : 1};flex:none;width:${bw}px;height:${bh}px;object-fit:${p.whole && wide ? 'contain' : 'cover'};object-position:${off(p.at[0]!, img.width * cover, bw)}% ${off(p.at[1]!, img.height * cover, bh)}%`;
+  text.style.cssText = `order:${wide ? 1 : 2};flex:1;min-width:0;padding:${wide ? '56px 44px 56px 56px' : '0 70px'};display:flex;flex-direction:column;justify-content:center;gap:${wide ? 20 : 28}px`;
+  const head = word(p.name, `font:${inks.weights?.head ?? 700} 100px/1 "${inks.fonts.head}";letter-spacing:-.02em;white-space:nowrap;width:max-content`);
+  text.append(head, word(p.line, `font:${inks.weights?.body ?? 450} ${wide ? 32 : 46}px/1.3 "${inks.fonts.body}";text-wrap:balance`));
+  if (p.address) text.append(word(p.address, `font:400 ${wide ? 19 : 28}px/1.35 "${inks.fonts.code}";color:${inks.quiet}`));
+  d.append(img, text);
+  for (const e of document.querySelectorAll('[data-poster]')) e.remove();
+  d.dataset.poster = '1';
+  document.body.append(d);
+  await document.fonts.ready;
+  // As large as the width allows. A long name goes on two lines rather than small.
+  const size = Math.min(wide ? 110 : 190, (100 * room) / head.getBoundingClientRect().width);
+  head.style.fontSize = `${Math.max(size, wide ? 52 : 84)}px`;
+  if (size < (wide ? 52 : 84)) Object.assign(head.style, { whiteSpace: 'normal', width: 'auto' });
+}
 async function render(ask: Ask): Promise<{ url: string; dom?: { w: number; h: number }; info: Info }> {
-  if (shots.get(sceneAt(ask.times[0]!).id)!.page) return lay(ask, true);
+  if (shots.get(sceneAt(ask.times[0]!).id)!.page) return lay(ask, ask.words !== false);
   studio.renderer.domElement.style.display = '';
   glass.style.display = night.style.display = 'none';
   for (const p of pages.values()) p.host.style.display = 'none';
@@ -509,7 +559,7 @@ async function render(ask: Ask): Promise<{ url: string; dom?: { w: number; h: nu
   }
   const behind = bare ? c.getImageData(0, 0, w, h).data : new Uint8ClampedArray();
   if (bare) c.putImageData(bare, 0, 0);
-  type.silent = false;
+  type.silent = ask.words === false;
   type.boxes = [];
   written(type, t0, s0.words ?? []);
   shot.words?.(type, t0, world, kit, s0.seconds);
@@ -749,7 +799,7 @@ function crossed(d: Uint8ClampedArray, b: Box, w: number, h: number, k: number) 
 }
 declare global {
   interface Window {
-    stage: { load: typeof load; render: typeof render; lay: typeof lay; weigh: typeof weigh; thing: typeof thing; lost: () => boolean };
+    stage: { load: typeof load; render: typeof render; lay: typeof lay; poster: typeof poster; weigh: typeof weigh; thing: typeof thing; lost: () => boolean };
   }
 }
-window.stage = { load, render, lay, weigh, thing, lost: () => studio.renderer.getContext().isContextLost() };
+window.stage = { load, render, lay, weigh, poster, thing, lost: () => studio.renderer.getContext().isContextLost() };

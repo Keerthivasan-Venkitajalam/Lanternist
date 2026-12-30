@@ -3,6 +3,8 @@ import { spawn } from 'node:child_process';
 import { createHash } from 'node:crypto';
 import { once } from 'node:events';
 import { existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from 'node:fs';
+import { posters } from './posters.ts';
+import { ffmpeg as program } from './tools.ts';
 import { Theatre } from './browser.ts';
 import { PIXELS, type Film } from './film.ts';
 import { ffmpeg, listen, type Sound } from './gauge.ts';
@@ -72,7 +74,7 @@ export async function filmScenes(film: Film, q: Quality, tell: (share: number, w
     for (const j of todo) {
       const tmp = `${j.file}.part.mp4`,
         ff = spawn(
-          'ffmpeg',
+          program(),
           [
             '-y',
             '-v',
@@ -194,7 +196,7 @@ export async function mix(film: Film, out: string): Promise<Sound> {
   await ffmpeg(['-i', raw, '-af', `volume=${gain.toFixed(2)}dB,alimiter=limit=0.8:attack=4:release=80:level=disabled,aresample=48000`, out]);
   return listen(out);
 }
-export async function finish(film: Film, scenes: string[], q: Quality, name: string, tell: (what: string) => void): Promise<string[]> {
+export async function finish(film: Film, scenes: string[], q: Quality, name: string, product: string, tell: (what: string) => void): Promise<string[]> {
   tell('joining the scenes');
   const master = await join(film, scenes, film.path('build', 'master.mp4'));
   tell('mixing the sound');
@@ -268,6 +270,13 @@ export async function finish(film: Film, scenes: string[], q: Quality, name: str
   rmSync(master, { force: true });
   for (const n of readdirSync(film.path('build'))) if (n.startsWith('pass-')) rmSync(film.path('build', n), { force: true });
   files.push(poster);
+  tell('making the pictures that go with it');
+  // A film without them is still a film.
+  try {
+    files.push(...(await posters(film, name, product)));
+  } catch (e) {
+    writeFileSync(film.path('build', 'posters-failed.txt'), (e as Error).message);
+  }
   for (const e of ['vtt', 'srt'])
     if (film.has(`film.${e}`)) {
       writeFileSync(film.path('out', `${name}.${e}`), readFileSync(film.path(`film.${e}`)));
