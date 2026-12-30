@@ -1,0 +1,155 @@
+{
+  "product": "eu-einvoice",
+  "address": "keerthivasan-venkitajalam.github.io/eu-einvoice/",
+  "mechanism": {
+    "input": "the lines of one invoice",
+    "decision": "the engine adds the lines up itself; a total in a file that does not equal that sum is refused by its rule number",
+    "at": "src/app.ts:313",
+    "output": "the same invoice in the format each country asks for",
+    "usual": "a total is typed, and whoever receives the file trusts it",
+    "surprise": "a changed total of 18 euros is named, with both numbers",
+    "verb": "adds up"
+  },
+  "whole": {
+    "now": "From 1 January 2027 more businesses in Germany, Croatia, Poland and Slovakia must issue structured e-invoices.",
+    "does": "Type one invoice once and get it in every format your market requires, checked against the rules.",
+    "main": "formats",
+    "trust": "tests",
+    "can": [
+      "formats",
+      "pdf",
+      "studio",
+      "check",
+      "offline",
+      "send"
+    ]
+  },
+  "facts": [
+    {
+      "id": "formats",
+      "says": "One JSON invoice becomes Peppol, XRechnung, Factur-X, Croatian, Romanian and Polish formats",
+      "file": "README.md",
+      "quote": "JSON in, validated **EN 16931** e-invoices out, in every format below:"
+    },
+    {
+      "id": "tests",
+      "says": "415 tests check invoices against the official validators",
+      "number": "415",
+      "file": "README.md",
+      "quote": "The test suite (415 tests) checks generated invoices against the official artefacts, not just against itself:"
+    },
+    {
+      "id": "de",
+      "says": "Germany: businesses above 800,000 euros turnover issue e-invoices from 1 January 2027",
+      "number": "800000",
+      "file": "README.md",
+      "quote": "Issuing from 1 January 2027 above €800,000 turnover in the year before"
+    },
+    {
+      "id": "pl",
+      "says": "Poland: KSeF also for the smallest firms, up to 10,000 zł a month",
+      "number": "10000",
+      "file": "README.md",
+      "quote": "also for the smallest firms (up to 10,000 zł invoiced a month)"
+    },
+    {
+      "id": "total",
+      "says": "The example invoice adds up to 2468.56 euros",
+      "number": "2468.56",
+      "file": "film/research/session.txt",
+      "quote": "\"taxInclusive\":\"2468.56\""
+    },
+    {
+      "id": "changed",
+      "says": "A file whose amount due was raised to 2486.56 is refused with both numbers",
+      "number": "2486.56",
+      "file": "film/research/session.txt",
+      "quote": "The file says 2486.56, but its lines add up to 2468.56."
+    },
+    {
+      "id": "rule",
+      "says": "The refusal names the official rule BR-CO-16",
+      "file": "film/research/session.txt",
+      "quote": "\"rule\": \"BR-CO-16\""
+    },
+    {
+      "id": "pdf",
+      "says": "Factur-X / ZUGFeRD: a PDF with the data inside, all five profiles",
+      "number": "5",
+      "file": "README.md",
+      "quote": "all five profiles (MINIMUM, BASIC WL, BASIC, EN 16931, EXTENDED): PDF/A-3 with the CII inside"
+    },
+    {
+      "id": "studio",
+      "says": "A Studio page: fill in a form, see the invoice as the customer sees it",
+      "file": "README.md",
+      "quote": "**The invoice as your customer sees it** is on the right and changes as you type"
+    },
+    {
+      "id": "check",
+      "says": "Drop in a received file and see the invoice and whether it follows the rules",
+      "file": "README.md",
+      "quote": "Drop in a received UBL, CII or Factur-X PDF and see the invoice itself, whether it follows the rules, and whether its totals match its lines."
+    },
+    {
+      "id": "offline",
+      "says": "The Studio also builds as one file that makes no network requests",
+      "file": "README.md",
+      "quote": "It is one file of about 1 MB (a quarter of it the Croatian product codes) that makes no network requests"
+    },
+    {
+      "id": "send",
+      "says": "Sending goes through a configured channel; without one it is a rehearsal",
+      "file": "README.md",
+      "quote": "Without a real channel it is a rehearsal, and the button says so."
+    },
+    {
+      "id": "license",
+      "says": "MIT licensed",
+      "file": "README.md",
+      "quote": "MIT. Third-party components are listed in"
+    },
+    {
+      "id": "raised",
+      "says": "A CII file whose amount due was raised by 18 euros",
+      "number": "18",
+      "file": "README.md",
+      "quote": "a CII file whose amount due was raised by 18 euros"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "docs/studio-check-light.png",
+      "shows": "A received invoice on the left, and on the right: 1 problem found, Amount to pay, the file says 2486.56 but its lines add up to 2468.56"
+    },
+    {
+      "file": "docs/studio-light.png",
+      "shows": "The form for an invoice on the left and the finished invoice on the right, with: Every rule passes. This invoice is ready."
+    },
+    {
+      "file": "docs/studio-croatia.png",
+      "shows": "A Croatian invoice: typing words lists matching product codes, and the panel says what is still missing"
+    }
+  ],
+  "limits": [
+    {
+      "id": "peppol",
+      "says": "It does not send over the real Peppol network; only a sandbox ships",
+      "file": "README.md",
+      "quote": "Only a sandbox ships."
+    },
+    {
+      "id": "france",
+      "says": "It has no connection to a French accredited platform and no French-specific rules",
+      "file": "README.md",
+      "quote": "France's platform connection and French-specific rules."
+    },
+    {
+      "id": "live",
+      "says": "The Romanian and Polish clients have not talked to the real services",
+      "file": "README.md",
+      "quote": "The ANAF and KSeF clients have not talked to the real services"
+    }
+  ],
+  "scene": "An accounts desk in Gent two days before the new year: an invoice arrives, its total is eighteen euros more than its lines."
+}

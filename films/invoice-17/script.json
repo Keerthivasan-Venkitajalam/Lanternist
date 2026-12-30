@@ -1,0 +1,432 @@
+{
+ "title": "eu-einvoice: write the lines, never the total",
+ "bpm": 96,
+ "silent": "From January 2027 there are new e-invoice duties. A total typed by hand goes wrong. eu-einvoice adds it up itself. You write once and get many formats. A wrong total in a received file is caught. The same invoice goes out as PDF, form, offline file or a send rehearsal. It is checked against official rules.",
+ "scenes": [
+  {
+   "id": "pad",
+   "beats": 10,
+   "job": "open",
+   "sees": "A walnut desk at night under one lamp, seen from near: the closed carbonless invoice pad at rest, a pencil beside it.",
+   "changes": "The camera comes a little nearer.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "From January, more companies must send e-invoices.",
+     "fact": [
+      "de",
+      "pl"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "1 January 2027",
+     "from": 0.8,
+     "to": 6.2,
+     "at": "top-left",
+     "role": "display",
+     "wash": true
+    },
+    {
+     "text": "New e-invoice duties",
+     "from": 2,
+     "to": 6.2,
+     "at": "bottom-left",
+     "role": "line",
+     "wash": true
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.8,
+     "sound": "thud",
+     "loud": 0.5
+    }
+   ]
+  },
+  {
+   "id": "slip",
+   "beats": 19,
+   "link": "but the usual way is typing the total by hand",
+   "job": "break",
+   "sees": "The same desk, close on the top sheet of the pad: Lea Peeters writes two lines of a bill for the brewery, the net and VAT, then types the amount to pay.",
+   "changes": "The last two digits of the total land in the wrong order: 2,486.56.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Lea bills a brewery in Gent."
+    },
+    {
+     "at": 3.2,
+     "text": "The lines go down, then she types the total."
+    },
+    {
+     "at": 7.4,
+     "text": "Digits swap, so the bill asks eighteen euros too much.",
+     "fact": [
+      "raised",
+      "changed",
+      "total"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "A total typed by hand",
+     "from": 1,
+     "to": 11.6,
+     "at": "top-left",
+     "role": "title",
+     "wash": true
+    },
+    {
+     "text": "Example made up for this film",
+     "from": 1,
+     "to": 11.6,
+     "at": "bottom-left",
+     "role": "small",
+     "wash": true
+    }
+   ],
+   "cues": [
+    {
+     "at": 2,
+     "sound": "scratch"
+    },
+    {
+     "at": 3,
+     "sound": "scratch"
+    },
+    {
+     "at": 6,
+     "sound": "key",
+     "times": 4,
+     "every": 0.3
+    },
+    {
+     "at": 8.2,
+     "sound": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "beats": 8,
+   "link": "so the engine takes the adding away from her",
+   "job": "name",
+   "sees": "The pad from a little further, the top sheet clean again, the name of the project pressed on it.",
+   "changes": "The name appears on the sheet.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "So eu-einvoice adds up every line itself.",
+     "fact": [
+      "total"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice adds it up",
+     "from": 0.3,
+     "to": 4.8,
+     "at": "top-left",
+     "role": "title",
+     "wash": true
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "stamp"
+    }
+   ]
+  },
+  {
+   "id": "fan",
+   "beats": 30,
+   "link": "so she writes the lines once and nothing else",
+   "job": "turn",
+   "sees": "The pad on the desk. Two lines are written on the top sheet, the total prints by itself, then the sheets under it fan out: white, pink, yellow, blue, each headed with a format and its country.",
+   "changes": "One sheet becomes six.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "She writes the lines just once."
+    },
+    {
+     "at": 2.8,
+     "text": "The total prints itself.",
+     "fact": [
+      "total"
+     ]
+    },
+    {
+     "at": 8.6,
+     "text": "And one kind of invoice comes out in many formats.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 12,
+     "text": "Peppol and XRechnung, Factur-X and Croatia.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 15.6,
+     "text": "Romania and Poland too, for sellers there.",
+     "fact": [
+      "formats"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Write once. Many formats.",
+     "from": 5.4,
+     "to": 17,
+     "at": "top-left",
+     "role": "title",
+     "wash": true
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "scratch"
+    },
+    {
+     "at": 1.9,
+     "sound": "scratch"
+    },
+    {
+     "at": 3.4,
+     "sound": "chime",
+     "loud": 0.6
+    },
+    {
+     "at": 5.2,
+     "sound": "page",
+     "times": 6,
+     "every": 0.35
+    }
+   ]
+  },
+  {
+   "id": "refuse",
+   "beats": 18,
+   "link": "but a file from outside can still carry a wrong total",
+   "job": "part",
+   "sees": "Beside the pad lies the printed screen of the Studio checking a received file, very near: 1 problem found, Amount to pay.",
+   "changes": "The camera goes to the red finding and reads it.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "But a file from outside can still be wrong."
+    },
+    {
+     "at": 3.6,
+     "text": "Drop it in, and the lines are added again.",
+     "fact": [
+      "check"
+     ]
+    },
+    {
+     "at": 7.4,
+     "text": "It names both numbers, and the rule.",
+     "fact": [
+      "changed",
+      "rule"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "The wrong total is caught",
+     "from": 0.5,
+     "to": 11,
+     "at": "top-left",
+     "role": "title",
+     "wash": true
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "paper"
+    },
+    {
+     "at": 7.6,
+     "sound": "wrong",
+     "loud": 0.6
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "whole",
+   "beats": 21,
+   "link": "so the one invoice goes wherever Lea needs it",
+   "job": "whole",
+   "sees": "On the same desk, in a row next to the pad, the same invoice: the PDF page with its data slip, the Studio screen with the form, the pad alone with no cable, a top sheet torn off into a tray marked REHEARSAL.",
+   "changes": "The camera travels along the row; the sheet tears off and drops into the tray.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "One PDF carries the data inside.",
+     "fact": [
+      "pdf",
+      "formats"
+     ]
+    },
+    {
+     "at": 3.4,
+     "text": "A form shows what the customer will see.",
+     "fact": [
+      "studio"
+     ]
+    },
+    {
+     "at": 6.6,
+     "text": "It can even run as one file, offline.",
+     "fact": [
+      "offline"
+     ]
+    },
+    {
+     "at": 9.8,
+     "text": "Sending is a rehearsal until you connect a channel.",
+     "fact": [
+      "send"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "One invoice, four ways out",
+     "from": 0.4,
+     "to": 12.8,
+     "at": "top-left",
+     "role": "title",
+     "wash": true
+    }
+   ],
+   "cues": [
+    {
+     "at": 9.6,
+     "sound": "paper"
+    },
+    {
+     "at": 11,
+     "sound": "drop"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "checked",
+   "beats": 16,
+   "link": "but why believe six sheets of paper",
+   "job": "proof",
+   "sees": "The six coloured sheets lie in two rows. A stamp lands on each and says who checked: CEN and Peppol rules, KoSIT, Mustang, the Croatian Tax Administration, ANAF, the Polish Ministry schema.",
+   "changes": "Six stamps, one after another.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "It has not sent over real Peppol.",
+     "fact": [
+      "peppol"
+     ]
+    },
+    {
+     "at": 4.2,
+     "text": "But 415 tests hold it to the official validators.",
+     "fact": [
+      "tests"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Checked against official rules",
+     "from": 0.5,
+     "to": 9.7,
+     "at": "top-left",
+     "role": "title",
+     "wash": true
+    },
+    {
+     "text": "415 tests",
+     "from": 4.4,
+     "to": 9.7,
+     "at": "bottom-left",
+     "role": "number",
+     "wash": true
+    }
+   ],
+   "cues": [
+    {
+     "at": 4.4,
+     "sound": "stamp",
+     "times": 6,
+     "every": 0.8
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "rest",
+   "beats": 14,
+   "link": "so Lea closes the pad",
+   "job": "return",
+   "sees": "The first picture again: the pad closed at rest, the pencil beside it, the top sheet now says 2,468.56. Then the name large, one line, the address.",
+   "changes": "The pad closes and the name comes up.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Lea writes the lines, never the total.",
+     "fact": [
+      "total"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 3.4,
+     "to": 8.6,
+     "at": "top",
+     "role": "display"
+    },
+    {
+     "text": "JSON in, e-invoices out",
+     "from": 4.2,
+     "to": 8.6,
+     "at": "bottom",
+     "role": "line"
+    },
+    {
+     "text": "keerthivasan-venkitajalam.github.io/eu-einvoice/",
+     "from": 5,
+     "to": 8.6,
+     "at": "bottom",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "page"
+    },
+    {
+     "at": 3.4,
+     "sound": "chime"
+    }
+   ]
+  }
+ ]
+}

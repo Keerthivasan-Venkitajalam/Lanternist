@@ -1,0 +1,79 @@
+1
+00:00:00,600 --> 00:00:04,790
+From January, more companies must send e-invoices.
+
+2
+00:00:06,750 --> 00:00:09,049
+Lea bills a brewery in Gent.
+
+3
+00:00:09,450 --> 00:00:12,889
+The lines go down, then she types the total.
+
+4
+00:00:13,650 --> 00:00:17,780
+Digits swap, so the bill asks eighteen euros too much.
+
+5
+00:00:18,520 --> 00:00:21,780
+So eu-einvoice adds up every line itself.
+
+6
+00:00:23,630 --> 00:00:25,850
+She writes the lines just once.
+
+7
+00:00:25,930 --> 00:00:27,990
+The total prints itself.
+
+8
+00:00:31,730 --> 00:00:35,050
+And one kind of invoice comes out in many formats.
+
+9
+00:00:35,130 --> 00:00:38,650
+Peppol and XRechnung, Factur-X and Croatia.
+
+10
+00:00:38,730 --> 00:00:42,150
+Romania and Poland too, for sellers there.
+
+11
+00:00:42,380 --> 00:00:45,360
+But a file from outside can still be wrong.
+
+12
+00:00:45,480 --> 00:00:48,660
+Drop it in, and the lines are added again.
+
+13
+00:00:49,270 --> 00:00:52,260
+It names both numbers, and the rule.
+
+14
+00:00:53,520 --> 00:00:56,380
+One PDF carries the data inside.
+
+15
+00:00:56,520 --> 00:00:59,270
+A form shows what the customer will see.
+
+16
+00:00:59,730 --> 00:01:02,840
+It can even run as one file, offline.
+
+17
+00:01:02,920 --> 00:01:06,100
+Sending is a rehearsal until you connect a channel.
+
+18
+00:01:06,750 --> 00:01:09,289
+It has not sent over real Peppol.
+
+19
+00:01:10,450 --> 00:01:14,839
+But 415 tests hold it to the official validators.
+
+20
+00:01:16,750 --> 00:01:19,759
+Lea writes the lines, never the total.

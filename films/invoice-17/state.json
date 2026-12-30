@@ -1,0 +1,334 @@
+{
+  "film": "eu-einvoice",
+  "seed": 2993072334,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 1,
+    "look": 1,
+    "script": 3,
+    "world": 3,
+    "seen-name": 1,
+    "seen-slip": 1,
+    "seen-fan": 1,
+    "seen-pad": 1,
+    "seen-refuse": 1,
+    "seen-whole": 1,
+    "seen-rest": 1,
+    "seen-checked": 1,
+    "sound": 1,
+    "review": 2
+  },
+  "takes": {
+    "pad": [
+      {
+        "n": 1,
+        "hash": "27766bbc77cc",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "1ed5eccd9bf8",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "12b45cde1716",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "23b8212463ce",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "slip": [
+      {
+        "n": 1,
+        "hash": "fb6d3c2a6ab2",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "bd2eee7ba685",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "39e6559bb01f",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "e0e9f681d5f8",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "fan": [
+      {
+        "n": 1,
+        "hash": "1c0dce495bed",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "9dd63282e42b",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "907b76ca69c1",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "5e90b9d56871",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "069e18d5cf43",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "refuse": [
+      {
+        "n": 1,
+        "hash": "93d4876e45e2",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "8f06cbc59ee5",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "c09447efee3d",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "74187294ec63",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "checked": [
+      {
+        "n": 1,
+        "hash": "e62c41a81dde",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "42f0ab4e0302",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "rest": [
+      {
+        "n": 1,
+        "hash": "56d292e06792",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "bf035bc1ffca",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "slip": "bd2eee7ba685",
+    "name": "e0e9f681d5f8",
+    "pad": "23b8212463ce",
+    "refuse": "8f06cbc59ee5",
+    "whole": "74187294ec63",
+    "checked": "42f0ab4e0302",
+    "rest": "bf035bc1ffca",
+    "fan": "069e18d5cf43"
+  },
+  "results": [],
+  "let": [],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "carbon",
+  "dealt": [
+    {
+      "row": "words",
+      "not": "set",
+      "but": "fade"
+    },
+    {
+      "row": "music",
+      "not": "song",
+      "but": "answer"
+    }
+  ],
+  "worldShown": "04be986203dc",
+  "numbers": {
+    "pad": [
+      "1 January 2027"
+    ],
+    "slip": [],
+    "name": [],
+    "fan": [],
+    "refuse": [],
+    "whole": [],
+    "checked": [
+      "415 tests",
+      "But 415 tests hold it to the official validators."
+    ],
+    "rest": []
+  },
+  "away": [],
+  "grounds": {
+    "pad": "rgb(12, 28, 27)",
+    "slip": "rgb(12, 28, 27)",
+    "name": "rgb(12, 28, 27)",
+    "fan": "rgb(12, 28, 27)",
+    "refuse": "rgb(12, 28, 27)",
+    "whole": "rgb(12, 28, 27)",
+    "checked": "rgb(12, 28, 27)",
+    "rest": "rgb(12, 28, 27)"
+  },
+  "deep": {
+    "pad": false,
+    "slip": false,
+    "name": false,
+    "fan": false,
+    "refuse": false,
+    "whole": false,
+    "checked": false,
+    "rest": false
+  },
+  "frames": {},
+  "lit": {
+    "pad": false,
+    "slip": false,
+    "name": false,
+    "fan": false,
+    "refuse": false,
+    "whole": false,
+    "checked": false,
+    "rest": false
+  },
+  "did": {
+    "pad": [
+      "room",
+      "object"
+    ],
+    "slip": [
+      "room",
+      "object"
+    ],
+    "name": [
+      "room",
+      "object"
+    ],
+    "fan": [
+      "room",
+      "object"
+    ],
+    "refuse": [
+      "room",
+      "object"
+    ],
+    "whole": [
+      "room"
+    ],
+    "checked": [
+      "room"
+    ],
+    "rest": [
+      "room",
+      "object"
+    ]
+  },
+  "shapes": {},
+  "plans": {
+    "slip": false,
+    "name": false,
+    "pad": false,
+    "refuse": false,
+    "whole": false,
+    "checked": false,
+    "rest": false,
+    "fan": false
+  },
+  "bright": {
+    "slip": [
+      0.5652822939360976,
+      0.4441891226397947,
+      0.3368086306281864
+    ],
+    "name": [
+      0.46131425880536653,
+      0.4018040577342061,
+      0.3879669458060773
+    ],
+    "pad": [
+      0.37648425018154835,
+      0.28745786810094964,
+      0.25716653050109645
+    ],
+    "refuse": [
+      0.6572002768699895,
+      0.6261238085511659,
+      0.6071684595134111
+    ],
+    "whole": [
+      0.49065882579884174,
+      0.4308131013979574,
+      0.389716083424104
+    ],
+    "checked": [
+      0.4572678944262892,
+      0.4005837304829514,
+      0.3729425494734783
+    ],
+    "rest": [
+      0.4326863879810998,
+      0.28241847086058125,
+      0.19115312953886499
+    ],
+    "fan": [
+      0.5787799904684213,
+      0.4630052991103933,
+      0.3440490990377701
+    ]
+  },
+  "views": {},
+  "draft": "cbfa0372dc34",
+  "weakest": {},
+  "reviewed": "cbfa0372dc34",
+  "known": [
+    "rest: The end of the address touched the pad.",
+    "fan: Small identifier lines on the sheets are faint.",
+    "checked: Stamps are small."
+  ]
+}

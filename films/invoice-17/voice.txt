@@ -1,0 +1,27 @@
+From January, more companies must send e-invoices.
+
+Lea bills a brewery in Gent.
+The lines go down, then she types the total.
+Digits swap, so the bill asks eighteen euros too much.
+
+So eu-einvoice adds up every line itself.
+
+She writes the lines just once.
+The total prints itself.
+And one kind of invoice comes out in many formats.
+Peppol and XRechnung, Factur-X and Croatia.
+Romania and Poland too, for sellers there.
+
+But a file from outside can still be wrong.
+Drop it in, and the lines are added again.
+It names both numbers, and the rule.
+
+One PDF carries the data inside.
+A form shows what the customer will see.
+It can even run as one file, offline.
+Sending is a rehearsal until you connect a channel.
+
+It has not sent over real Peppol.
+But 415 tests hold it to the official validators.
+
+Lea writes the lines, never the total.

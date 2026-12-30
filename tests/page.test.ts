@@ -313,6 +313,19 @@ it('stands every page in the place of the film, unless it says no: with the exam
     expect(info.did).toEqual(expect.arrayContaining(['room', 'object']));
     expect(info.stood).toBeGreaterThan(0.2);
   }
+  // Words that lie on a printed thing, and words with a box painted behind them.
+  const words = (left: number, css = '') =>
+    `export default { page: { html: '<h2 class="title fixed" style="position:absolute;margin:0;left:${left}px;top:560px;width:600px;${css}">Two words</h2>', views: (w, kit) => kit.see(w.slip, { fill: 0.6, yaw: 0, pitch: 80, side: 0.24 }) } };`;
+  for (const [text, over, boxed] of [
+    [words(1250), 'Two words', undefined],
+    [words(60), undefined, undefined],
+    [words(60, 'background:#123;'), undefined, 'Two words'],
+  ] as const) {
+    writeFileSync(shot, text);
+    await th.load();
+    const { info } = await at(1);
+    expect([info.over, info.boxed]).toEqual([over, boxed]);
+  }
   writeFileSync(shot, "export default { page: { html: '<p>x</p>', place: false } };");
   await th.load();
   expect((await at(1)).info.did ?? []).not.toContain('room');

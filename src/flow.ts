@@ -172,7 +172,9 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean,
           fault(
             `${at(s.info)}, "${b.text}"`,
             `Its contrast is ${b.contrast} : 1`,
-            `At least ${need}. Move it to a calm place or choose the other ink; "wash": true also softens what is behind it`,
+            film.look.medium === 'page'
+              ? `At least ${need}. Let the camera leave it more empty table, or choose the other ink. No box behind it`
+              : `At least ${need}. Move it to a calm place or choose the other ink; "wash": true also softens what is behind it`,
           ),
         );
       if (b.x < -2 || b.y < -2 || b.x + b.w > ASPECT[film.look.aspect] + 2 || b.y + b.h > 1082)
@@ -1211,6 +1213,24 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           `${me.id}, "${laid.info.laid}"`,
           `At ${(laid.info.t - me.start).toFixed(1)} s these words lie on the object`,
           'The object lower or smaller, or the words beside it. Nothing stands on the one thing people should remember',
+        ),
+      );
+    const over = pages.find((x) => x.info.over);
+    if (over)
+      f.push(
+        fault(
+          `${me.id}, "${over.info.over}"`,
+          `At ${(over.info.t - me.start).toFixed(1)} s these words lie on something that has words of its own`,
+          'Move the camera, not the words, and put nothing behind them: { side: 0.2 } holds the things to the right, { lift: -0.12 } holds them higher and leaves the lowest 170 pixels to the voice, a smaller `fill` or a larger `wide` gives more table around them. Or leave the headline out for this shot',
+        ),
+      );
+    const boxed = pages.find((x) => x.info.boxed);
+    if (boxed)
+      f.push(
+        fault(
+          `${me.id}, "${boxed.info.boxed}"`,
+          'A box is painted behind these words',
+          'Take the background away. In front of a place words stand free, and the engine makes it calmer behind them by itself. Four judges out of four called such boxes a layout mistake. If they cannot be read, the camera has to leave them more empty table',
         ),
       );
     if (!placed && main && thing && s.did[me.id]!.includes('object') && !s.did[me.id]!.includes('through'))

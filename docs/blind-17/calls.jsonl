@@ -1,0 +1,113 @@
+{"name":"start","ms":384,"error":false,"letters":4988,"first":"A new film, in <project>\\film\nThe person can follow it in a browser: <home>\\AppData"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":45,"error":true,"letters":433,"first":"[error]\nNot yet. 1 thing to change:\n✗ pl: It says 1, 2027, and the quotation does not. → Say only what the quotation says, or quote the place where the number s"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":36,"error":false,"letters":8335,"first":"Every quotation was found. 13 facts, 3 limits.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanter"}
+{"name":"submit","step":["concepts"],"ms":8,"error":true,"letters":432,"first":"[error]\n✗ concepts.7.object.is: too short, it needs at least 16 letters. Say it so that a stranger understands it\n✗ concepts.8.object.is: too short, it needs at"}
+{"name":"submit","step":["concepts"],"ms":15,"error":true,"letters":2125,"first":"[error]\nNot yet. 12 things to change:\n✗ concepts: Only 1 from \"trade\". → At least 2 from each: object, trade, place, genre, artefact\n✗ concepts: Only 1 from \"pl"}
+{"name":"submit","step":["concepts"],"ms":5,"error":true,"letters":73,"first":"[error]\n✗ concepts.3.materials: Too big: expected array to have <=4 items"}
+{"name":"submit","step":["concepts"],"ms":16,"error":false,"letters":21537,"first":"13 concepts go into the contest. Out, or doubtful:\n· saltworks: What stands after \"because\" shares no word with the decision. → Use its words. The decision is: "}
+{"name":"submit","step":["results","pick"],"ms":11,"error":false,"letters":8156,"first":"Chosen by hand: The invoice is a carbonless invoice pad, because both let you write the lines once and every sheet under it carries the same sum, and the engine"}
+{"name":"submit","step":["aspect","fps","medium","colours"],"ms":14,"error":true,"letters":209,"first":"[error]\nNot yet. 1 thing to change:\n✗ look: ground: #1f4a47 is a painted wall, not a dark room. → Light, beams and glowing cards need the dark. The same colour "}
+{"name":"submit","step":["aspect","fps","medium","colours"],"ms":16,"error":false,"letters":14806,"first":"The look is written.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 6 of 10. The "}
+{"name":"guide","ms":1,"error":false,"letters":17468,"first":"# The kit\n\nOne unit is one metre. The floor is y = 0. x is right, y is up, z comes towards the camera.\n\n## World\nkit.add(thing, …)              put things in th"}
+{"name":"submit","step":["title","bpm","silent","scenes"],"ms":14,"error":true,"letters":1184,"first":"[error]\nNot yet. 6 things to change:\n✗ slip: \"Two lines, then she types the total herself.\": It has a number and no fact. → Name the fact it comes from, or leav"}
+{"name":"submit","step":["title","bpm","silent","scenes"],"ms":33,"error":false,"letters":60,"first":"1 more fact, every quotation was found. Go on with \"script\"."}
+{"name":"submit","step":["title","bpm","silent","scenes"],"ms":11,"error":true,"letters":417,"first":"[error]\nNot yet. 1 thing to change:\n✗ script: What the project exists for (\"formats\") is told in 20 % of the film. → At least 25 %, and in the scene that solves"}
+{"name":"submit","step":["title","bpm","silent","scenes"],"ms":10,"error":true,"letters":1192,"first":"[error]\nNot yet. 9 things to change:\n✗ slip, on screen: \"A total typed by hand\": It is outside the scene. → The scene is 11.9 s long\n✗ slip, on screen: \"Example"}
+{"name":"submit","step":["title","bpm","silent","scenes"],"ms":17,"error":false,"letters":8029,"first":"The script holds: seconds 85, scenes 8, words 153, wordsPerSecond 1.8, talking 57 %, medianSentence 8, longPauses 9.\nThe words to be read aloud are in film/voic"}
+{"name":"guide","ms":0,"error":false,"letters":2961,"first":"# Recipes. Each one runs. Take the idea, change the thing.\n\n## A stack that is as high as a number\nconst sheets = many(box(0.5, 0.008, 0.35, surface('paper'), 0"}
+{"name":"submit","ms":4224,"error":false,"letters":927,"first":"First the place from far and from near, without any words. The things, from left to right, row by row:\n1. hero: 36 parts, 1.61 m\n2. pencil: 5 parts, 0.68 m\n3. c"}
+{"name":"submit","ms":1137,"error":false,"letters":927,"first":"First the place from far and from near, without any words. The things, from left to right, row by row:\n1. hero: 39 parts, 1.99 m\n2. pencil: 5 parts, 0.68 m\n3. c"}
+{"name":"submit","ms":846,"error":false,"letters":927,"first":"First the place from far and from near, without any words. The things, from left to right, row by row:\n1. hero: 39 parts, 1.99 m\n2. pencil: 5 parts, 0.68 m\n3. c"}
+{"name":"submit","step":["seen"],"ms":840,"error":false,"letters":6924,"first":"First the place from far and from near, without any words. The things, from left to right, row by row:\n1. hero: 39 parts, 1.99 m\n2. pencil: 5 parts, 0.68 m\n3. c"}
+{"name":"submit","ms":4,"error":true,"letters":224,"first":"[error]\nThe film is at step 8, one scene at a time. Submit { \"scene\": \"id\" }, one of: pad, slip, name, fan, refuse, whole, checked, rest. A changed world.mjs ne"}
+{"name":"submit","step":["scenes"],"ms":7607,"error":false,"letters":4906,"first":"NOT YET. ## pad\nTake 1 of \"pad\", at 0.1 s, 1.3 s, 2.5 s, 3.7 s, 4.9 s, 6.1 s. Measured:\n✗ pad, \"1 January 2027\": At 1.3 s these words lie on the object. → The o"}
+{"name":"submit","step":["scenes"],"ms":4713,"error":false,"letters":4738,"first":"NOT YET. ## pad\nTake 2 of \"pad\", at 0.1 s, 1.3 s, 2.5 s, 3.7 s, 4.9 s, 6.1 s. Measured:\n✗ pad, \"1 January 2027\": At 1.3 s these words lie on the object. → The o"}
+{"name":"submit","step":["scenes"],"ms":4270,"error":false,"letters":3072,"first":"NOT YET. ## pad\nTake 3 of \"pad\", at 0.1 s, 1.3 s, 2.5 s, 3.7 s, 4.9 s, 6.1 s. Measured:\n✗ pad, \"1 January 2027\": At 1.3 s these words lie on the object. → The o"}
+{"name":"submit","step":["scenes"],"ms":2115,"error":false,"letters":2418,"first":"## pad\nTake 4 of \"pad\", at 0.1 s, 1.3 s, 2.5 s, 3.7 s, 4.9 s, 6.1 s. Nothing measurable is wrong.\n\nIt should show: A walnut desk at night under one lamp, seen f"}
+{"name":"submit","step":["scenes"],"ms":4224,"error":false,"letters":5039,"first":"NOT YET. ## pad\nTake 4 of \"pad\", at 0.1 s, 1.3 s, 2.5 s, 3.7 s, 4.9 s, 6.1 s. Nothing measurable is wrong.\n\nIt should show: A walnut desk at night under one lam"}
+{"name":"submit","step":["scenes"],"ms":4647,"error":false,"letters":3116,"first":"## pad\n\"pad\" is kept.\n\n## fan\n\"fan\" is kept.\n\n## refuse\nTake 1 of \"refuse\", at 0.1 s, 2.3 s, 4.5 s, 6.7 s, 8.9 s, 11.1 s. Nothing measurable is wrong.\n\nIt shoul"}
+{"name":"submit","step":["scenes"],"ms":4410,"error":false,"letters":5010,"first":"NOT YET. ## refuse\nTake 2 of \"refuse\", at 0.1 s, 2.3 s, 4.5 s, 6.7 s, 8.9 s, 11.1 s. Nothing measurable is wrong.\n\nIt should show: Beside the pad lies the print"}
+{"name":"submit","step":["scenes"],"ms":4513,"error":false,"letters":3070,"first":"NOT YET. ## refuse\n\"refuse\" is kept.\n\n## whole\n\"whole\" is kept.\n\n## checked\nTake 2 of \"checked\", at 0.1 s, 2.1 s, 4.0 s, 6.0 s, 7.9 s, 9.9 s. Measured:\n✗ checke"}
+{"name":"submit","step":["scenes"],"ms":2174,"error":false,"letters":1762,"first":"NOT YET. ## checked\nTake 3 of \"checked\", at 0.1 s, 2.1 s, 4.0 s, 6.0 s, 7.9 s, 9.9 s. Measured:\n· checked at 7.9 s: 46 % of it is full of small detail, most of "}
+{"name":"submit","step":["scenes"],"ms":1213,"error":false,"letters":1324,"first":"## checked\nTake 4 of \"checked\", at 0.1 s, 2.1 s, 4.0 s, 6.0 s, 7.9 s, 9.9 s. Measured:\n· checked at 6.0 s: 54 % of it is full of small detail, most of it middle"}
+{"name":"submit","step":["scenes"],"ms":1202,"error":false,"letters":1770,"first":"## checked\n\"checked\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with la"}
+{"name":"submit","step":["score","voice"],"ms":1735,"error":true,"letters":419,"first":"[error]\nThe voice is the voice of this computer, for timing only. 20 phrases, the last ends at 79.2 s of 85.0 s.\nNot yet. 1 thing to change:\n✗ fan: \"Romania and"}
+{"name":"submit","step":["score","voice"],"ms":12404,"error":false,"letters":732,"first":"The voice is the voice of this computer, for timing only. 20 phrases, the last ends at 79.2 s of 85.0 s.\nThe mix: -14.9 LUFS, peak -1.4 dB, in film/build/sound."}
+{"name":"status","ms":30436,"error":false,"letters":46,"first":"filming fan, 35 %, about 56 s left. Ask again."}
+{"name":"status","ms":30398,"error":false,"letters":50,"first":"filming checked, 78 %, about 17 s left. Ask again."}
+{"name":"status","ms":28724,"error":false,"letters":2478,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 40 %, calm 38 %, 2 families of colour, longe"}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":18,"error":true,"letters":391,"first":"[error]\nSomething untrue must go before anything else: Write once. Every format. and the voice 'comes out in every format': Italy and Spain are not covered, and"}
+{"name":"render","ms":1607,"error":false,"letters":143,"first":"Filming began, 85 s of film. The changed words were spoken again. Ask status. A draft takes a minute or two on a computer with a graphics card."}
+{"name":"status","ms":30455,"error":false,"letters":46,"first":"filming fan, 40 %, about 47 s left. Ask again."}
+{"name":"status","ms":30417,"error":false,"letters":47,"first":"filming rest, 84 %, about 12 s left. Ask again."}
+{"name":"status","ms":25722,"error":false,"letters":2478,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":25,"error":true,"letters":403,"first":"[error]\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 10 of 10. The draft\n\nCall `"}
+{"name":"render","ms":1582,"error":false,"letters":106,"first":"Filming began, 85 s of film. Ask status. A draft takes a minute or two on a computer with a graphics card."}
+{"name":"status","ms":30736,"error":false,"letters":2478,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":20,"error":true,"letters":1298,"first":"[error]\n✗ weakest.1.change: too short, it needs at least 12 letters. Say it so that a stranger understands it\n✗ weakest.2.change: too short, it needs at least 1"}
+{"name":"status","ms":3323,"error":false,"letters":2478,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":27,"error":false,"letters":3533,"first":"Three scenes go back to the bench. \"good_enough\" does not count in the first review: its three weakest scenes are always made better once.\n\n\nThe person asked fo"}
+{"name":"status","ms":3260,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4171,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4665,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4664,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4722,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4746,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4171,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":3201,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":3216,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4636,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4706,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4676,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4284,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":3292,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4435,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4727,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":3862,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":3234,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":3225,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4621,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4689,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4495,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":3164,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":3206,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":3678,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4719,"error":false,"letters":4293,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":4764,"error":false,"letters":4294,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":3930,"error":false,"letters":4295,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":3311,"error":false,"letters":4295,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"status","ms":3253,"error":false,"letters":4295,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 38 %, 2 families of colour, longe"}
+{"name":"submit","step":["scenes"],"ms":7142,"error":false,"letters":3849,"first":"NOT YET. ## fan\nTake 1 of \"fan\", at 0.1 s, 3.8 s, 7.5 s, 11.2 s, 14.9 s, 18.6 s. Measured:\n· fan at 7.5 s: 46 % of it is full of small detail, most of it middle"}
+{"name":"submit","step":["scenes"],"ms":3372,"error":false,"letters":3548,"first":"NOT YET. ## fan\nTake 2 of \"fan\", at 0.1 s, 3.8 s, 7.5 s, 11.2 s, 14.9 s, 18.6 s. Measured:\n· fan at 11.2 s: 49 % of it is full of small detail, most of it middl"}
+{"name":"submit","step":["scenes"],"ms":3524,"error":false,"letters":1827,"first":"## fan\nTake 3 of \"fan\", at 0.1 s, 3.8 s, 7.5 s, 11.2 s, 14.9 s, 18.6 s. Measured:\n· fan at 11.2 s: 49 % of it is full of small detail, most of it middle left. →"}
+{"name":"look","ms":742,"error":false,"letters":461,"first":"fan 8.6 s, fan 9.4 s, row by row.\n· fan at 8.6 s: 49 % of it is full of small detail, most of it middle centre. → Allowed here, but the usual picture of the who"}
+{"name":"submit","step":["scenes"],"ms":1339,"error":false,"letters":1596,"first":"NOT YET. ## fan\nTake 4 of \"fan\", at 0.1 s, 3.8 s, 7.5 s, 11.2 s, 14.9 s, 18.6 s. Measured:\n· fan at 11.2 s: 49 % of it is full of small detail, most of it middl"}
+{"name":"look","ms":673,"error":false,"letters":461,"first":"fan 8.6 s, fan 9.4 s, row by row.\n· fan at 8.6 s: 45 % of it is full of small detail, most of it middle centre. → Allowed here, but the usual picture of the who"}
+{"name":"submit","step":["scenes"],"ms":1243,"error":false,"letters":1303,"first":"## fan\nTake 5 of \"fan\", at 0.1 s, 3.8 s, 7.5 s, 11.2 s, 14.9 s, 18.6 s. Measured:\n· fan at 11.2 s: 49 % of it is full of small detail, most of it middle left. →"}
+{"name":"look","ms":662,"error":false,"letters":461,"first":"fan 8.6 s, fan 9.4 s, row by row.\n· fan at 8.6 s: 48 % of it is full of small detail, most of it middle centre. → Allowed here, but the usual picture of the who"}
+{"name":"submit","step":["scenes"],"ms":2870,"error":false,"letters":729,"first":"## fan\n\"fan\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist"}
+{"name":"status","ms":30334,"error":false,"letters":50,"first":"filming checked, 71 %, about 13 s left. Ask again."}
+{"name":"status","ms":30114,"error":false,"letters":2359,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 39 %, calm 39 %, 2 families of colour, longe"}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":95,"error":false,"letters":610,"first":"This is the film. The weak places that are left will stand in film/WHY.md.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film ab"}
+{"name":"status","ms":30433,"error":false,"letters":47,"first":"filming slip, 8 %, about 359 s left. Ask again."}
+{"name":"status","ms":30524,"error":false,"letters":48,"first":"filming slip, 12 %, about 449 s left. Ask again."}
+{"name":"status","ms":30483,"error":false,"letters":48,"first":"filming slip, 17 %, about 460 s left. Ask again."}
+{"name":"status","ms":30662,"error":false,"letters":48,"first":"filming name, 19 %, about 540 s left. Ask again."}
+{"name":"status","ms":30533,"error":false,"letters":48,"first":"filming name, 23 %, about 525 s left. Ask again."}
+{"name":"status","ms":30608,"error":false,"letters":47,"first":"filming fan, 27 %, about 527 s left. Ask again."}
+{"name":"status","ms":30530,"error":false,"letters":47,"first":"filming fan, 30 %, about 515 s left. Ask again."}
+{"name":"status","ms":30639,"error":false,"letters":47,"first":"filming fan, 35 %, about 484 s left. Ask again."}
+{"name":"status","ms":30534,"error":false,"letters":47,"first":"filming fan, 37 %, about 480 s left. Ask again."}
+{"name":"status","ms":30590,"error":false,"letters":47,"first":"filming fan, 41 %, about 466 s left. Ask again."}
+{"name":"status","ms":30568,"error":false,"letters":47,"first":"filming fan, 44 %, about 444 s left. Ask again."}
+{"name":"status","ms":30670,"error":false,"letters":50,"first":"filming refuse, 48 %, about 413 s left. Ask again."}
+{"name":"status","ms":30549,"error":false,"letters":50,"first":"filming refuse, 51 %, about 400 s left. Ask again."}
+{"name":"status","ms":30550,"error":false,"letters":50,"first":"filming refuse, 54 %, about 384 s left. Ask again."}
+{"name":"status","ms":30506,"error":false,"letters":49,"first":"filming whole, 57 %, about 361 s left. Ask again."}
+{"name":"status","ms":30414,"error":false,"letters":49,"first":"filming whole, 60 %, about 335 s left. Ask again."}
+{"name":"status","ms":30625,"error":false,"letters":49,"first":"filming whole, 64 %, about 309 s left. Ask again."}
+{"name":"status","ms":30535,"error":false,"letters":49,"first":"filming whole, 68 %, about 272 s left. Ask again."}
+{"name":"status","ms":30580,"error":false,"letters":51,"first":"filming checked, 71 %, about 251 s left. Ask again."}
+{"name":"status","ms":30685,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30837,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":15606,"error":false,"letters":2001,"first":"Finished:\n<project>\\film\\out\\eu-einvoice.mp4\n<home>\\AppData\\Local\\Temp\\claude\\s\\098"}

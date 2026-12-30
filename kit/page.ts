@@ -123,7 +123,9 @@ export class Page {
     path: object,
     t: number,
     how: Behind,
-  ) => { picture: HTMLCanvasElement; at: (p: never) => [number, number]; box: (o: never) => { x: number; y: number; w: number; h: number } };
+  ) => { picture: HTMLCanvasElement; at: (p: never) => [number, number]; printed: (b: Rect) => number; box: (o: never) => Rect };
+  /** How much of a part of the picture is taken by printed things of the place. */
+  private printed?: (b: Rect) => number;
   /** The place of the film: what world.mjs gives back as `place`. */
   home: Behind & { views?: object } = {};
   /** Photographs a solid thing alone. The stage gives it to every page. */
@@ -190,6 +192,7 @@ export class Page {
   reset() {
     this.ends.clear();
     this.dark = undefined;
+    this.printed = undefined;
     this.looked = this.leans = false;
     this.skies = {};
     this.did.clear();
@@ -570,7 +573,7 @@ export class Page {
             at = now.from + ((now.to - now.from) * sum) / all;
           sum += w.length + 2;
           q.textContent = `${w} `;
-          q.style.opacity = String(0.34 + 0.66 * ease(t, at - 0.06, at + 0.14));
+          q.style.opacity = String(0.5 + 0.5 * ease(t, at - 0.06, at + 0.14));
           return q;
         }),
       );
@@ -942,6 +945,55 @@ export class Page {
     for (const e of this.stage.children as unknown as Iterable<HTMLElement>)
       if (!e.classList.contains('air') && !e.classList.contains('mood')) e.style.opacity = String(o * Number(getComputedStyle(e).opacity));
   }
+  /** Where the letters of an element are on the picture, in pixels of the page. */
+  private inked(e: Element): Rect | undefined {
+    const o = this.host.getBoundingClientRect(),
+      k = o.width / this.W || 1,
+      r = document.createRange();
+    r.selectNodeContents(e);
+    const b = r.getBoundingClientRect();
+    return b.width && b.height && e.textContent?.trim() ? { x: (b.left - o.left) / k, y: (b.top - o.top) / k, w: b.width / k, h: b.height / k } : undefined;
+  }
+  /** Words in front of a real place: behind them it gets a little calmer, without an edge anywhere. The engine calls it for every page. */
+  calm() {
+    if (!this.printed) return;
+    const place = this.stage.querySelector<HTMLCanvasElement>('.place');
+    if (!place) return;
+    const one = document.createElement('canvas'),
+      k = place.width / this.W;
+    one.width = one.height = 1;
+    const pen = one.getContext('2d', { willReadFrequently: true })!;
+    for (const e of this.stage.querySelectorAll<HTMLElement>('[data-voice], h1, h2, h3, .title, .display, .line')) {
+      const b = this.inked(e);
+      if (!b || e.closest('.window, .sheet, .glass')) continue;
+      // The colour that is there already, a little away from the ink: seen only by how well the words can be read.
+      pen.drawImage(place, Math.max(0, b.x * k), Math.max(0, b.y * k), Math.max(1, b.w * k), Math.max(1, b.h * k), 0, 0, 1, 1);
+      const [R, G, B] = pen.getImageData(0, 0, 1, 1).data,
+        [, r, g, l] = (/(\d+)[, ]+(\d+)[, ]+(\d+)/.exec(getComputedStyle(e).color) ?? [0, 0, 0, 0]).map(Number) as [number, number, number, number],
+        to = r * 0.3 + g * 0.59 + l * 0.11 > 128 ? 0 : 255,
+        rgb = [R!, G!, B!].map((v) => Math.round(v + (to - v) * 0.34)).join(' '),
+        c = document.createElement('div'),
+        a = 90 + b.h * 0.5;
+      c.className = 'calm';
+      c.style.cssText = `position:absolute;left:${b.x - a * 1.6}px;top:${b.y - a}px;width:${b.w + a * 3.2}px;height:${b.h + a * 2}px;z-index:-1;pointer-events:none;opacity:${Number(getComputedStyle(e).opacity)};background:radial-gradient(closest-side, rgb(${rgb} / .74), rgb(${rgb} / .5) 50%, rgb(${rgb} / .16) 78%, transparent)`;
+      place.after(c);
+    }
+  }
+  /** In a real place words stand free. A painted box behind them is a sticker on a photograph. */
+  private boxed(o: DOMRect): string | undefined {
+    if (!this.printed) return undefined;
+    for (const e of this.stage.querySelectorAll<HTMLElement>('[data-voice], h1, h2, h3, p, .title, .display, .line, .small, .code, .huge')) {
+      if (!e.textContent?.trim() || e.closest('.window, .sheet, .glass, .panel')) continue;
+      for (let q: HTMLElement | null = e; q && q !== this.stage; q = q.parentElement) {
+        const s = getComputedStyle(q),
+          r = q.getBoundingClientRect(),
+          [, , , , A] = /(\d+)[, ]+(\d+)[, ]+(\d+)(?:[, /]+([\d.]+))?/.exec(s.backgroundColor) ?? [0, 0, 0, 0, '0'];
+        if ((A === undefined || Number(A) > 0.2) && Number(s.opacity) > 0.3 && r.width * r.height < o.width * o.height * 0.8)
+          return e.textContent.trim().slice(0, 60);
+      }
+    }
+    return undefined;
+  }
   /** White boxes on a coloured wall, however well they are set: that is what a slide looks like. */
   private whites(o: DOMRect): number {
     const found: Element[] = [];
@@ -1024,6 +1076,7 @@ export class Page {
     this.stage.prepend(c);
     // The room has its own light and its own dark edges.
     this.stage.classList.add('plain');
+    this.printed = s.printed;
     this.did.add('room');
     if (how.thing) {
       // Nothing to see: it says where the object is, for the measuring and for the words that must not lie on it.
@@ -1223,6 +1276,13 @@ export class Page {
           (main || q.y < u - 4 || q.y + q.h > d + 4 || q.x < l - 4 || q.x + q.w > r + 4),
       )?.text;
     }
+    // In a real place everything that has something printed on it is in the way, not only the one object.
+    let over: string | undefined;
+    if (this.printed)
+      for (const e of this.stage.querySelectorAll<HTMLElement>('[data-voice], h1, h2, h3, .title, .display')) {
+        const b = seen(e) > 0.5 ? this.inked(e) : undefined;
+        if (b && this.printed(b) > 0.08) over ??= e.textContent!.trim().slice(0, 60);
+      }
     const h = this.stage.querySelector('[data-hero]')?.getBoundingClientRect(),
       hero = h && {
         w: Math.max(0, Math.min(h.right, o.right) - Math.max(h.left, o.left)) / o.width,
@@ -1253,6 +1313,8 @@ export class Page {
       did: [...this.did],
       stood: this.stood ? Math.round(this.stood * 100) / 100 : undefined,
       laid,
+      over,
+      boxed: this.boxed(o),
       shape: this.shape(o),
       covered: this.covered(o),
       whites: this.whites(o),

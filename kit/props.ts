@@ -233,6 +233,7 @@ export function sheet(
     bend(f.geometry);
     f.position.z = thick / 2 + 0.0006;
     f.castShadow = false;
+    f.userData.printed = true;
     o.add(f);
     (o as THREE.Group & { front?: THREE.Mesh }).front = f;
   }

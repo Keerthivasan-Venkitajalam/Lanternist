@@ -193,6 +193,7 @@ export function forStage(l: LookFile) {
     room: l.room,
     way: wayOf(l.way),
     fps: l.fps,
+    page: l.medium === 'page',
     // Grain, dark corners and glow are choices, not a coat of varnish over every film.
     finish: { grain: l.medium === 'studio' ? 0.15 : 0, vignette: 0, bloom: 0.25, contrast: 1, colour: 1, ...l.finish, film: l.medium === 'studio' },
   };

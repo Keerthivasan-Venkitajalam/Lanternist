@@ -8,7 +8,13 @@ import type { Light, Room, Studio } from './studio.ts';
 import type { Inks } from './type.ts';
 import type { View } from './camera.ts';
 
-export function makeKit(studio: Studio, look: { inks: Inks; colours: Record<string, string>; light: Light; room: Room }, W: number, base: string) {
+export function makeKit(
+  studio: Studio,
+  look: { inks: Inks; colours: Record<string, string>; light: Light; room: Room },
+  W: number,
+  base: string,
+  flat = false,
+) {
   const real = (things: unknown[], where: string) => {
     const i = things.findIndex((x) => !(x as THREE.Object3D)?.isObject3D);
     if (i >= 0)
@@ -51,6 +57,7 @@ export function makeKit(studio: Studio, look: { inks: Inks; colours: Record<stri
       const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m) as unknown as THREE.Mesh & { show: (value: unknown) => void };
       f.castShadow = false;
       f.receiveShadow = true;
+      f.userData.printed = true;
       f.show = (value) => {
         const key = JSON.stringify(value) ?? '';
         if (f.userData.v === key) return;
@@ -62,6 +69,8 @@ export function makeKit(studio: Studio, look: { inks: Inks; colours: Record<stri
         x.restore();
         t.needsUpdate = true;
       };
+      // A face that shows always the same does not have to be asked.
+      if (draw.length < 4) f.show(0);
       return f;
     },
     surface: materials.surface,
@@ -152,13 +161,16 @@ export function makeKit(studio: Studio, look: { inks: Inks; colours: Record<stri
       const h = (w * ch) / cw,
         g = props.sheet(w, h, null, { thick }),
         // A page or a window looks like itself in any light. With `paper` it is a print that lies in the light of the room.
-        m = o.paper || o.lit !== undefined ? materials.surface('paper', '#fff', { bump: 0.15 }) : materials.asItIs(t);
+        // In the real place of a page film it lies on the table like everything else: unlit it looked pasted on.
+        lies = o.paper ?? (flat && o.lit === undefined),
+        m = lies || o.lit !== undefined ? materials.surface('paper', '#fff', { bump: 0.15 }) : materials.asItIs(t);
       if (m instanceof THREE.MeshStandardMaterial) {
         m.map = m.emissiveMap = t;
         m.emissive.set('#fff');
-        m.emissiveIntensity = o.lit ?? 0.42;
+        m.emissiveIntensity = o.lit ?? (o.paper ? 0.42 : 0.16);
       }
       const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
+      f.userData.printed = true;
       f.userData.photo = { file, px: cw, w };
       f.receiveShadow = true;
       f.userData.real = true;

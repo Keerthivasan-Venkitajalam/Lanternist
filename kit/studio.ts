@@ -593,4 +593,30 @@ export class Studio {
       return { x: ((q.x + 1) * W) / 2, y: (1 - q.y) * 540, z: q.z };
     };
   }
+  /** How much of a part of the picture (in pixels of the page) is taken by things with something printed on them. */
+  lettered(view: Full, W: number): (b: { x: number; y: number; w: number; h: number }) => number {
+    const s = stand(view, W / 1080),
+      c = new THREE.PerspectiveCamera(s.fov, W / 1080, 0.01, 500),
+      ray = new THREE.Raycaster();
+    c.position.copy(s.eye);
+    c.lookAt(s.look);
+    c.updateMatrixWorld();
+    // What is hidden now is not in the way, and what was printed on is found by its mark.
+    const seen: THREE.Object3D[] = [];
+    this.root.updateMatrixWorld(true);
+    this.root.traverseVisible((o) => {
+      if ((o as THREE.Mesh).isMesh) seen.push(o);
+    });
+    if (!seen.some((o) => o.userData.printed)) return () => 0;
+    return (b) => {
+      let n = 0;
+      for (let i = 0; i < 27; i++) {
+        const x = b.x + (b.w * ((i % 9) + 0.5)) / 9,
+          y = b.y + (b.h * (Math.floor(i / 9) + 0.5)) / 3;
+        ray.setFromCamera(new THREE.Vector2((x / W) * 2 - 1, 1 - y / 540), c);
+        if (ray.intersectObjects(seen, false)[0]?.object.userData.printed) n++;
+      }
+      return n / 27;
+    };
+  }
 }

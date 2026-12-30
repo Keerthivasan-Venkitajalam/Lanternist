@@ -1,0 +1,11 @@
+{"data":{"aspect":"16:9","fps":30,"medium":"page",
+"colours":{"blotter":"#0c1c1b","sheet":"#f7f8f6","pinkcopy":"#f4bccb","yellowcopy":"#f6dc7a","bluecopy":"#a9c8ee","carbon":"#232a52"},
+"ink":"#f7f8f6","quiet":"#b7cfca","accent":"#ff6a4d","ground":"#0c1c1b",
+"fonts":{"head":"Rokkitt","body":"Hanken Grotesk","code":"IBM Plex Mono"},"weights":{"head":700,"body":500},
+"light":"lamp",
+"room":{"kind":"table","colour":"#0c1c1b","surface":"wood","wall":"#0c1c1b"},
+"way":{"lens":"long","clock":"smooth","camera":"still","words":"fade","music":"answer","size":"real"},
+"materials":["carbonless copy paper in white, pink, yellow and blue","white bond paper","a near-black green desk blotter","walnut"],
+"hero":"A carbonless invoice pad: a stack of thin sheets glued at the top edge, a perforation line just below the glue, a stiff grey back board, the top sheet lifting slightly at its bottom right corner, the edges of the coloured copies showing as thin stripes on the side.",
+"rule":"What is written once appears on every sheet; red-orange marks only what does not add up.",
+"instruments":["felt","marimba"],"key":{"root":"F","mode":"major"}}}

@@ -50,6 +50,8 @@ export interface Look {
   room: Room;
   finish: Finish;
   way: { picture: string; lens: string; clock: string; camera: string; words: string; size: string };
+  /** The film is made of pages in front of one place. */
+  page?: boolean;
   fps: number;
 }
 interface Film {
@@ -180,7 +182,7 @@ async function load(f: Film) {
   const fonts = [look.inks.fonts.head, look.inks.fonts.body, look.inks.fonts.code];
   await Promise.all(fonts.flatMap((n) => ['400', '700'].map((w) => document.fonts.load(`${w} 64px "${n}"`))));
   for (const n of new Set(fonts)) if (!document.fonts.check(`64px "${n}"`)) throw new Error(`The font "${n}" did not load`);
-  kit = makeKit(studio, look, f.W, f.base);
+  kit = makeKit(studio, look, f.W, f.base, look.page);
   // Now and then a computer that is busy does not get a file across the first time. A file with a mistake in it says something else, and is not asked for twice.
   const bring = async (p: string) => {
     for (let n = 0; ; n++)
@@ -188,8 +190,8 @@ async function load(f: Film) {
         return await import(`${f.base}${p}?${f.stamp}${n ? `.${n}` : ''}`);
       } catch (e) {
         // Windows can say for a moment that a file it has just written is not there. So a 404 is not believed at once either.
-        if (!/Failed to fetch dynamically/.test((e as Error).message) || n > 4) throw e;
-        await new Promise((ok) => setTimeout(ok, 150 * (n + 1)));
+        if (!/Failed to fetch dynamically/.test((e as Error).message) || n > 8) throw e;
+        await new Promise((ok) => setTimeout(ok, 200 * (n + 1)));
       }
   };
   world = ((await (await bring('world.mjs')).default(kit)) ?? {}) as World;
@@ -378,6 +380,10 @@ export interface Info {
   stood?: number;
   /** A headline that lies on the object. */
   laid?: string;
+  /** Words that lie on something printed. */
+  over?: string;
+  /** Words with a painted box behind them, in a real place. */
+  boxed?: string;
   frame?: { x: number; y: number; w: number; h: number };
   deep?: boolean;
   triangles: number;
@@ -496,6 +502,7 @@ function around(path: Path | View, t: number, how: Behind, w: number, h: number)
       const q = to(Array.isArray(p) ? new THREE.Vector3(...p) : extent(p, 0, 0).mid);
       return [q.x, q.y];
     },
+    printed: studio.lettered(v, film.W),
     /** What a thing covers of the picture. */
     box: (o: THREE.Object3D) => {
       o.updateWorldMatrix(true, true);
@@ -558,6 +565,7 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     }
     p.rest(at);
     if (x.said) p.speak(at, x.said);
+    p.calm();
     return p;
   };
   for (const p of pages.values()) p.host.style.display = 'none';
@@ -603,6 +611,8 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     if (r.did.length) info.did = r.did;
     if (r.shape) info.shape = r.shape;
     if (r.covered) info.covered = r.covered;
+    if (r.over) info.over = r.over;
+    if (r.boxed) info.boxed = r.boxed;
     if (r.whites) info.whites = r.whites;
     if (r.plan) info.plan = true;
     if (r.stood) info.stood = r.stood;

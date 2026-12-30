@@ -1,0 +1,10 @@
+{"data":{"score":{"chords":[1,5,6,4],"scenes":{
+"pad":{"play":["felt"],"energy":1},
+"slip":{"play":["marimba"],"energy":1,"chords":[6,4,6,4]},
+"name":{"play":["felt"],"energy":2},
+"fan":{"play":["felt","marimba"],"energy":3},
+"refuse":{"play":["marimba"],"energy":1,"chords":[2,4,2,5]},
+"whole":{"play":["marimba","felt"],"energy":2},
+"checked":{"play":["felt"],"energy":1},
+"rest":{"play":["felt","marimba"],"energy":2,"chords":[4,5,1,1]}
+}},"voice":"computer"}}
