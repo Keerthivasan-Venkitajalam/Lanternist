@@ -12,6 +12,8 @@ type World = Record<string, unknown>;
 interface Shot {
   set?: string;
   light?: string | Partial<Light>;
+  /** The room in other colours, for this scene alone: dark where something is wrong, bright where it is solved. */
+  room?: Partial<Room>;
   camera?: Path | ((w: World, kit: Kit) => Path);
   breath?: number;
   /** How it begins: a cut, a dissolve, up from black, or the camera travels on from the shot before. */
@@ -208,6 +210,37 @@ async function load(f: Film) {
   }
   return { gpu: studio.gpu, sets: studio.root.children.filter((o) => o.name.startsWith('set:')).map((o) => o.name.slice(4)), world: Object.keys(world) };
 }
+const bright = (c: string) => {
+  const q = new THREE.Color(c);
+  return 0.2126 * q.r + 0.7152 * q.g + 0.0722 * q.b;
+};
+const apart = (a: string, b: string) => (Math.max(bright(a), bright(b)) + 0.05) / (Math.min(bright(a), bright(b)) + 0.05);
+/** The inks of a scene. In a room of another colour the words, and the lines of a drawn picture, stay readable. */
+const inksOf = (shot: Shot): Inks => {
+  const { inks } = film.look;
+  if (!shot.room?.colour && !shot.room?.wall) return inks;
+  const deep = shot.room.kind === 'dark' || shot.room.kind === 'wet',
+    wall = (shot.room.wall ?? shot.room.colour)!,
+    ground = deep ? `#${new THREE.Color(wall).multiplyScalar(0.35).getHexString()}` : wall,
+    ink = apart(inks.ink, ground) >= 5 ? inks.ink : bright(ground) < 0.18 ? '#f7f5ef' : '#141414',
+    soft = `#${new THREE.Color(ink).lerp(new THREE.Color(ground), 0.12).getHexString()}`;
+  return {
+    ...inks,
+    ink,
+    ground,
+    quiet: apart(inks.quiet, ground) >= 5 ? inks.quiet : soft,
+    accent: apart(inks.accent, ground) >= 4.6 ? inks.accent : ink,
+    dark: bright(ground) < 0.18,
+  };
+};
+/** Puts the room of a scene around it. */
+const dress = (shot: Shot) => {
+  if (studio.build(shot.room ? { ...film.look.room, ...shot.room } : film.look.room)) studio.mirror(studio.room, film.look.light.shine);
+  const k = inksOf(shot);
+  studio.press.ink = k.ink;
+  studio.press.paper = k.ground;
+  studio.press.tones = [...new Set([k.ground, k.ink, ...Object.values(film.look.colours), film.look.inks.accent])];
+};
 const only = (set?: string) => {
   for (const o of studio.root.children) if (o.name.startsWith('set:')) o.visible = o.name === `set:${set}`;
 };
@@ -284,6 +317,7 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
       }
       restore();
       only(shot.set);
+      dress(shot);
       light = lit(film.look.light, shot.light);
       shot.play?.(t, world, kit, { light, length: s.seconds });
       studio.expose(viewAt(s, t), light, n, w, h);
@@ -309,6 +343,7 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
   }
   const shot = shots.get(s0.id)!,
     t0 = T0 - s0.start;
+  if (!flat) dress(shot);
   if (shot.enter === 'black') black = 1 - ease(t0, 0, shot.enterSeconds ?? 0.8);
   studio.develop(f, light, black, ask.frame ?? 0, w, h, !flat && film.look.way.size === 'miniature', flat);
   if (paper.width !== w || paper.height !== h) Object.assign(paper, { width: w, height: h });
@@ -318,7 +353,7 @@ async function render(ask: Ask): Promise<{ url: string; info: Info }> {
   c.drawImage(studio.renderer.domElement, 0, 0);
   c.scale(w / film.W, h / 1080);
   const project = flat ? (p: THREE.Vector3) => ({ x: p.x, y: p.y, z: 0 }) : studio.projector(viewAt(s0, t0), film.W),
-    type = new Type(c, film.look.inks, film.W, project, film.look.way.words, !flat && !!studio.press.kind);
+    type = new Type(c, flat ? film.look.inks : inksOf(shot), film.W, project, film.look.way.words, !flat && !!studio.press.kind);
   const bare = ask.measure ? c.getImageData(0, 0, w, h) : null;
   if (!flat) {
     restore();

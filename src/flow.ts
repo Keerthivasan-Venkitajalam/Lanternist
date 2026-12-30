@@ -105,7 +105,7 @@ const keep = (film: Film, name: string, jpeg: Buffer) => {
 const columns = (film: Film, n: number) => (['9:16', '4:5'].includes(film.look.aspect) ? Math.min(n, n > 6 ? 5 : 3) : Math.min(n, n > 9 ? 4 : n > 4 ? 3 : 2));
 
 /** What is wrong with these moments, as far as it can be measured. */
-async function judge(film: Film, shots: Picture[], where: string, flat: boolean): Promise<Fault[]> {
+async function judge(film: Film, shots: Picture[], where: string, flat: boolean, bright: number[][] = []): Promise<Fault[]> {
   const [w, h] = { '16:9': [16, 9], '4:5': [4, 5], '1:1': [1, 1], '9:16': [9, 16], '4:3': [4, 3] }[film.look.aspect] as [number, number],
     m = each(
       await fromJpegs(
@@ -122,6 +122,7 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean)
       if (!said.has(key)) f.push(x);
       said.add(key);
     };
+  bright.push(...m.one.map((x) => x.tone));
   shots.forEach((s, i) => {
     for (const p of s.info.photos ?? []) {
       const b = photos.get(p.file) ?? { sharp: 0 };
@@ -438,7 +439,9 @@ const go = (film: Film, s: State, step: Step, said: string): Answer => {
 };
 /** A check that fails sends the step back. After four tries what is left may be let through, with a reason, and it will be named in WHY.md. */
 function gate(film: Film, s: State, step: string, f: Fault[], why?: string): Answer | null {
-  const h = hard(f);
+  // What is no longer wrong is no longer let through, and what was let through once is not asked again.
+  if (step.startsWith('script')) s.let = s.let.filter((x) => x.where !== 'script' || f.some((y) => y.says === x.says));
+  const h = hard(f).filter((x) => !s.let.some((y) => y.where === x.where && y.says === x.says));
   if (!h.length) return null;
   s.tries[step] = (s.tries[step] ?? 0) + 1;
   if (why && wordsOf(why).length > 3 && s.tries[step]! > 3) {
@@ -847,7 +850,8 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
     return refuse(`The scene does not run:\n${(e as Error).message}\n\nCorrect it and submit again. guide("kit") has every function.`);
   }
   const flat = /\bdraw\s*[(:]/.test(readFileSync(file, 'utf8')),
-    f = await judge(film, pictures, me.id, flat),
+    bright: number[][] = [],
+    f = await judge(film, pictures, me.id, flat, bright),
     view = pictures[Math.floor(pictures.length / 2)]!.info.view;
   // The film is about one thing. When it is gone, the idea is gone, and what is left is a list.
   const heroes = pictures.map((x) => x.info.hero).filter((x) => x !== undefined);
@@ -863,6 +867,19 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
       );
     s.away.push(me.id);
   }
+  // The same light in every scene is the first thing that looks cheap.
+  s.bright = Object.fromEntries(Object.entries(s.bright ?? {}).filter(([k]) => k !== me.id && scenes.some((x) => x.id === k)));
+  s.bright[me.id] = [0, 1, 2].map((c) => bright.reduce((a, b) => a + b[c]!, 0) / bright.length);
+  const lit = Object.values(s.bright),
+    apart = Math.max(...[0, 1, 2].map((c) => Math.max(...lit.map((x) => x[c]!)) - Math.min(...lit.map((x) => x[c]!))));
+  if (lit.length > 3 && apart < 0.12)
+    f.push(
+      fault(
+        me.id,
+        `${lit.length} scenes, and all of them in the same light`,
+        'Make this one clearly darker or lighter, for a reason: room: { kind: "dark", colour: "#5a1210" } or room: { colour: "#f3efe4" } in the shot, together with its own light',
+      ),
+    );
   s.views = Object.fromEntries(Object.entries(s.views ?? {}).filter(([k]) => k !== me.id && scenes.some((x) => x.id === k)));
   if (view) {
     // The last picture may stand where the first one stood. Every other place is used twice at most.
@@ -905,7 +922,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
     seen = typeof data.seen === 'string' && wordsOf(data.seen).length > 7;
   const may = !bad || takes.length > 4,
     why = typeof data.because === 'string' ? data.because : undefined;
-  if (seen && shownBefore && may && (takes.length > 1 || s.tries[`seen-${me.id}`])) {
+  if (seen && shownBefore && may && (takes.length > 1 || s.tries[`seen-${me.id}`] !== undefined || s.draft)) {
     // What was let through in an earlier take of this scene is not true any more.
     s.let = s.let.filter((x) => !(x.where === me.id || x.where.startsWith(`${me.id} at `) || x.where.startsWith(`${me.id}, `)));
     if (bad) s.let.push(...hard(f).map((x) => ({ where: x.where, says: x.says, why: why ?? 'none was given' })));
@@ -922,7 +939,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
     ? ''
     : bad
       ? 'NOT KEPT: something measured is still wrong.\n'
-      : takes.length < 2
+      : takes.length < 2 && !s.draft
         ? 'NOT KEPT YET: a scene is kept from its second take on. Change the weakest thing in the file first.\n'
         : !shownBefore
           ? 'NOT KEPT YET: these pictures are new, and nobody can have looked at them. Look at them now, then say what they show.\n'
@@ -1263,7 +1280,7 @@ export async function status(project: string, wait = 25): Promise<Answer> {
   film.write(`build/measured-${j.quality}.json`, { ...m, ...a, flashes: fl, faults: f });
   if (j.quality === 'final')
     return (fl.length ? refuse : ok)(
-      `Finished:\n${j.files!.join('\n')}\n${film.path('WHY.md')}\n\n${numbers}${f.length ? `\n${show(f)}` : ''}\n\nTell the person where the film is, in one sentence what it shows, and what was let through (film/WHY.md).`,
+      `${f.some((x) => x.hard) ? 'The film is written, but it measures worse than the draft in one place. Repair what is marked ✗ and render the final once more; finished scenes are kept' : 'Finished'}:\n${j.files!.join('\n')}\n${film.path('WHY.md')}\n\n${numbers}${f.length ? `\n${show(f)}` : ''}\n\nTell the person where the film is, in one sentence what it shows, and what was let through (film/WHY.md).`,
     );
   // Two pictures a scene, at least one every four seconds: that is what a stranger sees when somebody shows them the film quickly.
   const grab = async (t: number) => ffmpeg(['-ss', t.toFixed(2), '-i', file, '-frames:v', '1', '-q:v', '3', '-f', 'mjpeg', '-']),

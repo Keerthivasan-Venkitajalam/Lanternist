@@ -4,6 +4,7 @@ import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 import * as flow from '../src/flow.ts';
+import { each, fromJpegs } from '../src/gauge.ts';
 import { Film } from '../src/film.ts';
 import { loadState, newState } from '../src/state.ts';
 import { board } from '../src/board.ts';
@@ -86,6 +87,39 @@ describe('what a scene is told about itself', () => {
     expect(near.prints![0]!.text).toBe('const GAP = 80;');
     expect(near.prints![0]!.high).toBeGreaterThan(0.022);
     expect(far.prints![0]!.high).toBeLessThan(0.022);
+  });
+  it('a scene can stand in a room of another colour, and its words stay readable', async () => {
+    const { Theatre } = await import('../src/browser.ts');
+    const luma: number[] = [];
+    for (const room of ['', "room: { kind: 'dark', colour: '#6b1512' },", "room: { colour: '#efe9da' },"]) {
+      const f = make(
+        "export default (kit) => { const b = kit.box(0.3, 0.3, 0.3, kit.surface('wood')); kit.add(b); return { b }; }",
+        `export default { ${room} camera: (w, kit) => [[0, kit.see(w.b, { fill: 0.3, side: 0.25 })]] }`,
+      );
+      f.write('script.json', {
+        title: 'x',
+        bpm: 60,
+        scenes: [
+          {
+            id: 'a',
+            beats: 4,
+            job: 'open',
+            sees: '',
+            changes: '',
+            says: [],
+            words: [{ text: 'One press', from: 0, to: 4, at: 'left', role: 'title' }],
+            cues: [],
+          },
+        ],
+      });
+      const th = new Theatre(f);
+      await th.open();
+      const p = await th.shoot({ times: [2], width: 640, samples: 8, measure: true });
+      await th.close();
+      expect(p.info.boxes[0]!.contrast, room).toBeGreaterThan(3);
+      luma.push(each(await fromJpegs([p.jpeg], 16 / 9)).one[0]!.luma);
+    }
+    expect(luma[2]! - luma[1]!).toBeGreaterThan(0.2);
   });
   it('film code has no way out: not by a window, a worker, a frame, a call or a name in the address', async () => {
     const { createServer } = await import('node:http'),
@@ -237,9 +271,18 @@ describe('a script', () => {
     expect(
       says({
         ...base,
-        scenes: base.scenes.map((x) => (x.job === 'limits' ? { ...x, words: [{ text: 'Sandbox only', from: 0.5, to: 3, role: 'title' }] } : x)),
+        scenes: base.scenes.map((x) => (x.id === 'count' ? { ...x, job: 'limits' } : x)),
       }),
-    ).toContain('written large');
+    ).toContain('A scene of its own for what it does not do');
+    const words = (role: string, at?: string[]) =>
+      says({
+        ...base,
+        scenes: base.scenes.map((x) => ({ ...x, words: (at ?? ['left']).map((a) => ({ text: 'dingdong counts rings', from: 1, to: 4, at: a, role })) })),
+      });
+    expect(words('line')).toContain('only small words');
+    expect(words('line')).toContain('does not show');
+    expect(words('title')).not.toMatch(/only small words|does not show|places at once/);
+    expect(words('title', ['top', 'left', 'bottom'])).toContain('in 3 places at once');
   });
   it('comes from an idea that carries every ability', () => {
     const ask = (c: object) => JSON.stringify(checkConcepts([{ ...CONCEPTS[0]!, ...c }] as never, FACTS as never, []));

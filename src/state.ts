@@ -35,6 +35,8 @@ export interface State {
   worldShown?: string;
   /** Scenes without the hero, besides the proof. */
   away?: string[];
+  /** The mean colour of each scene, 0 to 1. */
+  bright?: Record<string, number[]>;
   /** Where the camera stands in the middle of each scene. */
   views?: Record<string, NonNullable<Info['view']>>;
   /** What the last review found weak and nobody changed. It goes into WHY.md. */

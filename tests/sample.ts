@@ -134,7 +134,7 @@ const scene = (
   sees,
   changes: 'The button goes down and a red stroke appears',
   says: says.map(([at, text, fact]) => ({ at, text, ...(fact ? { fact } : {}) })),
-  words: words.map(([text, from, to]) => ({ text, from, to, at: 'left', role: 'line', wash: true })),
+  words: words.map(([text, from, to]) => ({ text, from, to, at: 'left', role: 'title', wash: true })),
   link: 'but the bell is still moving',
   cues: [{ at: 1, sound: 'clack' }],
   ...more,
@@ -186,19 +186,16 @@ export const SCRIPT = {
     ),
     scene(
       'count',
-      16,
+      24,
       'part',
       'One single stroke of wax is pressed into paper',
       [
         [0.8, 'Now slowly.'],
         [5, 'Eighty milliseconds decide.', ['gap']],
+        [8.8, 'It cannot tell you who rang.', ['who']],
       ],
       [['the metal has to be still', 5, 7.6]],
     ),
-    scene('nobody', 11, 'limits', 'The bell alone and the dark behind it, nobody there', [
-      [0.4, 'It cannot tell you who rang.', ['who']],
-      [2.6, 'And two quick guests count as one.', ['fast']],
-    ]),
     scene(
       'test',
       24,
@@ -234,11 +231,11 @@ export const SCORE = {
     all: { play: ['bells'], energy: 1 },
     count: { play: ['felt'], energy: 2 },
     test: { play: ['felt', 'bells'], energy: 3 },
-    nobody: { play: [], energy: 0 },
     again: { play: ['felt', 'bells'], energy: 1 },
   },
 };
 export const shotFor = (id: string, take: number, turn = SCRIPT.scenes.findIndex((x) => x.id === id) * 24 - 80) => `export default {
+  ${id === 'shake' ? "room: { kind: 'dark', colour: '#6b1512' }," : id === 'all' ? "room: { colour: '#efe9da' }," : ''}
   subject: (w) => w.bell,
   camera: (w, kit) => [[0, kit.see(w.bell, { fill: ${0.6 + 0.05 * take}, yaw: ${turn}, pitch: ${10 + id.length * 2}, side: 0.2 })], [9, kit.see(w.bell, { fill: 0.45, yaw: ${turn + 20}, pitch: 20, side: 0.2 })]],
   play(t, w, kit) { w.button.position.y = 0.215 - 0.018 * kit.pulse(t, 0.9, 1.3); for (let i = Math.floor(t * 4); i < 40; i++) w.strokes.set(i, [0, -999, 0]); },

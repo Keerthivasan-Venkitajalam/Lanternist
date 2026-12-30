@@ -36,6 +36,7 @@ wander(t, seed) -1 to 1, slowly.   chance(i, salt) 0 to 1, always the same for t
 ## A shot, solid
 export default {
   set: 'desk', light: { key: { power: 0.6 } }, enter: 'cut' | 'dissolve' | 'black' | 'travel' (the camera goes on from the shot before, same set),
+  room: { kind: 'dark', colour: '#5a1210' },   // the room in another colour, for this scene alone; the words change their ink by themselves
   camera: (w, kit) => [ [0, kit.see(w.ticket, { fill: 0.6, yaw: -20, pitch: 12, side: 0.18 })], [4, kit.see(w.desk, { fill: 0.7, yaw: 15, pitch: 25 })] ],
   subject: (w) => w.ticket,
   play(t, w, kit, { light, length }) { w.ticket.position.y = 0.3 * (1 - kit.drop(t, 0.5)); light.key.power *= 1 - 0.5 * kit.ease(t, 3, 4); },

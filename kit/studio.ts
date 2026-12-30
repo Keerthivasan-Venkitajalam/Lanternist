@@ -177,7 +177,29 @@ export class Studio {
       }
     });
   }
-  build(room: Room) {
+  /** Every room is built once. A scene may stand in one of its own. */
+  private rooms = new Map<string, { kids: THREE.Object3D[]; back: THREE.Color; floor?: THREE.Mesh; wet: number }>();
+  private now = '';
+  /** True if it was not built before. */
+  build(room: Room): boolean {
+    const key = JSON.stringify(room);
+    if (key === this.now) return false;
+    this.now = key;
+    const old = this.rooms.get(key);
+    if (old) {
+      this.room.clear();
+      if (old.kids.length) this.room.add(...old.kids);
+      this.back.copy(old.back);
+      this.wet = old.wet;
+      if (old.floor) this.floor = old.floor;
+      else delete this.floor;
+      return false;
+    }
+    this.furnish(room);
+    this.rooms.set(key, { kids: [...this.room.children], back: this.back.clone(), ...(this.floor ? { floor: this.floor } : {}), wet: this.wet });
+    return true;
+  }
+  private furnish(room: Room) {
     this.room.clear();
     this.wet = 0;
     delete this.floor;

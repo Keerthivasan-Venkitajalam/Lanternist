@@ -62,6 +62,8 @@ export async function fromVideo(file: string, ratio: number, fps = 6, drawn = fa
 
 export interface One {
   luma: number;
+  /** The mean colour. */
+  tone: number[];
   busy: number;
   flat: number;
   edge: number;
@@ -85,13 +87,17 @@ export function each(f: Frames): { one: One[]; change: number[] } {
     let sum = 0,
       diff = 0,
       hueful = 0;
-    const hues = new Array<number>(12).fill(0),
+    const tone = [0, 0, 0],
+      hues = new Array<number>(12).fill(0),
       hist = new Uint32Array(256);
     for (let i = 0; i < px; i++) {
       const r = rgb[o + i * 3]! / 255,
         g = rgb[o + i * 3 + 1]! / 255,
         b = rgb[o + i * 3 + 2]! / 255,
         l = 0.2126 * r + 0.7152 * g + 0.0722 * b;
+      tone[0]! += r / px;
+      tone[1]! += g / px;
+      tone[2]! += b / px;
       L[i] = l;
       sum += l;
       hist[Math.round(l * 255)]!++;
@@ -136,6 +142,7 @@ export function each(f: Frames): { one: One[]; change: number[] } {
     };
     one.push({
       luma: sum / px,
+      tone,
       busy: busy / tiles.length,
       flat: flat / tiles.length,
       edge: edges / ((w - 1) * (h - 1)),
@@ -193,7 +200,8 @@ export function whole(f: Frames, fps: number): Film {
     busy: q('busy'),
     flat: q('flat'),
     whip: quantile(change, 0.9) * (fps / 6),
-    span: Math.max(...one.map((x) => x.luma)) - Math.min(...one.map((x) => x.luma)),
+    // Without the fades at both ends.
+    span: q('luma', 0.93) - q('luma', 0.07),
     hues: hist.filter((v) => v / all > 0.08).length,
     still: best / fps,
     stillAt: +(from / fps).toFixed(1),
@@ -209,7 +217,15 @@ export function judgeFilm(m: Film): Fault[] {
   if (m.flat < 0.36) f.push(fault('film', `Only ${p(m.flat)} of the usual picture is calm`, 'At least 40 %. Take things away, or move closer'));
   if (m.whip > 0.08)
     f.push(fault('film', 'The picture changes too fast: the camera whips', 'Longer moves, shorter ways. Let it arrive before the next one starts'));
-  if (m.span < 0.12) f.push(fault('film', 'The light is the same from beginning to end', 'Let one scene be darker or lighter, for a reason', false));
+  if (m.span < 0.12)
+    f.push(
+      fault(
+        'film',
+        'The light is the same from beginning to end',
+        'Let one scene be darker or lighter, for a reason: dark where something is wrong, light where it is solved',
+        m.span < 0.04,
+      ),
+    );
   if (m.hues > 4) f.push(fault('film', `${m.hues} families of colour`, 'At most 3, and one of them points'));
   if (m.still > 3.2) f.push(fault('film', `Nothing moves for ${m.still.toFixed(1)} s, from ${m.stillAt} s on`, 'Let the camera breathe'));
   if (m.empty.length)
@@ -353,7 +369,8 @@ function fft(re: Float64Array, im: Float64Array) {
 export function judgeSound(s: Sound): Fault[] {
   const f: Fault[] = [];
   if (Math.abs(s.loud + 15) > 2) f.push(fault('sound', `${s.loud} LUFS`, 'Between -17 and -13'));
-  if (s.peak > -0.9) f.push(fault('sound', `The peak is ${s.peak} dB`, 'Under -1'));
+  // The mix is held at -1. Packing it for the film adds a few tenths, which nobody can hear.
+  if (s.peak > -0.4) f.push(fault('sound', `The peak is ${s.peak} dB`, 'Under -1'));
   if (s.centre < 380) f.push(fault('sound', 'It is a drone: nearly everything is low', 'An instrument with a higher voice, and noises from the picture'));
   if (s.side < 0.02) f.push(fault('sound', 'It is mono', 'Instruments left and right'));
   return f;

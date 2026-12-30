@@ -7,6 +7,8 @@ Write `film/shots/<id>.mjs`, then submit. Look at the pictures you get, and only
 - The camera is told what to look at and how wide, never where to stand. Begin near, end further away, or the other way round. Moves take 1.5 to 4 seconds.
 - Every scene stands somewhere else: another side, another height, much closer, one part alone. Two scenes may share a view, a third may not.
 - Words and subject do not share a place: `side: 0.2` moves the subject right when words stand left.
+- Light tells the story. It is not the same twice: dark where something is wrong or unknown, one colour of light when it is caught, bright and wide when it is solved. Set it per scene: `room: { kind: 'dark', colour: '#5a1210' }` gives the scene a room of another colour, `light` another lamp, and play can move it. A film in one even light looks cheap, however good its things are; a dark ground with one strong light from the side looks expensive at once.
+- No empty half. What is behind the subject is the same room, out of focus or in shade, never a bare flat colour.
 - Large. The subject fills 40 to 70 % of the picture. Most first tries are too small and too far away.
 - The way of the look (lens, clock, words) is done by the engine. With a clock of poses, let things jump from place to place instead of gliding.
 - Work from `t` only. No Math.random, no Date, no state between pictures.

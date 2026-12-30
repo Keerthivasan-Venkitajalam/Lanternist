@@ -63,6 +63,8 @@ export interface Scout {
   pictures: string[];
   /** Pictures of the project at work. */
   views: { file: string; size: [number, number] }[];
+  /** The mark of the project, for the last picture. */
+  marks: string[];
   data: string[];
   docs: string[];
   about: string;
@@ -120,6 +122,7 @@ export function scout(project: string): Scout {
       .map((x) => x.file)
       .slice(0, 20),
     pictures: pictures.slice(0, 20),
+    marks: pictures.filter((x) => /(^|\/)(icon|logo|mark)[^/]*\.(svg|png)$/i.test(x) && !test.test(x)).slice(0, 4),
     views: views(project, pictures.slice(0, 200)).slice(0, 16),
     data: of(DATA)
       .filter((x) => x.size > 200 && x.size < 4e6 && !/lock|tsconfig|package\.json/.test(x.file))
@@ -146,6 +149,7 @@ export const tell = (s: Scout) =>
     s.tests.length && `Tests, good for real cases: ${s.tests.slice(0, 10).join(', ')}`,
     s.data.length && `Data and output: ${s.data.slice(0, 12).join(', ')}`,
     s.views.length && `The project at work, OPEN AND LOOK AT THESE: ${s.views.map((v) => `${v.file} (${v.size.join('x')})`).join(', ')}`,
+    s.marks.length && `Its logo, for the last picture (copy it to film/assets): ${s.marks.join(', ')}`,
     s.pictures.length && `Pictures: ${s.pictures.slice(0, 10).join(', ')}`,
     s.docs.length && `Texts: ${s.docs.slice(0, 8).join(', ')}`,
     s.commands.length && `It can be run: ${s.commands.join(', ')}`,

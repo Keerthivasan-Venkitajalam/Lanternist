@@ -147,21 +147,43 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
   if (!admits.length)
     f.push(fault('script', 'The voice never says what it does not do', 'One plain sentence with the id of a limit as its fact. It needs no scene of its own'));
   for (const x of s.scenes)
-    if (x.job === 'limits' && x.words.some((w) => ['display', 'title', 'number'].includes(w.role ?? 'line')))
+    if (x.job === 'limits')
       f.push(
         fault(
           x.id,
-          'What it cannot do is written large',
-          'The voice says it. On screen a small line at most: people who watch without sound would remember only this',
+          'A scene of its own for what it does not do',
+          'Every judge of our films named such a scene the worst fault: the story stops and turns into a list. Put the sentence into the scene that shows the ability it belongs to, and take this scene out',
         ),
       );
-  if (part('limits') > 0.09)
-    f.push(fault('script', `Limits get ${Math.round(part('limits') * 100)} % of the film`, 'At most 8 %. One or two sentences, said plainly, and on'));
-  // A film that ends on what does not work is remembered as something unfinished.
-  const at = (j: string) => s.scenes.findIndex((x) => x.job === j),
-    lastLimit = s.scenes.findLastIndex((x) => x.job === 'limits');
-  if (lastLimit >= 0 && lastLimit === s.scenes.length - 2)
-    f.push(fault('script', 'The limits are the last thing before the end', 'Put them before the last "proof" or "turn". The end belongs to what it can do'));
+  // Small words in many corners are what makes a film look like slides.
+  const talks = s.scenes.filter((x) => x.words.some((w) => w.role !== 'code' && wordsOf(w.text).length > 1)),
+    small = talks.filter((x) => !x.words.some((w) => ['title', 'display'].includes(w.role ?? 'line')));
+  if (small.length > talks.length * 0.4)
+    f.push(
+      fault(
+        'script',
+        `${small.map((x) => x.id).join(', ')}: only small words`,
+        'One headline a scene, "role": "title" or "display", three to seven words. The small line under it is the exception',
+      ),
+    );
+  for (const x of s.scenes) {
+    const most = Math.max(
+      0,
+      ...x.words.map((a) => new Set(x.words.filter((b) => b.from < a.to - 0.05 && b.to > a.from + 0.05 && b.from <= a.from).map((b) => b.at ?? 'left')).size),
+    );
+    if (most > 2) f.push(fault(x.id, `Words stand in ${most} places at once`, 'One place, two at most. The eye reads one thing at a time'));
+  }
+  const last = s.scenes.at(-1);
+  if (last?.job === 'return' && !last.words.some((w) => ['title', 'display'].includes(w.role ?? 'line') && plain(w.text).includes(plain(name))))
+    f.push(
+      fault(last.id, `The end does not show "${name}" large`, 'The name as "display", in the middle or beside the thing, one line under it, then the address'),
+    );
+  const at = (j: string) => s.scenes.findIndex((x) => x.job === j);
+  const mid = s.scenes.filter((x) => x.job === 'part');
+  if (mid.length > 4)
+    f.push(
+      fault('script', `${mid.length} scenes with the job "part"`, 'Three, four at most. Put together what belongs together, and leave out what is only true'),
+    );
   const whole = s.scenes.filter((x) => x.job === 'whole');
   if (whole.length) {
     const told = new Set(whole.flatMap((x) => x.says.flatMap((p) => p.fact ?? []))),
@@ -225,12 +247,6 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
         '"link": why this scene has to follow the one before, for example "but the total on the slip is different" or "so it adds up every line itself". A scene that could stand anywhere goes out',
       ),
     );
-  const lim = s.scenes
-    .filter((x) => x.job === 'limits')
-    .flatMap((x) => x.says)
-    .filter((p) => p.fact?.some((i) => facts.limits.some((l) => l.id === i))).length;
-  if (lim < 1)
-    f.push(fault('script', 'No sentence in the limits scene names a limit from facts.json', 'Give the sentence its fact, for example "fact": ["limit-1"]'));
   if (s.scenes[0]?.job !== 'open') f.push(fault('script', 'The first scene is not "open"', 'Begin with a thing, not with the product'));
   if (s.scenes.at(-1)?.job !== 'return') f.push(fault('script', 'The last scene is not "return"', 'End on the first picture, changed'));
   const lens = scenes.map((x) => x.seconds),
