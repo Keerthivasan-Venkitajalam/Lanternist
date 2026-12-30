@@ -1,0 +1,262 @@
+{
+  "film": "eu-einvoice",
+  "seed": 2880989526,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 2,
+    "script": 1,
+    "seen-name": 1,
+    "seen-break": 1,
+    "seen-turn": 1,
+    "seen-open": 0,
+    "seen-catches": 1,
+    "seen-whole": 0,
+    "seen-trust": 0,
+    "seen-return": 1,
+    "sound": 0,
+    "review": 5
+  },
+  "takes": {
+    "open": [
+      {
+        "n": 1,
+        "hash": "568858b21ed1",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "break": [
+      {
+        "n": 1,
+        "hash": "ef04e4c6a83a",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "2be11b4c29a4",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "a8c0f3a36362",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "7d968af48f24",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "364487da315a",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "aa005a5280c6",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "turn": [
+      {
+        "n": 1,
+        "hash": "7ca53717205c",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "97f30acfa1ae",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "8db701148103",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "1da166c9683b",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "2898533abf2c",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "b54a102f4868",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "catches": [
+      {
+        "n": 1,
+        "hash": "a4153f58affd",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "99b2cb47643e",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "9ad11cf310a6",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "a335fa58fb0f",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "trust": [
+      {
+        "n": 1,
+        "hash": "3ecbe2552704",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "return": [
+      {
+        "n": 1,
+        "hash": "879ffeed82af",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "ca44568bbb9b",
+        "hard": 0,
+        "soft": 1
+      }
+    ]
+  },
+  "kept": {
+    "catches": "9ad11cf310a6",
+    "turn": "b54a102f4868",
+    "break": "a8c0f3a36362",
+    "name": "aa005a5280c6",
+    "return": "ca44568bbb9b",
+    "open": "568858b21ed1",
+    "whole": "a335fa58fb0f",
+    "trust": "3ecbe2552704"
+  },
+  "results": [],
+  "let": [],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "forme",
+  "dealt": [
+    {
+      "row": "words",
+      "not": "set",
+      "but": "wiped"
+    },
+    {
+      "row": "clock",
+      "not": "smooth",
+      "but": "eights"
+    },
+    {
+      "row": "music",
+      "not": "song",
+      "but": "machine"
+    }
+  ],
+  "numbers": {
+    "open": [
+      "1 January 2027"
+    ],
+    "break": [
+      "Typed by hand: €2,486.56",
+      "The lines add up to €2,468.56"
+    ],
+    "name": [],
+    "turn": [
+      "€2,468.56"
+    ],
+    "catches": [
+      "BR-CO-16"
+    ],
+    "whole": [],
+    "trust": [
+      "415 tests"
+    ],
+    "return": []
+  },
+  "away": [],
+  "bright": {
+    "break": [
+      0.3155084082244323,
+      0.24090753222585023,
+      0.25352269426289925
+    ],
+    "name": [
+      0.27883754311911485,
+      0.33181605165213784,
+      0.4169055464778772
+    ],
+    "return": [
+      0.17001974400870698,
+      0.1884020856027164,
+      0.2084731980755332
+    ],
+    "open": [
+      0.20360654956428423,
+      0.2256019312817901,
+      0.25741449936456745
+    ],
+    "whole": [
+      0.34929989333690986,
+      0.38641901552279956,
+      0.43305450027241094
+    ],
+    "trust": [
+      0.2365190745280024,
+      0.3350958038308193,
+      0.30284336419750124
+    ],
+    "turn": [
+      0.3158543141793654,
+      0.2910801220951283,
+      0.24931917211330826
+    ],
+    "catches": [
+      0.47058033769063795,
+      0.4933641861836744,
+      0.5267854370915748
+    ]
+  },
+  "views": {},
+  "draft": "50a9cc225409",
+  "weakest": {},
+  "reviewed": "50a9cc225409",
+  "known": [
+    "open: a long hold with little movement",
+    "whole: five cards of small text in one template",
+    "trust: checker names are small"
+  ]
+}

@@ -104,7 +104,8 @@ export function checkFacts(project: string, f: Facts): Fault[] {
           'Quote the file of the project it came from. For the output of a command, let the first line be the command: "$ npm test"',
         ),
       );
-    const there = [...numbers(x.quote), ...spelled(x.quote)],
+    // In the quotation every figure counts, also one that hangs on letters, like EN16931.
+    const there = [...numbers(x.quote), ...(x.quote.match(/\d+/g) ?? []).map(Number), ...spelled(x.quote)],
       made = numbers(x.says).filter((n) => !there.includes(n));
     if (made.length)
       out.push(

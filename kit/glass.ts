@@ -108,7 +108,7 @@ export interface Stand {
   lit?: number;
 }
 /** Draws the solids, and gives back where a point of the thing is on the page. */
-export function glass(c: C2, parts: Part[], how: Stand): (p: P3) => [number, number] {
+export function glass(c: C2, parts: Part[], how: Stand): { at: (p: P3) => [number, number]; wide: number; high: number } {
   const far = 2600,
     size = how.size ?? 1,
     k = clamp(how.draw ?? 1),
@@ -215,5 +215,7 @@ export function glass(c: C2, parts: Part[], how: Stand): (p: P3) => [number, num
     });
   }
   c.restore();
-  return (p) => flat(see(p));
+  const all2 = [...all, ...lines].flatMap((f) => f.at.map(flat)),
+    [xs, ys] = [all2.map((q) => q[0]), all2.map((q) => q[1])];
+  return { at: (p) => flat(see(p)), wide: Math.max(...xs) - Math.min(...xs), high: Math.max(...ys) - Math.min(...ys) };
 }

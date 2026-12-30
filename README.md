@@ -81,18 +81,18 @@ It draws in three ways: a **studio** with solid things in real light, a **print*
 
 It is measured against the same model without lanternist: same project, same request. Judges who do not know which is which look at both films, in both orders.
 
-| Votes for lanternist, of four | Round 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 |
-|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| The more original idea | 4 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 0 |
-| Remembered tomorrow | 4 | 4 | 3 | 4 | 0 | 1 | 0 | 1 | 0 | 1 | 2 | 0 |
-| Understood with the sound off | 1 | 0 | 3 | 4 | 0 | 2 | 3 | 4 | 4 | 4 | 4 | 4 |
-| Tells more about the project | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 4 | 3 |
-| Looks more finished | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
-| Would publish it | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 |
+| Votes for lanternist, of four | Round 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 |
+|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
+| The more original idea | 4 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 0 | 4 |
+| Remembered tomorrow | 4 | 4 | 3 | 4 | 0 | 1 | 0 | 1 | 0 | 1 | 2 | 0 | 4 |
+| Understood with the sound off | 1 | 0 | 3 | 4 | 0 | 2 | 3 | 4 | 4 | 4 | 4 | 4 | 0 |
+| Tells more about the project | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 4 | 3 | 4 |
+| Looks more finished | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Would publish it | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 |
 
-Rounds 1 to 4 and 9 to 12 are films about an invoice checker, 5 to 8 about a PDF tool. The early films built places, and their ideas were remembered. The late ones show pages, and they are understood without sound. No film has had both yet, and in twelve rounds nobody found one more finished than what the same model makes alone. The last six were made from one sentence, with nobody in between.
+Rounds 1 to 4 and 9 to 13 are films about an invoice checker, 5 to 8 about a PDF tool. The early films built places, and their ideas were remembered. The late ones show pages, and they are understood without sound. No film has had both yet, and in thirteen rounds nobody found one more finished than what the same model makes alone. The last seven were made from one sentence, with nobody in between.
 
-Every comparison is in the repository, the lost ones first: [1](docs/blind-1/README.md), [2](docs/blind-2/README.md), [3](docs/blind-3/README.md), [4](docs/blind-4/README.md), [5](docs/blind-5/README.md), [6](docs/blind-6/README.md), [7](docs/blind-7/README.md), [8](docs/blind-8/README.md), [9](docs/blind-9/README.md), [10](docs/blind-10/README.md), [11](docs/blind-11/README.md), [12](docs/blind-12/README.md). The judges are language models that see stills and read the words, which is weaker than people watching. [Every film that was made on the way, also the flops, is on the website](https://keerthivasan-venkitajalam.github.io/Lanternist/), step by step.
+Every comparison is in the repository, the lost ones first: [1](docs/blind-1/README.md), [2](docs/blind-2/README.md), [3](docs/blind-3/README.md), [4](docs/blind-4/README.md), [5](docs/blind-5/README.md), [6](docs/blind-6/README.md), [7](docs/blind-7/README.md), [8](docs/blind-8/README.md), [9](docs/blind-9/README.md), [10](docs/blind-10/README.md), [11](docs/blind-11/README.md), [12](docs/blind-12/README.md), [13](docs/blind-13/README.md). The judges are language models that see stills and read the words, which is weaker than people watching. [Every film that was made on the way, also the flops, is on the website](https://keerthivasan-venkitajalam.github.io/Lanternist/), step by step.
 
 lanternist is how the films about [critwall, Wicketgate, vaultlint and hgc-jepa](https://keerthivasan-venkitajalam.github.io/Lanternist/#films) were made, turned into an MCP server. They came first, with the same steps and no server yet. [What was learned from them](docs/craft.md) is what it checks now.
 

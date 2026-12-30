@@ -127,6 +127,7 @@ export interface Info {
   covered?: string;
   whites?: number;
   plan?: boolean;
+  stood?: number;
   /** Where the thing of the film stands in the picture, in shares of it. */
   frame?: { x: number; y: number; w: number; h: number };
   deep?: boolean;

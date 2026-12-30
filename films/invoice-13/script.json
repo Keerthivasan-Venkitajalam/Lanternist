@@ -1,0 +1,469 @@
+{
+ "title": "Type the lines, never the total",
+ "bpm": 96,
+ "silent": "From January 2027 Germany requires e-invoices from bigger firms. A total typed by hand says 2,486.56 but the lines give 2,468.56. eu-einvoice adds up the lines and prints many national formats from one invoice. It also checks received files. 415 tests back it. Sending is sandbox only.",
+ "scenes": [
+  {
+   "id": "open",
+   "beats": 14,
+   "job": "open",
+   "sees": "A steel forme on a dark composing stone, seen from above and a little aslant. Lead type slugs slide into it, row by row. A proof sheet of Lea's invoice lies beside it.",
+   "changes": "Slugs slide into the empty forme.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "Lea does the books for a Brussels studio.",
+     "say": "Lea does the books for a Brussels studio."
+    },
+    {
+     "at": 3.6,
+     "text": "Since January, firms there bill each other in data.",
+     "fact": [
+      "belgium"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "1 January 2027",
+     "from": 4.6,
+     "to": 8.6,
+     "at": "top",
+     "role": "display"
+    },
+    {
+     "text": "Germany makes bigger firms send e-invoices",
+     "from": 5.4,
+     "to": 8.6,
+     "at": "bottom",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.5,
+     "sound": "metal"
+    },
+    {
+     "at": 1.4,
+     "sound": "metal"
+    },
+    {
+     "at": 2.3,
+     "sound": "metal"
+    },
+    {
+     "at": 3.1,
+     "sound": "clack"
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "beats": 18,
+   "link": "but Lea types the total herself",
+   "job": "break",
+   "sees": "Close on the proof sheet and the forme. One hand-set total slug reading 2,486.56 is lowered into the sum slot; it is too long for the column, the two swapped digits glow vermilion and the forme will not close.",
+   "changes": "The typed slug goes in and the wedge stops short.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "But she types the total herself."
+    },
+    {
+     "at": 3,
+     "text": "Two digits trade places.",
+     "fact": [
+      "catches"
+     ]
+    },
+    {
+     "at": 6,
+     "text": "The page looks fine, until the customer pays."
+    }
+   ],
+   "words": [
+    {
+     "text": "Typed by hand: €2,486.56",
+     "from": 2,
+     "to": 10.8,
+     "at": "top",
+     "role": "title"
+    },
+    {
+     "text": "The lines add up to €2,468.56",
+     "from": 7.4,
+     "to": 10.8,
+     "at": "bottom",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 2,
+     "sound": "key"
+    },
+    {
+     "at": 3.2,
+     "sound": "clack"
+    },
+    {
+     "at": 5,
+     "sound": "wrong"
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "beats": 8,
+   "link": "so eu-einvoice does the adding",
+   "job": "name",
+   "sees": "The forme from above, the typed slug lifted out and set aside. The name is stamped on the stone beside it.",
+   "changes": "The wrong slug leaves the forme.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "So eu-einvoice adds it up for her.",
+     "say": "So E U e-invoice adds it up for her.",
+     "fact": [
+      "totals"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 0.6,
+     "to": 4.8,
+     "at": "top",
+     "role": "display"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "stamp"
+    },
+    {
+     "at": 2,
+     "sound": "wood"
+    }
+   ]
+  },
+  {
+   "id": "turn",
+   "beats": 22,
+   "link": "so it gets the lines and no total",
+   "job": "turn",
+   "sees": "Two line slugs, 1,900.00 and 159.96 with their VAT, sit in the forme. The sum slug is cast from them: 2,468.56. Then the forme stamps six times and six sheets fan out across the stone, each a different format with its country.",
+   "changes": "One forme becomes six different prints.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "Lea gives it the lines, and no total.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 3.2,
+     "text": "It casts the sum itself.",
+     "fact": [
+      "totals",
+      "formats"
+     ]
+    },
+    {
+     "at": 10.2,
+     "text": "Then one forme prints them all, country by country.",
+     "say": "Then one forme prints them all, country by country.",
+     "fact": [
+      "formats"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "€2,468.56",
+     "from": 4.2,
+     "to": 8,
+     "at": "top",
+     "role": "display"
+    },
+    {
+     "text": "One JSON invoice, many national formats",
+     "from": 10.4,
+     "to": 13.6,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 3.4,
+     "sound": "thud"
+    },
+    {
+     "at": 5.6,
+     "sound": "stamp",
+     "times": 6,
+     "every": 0.7
+    },
+    {
+     "at": 9.9,
+     "sound": "chime"
+    }
+   ]
+  },
+  {
+   "id": "catches",
+   "beats": 18,
+   "link": "but a file can arrive already wrong",
+   "job": "part",
+   "sees": "The real Studio screen 'Check a file', large, the camera close on the red mark 'Amount to pay'. The forme waits at the side with one vermilion proof mark.",
+   "changes": "The camera moves in to the red mark.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "But files arrive already wrong, too."
+    },
+    {
+     "at": 3.2,
+     "text": "Drop one in, and it adds every line again.",
+     "fact": [
+      "receive"
+     ]
+    },
+    {
+     "at": 6.8,
+     "text": "Eighteen euros too much, and it says so.",
+     "fact": [
+      "catches"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Checking a received file",
+     "from": 0.4,
+     "to": 5.6,
+     "at": "top",
+     "role": "title"
+    },
+    {
+     "text": "BR-CO-16",
+     "from": 6.8,
+     "to": 11,
+     "at": "bottom",
+     "role": "code"
+    },
+    {
+     "text": "The total must match the lines",
+     "from": 6.8,
+     "to": 11,
+     "at": "bottom",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.5,
+     "sound": "paper"
+    },
+    {
+     "at": 6.8,
+     "sound": "wrong"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "whole",
+   "beats": 24,
+   "link": "so one forme does the rest too",
+   "job": "whole",
+   "sees": "One shot: out of the forme, prints pass by large, one after another: a UBL file, a CII file, a Factur-X PDF being read back into type, a Croatian invoice screen, the studio form checking while typing, and the single offline page.",
+   "changes": "Sheet after sheet leaves the forme and passes the camera.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "So the same forme does more.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 2.4,
+     "text": "It reads the files other people send.",
+     "fact": [
+      "receive",
+      "formats"
+     ]
+    },
+    {
+     "at": 5.4,
+     "text": "In the Studio, every rule is checked while you type.",
+     "fact": [
+      "typing"
+     ]
+    },
+    {
+     "at": 9.4,
+     "text": "And the Studio also fits in one offline file.",
+     "fact": [
+      "onefile"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "One invoice in, every listed format out",
+     "from": 0.6,
+     "to": 14.4,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "whoosh"
+    },
+    {
+     "at": 3,
+     "sound": "page"
+    },
+    {
+     "at": 6,
+     "sound": "page"
+    },
+    {
+     "at": 9.4,
+     "sound": "page"
+    },
+    {
+     "at": 12,
+     "sound": "page"
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "beats": 18,
+   "link": "but why believe a single print",
+   "job": "proof",
+   "sees": "The six prints lie in two rows on the stone. A brass proof stamp goes over them one after another, leaving a green tick and the name of who checked: XSD schemas, CEN rules, Peppol, KoSIT, Mustang, ANAF.",
+   "changes": "Green ticks are stamped on the prints one by one.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "It cannot send on the real Peppol network yet.",
+     "fact": [
+      "sandbox"
+     ]
+    },
+    {
+     "at": 3.8,
+     "text": "But 415 tests check what it prints,",
+     "fact": [
+      "tests"
+     ]
+    },
+    {
+     "at": 6.95,
+     "text": "against the official validators.",
+     "fact": [
+      "tests"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "415 tests",
+     "from": 4,
+     "to": 10.8,
+     "at": "top",
+     "role": "display"
+    },
+    {
+     "text": "Sending: sandbox only",
+     "from": 0.6,
+     "to": 3.6,
+     "at": "bottom",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 4.4,
+     "sound": "stamp",
+     "times": 6,
+     "every": 0.6
+    },
+    {
+     "at": 8.4,
+     "sound": "chime"
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "return",
+   "beats": 18,
+   "link": "so Lea closes the books",
+   "job": "return",
+   "sees": "The first picture again: the forme on the stone, now locked with both wedges, the proof sheet reading 2,468.56. Then the stone goes dark and the name stands large in light, one line below and the address.",
+   "changes": "The wedges lock the forme; the name comes out of the light.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "Lea locks up and goes home."
+    },
+    {
+     "at": 4,
+     "text": "Type the lines. Never the total.",
+     "fact": [
+      "totals"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 5.6,
+     "to": 11.25,
+     "at": "centre",
+     "role": "display"
+    },
+    {
+     "text": "One JSON invoice, validated European e-invoices",
+     "from": 6.4,
+     "to": 11.25,
+     "at": "bottom",
+     "role": "line"
+    },
+    {
+     "text": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+     "from": 7,
+     "to": 11.25,
+     "at": "bottom",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.8,
+     "sound": "wood"
+    },
+    {
+     "at": 1.4,
+     "sound": "clack"
+    },
+    {
+     "at": 5.6,
+     "sound": "chime"
+    }
+   ]
+  }
+ ]
+}

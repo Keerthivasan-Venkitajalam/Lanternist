@@ -363,6 +363,8 @@ export interface Info {
   whites?: number;
   /** Headline, thing, sentence: the plan of a slide. */
   plan?: boolean;
+  /** How large the object of the film stands, as a part of the height of the picture. */
+  stood?: number;
   frame?: { x: number; y: number; w: number; h: number };
   deep?: boolean;
   triangles: number;
@@ -450,6 +452,7 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     if (r.covered) info.covered = r.covered;
     if (r.whites) info.whites = r.whites;
     if (r.plan) info.plan = true;
+    if (r.stood) info.stood = r.stood;
     if (r.frame) info.frame = r.frame;
     // Words that are there and that nobody can read.
     const on = r.texts.filter((x) => !x.meant && x.x + x.w > 0 && x.x < film.W);

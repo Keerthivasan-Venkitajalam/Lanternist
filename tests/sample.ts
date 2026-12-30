@@ -97,6 +97,7 @@ const WORLDS = THINGS.map((t, i) => ({
   wonder: WONDERS[i]!,
   object: {
     what: `thing number ${'abcdefghijklmnop'[i]}`,
+    known: 'In every hall, by its round face',
     does: 'It takes fourteen strokes and gives back a single one',
     why: 'Nothing else in the shop melts strokes together',
   },
@@ -117,6 +118,7 @@ export const CONCEPTS = [
     first: first!,
     object: {
       what: `an old ${['clock', 'oven', 'strap', 'barrel'][i]}`,
+      known: 'In every hall, by its round face',
       does: 'It takes fourteen strokes and gives back a single one',
       why: 'It is what this person looks at all night',
     },

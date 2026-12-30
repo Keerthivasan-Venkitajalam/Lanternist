@@ -1,0 +1,30 @@
+{
+  "does": "Turns one JSON invoice into several countries' e-invoice formats, adds the total up itself, and checks received files.",
+  "does_not": "It does not send on the real network; only a sandbox. The one-file Studio makes no PDFs.",
+  "remember": "One forme beside six national sheets that came out of it.",
+  "bored": {
+    "scene": "open",
+    "why": "After the slugs arrive the picture only holds under the date."
+  },
+  "advert": "One invoice in, every listed format out",
+  "untrue": "none seen; each country also needs a few fields of its own, which the pictures do not show",
+  "weakest": [
+    {
+      "scene": "open",
+      "why": "a long hold with little movement",
+      "change": "shorten by two beats"
+    },
+    {
+      "scene": "whole",
+      "why": "five cards of small text in one template",
+      "change": "fewer cards, larger"
+    },
+    {
+      "scene": "trust",
+      "why": "checker names are small",
+      "change": "larger names, or two rows of three wider apart"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The story reads with the sound off, every number is the same wherever it appears, and what remains is small text and one busy-detail measurement of 36 % against a limit of 31 %."
+}

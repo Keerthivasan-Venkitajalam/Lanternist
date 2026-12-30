@@ -1,0 +1,28 @@
+Lea does the books for a Brussels studio.
+Since January, firms there bill each other in data.
+
+But she types the total herself.
+Two digits trade places.
+The page looks fine, until the customer pays.
+
+So E U e-invoice adds it up for her.
+
+Lea gives it the lines, and no total.
+It casts the sum itself.
+Then one forme prints them all, country by country.
+
+But files arrive already wrong, too.
+Drop one in, and it adds every line again.
+Eighteen euros too much, and it says so.
+
+So the same forme does more.
+It reads the files other people send.
+In the Studio, every rule is checked while you type.
+And the Studio also fits in one offline file.
+
+It cannot send on the real Peppol network yet.
+But 415 tests check what it prints,
+against the official validators.
+
+Lea locks up and goes home.
+Type the lines. Never the total.

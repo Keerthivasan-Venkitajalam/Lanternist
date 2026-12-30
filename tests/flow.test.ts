@@ -31,7 +31,7 @@ afterAll(async () => {
 
 describe('a film from beginning to end', () => {
   it('begins with a look at the project', () => {
-    const a = flow.start(dir);
+    const a = flow.start(dir, 'a real studio with solid things');
     expect(a.text).toContain('src/bell.js');
     expect(a.text).toContain('Step 1 of 10');
     expect(flow.start(dir).text).toContain('goes on from there');

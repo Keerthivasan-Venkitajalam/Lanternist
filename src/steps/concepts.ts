@@ -43,6 +43,7 @@ const Card = z.object({
         .string()
         .min(3)
         .describe('ONE physical thing somebody could put on a table, that is not part of the project: a loom, a scale, a bell. Never a page, a file, a screen'),
+      known: z.string().min(12).describe('Where a ten-year-old has seen it, and by what outline they name it in one second'),
       does: z.string().min(16).describe('What it does to the thing of the case, in front of the eye: the same as the decision of the mechanism'),
       why: z.string().min(16).describe('Why it is this object and not any other'),
     })

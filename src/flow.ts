@@ -352,6 +352,7 @@ const dealt = (film: Film, s: State) => {
   }
   return s.dealt;
 };
+const otherWorld = (s: State) => /\b(print|paper|ink|cut-?out|studio|3d|clay|model|miniature)\b/i.test(s.wish ?? '');
 function card(film: Film, s: State): string {
   const wish = s.wish && mine(film, s) ? `\nThe person asked for this, and it comes before anything on the card: ${s.wish}\n` : '',
     left = s.let.length
@@ -600,6 +601,8 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
     case 'concepts': {
       const p = ConceptsSchema.safeParse(data);
       if (!p.success) return refuse(shape(p.error));
+      // Solid worlds and paper are for people who ask for them. Everywhere else the page has the light, the depth and the object.
+      if (!otherWorld(s)) for (const c of p.data.concepts) c.medium = 'page';
       const f = checkConcepts(p.data.concepts, facts(film), past()),
         no = gate(film, s, 'concepts', f, why);
       if (no) return no;
@@ -656,7 +659,18 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
       // Twelve or eight poses a second only fall evenly on 24 pictures.
       l.fps = wayOf(l.way).clock !== 'smooth' ? 24 : [24, 25, 30, 60].includes(l.fps) ? l.fps : 30;
       const { because: _, ...clean } = l as LookFile & { because?: string };
-      const f = checkLook(clean as LookFile, past(), s.film, dealt(film, s)),
+      const f = [
+          ...checkLook(clean as LookFile, past(), s.film, dealt(film, s)),
+          ...(l.medium !== 'page' && !otherWorld(s)
+            ? [
+                fault(
+                  'look: medium',
+                  `"${l.medium}" is only for a person who asked for it`,
+                  '"page": it has the depth, the dust, the glass and the light. The object is made with p.object',
+                ),
+              ]
+            : []),
+        ],
         no = gate(film, s, 'look', f, why);
       if (no) return no;
       film.write('look.json', clean);
@@ -949,7 +963,7 @@ async function several(film: Film, s: State, scene: string | undefined, data: Da
       a = await shot(film, s, id, { ...rest, ...(seen ? { seen } : {}) });
     bad ||= !!a.failed;
     // The card is told once, at the end.
-    said.push(`## ${id}\n${a.text.split('\n\n# Step ')[0]}`);
+    said.push(`## ${id}\n${a.text.split(/\n+(?=The person asked for this, and it comes|# Step )/)[0]}`);
     pictures.push(...(a.pictures ?? []));
     if (s.step !== 'shots') return { ...a, text: said.concat(card(film, s)).join('\n\n'), pictures };
   }
@@ -1158,7 +1172,36 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
       );
     // In the main scene, not in a side one: a title that dissolves is an effect, and the film stays what it was.
     const main = scenes.some((x) => x.job === 'turn') ? me.job === 'turn' : me.job === 'proof',
-      thing = chosen(film, s).object;
+      thing = film.look.medium === 'page' ? chosen(film, s).object : undefined;
+    const stood = Math.max(0, ...pages.map((x) => x.info.stood ?? 0)),
+      least = main ? 0.5 : 0.34;
+    if (thing && stood && stood < least)
+      f.push(
+        fault(
+          me.id,
+          `The object (${thing.what}) stands only ${Math.round(stood * 100)} % of the picture high`,
+          `${Math.round(least * 100)} % or more, at least once in the scene: { size: … } or the camera close to it. If it is not needed here, leave it out: as a thumbnail at the side it was called "a grey gadget"`,
+        ),
+      );
+    if (main && thing && s.did[me.id]!.includes('object') && !s.did[me.id]!.includes('through'))
+      f.push(
+        fault(
+          me.id,
+          `Nothing goes through the object (${thing.what})`,
+          "It only stands there. const at = p.object(…); p.become(t, '.before', '.after', 1, { by: at([0, 0, 0]) }) or p.spread(t, '.sheet', '.card', 1, { by: at([0, 60, 0]) })",
+        ),
+      );
+    if (me.job === 'return' && thing) {
+      const has = scenes.filter((x) => s.did?.[x.id]?.includes('object')).length;
+      if (has < scenes.length * 0.4)
+        f.push(
+          fault(
+            me.id,
+            `The object is in ${has} of ${scenes.length} scenes`,
+            'An actor who comes once is a prop. Bring it into the scene where it goes wrong and the one where everything is told: submit those scenes again',
+          ),
+        );
+    }
     if (main && thing && !s.did[me.id]!.includes('object'))
       f.push(
         fault(
@@ -1391,7 +1434,7 @@ function review(film: Film, s: State, data: Data): Answer {
       film,
       s,
       'shots',
-      `${missed}${open2.length ? `Measured on the draft, and to be put right first:\n${show(open2)}\n` : ''}Three scenes go back to the bench.`,
+      `${missed}${open2.length ? `Measured on the draft, and to be put right first:\n${show(open2)}\n` : ''}Three scenes go back to the bench.${p.data.good_enough ? ` "good_enough" does not count ${open2.length ? 'while something measured is open' : got ? 'in the first review: its three weakest scenes are always made better once' : 'while the film is not understood'}.` : ''}`,
     );
   }
   s.reviewed = s.draft;

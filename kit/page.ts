@@ -106,6 +106,8 @@ export class Page {
   private leans = false;
   /** What happened in the air in this picture: become, beam, parade, apart. */
   readonly did = new Set<string>();
+  /** The largest the object stood in this picture, as a part of its height. */
+  stood = 0;
   private skies: { back?: C2; front?: C2; dust?: C2 } = {};
   private eye: [number, number] = [0, 0];
   constructor(
@@ -163,6 +165,7 @@ export class Page {
     this.looked = this.leans = false;
     this.skies = {};
     this.did.clear();
+    this.stood = 0;
     this.eye = [0, 0];
     for (const k of this.kept) {
       if (k.length === 2) {
@@ -621,6 +624,7 @@ export class Page {
       k = clamp((t - at) / (how.seconds ?? 2.4)),
       place = (e: Element | Range) => (e instanceof Element ? this.box(e) : this.where(e));
     if (k > 0) this.did.add('become');
+    if (how.by && k > 0) this.did.add('through');
     if (k > 0 && k < 1) {
       const n = Math.round(Math.min(16000, how.grains ?? 9000)),
         each = Math.floor(n / list.length),
@@ -921,12 +925,18 @@ export class Page {
     for (const q of parts)
       if (!q.lathe && !q.box && !q.plate && !q.rod)
         throw new Error(`shots/${this.name}.mjs: a solid of p.object is one of lathe, box, plate or rod. This one has ${Object.keys(q).join(', ')}`);
-    if ((how.draw ?? 1) > 0.3) this.did.add('object');
-    return glass(
+    const made = glass(
       this.sky(how.front ? 'front' : 'back'),
       parts.map((q) => ({ ...q, colour: q.colour ? this.colour(q.colour) : undefined })),
       { ...how, colour: this.colour(how.colour) },
     );
+    if ((how.draw ?? 1) > 0.3) {
+      this.did.add('object');
+      // How large it stands in the picture, the camera counted in.
+      const k = this.stage.getBoundingClientRect().width / this.stage.offsetWidth || 1;
+      this.stood = Math.max(this.stood, (Math.max(made.high, made.wide * 0.6) * k) / 1080);
+    }
+    return made.at;
   };
   /** The camera over the page: [[0, {}], [3, { at: '#total', fill: 0.6 }]]. It rests at each view and moves softly between them. */
   camera = (t: number, keys: [number, PageView][]) => {
@@ -1103,6 +1113,7 @@ export class Page {
       deep,
       lit: (this.dark?.dim ?? 0) > 0.4,
       did: [...this.did],
+      stood: this.stood ? Math.round(this.stood * 100) / 100 : undefined,
       shape: this.shape(o),
       covered: this.covered(o),
       whites: this.whites(o),

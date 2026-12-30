@@ -29,6 +29,8 @@ The object of the concept is an actor, not a decoration. It stands in the first 
 
 The person has a trade and a first name in the first two sentences, and is there again in the last two. "She" alone is nobody.
 
+A headline says what happens in ITS scene, in words a stranger knows, and never stands over a second or third thing. With the sound off, the headlines alone tell the story: read them in a row and see whether they do.
+
 The last sentence is the one people take home: at most eight words, true for the whole project, not the name and not a feature.
 
 One truth. A thing that is shown twice has the same number, name and date both times. In one film a file had 10 faults on one screen and showed 1 left, and 2 left on the next: nobody believed either.

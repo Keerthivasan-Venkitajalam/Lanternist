@@ -1,0 +1,79 @@
+{
+  "chords": [
+    1,
+    4,
+    6,
+    5
+  ],
+  "scenes": {
+    "open": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "break": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1,
+      "chords": [
+        6,
+        4,
+        6,
+        2
+      ]
+    },
+    "name": {
+      "play": [
+        "felt"
+      ],
+      "energy": 2
+    },
+    "turn": {
+      "play": [
+        "marimba",
+        "felt"
+      ],
+      "energy": 3
+    },
+    "catches": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 2,
+      "chords": [
+        2,
+        6,
+        4,
+        5
+      ]
+    },
+    "whole": {
+      "play": [
+        "marimba",
+        "felt"
+      ],
+      "energy": 3
+    },
+    "trust": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "return": {
+      "play": [
+        "felt",
+        "marimba"
+      ],
+      "energy": 2,
+      "chords": [
+        4,
+        5,
+        1,
+        1
+      ]
+    }
+  }
+}

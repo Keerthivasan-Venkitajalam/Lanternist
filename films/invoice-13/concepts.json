@@ -1,0 +1,1028 @@
+{
+  "concepts": [
+    {
+      "id": "adder",
+      "source": "case",
+      "person": "the bookkeeper at Brouwerij De Kroon",
+      "needs": "to pay the right amount before the year ends",
+      "without": "pays 18 euros too much, the digits swapped",
+      "cost": "eighteen euros of the brewery, and an evening of phone calls to get them back",
+      "with": "sees at once that the lines give 2,468.56",
+      "sentence": "A brewery bookkeeper on the last working evening of the year needs to know what really has to be paid, and a printed total that nobody added up stands in the way.",
+      "maps": [
+        {
+          "picture": "a paper invoice with two lines",
+          "means": "the invoice data"
+        },
+        {
+          "picture": "a stack of blocks as tall as their amounts",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the top of the stack",
+          "means": "the total from the lines"
+        },
+        {
+          "picture": "six sheets leaving the machine",
+          "means": "six formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one tape, six sheets fly out, each with a country on it"
+        },
+        {
+          "fact": "totals",
+          "shown": "the machine has keys for lines and none for the total"
+        },
+        {
+          "fact": "catches",
+          "shown": "tape ends on 2468.56 beside a sheet saying 2486.56, red"
+        },
+        {
+          "fact": "receive",
+          "shown": "a received sheet is fed in backwards and its lines come out on tape"
+        },
+        {
+          "fact": "typing",
+          "shown": "the tape grows while a line is typed, a mark turns green"
+        },
+        {
+          "fact": "onefile",
+          "shown": "the machine closes into a small case with no cable"
+        }
+      ],
+      "turn": "The sheet looks fine and says 2,486.56; the tape of its own lines ends on 2,468.56 and the two figures stand side by side.",
+      "wonder": "Two lines go into the machine and one tape comes out that splits lengthwise into six different invoices",
+      "object": {
+        "what": "a six-sided printing drum driven by a stack of blocks",
+        "does": "the lines stack up as blocks, the stack turns the drum to six faces and stamps six sheets; if the printed figure is higher than the stack, the drum locks",
+        "why": "a drum that only turns on a true sum is the whole rule in one thing"
+      },
+      "rule": "black is read from the file, red is what does not add up",
+      "breaks": "a real program has no paper roll",
+      "first": "an invoice asking 2,486.56",
+      "limit": "the tape stops short of the network: a cut end at a locked box marked sandbox",
+      "medium": "page",
+      "odds": 0.25,
+      "materials": [
+        "paper",
+        "red ink"
+      ]
+    },
+    {
+      "id": "germany",
+      "source": "case",
+      "person": "a design studio owner in Germany",
+      "needs": "to invoice a large customer in January",
+      "without": "sends a plain PDF that no longer counts",
+      "cost": "the invoice is sent back and the money arrives weeks later",
+      "with": "sends a file with the data inside",
+      "sentence": "A small design studio owner needs an invoice the customer can accept from 1 January, and a plain PDF stands in the way.",
+      "maps": [
+        {
+          "picture": "a calendar leaf 31 December",
+          "means": "the German deadline"
+        },
+        {
+          "picture": "a PDF page",
+          "means": "what is sent today"
+        },
+        {
+          "picture": "the data lifted out of the page",
+          "means": "JSON"
+        },
+        {
+          "picture": "a filed sheet with XML inside",
+          "means": "Factur-X"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the data block becomes six filed sheets"
+        },
+        {
+          "fact": "totals",
+          "shown": "the total line writes itself from the lines"
+        },
+        {
+          "fact": "catches",
+          "shown": "a wrong total is crossed out in red"
+        },
+        {
+          "fact": "receive",
+          "shown": "a supplier file is dropped in and opens as a page"
+        },
+        {
+          "fact": "typing",
+          "shown": "marks turn green as letters appear"
+        },
+        {
+          "fact": "onefile",
+          "shown": "a single floppy-thin card holding it all"
+        }
+      ],
+      "turn": "The page looks like an invoice but a machine sees an empty picture.",
+      "wonder": "A flat page splits into the page you see and the data hidden behind it",
+      "object": {
+        "what": "a calendar block",
+        "does": "a leaf tears off and the old PDF greys out",
+        "why": "the date is the reason"
+      },
+      "rule": "visible is ink, hidden is blue",
+      "breaks": "Factur-X is one of six formats only",
+      "first": "a calendar leaf reading 31 December",
+      "limit": "France platform is a closed door at the edge",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "paper",
+        "blue ink"
+      ]
+    },
+    {
+      "id": "typist",
+      "source": "case",
+      "person": "a bookkeeper of twenty years",
+      "needs": "to close the books this year",
+      "without": "types 2,486.56 and mails it off",
+      "cost": "the customer refuses it and payment slips into next year",
+      "with": "enters the lines and never types a total",
+      "sentence": "Somebody who has typed totals by hand for twenty years needs tonight to be the last time, and one swapped pair of digits stands in the way.",
+      "maps": [
+        {
+          "picture": "a hand-ruled ledger",
+          "means": "the old way"
+        },
+        {
+          "picture": "a pencil writing 2486",
+          "means": "a typed total"
+        },
+        {
+          "picture": "the lines sliding into a column",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the column sum appearing alone",
+          "means": "computed total"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the column is copied into six ledgers"
+        },
+        {
+          "fact": "totals",
+          "shown": "nobody writes the sum, it rises from the column"
+        },
+        {
+          "fact": "catches",
+          "shown": "the pencilled figure is struck"
+        },
+        {
+          "fact": "receive",
+          "shown": "an incoming slip is slid into the column and summed"
+        },
+        {
+          "fact": "typing",
+          "shown": "each entry gets a tick at once"
+        },
+        {
+          "fact": "onefile",
+          "shown": "the ledger folds to pocket size"
+        }
+      ],
+      "turn": "The handwritten figure looks right until the column is summed beside it.",
+      "wonder": "The pencilled total falls off the line and the true one rises out of the column itself",
+      "object": {
+        "what": "a ledger whose sum line cannot be written on",
+        "does": "pencils slide off it; only the column fills it",
+        "why": "you never send a total"
+      },
+      "rule": "pencil is typed, ink is computed",
+      "breaks": "ledgers are not XML",
+      "first": "a pencil writing a total",
+      "limit": "the last ledger page is blank and labelled not sent",
+      "medium": "print",
+      "odds": 0.15,
+      "materials": [
+        "cut paper",
+        "pencil"
+      ]
+    },
+    {
+      "id": "scale",
+      "source": "object",
+      "sentence": "The engine is a sugar balance from a tea table, because both add up only what is on their lines and refuse a total that does not match.",
+      "maps": [
+        {
+          "picture": "brass weights with prices",
+          "means": "invoice lines"
+        },
+        {
+          "picture": "the pointer",
+          "means": "computed total"
+        },
+        {
+          "picture": "a paper tag claiming a figure",
+          "means": "stated total"
+        },
+        {
+          "picture": "six stamped copies",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six moulds take the pan contents"
+        },
+        {
+          "fact": "totals",
+          "shown": "the dial has no knob"
+        },
+        {
+          "fact": "catches",
+          "shown": "the tag and pointer disagree"
+        },
+        {
+          "fact": "receive",
+          "shown": "a parcel received is opened onto the pan"
+        },
+        {
+          "fact": "typing",
+          "shown": "the pointer moves at each weight"
+        },
+        {
+          "fact": "onefile",
+          "shown": "the scale fits in one box"
+        }
+      ],
+      "turn": "The tag says 2486.56, the pointer stops at 2468.56.",
+      "wonder": "Weights pile up and the needle swings past the tag and stops short of it",
+      "object": {
+        "what": "a brass tea balance",
+        "does": "tips and stops at the true sum",
+        "why": "everybody knows a scale does not believe a label"
+      },
+      "rule": "the needle is truth, tags are claims",
+      "breaks": "money has no weight",
+      "first": "a tag tied to a parcel",
+      "limit": "a weight marked sandbox stays off the pan",
+      "medium": "studio",
+      "odds": 0.4,
+      "materials": [
+        "brass",
+        "paper"
+      ]
+    },
+    {
+      "id": "sieve",
+      "source": "object",
+      "sentence": "The checker is a sieve, because both let through what has the right shape and keep what does not.",
+      "maps": [
+        {
+          "picture": "tumbling figures",
+          "means": "invoice fields"
+        },
+        {
+          "picture": "mesh holes shaped like rules",
+          "means": "business rules"
+        },
+        {
+          "picture": "the stuck figure",
+          "means": "failed rule"
+        },
+        {
+          "picture": "six trays below",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "grains fall into six trays"
+        },
+        {
+          "fact": "totals",
+          "shown": "grains clump into a total on the way down"
+        },
+        {
+          "fact": "catches",
+          "shown": "one grain stays on top"
+        },
+        {
+          "fact": "receive",
+          "shown": "a stranger bag is poured in"
+        },
+        {
+          "fact": "typing",
+          "shown": "each grain is sifted as dropped"
+        },
+        {
+          "fact": "onefile",
+          "shown": "one sieve in a small tin"
+        }
+      ],
+      "turn": "All figures pour through except 2486.56, which stays.",
+      "wonder": "A cloud of figures rains through a mesh and sorts into six piles",
+      "object": {
+        "what": "a sieve",
+        "does": "keeps the wrong figure on top",
+        "why": "the wrong stays visible"
+      },
+      "rule": "what passes is green, what stays is red",
+      "breaks": "a sieve does not add",
+      "first": "figures poured on a mesh",
+      "limit": "one tray is empty: France",
+      "medium": "studio",
+      "odds": 0.2,
+      "materials": [
+        "wire",
+        "paper"
+      ]
+    },
+    {
+      "id": "forme",
+      "source": "trade",
+      "sentence": "The engine is a typesetter, because both set the same words once in metal and pull them in as many layouts as are asked, and the typesetter never invents a sum.",
+      "maps": [
+        {
+          "picture": "loose metal type",
+          "means": "JSON fields"
+        },
+        {
+          "picture": "a locked forme",
+          "means": "the invoice model"
+        },
+        {
+          "picture": "pulls on different paper",
+          "means": "formats"
+        },
+        {
+          "picture": "a proof mark",
+          "means": "rule errors"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six pulls from one forme"
+        },
+        {
+          "fact": "totals",
+          "shown": "the sum slug is cast by the column"
+        },
+        {
+          "fact": "catches",
+          "shown": "a proof reader circles 2486"
+        },
+        {
+          "fact": "receive",
+          "shown": "a foreign print is read back into type"
+        },
+        {
+          "fact": "typing",
+          "shown": "each slug is checked as set"
+        },
+        {
+          "fact": "onefile",
+          "shown": "a pocket hand press"
+        }
+      ],
+      "turn": "A slug set by hand says 2486 and the press will not close on it.",
+      "wonder": "One block of metal type stamps down six times and each print is a different country",
+      "object": {
+        "what": "a locked forme",
+        "does": "stamps out all six, and jams on a wrong slug",
+        "why": "one source, many prints"
+      },
+      "rule": "metal is data, ink is documents",
+      "breaks": "XML is not ink",
+      "first": "type sliding into a frame",
+      "limit": "one sheet stays unposted",
+      "medium": "print",
+      "odds": 0.2,
+      "materials": [
+        "ink",
+        "lead"
+      ]
+    },
+    {
+      "id": "points",
+      "source": "trade",
+      "sentence": "The engine is a railway signaller, because both add up the wagons from the lines and hold the train while the total does not match.",
+      "maps": [
+        {
+          "picture": "wagons",
+          "means": "invoice lines"
+        },
+        {
+          "picture": "points",
+          "means": "profile setting"
+        },
+        {
+          "picture": "six lines to stations",
+          "means": "formats"
+        },
+        {
+          "picture": "a red arm",
+          "means": "refusal"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six tracks fan out"
+        },
+        {
+          "fact": "totals",
+          "shown": "wagons are counted into a total board"
+        },
+        {
+          "fact": "catches",
+          "shown": "red arm drops"
+        },
+        {
+          "fact": "receive",
+          "shown": "an arriving train is counted"
+        },
+        {
+          "fact": "typing",
+          "shown": "lamps turn as wagons couple"
+        },
+        {
+          "fact": "onefile",
+          "shown": "a signal box in one cabin"
+        }
+      ],
+      "turn": "The waybill says more than the wagons carry and the arm stays down.",
+      "wonder": "One train reaches a fan of points and arrives in six stations",
+      "object": {
+        "what": "a signal arm",
+        "does": "stays at stop when the count is wrong",
+        "why": "a red signal needs no words"
+      },
+      "rule": "red stops, green goes",
+      "breaks": "trains do not copy themselves",
+      "first": "a red signal",
+      "limit": "the line to the network ends at a buffer",
+      "medium": "studio",
+      "odds": 0.15,
+      "materials": [
+        "steel",
+        "card"
+      ]
+    },
+    {
+      "id": "weighbridge",
+      "source": "place",
+      "sentence": "The checker is a weighbridge, because both add up what is on the lines and refuse a total that does not match them.",
+      "maps": [
+        {
+          "picture": "a lorry",
+          "means": "a received invoice"
+        },
+        {
+          "picture": "crates",
+          "means": "lines"
+        },
+        {
+          "picture": "the note",
+          "means": "stated total"
+        },
+        {
+          "picture": "the barrier",
+          "means": "valid or not"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one load is relabelled for six borders"
+        },
+        {
+          "fact": "totals",
+          "shown": "the display adds crate by crate"
+        },
+        {
+          "fact": "catches",
+          "shown": "barrier stays down"
+        },
+        {
+          "fact": "receive",
+          "shown": "any lorry drives in"
+        },
+        {
+          "fact": "typing",
+          "shown": "the display moves as crates load"
+        },
+        {
+          "fact": "onefile",
+          "shown": "a booth with one screen"
+        }
+      ],
+      "turn": "The note says 2486.56, the display 2468.56 and the barrier does not lift.",
+      "wonder": "A barrier that stays down while two figures glare at each other",
+      "object": {
+        "what": "a barrier",
+        "does": "lifts only when both figures match",
+        "why": "everybody has met a barrier"
+      },
+      "rule": "two figures, one must match",
+      "breaks": "invoices are not lorries",
+      "first": "a lorry at a barrier",
+      "limit": "a sign: road beyond not built",
+      "medium": "studio",
+      "odds": 0.08,
+      "materials": [
+        "concrete",
+        "steel"
+      ]
+    },
+    {
+      "id": "cutopen",
+      "source": "artefact",
+      "sentence": "The XML file is a clockwork cut open, because in both every visible figure is driven by the wheels beneath and cannot be set by hand.",
+      "maps": [
+        {
+          "picture": "lines of XML",
+          "means": "the output"
+        },
+        {
+          "picture": "the amount tag",
+          "means": "payable"
+        },
+        {
+          "picture": "gears turning from line amounts",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "the file split in six",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the file slices into six dialects"
+        },
+        {
+          "fact": "totals",
+          "shown": "gears drive the total"
+        },
+        {
+          "fact": "catches",
+          "shown": "the tag set by hand grinds and turns red"
+        },
+        {
+          "fact": "receive",
+          "shown": "a foreign file is opened the same way"
+        },
+        {
+          "fact": "typing",
+          "shown": "each tag lights as typed"
+        },
+        {
+          "fact": "onefile",
+          "shown": "the whole in one window"
+        }
+      ],
+      "turn": "A hand edits the tag to 2486.56 and the gears beneath still show 2468.56.",
+      "wonder": "The real file is peeled open and the total is seen being driven by its lines",
+      "object": {
+        "what": "a digit drum like an odometer",
+        "does": "rolls to the sum of the lines; a forced digit snaps back",
+        "why": "a drum cannot be typed on"
+      },
+      "rule": "driven digits are black, forced ones red",
+      "breaks": "XML has no gears",
+      "first": "the raw file filling the screen",
+      "limit": "a greyed tag for delivery not invented",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "type",
+        "lines"
+      ]
+    },
+    {
+      "id": "comic",
+      "source": "genre",
+      "sentence": "The film is a 1910 comic strip in which a clerk chases a runaway total, because both end with the total caught by its own lines.",
+      "maps": [
+        {
+          "picture": "panels",
+          "means": "steps"
+        },
+        {
+          "picture": "a fat number with legs",
+          "means": "a stated total"
+        },
+        {
+          "picture": "a row of small numbers",
+          "means": "lines"
+        },
+        {
+          "picture": "six postmen",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six postmen leave"
+        },
+        {
+          "fact": "totals",
+          "shown": "small numbers stack into the fat one"
+        },
+        {
+          "fact": "catches",
+          "shown": "the impostor is unmasked"
+        },
+        {
+          "fact": "receive",
+          "shown": "a stranger number knocks"
+        },
+        {
+          "fact": "typing",
+          "shown": "clerk ticks each one"
+        },
+        {
+          "fact": "onefile",
+          "shown": "the clerk carries the office in a case"
+        }
+      ],
+      "turn": "The fat number is an impostor two digits swapped.",
+      "wonder": "A fat number loses its mask and is shown to have two digits swapped",
+      "object": {
+        "what": "a butterfly net",
+        "does": "catches the number that does not match",
+        "why": "slapstick is understood"
+      },
+      "rule": "impostors wear masks",
+      "breaks": "comics exaggerate",
+      "first": "a number running",
+      "limit": "a locked post office door",
+      "medium": "print",
+      "odds": 0.05,
+      "materials": [
+        "halftone",
+        "cream paper"
+      ]
+    },
+    {
+      "id": "auction",
+      "source": "genre",
+      "sentence": "Each invoice format is a lot in an auction catalogue, because both refuse a total that the lines below do not add up to.",
+      "maps": [
+        {
+          "picture": "catalogue pages",
+          "means": "formats"
+        },
+        {
+          "picture": "one object photo",
+          "means": "the invoice"
+        },
+        {
+          "picture": "estimate",
+          "means": "total"
+        },
+        {
+          "picture": "withdrawn stamp",
+          "means": "error"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six lots of one object"
+        },
+        {
+          "fact": "totals",
+          "shown": "estimate printed from parts list"
+        },
+        {
+          "fact": "catches",
+          "shown": "lot withdrawn"
+        },
+        {
+          "fact": "receive",
+          "shown": "consigned piece examined"
+        },
+        {
+          "fact": "typing",
+          "shown": "notes checked while written"
+        },
+        {
+          "fact": "onefile",
+          "shown": "a pocket catalogue"
+        }
+      ],
+      "turn": "Lot 4 has an estimate that the parts do not support.",
+      "wonder": "Pages turn and the same invoice stands on each in another national dress",
+      "object": {
+        "what": "a hammer",
+        "does": "falls only on a lot whose sum holds",
+        "why": "a sale stops if it does not"
+      },
+      "rule": "one object, many captions",
+      "breaks": "nothing is sold",
+      "first": "a catalogue cover",
+      "limit": "a lot marked not offered",
+      "medium": "page",
+      "odds": 0.04,
+      "materials": [
+        "paper",
+        "serif type"
+      ]
+    },
+    {
+      "id": "tide",
+      "source": "object",
+      "sentence": "The totals are a tide table, because both add up from the lines below and a written total that does not match them is refused.",
+      "maps": [
+        {
+          "picture": "columns of figures",
+          "means": "lines"
+        },
+        {
+          "picture": "a water level",
+          "means": "total"
+        },
+        {
+          "picture": "a pencilled mark",
+          "means": "stated total"
+        },
+        {
+          "picture": "six harbours",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one tide read in six harbours"
+        },
+        {
+          "fact": "totals",
+          "shown": "level rises with each line"
+        },
+        {
+          "fact": "catches",
+          "shown": "mark sits above the water"
+        },
+        {
+          "fact": "receive",
+          "shown": "a foreign chart is compared"
+        },
+        {
+          "fact": "typing",
+          "shown": "level moves as typed"
+        },
+        {
+          "fact": "onefile",
+          "shown": "a pocket table"
+        }
+      ],
+      "turn": "The pencil mark says high water is 18 above where it comes.",
+      "wonder": "Water rises line by line and stops visibly below a pencilled mark",
+      "object": {
+        "what": "a float gauge",
+        "does": "rises by the lines only",
+        "why": "water does not lie"
+      },
+      "rule": "water is truth",
+      "breaks": "tides are not sums",
+      "first": "a mark on a harbour wall",
+      "limit": "a dry harbour: not connected",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "water",
+        "stone"
+      ]
+    },
+    {
+      "id": "ferry",
+      "source": "place",
+      "sentence": "The engine is a ferry landing, because both add up what boards line by line and refuse a total that does not match the deck.",
+      "maps": [
+        {
+          "picture": "cars boarding",
+          "means": "lines"
+        },
+        {
+          "picture": "six jetties",
+          "means": "formats"
+        },
+        {
+          "picture": "the purser board",
+          "means": "computed total"
+        },
+        {
+          "picture": "a chain across the ramp",
+          "means": "refusal"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one ferry, six jetties"
+        },
+        {
+          "fact": "totals",
+          "shown": "the board adds each car"
+        },
+        {
+          "fact": "catches",
+          "shown": "the chain stays up"
+        },
+        {
+          "fact": "receive",
+          "shown": "an arriving ferry is counted"
+        },
+        {
+          "fact": "typing",
+          "shown": "the board moves as they board"
+        },
+        {
+          "fact": "onefile",
+          "shown": "a ticket hut"
+        }
+      ],
+      "turn": "The manifest says more than the deck holds.",
+      "wonder": "One boat at a fork of six jetties takes a new flag at each",
+      "object": {
+        "what": "a ramp chain",
+        "does": "drops only when the count matches",
+        "why": "a chain is plain"
+      },
+      "rule": "what is on deck counts",
+      "breaks": "ferries do not clone",
+      "first": "a wet ramp at dusk",
+      "limit": "a jetty with no boat: not sandbox",
+      "medium": "studio",
+      "odds": 0.07,
+      "materials": [
+        "wood",
+        "rope"
+      ]
+    },
+    {
+      "id": "source",
+      "source": "artefact",
+      "sentence": "The invoice page is a folded paper toy, because inside every total is added up from the lines and a figure that does not match is refused when unfolded.",
+      "maps": [
+        {
+          "picture": "the printed invoice",
+          "means": "the PDF"
+        },
+        {
+          "picture": "its unfolded inside",
+          "means": "the XML"
+        },
+        {
+          "picture": "sum creases",
+          "means": "computeTotals"
+        },
+        {
+          "picture": "six foldings",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "catches",
+          "sets": "the wrong figure is 2486.56, the lines give 2468.56"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six foldings of one sheet"
+        },
+        {
+          "fact": "totals",
+          "shown": "the last panel writes the sum"
+        },
+        {
+          "fact": "catches",
+          "shown": "a panel does not close"
+        },
+        {
+          "fact": "receive",
+          "shown": "a foreign sheet is unfolded"
+        },
+        {
+          "fact": "typing",
+          "shown": "creases appear while typing"
+        },
+        {
+          "fact": "onefile",
+          "shown": "the sheet folds to one square"
+        }
+      ],
+      "turn": "Folded it looks right; unfolded, the sum panel does not meet the lines.",
+      "wonder": "A printed invoice unfolds into its hidden data",
+      "object": {
+        "what": "a folding origami bird",
+        "does": "closes flat only when the sum meets",
+        "why": "folding is exact"
+      },
+      "rule": "outside is for people, inside for machines",
+      "breaks": "XML is not folded",
+      "first": "a single creased sheet",
+      "limit": "one flap is taped: not connected",
+      "medium": "page",
+      "odds": 0.06,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    }
+  ],
+  "out": []
+}
