@@ -1,0 +1,6 @@
+  <cac:LegalMonetaryTotal>
+    <cbc:LineExtensionAmount currencyID="EUR">2059.96</cbc:LineExtensionAmount>
+    <cbc:TaxExclusiveAmount currencyID="EUR">2059.96</cbc:TaxExclusiveAmount>
+    <cbc:TaxInclusiveAmount currencyID="EUR">2468.56</cbc:TaxInclusiveAmount>
+    <cbc:PayableAmount currencyID="EUR">2468.56</cbc:PayableAmount>
+  </cac:LegalMonetaryTotal>

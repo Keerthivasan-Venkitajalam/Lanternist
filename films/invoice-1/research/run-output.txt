@@ -1,0 +1,8 @@
+line 1: Brand identity workshop 2 x 950 = 1900.00
+line 2: Design books 4 x 39.99 = 159.96
+VAT 21 % on 1900.00 = 399.00
+VAT 6 % on 159.96 = 9.60
+amount due computed from the lines: 2468.56
+valid: true errors: 0
+without a buyer reference: {"rule":"PEPPOL-EN16931-R003","path":"buyerReference","message":"Peppol requires a buyer reference or an order reference."}
+one digit of the VAT number changed: {"rule":"BE-VAT","path":"seller.vatId","message":"This Belgian VAT number fails its check digits."}

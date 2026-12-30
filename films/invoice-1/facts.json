@@ -1,0 +1,95 @@
+{
+  "product": "eu-einvoice",
+  "address": "keerthivasan-venkitajalam.github.io/eu-einvoice",
+  "mechanism": {
+    "input": "one invoice written as JSON: who sells, who buys, and the lines, with no totals in it",
+    "decision": "You send only the lines; it adds them up itself, and if one rule is broken you get the rule number instead of a file.",
+    "at": "src/calc.ts:49",
+    "output": "a validated e-invoice file, or the rule number and the exact field that is wrong",
+    "usual": "you type the total yourself and hope the buyer's system accepts the file",
+    "surprise": "you send no total at all; a received file whose total does not match its own lines is caught",
+    "verb": "adds"
+  },
+  "facts": [
+    {
+      "id": "computes",
+      "says": "The engine computes every total itself, with exact decimal arithmetic.",
+      "file": "README.md",
+      "quote": "Clients send one simple JSON invoice; the engine computes every total and the VAT breakdown with exact decimal arithmetic"
+    },
+    {
+      "id": "caught",
+      "says": "A received file that states 2486.56 while its lines add up to 2468.56 is reported.",
+      "number": "2468.56",
+      "file": "README.md",
+      "quote": "rule BR-CO-16 reports that the file says 2486.56 while its lines add up to 2468.56"
+    },
+    {
+      "id": "eighteen",
+      "says": "In the example the amount due was raised by 18 euros.",
+      "number": "18",
+      "file": "README.md",
+      "quote": "a CII file whose amount due was raised by 18 euros"
+    },
+    {
+      "id": "message",
+      "says": "The message says what the file claims and what the lines add up to.",
+      "file": "src/app.ts",
+      "quote": "message: `The file says ${formatCents(stated)}, but its lines add up to ${formatCents(computed)}.`,"
+    },
+    {
+      "id": "refuses",
+      "says": "An invalid invoice gets no file, only the rule numbers.",
+      "number": "422",
+      "file": "README.md",
+      "quote": "422 with rule ids if invalid"
+    },
+    {
+      "id": "errors",
+      "says": "Each error names the rule, the field and says it in words.",
+      "file": "README.md",
+      "quote": "Errors carry the rule id, a JSON path and a readable message"
+    },
+    {
+      "id": "tests",
+      "says": "415 tests check the invoices against the official rule files.",
+      "number": "415",
+      "file": "README.md",
+      "quote": "The test suite (415 tests) checks generated invoices against the official artefacts, not just against itself"
+    },
+    {
+      "id": "formats",
+      "says": "One JSON invoice becomes every format the EU mandates that it covers.",
+      "file": "README.md",
+      "quote": "JSON in, validated **EN 16931** e-invoices out, in every format below"
+    },
+    {
+      "id": "run",
+      "says": "Run here: 2 x 950 and 4 x 39.99 with 21 % and 6 % VAT give 2468.56.",
+      "number": "2468.56",
+      "file": "film/research/run-output.txt",
+      "quote": "amount due computed from the lines: 2468.56"
+    }
+  ],
+  "limits": [
+    {
+      "id": "sandbox",
+      "says": "It does not send on the real Peppol network; only a sandbox ships.",
+      "file": "README.md",
+      "quote": "Only a sandbox ships."
+    },
+    {
+      "id": "live",
+      "says": "The Romanian and Polish clients have never talked to the real services.",
+      "file": "README.md",
+      "quote": "The ANAF and KSeF clients have not talked to the real services"
+    },
+    {
+      "id": "schematron",
+      "says": "The official rule files run in the tests, not in the server.",
+      "file": "README.md",
+      "quote": "The official CEN and Peppol Schematrons run in the test suite, not the server"
+    }
+  ],
+  "scene": "A received invoice says 2486.56 to pay. Its two lines, two days of workshop and four design books, add up with VAT to 2468.56. Two digits have changed places. The engine adds the lines again and points at the number."
+}

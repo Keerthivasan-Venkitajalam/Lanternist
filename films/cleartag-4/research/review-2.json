@@ -1,0 +1,30 @@
+{
+  "does": "ClearTag checks PDFs and names their headings, lists and pictures so a screen reader can find them, on your own computer, also for scans and folders.",
+  "does_not": "It does not describe pictures, and the film does not claim full compliance.",
+  "remember": "Coloured frames landing on the report, then one jump to 2.1 Parks.",
+  "bored": {
+    "scene": "batch",
+    "why": "a plain table after richer pictures"
+  },
+  "advert": "Accessible PDFs, fixed on your computer",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "batch",
+      "why": "plain",
+      "change": "could use the report pages themselves"
+    },
+    {
+      "scene": "scan",
+      "why": "the notice has much small detail",
+      "change": "go closer to its title"
+    },
+    {
+      "scene": "same",
+      "why": "the page's small print is faint when both pages are far off",
+      "change": "larger pages"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The case is clear without sound: no headings, names land, one jump to Parks, the page unchanged. The remaining weaknesses are plain staging, not untruth or unreadable headlines."
+}

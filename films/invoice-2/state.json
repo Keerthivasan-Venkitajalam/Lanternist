@@ -1,0 +1,602 @@
+{
+  "film": "eu-einvoice",
+  "seed": 2038865766,
+  "step": "review",
+  "tries": {
+    "facts": 1,
+    "concepts": 1,
+    "world": 2,
+    "seen-slip": 0,
+    "seen-germany": 1,
+    "seen-limits": 0
+  },
+  "takes": {
+    "slip": [
+      {
+        "n": 1,
+        "hash": "22c67fc59ffe",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "d7be3d89994f",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "a3e799a99fdd",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "9c53cbea9496",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "cb29603fed0a",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "weigh": [
+      {
+        "n": 1,
+        "hash": "c75de301feec",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b5f24498f39e",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "ad4b470ce589",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "945a8ab9ebd4",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "bdfe82467b2f",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "550f622e561c",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "9bb7b69ff8c3",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "9a882b1bdb07",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "096b49836310",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "567fcd491a4d",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "cfc99e82ac70",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "8194305cfaa1",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 7,
+        "hash": "568fc68fe9b4",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 8,
+        "hash": "08bb92598752",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "4fefd7da250b",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "87c60718b28e",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "df97a7b15e3d",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "d60aa0ae0e44",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "47ecf4ee0dd7",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "lines": [
+      {
+        "n": 1,
+        "hash": "5b628806bf73",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "f9b8d0091266",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "a52503309926",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "236592f33546",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "c6588767cdfb",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "flag": [
+      {
+        "n": 1,
+        "hash": "3edc3e01bb58",
+        "hard": 3,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "bdf622131adb",
+        "hard": 3,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "4747a6efe509",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "64ce671c7ac1",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "germany": [
+      {
+        "n": 1,
+        "hash": "ead52b573c4b",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "5a029bfae5ce",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "limits": [
+      {
+        "n": 1,
+        "hash": "c8c39469334d",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "1dc1e37a141e",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "proof": [
+      {
+        "n": 1,
+        "hash": "dc018dc1b3d0",
+        "hard": 5,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "2ff6f429cb5e",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "9a41baa3256d",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "return": [
+      {
+        "n": 1,
+        "hash": "91cd9eabbbaf",
+        "hard": 4,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "9bd0f8f0f1af",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "c2bbc2b362c4",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "5ddce7b9221b",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "d66569c1b027",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "42f7627167ea",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 7,
+        "hash": "64b7bbf91d77",
+        "hard": 1,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "slip": "cb29603fed0a",
+    "weigh": "550f622e561c",
+    "whole": "47ecf4ee0dd7",
+    "name": "08bb92598752",
+    "germany": "5a029bfae5ce",
+    "limits": "1dc1e37a141e",
+    "proof": "9a41baa3256d",
+    "flag": "64ce671c7ac1",
+    "lines": "c6588767cdfb",
+    "return": "64b7bbf91d77"
+  },
+  "results": [
+    {
+      "a": "weigh",
+      "b": "abacus",
+      "winner": "weigh",
+      "why": "A scale that will not take the slip's word forces the surprise; a frame has no claim to reject."
+    },
+    {
+      "a": "referee",
+      "b": "abacus",
+      "winner": "abacus",
+      "why": "The beads really add, a referee only judges."
+    },
+    {
+      "a": "referee",
+      "b": "sieve",
+      "winner": "referee",
+      "why": "A numbered call is part of the product; a sieve has no number."
+    },
+    {
+      "a": "candler",
+      "b": "sieve",
+      "winner": "candler",
+      "why": "The hidden fault in a sound shell is a clearer turn."
+    },
+    {
+      "a": "candler",
+      "b": "typesetter",
+      "winner": "typesetter",
+      "why": "Setting the sum from the lines is the mechanism itself."
+    },
+    {
+      "a": "cloakroom",
+      "b": "typesetter",
+      "winner": "typesetter",
+      "why": "Type composed from lines shows the adding."
+    },
+    {
+      "a": "cloakroom",
+      "b": "ferry",
+      "winner": "ferry",
+      "why": "Crates per shore show the formats more truthfully."
+    },
+    {
+      "a": "tapestry",
+      "b": "ferry",
+      "winner": "ferry",
+      "why": "A crate coming back is readable without sound."
+    },
+    {
+      "a": "tapestry",
+      "b": "silent",
+      "winner": "silent",
+      "why": "The clerk adding is understandable."
+    },
+    {
+      "a": "weathermap",
+      "b": "silent",
+      "winner": "weathermap",
+      "why": "Real dates on a map are part of the reason to care."
+    },
+    {
+      "a": "weathermap",
+      "b": "mousetrap",
+      "winner": "weathermap",
+      "why": "A trap is only a mood."
+    },
+    {
+      "a": "level",
+      "b": "mousetrap",
+      "winner": "level",
+      "why": "The level shows difference; a trap shows aggression."
+    },
+    {
+      "a": "level",
+      "b": "invoice",
+      "winner": "invoice",
+      "why": "The real invoice coming apart is the product's own thing."
+    },
+    {
+      "a": "diff",
+      "b": "invoice",
+      "winner": "invoice",
+      "why": "The layered invoice shows more than two numbers."
+    },
+    {
+      "a": "diff",
+      "b": "weigh",
+      "winner": "weigh",
+      "why": "A needle settling is physical proof."
+    },
+    {
+      "a": "sieve",
+      "b": "weigh",
+      "winner": "weigh",
+      "why": "A weighbridge measures the number."
+    },
+    {
+      "a": "abacus",
+      "b": "candler",
+      "winner": "abacus",
+      "why": "Beads add up, a candler does not."
+    },
+    {
+      "a": "typesetter",
+      "b": "referee",
+      "winner": "typesetter",
+      "why": "Compose from lines beats calling faults."
+    },
+    {
+      "a": "sieve",
+      "b": "cloakroom",
+      "winner": "sieve",
+      "why": "The sieve at least rejects."
+    },
+    {
+      "a": "ferry",
+      "b": "candler",
+      "winner": "candler",
+      "why": "Looking through is sharper than crating."
+    },
+    {
+      "a": "typesetter",
+      "b": "tapestry",
+      "winner": "typesetter",
+      "why": "Type is more legible than thread."
+    },
+    {
+      "a": "silent",
+      "b": "cloakroom",
+      "winner": "silent",
+      "why": "It adds the slip."
+    },
+    {
+      "a": "ferry",
+      "b": "weathermap",
+      "winner": "weathermap",
+      "why": "Dates and countries are concrete."
+    },
+    {
+      "a": "weigh",
+      "b": "invoice",
+      "winner": "weigh",
+      "why": "A needle that settles under the slip's figure is the surprise, seen without sound."
+    },
+    {
+      "a": "weigh",
+      "b": "weathermap",
+      "winner": "weigh",
+      "why": "A needle that settles under the slip's figure is the surprise, seen without sound."
+    },
+    {
+      "a": "weigh",
+      "b": "typesetter",
+      "winner": "weigh",
+      "why": "A needle that settles under the slip's figure is the surprise, seen without sound."
+    },
+    {
+      "a": "invoice",
+      "b": "weigh",
+      "winner": "weigh",
+      "why": "A needle that settles under the slip's figure is the surprise, seen without sound."
+    },
+    {
+      "a": "invoice",
+      "b": "weathermap",
+      "winner": "invoice",
+      "why": "The product's own page coming apart beats a mood of dates."
+    },
+    {
+      "a": "invoice",
+      "b": "typesetter",
+      "winner": "typesetter",
+      "why": "Setting the sum from the lines is truer than a layer or a map."
+    },
+    {
+      "a": "weathermap",
+      "b": "weigh",
+      "winner": "weigh",
+      "why": "A needle that settles under the slip's figure is the surprise, seen without sound."
+    },
+    {
+      "a": "weathermap",
+      "b": "invoice",
+      "winner": "invoice",
+      "why": "The product's own page coming apart beats a mood of dates."
+    },
+    {
+      "a": "weathermap",
+      "b": "typesetter",
+      "winner": "typesetter",
+      "why": "Setting the sum from the lines is truer than a layer or a map."
+    },
+    {
+      "a": "typesetter",
+      "b": "weigh",
+      "winner": "weigh",
+      "why": "A needle that settles under the slip's figure is the surprise, seen without sound."
+    },
+    {
+      "a": "typesetter",
+      "b": "invoice",
+      "winner": "typesetter",
+      "why": "Setting the sum from the lines is truer than a layer or a map."
+    },
+    {
+      "a": "typesetter",
+      "b": "weathermap",
+      "winner": "typesetter",
+      "why": "Setting the sum from the lines is truer than a layer or a map."
+    }
+  ],
+  "let": [
+    {
+      "where": "weigh at 7.9 s",
+      "says": "51 % of it is full of small detail",
+      "why": "Weights sink once counted, leaving slip 2486.56 beside counter 2468.56 and the flag."
+    },
+    {
+      "where": "whole at 7.5 s",
+      "says": "44 % of it is full of small detail",
+      "why": "Sharp plate and cards, dial hidden to keep it calm."
+    },
+    {
+      "where": "name at 1.1 s",
+      "says": "42 % of it is full of small detail",
+      "why": "Sharp plate and cards, dial hidden to keep it calm."
+    },
+    {
+      "where": "lines at 2.1 s",
+      "says": "43 % of it is full of small detail",
+      "why": "Calmer opening frame; same composition as the first scene."
+    },
+    {
+      "where": "return at 0.1 s",
+      "says": "42 % of it is full of small detail",
+      "why": "Figures agree, name, line and address clear of the scale."
+    },
+    {
+      "where": "return at 4.0 s, \"e-invoices out\"",
+      "says": "Something runs behind it: an edge, a line or other letters",
+      "why": "Figures agree, name, line and address clear of the scale."
+    },
+    {
+      "where": "return at 0.1 s",
+      "says": "43 % of it is full of small detail",
+      "why": "Words stand clear of the dial; the slip fills the frame at the end."
+    },
+    {
+      "where": "slip at 3.0 s",
+      "says": "44 % of it is full of small detail",
+      "why": "Ends closer on the slip, words above it."
+    }
+  ],
+  "concept": "weigh",
+  "dealt": [
+    {
+      "row": "lens",
+      "not": "normal",
+      "but": "long"
+    },
+    {
+      "row": "clock",
+      "not": "smooth",
+      "but": "eights"
+    },
+    {
+      "row": "picture",
+      "not": "film",
+      "but": "engraving"
+    }
+  ],
+  "draft": "2ca4f3c68209"
+}

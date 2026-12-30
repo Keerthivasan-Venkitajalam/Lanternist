@@ -1,0 +1,1074 @@
+{
+  "concepts": [
+    {
+      "id": "friday",
+      "source": "case",
+      "person": "a small shop owner",
+      "needs": "to pay a supplier the right amount",
+      "without": "pays 2486.56 because the invoice says so",
+      "with": "drops the file in, sees the lines make 2468.56 and names rule BR-CO-16",
+      "sentence": "A shop owner paying a supplier on Friday evening is stopped by two swapped digits, because both the owner and the bank take the printed total as true and nobody adds the lines again",
+      "maps": [
+        {
+          "picture": "a supplier invoice on a desk",
+          "means": "the received e-invoice"
+        },
+        {
+          "picture": "the big printed total 2486.56",
+          "means": "what the file claims"
+        },
+        {
+          "picture": "an adding tape printing the lines",
+          "means": "the totals worked out again"
+        },
+        {
+          "picture": "the screen with 1 problem found",
+          "means": "the check a file page"
+        },
+        {
+          "picture": "the payment about to be made",
+          "means": "what is at stake"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same tape leaves the desk folded into each country envelope"
+        },
+        {
+          "fact": "check",
+          "shown": "the file is dropped on the desk and the tape starts"
+        },
+        {
+          "fact": "studio",
+          "shown": "the screen on the desk shows the invoice as the customer sees it"
+        },
+        {
+          "fact": "totals",
+          "shown": "the tape prints each line and its own sum"
+        },
+        {
+          "fact": "verified",
+          "shown": "a stack of ticks beside the lamp"
+        },
+        {
+          "fact": "mit",
+          "shown": "the tape is handed over free"
+        }
+      ],
+      "turn": "the invoice looks perfect and the payment is ready; the tape ends 18 euros lower",
+      "rule": "what the file says is ink black; what the lines make is printed tape in green",
+      "breaks": "a real program does not use paper tape",
+      "first": "a desk at dusk, an invoice, a big total, a finger about to pay",
+      "limit": "the outbox is empty: sending over Peppol needs somebody else to carry it",
+      "medium": "print",
+      "odds": 0.3,
+      "materials": [
+        "cream paper",
+        "black ink",
+        "green ink"
+      ]
+    },
+    {
+      "id": "firstday",
+      "source": "case",
+      "person": "a new bookkeeper",
+      "needs": "to approve a received invoice",
+      "without": "reads raw XML and gives up",
+      "with": "reads one sentence that says which amount is wrong",
+      "sentence": "A new bookkeeper on the first day needs to know whether a received invoice is right, because both nobody has shown them the rules and the file itself is unreadable code",
+      "maps": [
+        {
+          "picture": "a screen of angle brackets",
+          "means": "the CII file"
+        },
+        {
+          "picture": "one number buried in it",
+          "means": "the stated total"
+        },
+        {
+          "picture": "the same file opened as a normal invoice",
+          "means": "the studio view"
+        },
+        {
+          "picture": "a plain sentence in red",
+          "means": "the named fault"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same desk writes a German and a Belgian file"
+        },
+        {
+          "fact": "check",
+          "shown": "the file is dragged in"
+        },
+        {
+          "fact": "studio",
+          "shown": "plain words replace the code"
+        },
+        {
+          "fact": "totals",
+          "shown": "the lines light one at a time and sum"
+        },
+        {
+          "fact": "verified",
+          "shown": "a wall of passed checks"
+        },
+        {
+          "fact": "mit",
+          "shown": "a spare key left for free"
+        }
+      ],
+      "turn": "the code looks official; one plain sentence shows it is wrong",
+      "rule": "code is grey, plain words are black",
+      "breaks": "the bookkeeper is made up",
+      "first": "a wall of XML scrolling and a cursor that does not know where to look",
+      "limit": "one country folder stays shut: Spain",
+      "medium": "studio",
+      "odds": 0.2,
+      "materials": [
+        "paper",
+        "desk lamp",
+        "screen glass"
+      ]
+    },
+    {
+      "id": "phone",
+      "source": "case",
+      "person": "a supplier",
+      "needs": "to answer why an invoice was refused",
+      "without": "guesses on the phone what was wrong with the refused file",
+      "with": "reads the rule number, fixes the line and answers while still on the phone",
+      "sentence": "A supplier with a customer on the phone needs to say why an invoice was refused, because both the customer only says wrong and the file only gives a code",
+      "maps": [
+        {
+          "picture": "a ringing phone",
+          "means": "the customer waiting"
+        },
+        {
+          "picture": "a refused file",
+          "means": "the invoice"
+        },
+        {
+          "picture": "rule number BR-CO-16",
+          "means": "the official name of the fault"
+        },
+        {
+          "picture": "a corrected file going back",
+          "means": "the valid output"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "a ringing phone, repeated once for each country format"
+        },
+        {
+          "fact": "check",
+          "shown": "a received a ringing phone is checked against a refused file"
+        },
+        {
+          "fact": "studio",
+          "shown": "a refused file shown next to a ringing phone as the customer sees it"
+        },
+        {
+          "fact": "totals",
+          "shown": "rule number BR-CO-16 adds the lines up again beside a ringing phone"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 marks counted on rule number BR-CO-16 one by one"
+        },
+        {
+          "fact": "mit",
+          "shown": "a corrected file going back is left open and free to take"
+        }
+      ],
+      "turn": "the supplier swears the sum is right; line by line it is not",
+      "rule": "the faulty number is red until it is corrected",
+      "breaks": "phone calls are not part of the software",
+      "first": "a phone ringing over an invoice with a red mark",
+      "limit": "the line to Peppol itself is a partner access point",
+      "medium": "studio",
+      "odds": 0.15,
+      "materials": [
+        "bakelite phone",
+        "paper"
+      ]
+    },
+    {
+      "id": "pharmacy",
+      "source": "place",
+      "sentence": "The engine is a pharmacy with drawers, because both take no stated total on trust and add the lines up again",
+      "maps": [
+        {
+          "picture": "a prescription slip",
+          "means": "the JSON"
+        },
+        {
+          "picture": "labelled drawers",
+          "means": "formats"
+        },
+        {
+          "picture": "scales",
+          "means": "totals"
+        },
+        {
+          "picture": "a refused bottle",
+          "means": "invalid invoice"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "a prescription slip, repeated once for each country format"
+        },
+        {
+          "fact": "check",
+          "shown": "a received a prescription slip is checked against labelled drawers"
+        },
+        {
+          "fact": "studio",
+          "shown": "labelled drawers shown next to a prescription slip as the customer sees it"
+        },
+        {
+          "fact": "totals",
+          "shown": "scales adds the lines up again beside a prescription slip"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 marks counted on scales one by one"
+        },
+        {
+          "fact": "mit",
+          "shown": "a refused bottle is left open and free to take"
+        }
+      ],
+      "turn": "the label says one weight, the scales another",
+      "rule": "the scales are always believed, the label never",
+      "breaks": "medicine is not money",
+      "first": "a slip laid on a brass scale",
+      "limit": "one drawer is empty",
+      "medium": "studio",
+      "odds": 0.1,
+      "materials": [
+        "brass",
+        "glass",
+        "oak"
+      ]
+    },
+    {
+      "id": "clock",
+      "source": "trade",
+      "sentence": "The engine is a clockmaker, because both take the thing apart and count every tooth before trusting what the face says",
+      "maps": [
+        {
+          "picture": "clock face",
+          "means": "stated total"
+        },
+        {
+          "picture": "gear train",
+          "means": "lines"
+        },
+        {
+          "picture": "turning gears",
+          "means": "adding"
+        },
+        {
+          "picture": "a hand that jumps back",
+          "means": "the correction"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "clock face, repeated once for each country format"
+        },
+        {
+          "fact": "check",
+          "shown": "a received clock face is checked against gear train"
+        },
+        {
+          "fact": "studio",
+          "shown": "gear train shown next to clock face as the customer sees it"
+        },
+        {
+          "fact": "totals",
+          "shown": "turning gears adds the lines up again beside clock face"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 marks counted on turning gears one by one"
+        },
+        {
+          "fact": "mit",
+          "shown": "a hand that jumps back is left open and free to take"
+        }
+      ],
+      "turn": "the face reads one time, the gears make another",
+      "rule": "the gears decide the hand",
+      "breaks": "clocks do not have VAT",
+      "first": "a clock that says 24:86",
+      "limit": "one dial has no hands",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "brass",
+        "steel"
+      ]
+    },
+    {
+      "id": "archaeo",
+      "source": "trade",
+      "sentence": "Checking an invoice is an archaeologist with a brush, because both take no stated total on trust and add the lines up again",
+      "maps": [
+        {
+          "picture": "sand over a tablet",
+          "means": "the XML"
+        },
+        {
+          "picture": "brush strokes",
+          "means": "parsing"
+        },
+        {
+          "picture": "tally marks underneath",
+          "means": "lines"
+        },
+        {
+          "picture": "a label on top",
+          "means": "stated total"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "sand over a tablet, repeated once for each country format"
+        },
+        {
+          "fact": "check",
+          "shown": "a received sand over a tablet is checked against brush strokes"
+        },
+        {
+          "fact": "studio",
+          "shown": "brush strokes shown next to sand over a tablet as the customer sees it"
+        },
+        {
+          "fact": "totals",
+          "shown": "tally marks underneath adds the lines up again beside sand over a tablet"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 marks counted on tally marks underneath one by one"
+        },
+        {
+          "fact": "mit",
+          "shown": "a label on top is left open and free to take"
+        }
+      ],
+      "turn": "the label on the find claims more than the marks count",
+      "rule": "the marks under the sand are the truth",
+      "breaks": "an archaeologist cannot fix the tablet",
+      "first": "a brush over sand reveals a number",
+      "limit": "a fragment missing",
+      "medium": "studio",
+      "odds": 0.04,
+      "materials": [
+        "sand",
+        "clay"
+      ]
+    },
+    {
+      "id": "seam",
+      "source": "object",
+      "sentence": "A sewing pattern is the invoice format, because both take no stated total on trust and add the lines up again",
+      "maps": [
+        {
+          "picture": "one bolt of cloth",
+          "means": "one JSON"
+        },
+        {
+          "picture": "paper patterns",
+          "means": "countries"
+        },
+        {
+          "picture": "a tape measure",
+          "means": "rules"
+        },
+        {
+          "picture": "pins",
+          "means": "required fields"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "one bolt of cloth, repeated once for each country format"
+        },
+        {
+          "fact": "check",
+          "shown": "a received one bolt of cloth is checked against paper patterns"
+        },
+        {
+          "fact": "studio",
+          "shown": "paper patterns shown next to one bolt of cloth as the customer sees it"
+        },
+        {
+          "fact": "totals",
+          "shown": "a tape measure adds the lines up again beside one bolt of cloth"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 marks counted on a tape measure one by one"
+        },
+        {
+          "fact": "mit",
+          "shown": "pins is left open and free to take"
+        }
+      ],
+      "turn": "the size tag says one, the tape says another",
+      "rule": "the tape beats the tag",
+      "breaks": "cloth is not data",
+      "first": "a tape measure across a size tag",
+      "limit": "a pattern is missing",
+      "medium": "print",
+      "odds": 0.05,
+      "materials": [
+        "kraft paper",
+        "thread"
+      ]
+    },
+    {
+      "id": "ticketroll",
+      "source": "object",
+      "sentence": "A till roll is the invoice, because both print each line and then a sum that only the lines can make",
+      "maps": [
+        {
+          "picture": "roll of tape",
+          "means": "the adding"
+        },
+        {
+          "picture": "each printed line",
+          "means": "invoice line"
+        },
+        {
+          "picture": "the sum bar",
+          "means": "totals"
+        },
+        {
+          "picture": "a stamped total on top",
+          "means": "stated total"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the roll forks to six slots"
+        },
+        {
+          "fact": "check",
+          "shown": "a foreign slip is fed in"
+        },
+        {
+          "fact": "studio",
+          "shown": "a window shows the slip"
+        },
+        {
+          "fact": "totals",
+          "shown": "keys press in exact cents"
+        },
+        {
+          "fact": "verified",
+          "shown": "a long roll of ticks"
+        },
+        {
+          "fact": "mit",
+          "shown": "a free spare roll"
+        }
+      ],
+      "turn": "the stamped total and the printed sum disagree",
+      "rule": "only printed tape counts",
+      "breaks": "tills do not check law",
+      "first": "keys pressing and a roll rising",
+      "limit": "the roll ends before the network",
+      "medium": "print",
+      "odds": 0.2,
+      "materials": [
+        "thermal paper",
+        "black ink"
+      ]
+    },
+    {
+      "id": "silent",
+      "source": "genre",
+      "sentence": "The check is a silent film with title cards, because both take no stated total on trust and add the lines up again",
+      "maps": [
+        {
+          "picture": "title cards",
+          "means": "error messages"
+        },
+        {
+          "picture": "a villain swapping digits",
+          "means": "the fault"
+        },
+        {
+          "picture": "an iris closing on a number",
+          "means": "the check"
+        },
+        {
+          "picture": "the hero adding",
+          "means": "totals"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "title cards, repeated once for each country format"
+        },
+        {
+          "fact": "check",
+          "shown": "a received title cards is checked against a villain swapping digits"
+        },
+        {
+          "fact": "studio",
+          "shown": "a villain swapping digits shown next to title cards as the customer sees it"
+        },
+        {
+          "fact": "totals",
+          "shown": "an iris closing on a number adds the lines up again beside title cards"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 marks counted on an iris closing on a number one by one"
+        },
+        {
+          "fact": "mit",
+          "shown": "the hero adding is left open and free to take"
+        }
+      ],
+      "turn": "the villain swaps two digits; the card catches them",
+      "rule": "faults appear only on cards",
+      "breaks": "no villain exists",
+      "first": "an iris opens on an invoice",
+      "limit": "the film says The End before Spain",
+      "medium": "print",
+      "odds": 0.08,
+      "materials": [
+        "card",
+        "ink"
+      ]
+    },
+    {
+      "id": "botanic",
+      "source": "genre",
+      "sentence": "The invoice is a botanical plate, because both take one specimen apart and label every part with its official name",
+      "maps": [
+        {
+          "picture": "a specimen",
+          "means": "invoice"
+        },
+        {
+          "picture": "numbered leader lines",
+          "means": "BT and BR rule ids"
+        },
+        {
+          "picture": "cut section",
+          "means": "the XML inside the PDF"
+        },
+        {
+          "picture": "a count of petals",
+          "means": "totals"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "a specimen, repeated once for each country format"
+        },
+        {
+          "fact": "check",
+          "shown": "a received a specimen is checked against numbered leader lines"
+        },
+        {
+          "fact": "studio",
+          "shown": "numbered leader lines shown next to a specimen as the customer sees it"
+        },
+        {
+          "fact": "totals",
+          "shown": "cut section adds the lines up again beside a specimen"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 marks counted on cut section one by one"
+        },
+        {
+          "fact": "mit",
+          "shown": "a count of petals is left open and free to take"
+        }
+      ],
+      "turn": "the caption says more petals than there are",
+      "rule": "labels follow the drawing, never the reverse",
+      "breaks": "plants are not paid",
+      "first": "a fine engraved plate with a wrong caption",
+      "limit": "a blank plate",
+      "medium": "print",
+      "odds": 0.06,
+      "materials": [
+        "rag paper",
+        "sepia ink"
+      ]
+    },
+    {
+      "id": "xray",
+      "source": "artefact",
+      "sentence": "The XML file is the invoice taken apart, because both show each number the lines make next to the one that was written",
+      "maps": [
+        {
+          "picture": "the real CII line DuePayableAmount",
+          "means": "stated total"
+        },
+        {
+          "picture": "the real invoice lines",
+          "means": "the lines"
+        },
+        {
+          "picture": "the real studio screenshot",
+          "means": "the check"
+        },
+        {
+          "picture": "the real run output",
+          "means": "proof"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same data leaves as six real file names"
+        },
+        {
+          "fact": "check",
+          "shown": "the file drops into the real screen"
+        },
+        {
+          "fact": "studio",
+          "shown": "the real studio"
+        },
+        {
+          "fact": "totals",
+          "shown": "the real computed numbers"
+        },
+        {
+          "fact": "verified",
+          "shown": "the real 415"
+        },
+        {
+          "fact": "mit",
+          "shown": "the repository"
+        }
+      ],
+      "turn": "the file validates by eye; one tag is 18 euros high",
+      "rule": "real text only; the wrong tag is red",
+      "breaks": "no metaphor to break",
+      "first": "one line of XML, huge",
+      "limit": "the limits are typed like output",
+      "medium": "print",
+      "odds": 0.25,
+      "materials": [
+        "screen text",
+        "lamp light"
+      ]
+    },
+    {
+      "id": "name",
+      "source": "name",
+      "sentence": "eu-einvoice is one European envelope, because both take no stated total on trust and add the lines up again",
+      "maps": [
+        {
+          "picture": "an envelope",
+          "means": "the invoice"
+        },
+        {
+          "picture": "stamps of countries",
+          "means": "formats"
+        },
+        {
+          "picture": "post office scales",
+          "means": "checks"
+        },
+        {
+          "picture": "a returned letter",
+          "means": "invalid"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "an envelope, repeated once for each country format"
+        },
+        {
+          "fact": "check",
+          "shown": "a received an envelope is checked against stamps of countries"
+        },
+        {
+          "fact": "studio",
+          "shown": "stamps of countries shown next to an envelope as the customer sees it"
+        },
+        {
+          "fact": "totals",
+          "shown": "post office scales adds the lines up again beside an envelope"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 marks counted on post office scales one by one"
+        },
+        {
+          "fact": "mit",
+          "shown": "a returned letter is left open and free to take"
+        }
+      ],
+      "turn": "the envelope looks correctly weighed, but adding the letter pages again shows a different weight",
+      "rule": "a returned envelope is red",
+      "breaks": "the engine does not post anything on Peppol",
+      "first": "an envelope with 6 stamps",
+      "limit": "no postman for Peppol",
+      "medium": "print",
+      "odds": 0.3,
+      "materials": [
+        "envelope paper",
+        "stamps"
+      ]
+    },
+    {
+      "id": "mill",
+      "source": "place",
+      "sentence": "The engine is a paper mill, because both break a sheet into its lines and add the total up again before it leaves",
+      "maps": [
+        {
+          "picture": "a wet sheet",
+          "means": "the invoice"
+        },
+        {
+          "picture": "a sieve mould",
+          "means": "the profile"
+        },
+        {
+          "picture": "a counting table",
+          "means": "totals"
+        },
+        {
+          "picture": "the drying line",
+          "means": "the output"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "a wet sheet, repeated once for each country format"
+        },
+        {
+          "fact": "check",
+          "shown": "a received a wet sheet is checked against a sieve mould"
+        },
+        {
+          "fact": "studio",
+          "shown": "a sieve mould shown next to a wet sheet"
+        },
+        {
+          "fact": "totals",
+          "shown": "a counting table adds the lines up again"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 marks counted on a counting table"
+        },
+        {
+          "fact": "mit",
+          "shown": "the drying line is left open and free"
+        }
+      ],
+      "turn": "the stamped total and the printed sum disagree",
+      "rule": "only printed tape counts",
+      "breaks": "tills do not check law",
+      "first": "keys pressing and a roll rising",
+      "limit": "the roll ends before the network",
+      "medium": "print",
+      "odds": 0.07,
+      "materials": [
+        "thermal paper",
+        "black ink"
+      ]
+    },
+    {
+      "id": "tape",
+      "source": "artefact",
+      "sentence": "The invoice itself is an adding tape, because both lay the lines out and add the total up again instead of trusting it",
+      "maps": [
+        {
+          "picture": "the printed invoice table",
+          "means": "the lines"
+        },
+        {
+          "picture": "the To pay row",
+          "means": "stated total"
+        },
+        {
+          "picture": "a running sum column",
+          "means": "adding"
+        },
+        {
+          "picture": "the problem panel",
+          "means": "the fault"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the printed invoice table, repeated once for each country format"
+        },
+        {
+          "fact": "check",
+          "shown": "a received the printed invoice table is checked against the To pay row"
+        },
+        {
+          "fact": "studio",
+          "shown": "the To pay row shown next to the printed invoice table"
+        },
+        {
+          "fact": "totals",
+          "shown": "a running sum column adds the lines up again"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 marks counted on a running sum column"
+        },
+        {
+          "fact": "mit",
+          "shown": "the problem panel is left open and free"
+        }
+      ],
+      "turn": "the stamped total and the printed sum disagree",
+      "rule": "only printed tape counts",
+      "breaks": "tills do not check law",
+      "first": "keys pressing and a roll rising",
+      "limit": "the roll ends before the network",
+      "medium": "print",
+      "odds": 0.07,
+      "materials": [
+        "thermal paper",
+        "black ink"
+      ]
+    },
+    {
+      "id": "digits",
+      "source": "artefact",
+      "sentence": "The two numbers themselves are the story, because both look alike until the lines are added up again and only one total holds",
+      "maps": [
+        {
+          "picture": "the number 2486.56",
+          "means": "stated"
+        },
+        {
+          "picture": "the number 2468.56",
+          "means": "computed"
+        },
+        {
+          "picture": "digits 8 and 6 swapping",
+          "means": "the slip"
+        },
+        {
+          "picture": "the line amounts",
+          "means": "the source of truth"
+        }
+      ],
+      "data": [
+        {
+          "fact": "rulerun",
+          "sets": "the two totals on screen are 2486.56 and 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "415 small ticks fill a block"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the number 2486.56, repeated once for each country format"
+        },
+        {
+          "fact": "check",
+          "shown": "a received the number 2486.56 is checked against the number 2468.56"
+        },
+        {
+          "fact": "studio",
+          "shown": "the number 2468.56 shown next to the number 2486.56"
+        },
+        {
+          "fact": "totals",
+          "shown": "digits 8 and 6 swapping adds the lines up again"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 marks counted on digits 8 and 6 swapping"
+        },
+        {
+          "fact": "mit",
+          "shown": "the line amounts is left open and free"
+        }
+      ],
+      "turn": "the stamped total and the printed sum disagree",
+      "rule": "only printed tape counts",
+      "breaks": "tills do not check law",
+      "first": "keys pressing and a roll rising",
+      "limit": "the roll ends before the network",
+      "medium": "print",
+      "odds": 0.07,
+      "materials": [
+        "thermal paper",
+        "black ink"
+      ]
+    }
+  ],
+  "out": []
+}

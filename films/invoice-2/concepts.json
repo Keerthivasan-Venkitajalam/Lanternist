@@ -1,0 +1,667 @@
+{
+  "concepts": [
+    {
+      "id": "weigh",
+      "source": "place",
+      "sentence": "eu-einvoice is a weighbridge for invoices, because both measure the total themselves instead of believing the slip",
+      "maps": [
+        {
+          "picture": "goods set on the scale plate",
+          "means": "invoice lines"
+        },
+        {
+          "picture": "the needle and counter",
+          "means": "the totals the engine computes"
+        },
+        {
+          "picture": "a driver's slip with a figure",
+          "means": "the total a received file claims"
+        },
+        {
+          "picture": "a red flag dropping",
+          "means": "rule BR-CO-16"
+        }
+      ],
+      "data": [
+        {
+          "fact": "payable",
+          "sets": "the counter stops at 2468.56"
+        },
+        {
+          "fact": "caught",
+          "sets": "the slip reads 2486.56, 18 more"
+        }
+      ],
+      "turn": "the slip looks official and neat; the counter settles 18 lower",
+      "rule": "only the scale writes totals",
+      "breaks": "a scale weighs mass, the engine adds money",
+      "first": "a slip saying 2486.56 lands beside a scale",
+      "limit": "the bridge has no road out: the last gate to the Peppol network is someone else's",
+      "medium": "studio",
+      "odds": 0.08,
+      "materials": [
+        "brass",
+        "enamel",
+        "card"
+      ]
+    },
+    {
+      "id": "abacus",
+      "source": "object",
+      "sentence": "eu-einvoice is a counting frame that does its own beads, because both reach a sum only by moving every piece",
+      "maps": [
+        {
+          "picture": "beads",
+          "means": "cents"
+        },
+        {
+          "picture": "rods",
+          "means": "VAT rates"
+        },
+        {
+          "picture": "a tag tied on",
+          "means": "claimed total"
+        },
+        {
+          "picture": "beads that stop short",
+          "means": "mismatch"
+        }
+      ],
+      "data": [
+        {
+          "fact": "payable",
+          "sets": "bead positions"
+        },
+        {
+          "fact": "caught",
+          "sets": "tag figure"
+        }
+      ],
+      "turn": "You believe the figure is right, but the tag says more than the beads, and you see it happen",
+      "rule": "a figure exists only if beads hold it",
+      "breaks": "no rules on a frame",
+      "first": "a bare frame and a tag",
+      "limit": "a rod with no bead: missing network",
+      "medium": "studio",
+      "odds": 0.3,
+      "materials": [
+        "wood",
+        "brass"
+      ]
+    },
+    {
+      "id": "referee",
+      "source": "trade",
+      "sentence": "eu-einvoice is a referee with the rule book open, because both call a fault by its number, and every total is added up",
+      "maps": [
+        {
+          "picture": "the player",
+          "means": "the invoice"
+        },
+        {
+          "picture": "whistle",
+          "means": "rejection"
+        },
+        {
+          "picture": "rule number on a card",
+          "means": "rule id"
+        },
+        {
+          "picture": "pitch lines",
+          "means": "profile"
+        }
+      ],
+      "data": [
+        {
+          "fact": "verified",
+          "sets": "415 rules on cards"
+        },
+        {
+          "fact": "rules",
+          "sets": "the card shown"
+        }
+      ],
+      "turn": "You believe the figure is right, but a clean looking play is whistled, and you see it happen",
+      "rule": "every whistle shows a number",
+      "breaks": "a match has no sums",
+      "first": "a card with BR-CO-16",
+      "limit": "the referee cannot play the away match",
+      "medium": "print",
+      "odds": 0.3,
+      "materials": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "id": "sieve",
+      "source": "object",
+      "sentence": "eu-einvoice is a nest of sieves, because both let through only what fits each mesh",
+      "maps": [
+        {
+          "picture": "sieves",
+          "means": "rule sets"
+        },
+        {
+          "picture": "grain",
+          "means": "invoice"
+        },
+        {
+          "picture": "stone left",
+          "means": "error"
+        },
+        {
+          "picture": "tray",
+          "means": "output file"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six trays"
+        },
+        {
+          "fact": "verified",
+          "sets": "mesh count"
+        }
+      ],
+      "turn": "You believe the figure is right, but a smooth stone that looks like grain stays, and you see it happen",
+      "rule": "what fails stays on top",
+      "breaks": "sieves do not add",
+      "first": "grain poured",
+      "limit": "last tray empty: no network",
+      "medium": "studio",
+      "odds": 0.35,
+      "materials": [
+        "steel",
+        "grain"
+      ]
+    },
+    {
+      "id": "candler",
+      "source": "object",
+      "sentence": "eu-einvoice is an egg candler, because both look through a sound-looking shell, and every total is added up",
+      "maps": [
+        {
+          "picture": "egg",
+          "means": "a received file"
+        },
+        {
+          "picture": "lamp",
+          "means": "inbound check"
+        },
+        {
+          "picture": "dark spot",
+          "means": "wrong total"
+        },
+        {
+          "picture": "tray",
+          "means": "results"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "18 shows inside"
+        },
+        {
+          "fact": "inbound",
+          "sets": "three eggs UBL CII PDF"
+        }
+      ],
+      "turn": "You believe the figure is right, but a perfect egg has a spot, and you see it happen",
+      "rule": "only the lamp shows the fault",
+      "breaks": "a candler does not write invoices",
+      "first": "an egg under light",
+      "limit": "cannot hatch: no sending",
+      "medium": "studio",
+      "odds": 0.2,
+      "materials": [
+        "shell",
+        "light"
+      ]
+    },
+    {
+      "id": "typesetter",
+      "source": "trade",
+      "sentence": "eu-einvoice is a typesetter who sets the sum line himself, because both compose the total from the lines and never copy it",
+      "maps": [
+        {
+          "picture": "metal type lines",
+          "means": "invoice lines"
+        },
+        {
+          "picture": "composing stick",
+          "means": "the JSON model"
+        },
+        {
+          "picture": "six forme chases",
+          "means": "formats"
+        },
+        {
+          "picture": "a proof with a ringed figure",
+          "means": "mismatch"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six formes"
+        },
+        {
+          "fact": "payable",
+          "sets": "the set total"
+        }
+      ],
+      "turn": "You believe the figure is right, but the manuscript figure differs from the set one, and you see it happen",
+      "rule": "type is set only from lines",
+      "breaks": "a typesetter does not judge law",
+      "first": "sorts dropping into a stick",
+      "limit": "no post office: not sent",
+      "medium": "print",
+      "odds": 0.07,
+      "materials": [
+        "lead",
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "id": "cloakroom",
+      "source": "place",
+      "sentence": "eu-einvoice is a cloakroom where one coat leaves in any country's cut, because both keep the same owner and change the outside, and every total is added up",
+      "maps": [
+        {
+          "picture": "coat",
+          "means": "invoice"
+        },
+        {
+          "picture": "ticket",
+          "means": "invoice number"
+        },
+        {
+          "picture": "six hangers",
+          "means": "formats"
+        },
+        {
+          "picture": "attendant",
+          "means": "engine"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six hangers"
+        },
+        {
+          "fact": "sums",
+          "sets": "buttons counted"
+        }
+      ],
+      "turn": "You believe the figure is right, but the same coat comes back different, and you see it happen",
+      "rule": "the ticket never changes",
+      "breaks": "coats have no sums",
+      "first": "a ticket",
+      "limit": "one hanger locked: France's platform",
+      "medium": "studio",
+      "odds": 0.06,
+      "materials": [
+        "cloth",
+        "brass"
+      ]
+    },
+    {
+      "id": "ferry",
+      "source": "place",
+      "sentence": "eu-einvoice is a ferry landing where one cargo is crated for six shores, because both pack to the rule of the far bank",
+      "maps": [
+        {
+          "picture": "cargo",
+          "means": "invoice"
+        },
+        {
+          "picture": "crates",
+          "means": "formats"
+        },
+        {
+          "picture": "harbour master",
+          "means": "validator"
+        },
+        {
+          "picture": "far shore",
+          "means": "country"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six shores"
+        },
+        {
+          "fact": "germany",
+          "sets": "a tide clock set to 2027"
+        }
+      ],
+      "turn": "You believe the figure is right, but a crate comes back, and you see it happen",
+      "rule": "each shore takes one crate shape",
+      "breaks": "boats do sail; we only sandbox",
+      "first": "a crate on a quay",
+      "limit": "the boats are tied: no real network",
+      "medium": "print",
+      "odds": 0.15,
+      "materials": [
+        "wood",
+        "ink"
+      ]
+    },
+    {
+      "id": "tapestry",
+      "source": "genre",
+      "sentence": "eu-einvoice is a loom that weaves the total from the threads, because both can only show what was put in",
+      "maps": [
+        {
+          "picture": "threads",
+          "means": "lines"
+        },
+        {
+          "picture": "woven figure",
+          "means": "total"
+        },
+        {
+          "picture": "pattern card",
+          "means": "format"
+        },
+        {
+          "picture": "pulled thread",
+          "means": "error"
+        }
+      ],
+      "data": [
+        {
+          "fact": "payable",
+          "sets": "woven number"
+        },
+        {
+          "fact": "caught",
+          "sets": "stitched over number"
+        }
+      ],
+      "turn": "You believe the figure is right, but a stitched-on figure unravels, and you see it happen",
+      "rule": "woven numbers hold, stitched ones fall",
+      "breaks": "looms do not validate",
+      "first": "a shuttle",
+      "limit": "unwoven edge: network",
+      "medium": "print",
+      "odds": 0.05,
+      "materials": [
+        "thread",
+        "paper"
+      ]
+    },
+    {
+      "id": "silent",
+      "source": "genre",
+      "sentence": "eu-einvoice is the clerk in a silent film who adds every slip twice, because both trust no number handed over, and every total is added up",
+      "maps": [
+        {
+          "picture": "clerk",
+          "means": "engine"
+        },
+        {
+          "picture": "slip",
+          "means": "claimed total"
+        },
+        {
+          "picture": "ledger",
+          "means": "computed"
+        },
+        {
+          "picture": "title card",
+          "means": "rule message"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "card shows 18"
+        },
+        {
+          "fact": "payable",
+          "sets": "ledger sum"
+        }
+      ],
+      "turn": "You believe the figure is right, but the boss's figure is wrong, and you see it happen",
+      "rule": "the card speaks only in real messages",
+      "breaks": "clerks tire",
+      "first": "a slip on a desk",
+      "limit": "clerk may not post the letter",
+      "medium": "print",
+      "odds": 0.2,
+      "materials": [
+        "card",
+        "ink"
+      ]
+    },
+    {
+      "id": "weathermap",
+      "source": "genre",
+      "sentence": "eu-einvoice is a 1950s weather map of Europe's deadlines, because both show fronts arriving on dates, and every total is added up",
+      "maps": [
+        {
+          "picture": "fronts",
+          "means": "mandates"
+        },
+        {
+          "picture": "isobars",
+          "means": "formats"
+        },
+        {
+          "picture": "station",
+          "means": "invoice"
+        },
+        {
+          "picture": "storm",
+          "means": "rejection"
+        }
+      ],
+      "data": [
+        {
+          "fact": "germany",
+          "sets": "front marked 2027"
+        },
+        {
+          "fact": "formats",
+          "sets": "six stations"
+        }
+      ],
+      "turn": "You believe the figure is right, but calm paper invoices become illegal, and you see it happen",
+      "rule": "a front moves only forward",
+      "breaks": "weather is not chosen",
+      "first": "a map with a date",
+      "limit": "off-map countries stay blank",
+      "medium": "print",
+      "odds": 0.08,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "mousetrap",
+      "source": "object",
+      "sentence": "eu-einvoice is a mousetrap for the wrong figure, because both snap on the one that does not belong, and every total is added up",
+      "maps": [
+        {
+          "picture": "trap",
+          "means": "check"
+        },
+        {
+          "picture": "cheese",
+          "means": "neat total"
+        },
+        {
+          "picture": "mouse",
+          "means": "error"
+        },
+        {
+          "picture": "spring",
+          "means": "rule"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "trap set at 18"
+        },
+        {
+          "fact": "verified",
+          "sets": "traps"
+        }
+      ],
+      "turn": "You believe the figure is right, but the tidy figure springs it, and you see it happen",
+      "rule": "only wrong figures snap",
+      "breaks": "traps do not compose",
+      "first": "a number on the plate",
+      "limit": "a gap in the wall",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "wood",
+        "steel"
+      ]
+    },
+    {
+      "id": "level",
+      "source": "object",
+      "sentence": "eu-einvoice is a spirit level across the lines and the total, because both show tilt that eyes miss, and every total is added up",
+      "maps": [
+        {
+          "picture": "bubble",
+          "means": "difference"
+        },
+        {
+          "picture": "beam",
+          "means": "rules"
+        },
+        {
+          "picture": "weights",
+          "means": "lines"
+        },
+        {
+          "picture": "claim",
+          "means": "other end"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "tilt by 18"
+        },
+        {
+          "fact": "payable",
+          "sets": "level point"
+        }
+      ],
+      "turn": "You believe the figure is right, but it looked level, and you see it happen",
+      "rule": "centre means equal",
+      "breaks": "no formats",
+      "first": "a bubble off centre",
+      "limit": "ends at the border",
+      "medium": "studio",
+      "odds": 0.12,
+      "materials": [
+        "brass",
+        "glass"
+      ]
+    },
+    {
+      "id": "invoice",
+      "source": "artefact",
+      "sentence": "eu-einvoice's own invoice is a stack of real layers, because both hold a total that is added up from the lines below",
+      "maps": [
+        {
+          "picture": "the printed page",
+          "means": "the customer's view"
+        },
+        {
+          "picture": "line strips lifted off",
+          "means": "invoice lines"
+        },
+        {
+          "picture": "sum strip",
+          "means": "computed totals"
+        },
+        {
+          "picture": "XML sheet under it",
+          "means": "UBL output"
+        }
+      ],
+      "data": [
+        {
+          "fact": "payable",
+          "sets": "the sum strip"
+        },
+        {
+          "fact": "formats",
+          "sets": "sheets under"
+        }
+      ],
+      "turn": "You believe the page is one thing, then it comes apart into lines that are added again",
+      "rule": "nothing exists without a line under it",
+      "breaks": "paper does not compute",
+      "first": "the finished invoice",
+      "limit": "no sheet goes to the network",
+      "medium": "print",
+      "odds": 0.2,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "diff",
+      "source": "artefact",
+      "sentence": "eu-einvoice is the two figures of a received file set side by side, because both are about one total added up again",
+      "maps": [
+        {
+          "picture": "big 2486.56",
+          "means": "file claim"
+        },
+        {
+          "picture": "big 2468.56",
+          "means": "added lines"
+        },
+        {
+          "picture": "two swapping digits",
+          "means": "the 18"
+        },
+        {
+          "picture": "rule id",
+          "means": "BR-CO-16"
+        }
+      ],
+      "data": [
+        {
+          "fact": "caught",
+          "sets": "18 euros"
+        },
+        {
+          "fact": "payable",
+          "sets": "the lower figure"
+        }
+      ],
+      "turn": "You believe both figures are the same number, then the 8 and 6 change places",
+      "rule": "only the added figure stays lit",
+      "breaks": "type alone shows one check",
+      "first": "a single big figure",
+      "limit": "network figure never appears",
+      "medium": "print",
+      "odds": 0.4,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    }
+  ],
+  "out": []
+}

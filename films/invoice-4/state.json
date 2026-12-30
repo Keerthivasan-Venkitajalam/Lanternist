@@ -1,0 +1,558 @@
+{
+  "film": "eu-einvoice",
+  "seed": 977535333,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 1,
+    "script": 1,
+    "world": 3,
+    "seen-paid": 1,
+    "seen-name": 1,
+    "seen-whole": 1,
+    "seen-lines": 0,
+    "seen-screen": 0,
+    "seen-write": 1,
+    "seen-last": 1,
+    "sound": 1,
+    "review": 3,
+    "seen-swap": 1,
+    "seen-friday": 1
+  },
+  "takes": {
+    "friday": [
+      {
+        "n": 1,
+        "hash": "ee853cec4940",
+        "hard": 11,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "a1eb82dea09f",
+        "hard": 10,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "78c9235b651c",
+        "hard": 4,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "e85a420b5559",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "c63aa82a0a9b",
+        "hard": 8,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "ed840684f84b",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 7,
+        "hash": "2b4cde991b6f",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 8,
+        "hash": "149e89a913b1",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "paid": [
+      {
+        "n": 1,
+        "hash": "a660278105bc",
+        "hard": 8,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "47222a26ab2c",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "62271079b65a",
+        "hard": 4,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "428b61f08df2",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "3c2ab6366a80",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e2173e4610d4",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "52f5d8355e33",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "be3c4342afc6",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "370a8ad6a5c9",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "805bb36dd299",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "lines": [
+      {
+        "n": 1,
+        "hash": "d8c966d8b72c",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "swap": [
+      {
+        "n": 1,
+        "hash": "015b893a08cd",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "45b22a09dff9",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "28970841140c",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "4871858c192d",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "screen": [
+      {
+        "n": 1,
+        "hash": "772c936d3bff",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "write": [
+      {
+        "n": 1,
+        "hash": "d8859ee5be98",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "84e4c1305a14",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "88caafa405ea",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "last": [
+      {
+        "n": 1,
+        "hash": "eb378064e334",
+        "hard": 8,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "5a61990dcc0a",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "bd1a86d35083",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "91bfac6990e3",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "friday": "149e89a913b1",
+    "paid": "428b61f08df2",
+    "name": "be3c4342afc6",
+    "lines": "d8c966d8b72c",
+    "write": "88caafa405ea",
+    "last": "91bfac6990e3",
+    "whole": "805bb36dd299",
+    "swap": "4871858c192d",
+    "screen": "772c936d3bff"
+  },
+  "results": [
+    {
+      "a": "friday",
+      "b": "firstday",
+      "winner": "friday",
+      "why": "Money about to leave is felt at once; unreadable code is not."
+    },
+    {
+      "a": "phone",
+      "b": "firstday",
+      "winner": "phone",
+      "why": "Somebody is waiting for an answer, so the fault has a consequence."
+    },
+    {
+      "a": "phone",
+      "b": "pharmacy",
+      "winner": "phone",
+      "why": "A real refused file and rule number are the mechanism; drawers are only mood."
+    },
+    {
+      "a": "clock",
+      "b": "pharmacy",
+      "winner": "clock",
+      "why": "Gears against face force the surprise."
+    },
+    {
+      "a": "clock",
+      "b": "archaeo",
+      "winner": "clock",
+      "why": "The face and the gears can disagree visibly without sound."
+    },
+    {
+      "a": "seam",
+      "b": "archaeo",
+      "winner": "seam",
+      "why": "Measuring against a tag is clearer than brushing sand."
+    },
+    {
+      "a": "seam",
+      "b": "ticketroll",
+      "winner": "ticketroll",
+      "why": "A till roll really is lines followed by a sum."
+    },
+    {
+      "a": "silent",
+      "b": "ticketroll",
+      "winner": "ticketroll",
+      "why": "The roll shows the adding itself rather than saying it on a card."
+    },
+    {
+      "a": "silent",
+      "b": "botanic",
+      "winner": "silent",
+      "why": "Swapped digits caught is a turn; a plate caption is not."
+    },
+    {
+      "a": "xray",
+      "b": "botanic",
+      "winner": "xray",
+      "why": "It is the product's own real file and output."
+    },
+    {
+      "a": "xray",
+      "b": "name",
+      "winner": "xray",
+      "why": "A true line of XML beats a postal metaphor."
+    },
+    {
+      "a": "mill",
+      "b": "name",
+      "winner": "mill",
+      "why": "The counting table at least does the adding."
+    },
+    {
+      "a": "mill",
+      "b": "tape",
+      "winner": "tape",
+      "why": "The invoice table adding itself needs no new world."
+    },
+    {
+      "a": "digits",
+      "b": "tape",
+      "winner": "tape",
+      "why": "The running sum column shows why the numbers differ."
+    },
+    {
+      "a": "digits",
+      "b": "friday",
+      "winner": "friday",
+      "why": "A person and a payment make the two numbers matter."
+    },
+    {
+      "a": "pharmacy",
+      "b": "friday",
+      "winner": "friday",
+      "why": "Somebody can feel the loss."
+    },
+    {
+      "a": "firstday",
+      "b": "clock",
+      "winner": "firstday",
+      "why": "It shows the real screen of the product."
+    },
+    {
+      "a": "archaeo",
+      "b": "phone",
+      "winner": "phone",
+      "why": "It has a person who needs something now."
+    },
+    {
+      "a": "pharmacy",
+      "b": "seam",
+      "winner": "seam",
+      "why": "The tape measure disagreeing with the tag is visible without sound."
+    },
+    {
+      "a": "ticketroll",
+      "b": "clock",
+      "winner": "ticketroll",
+      "why": "Printed lines and sum are literally the decision."
+    },
+    {
+      "a": "archaeo",
+      "b": "silent",
+      "winner": "silent",
+      "why": "The swap is a turn a stranger gets."
+    },
+    {
+      "a": "botanic",
+      "b": "seam",
+      "winner": "seam",
+      "why": "Measurement can break the label."
+    },
+    {
+      "a": "ticketroll",
+      "b": "xray",
+      "winner": "ticketroll",
+      "why": "The adding is seen happening, not only its result."
+    }
+  ],
+  "let": [],
+  "concept": "friday",
+  "dealt": [
+    {
+      "row": "words",
+      "not": "set",
+      "but": "stamped"
+    },
+    {
+      "row": "clock",
+      "not": "smooth",
+      "but": "eights"
+    },
+    {
+      "row": "music",
+      "not": "song",
+      "but": "canon"
+    }
+  ],
+  "worldShown": "dbbe621cb831",
+  "away": [
+    "friday"
+  ],
+  "bright": {
+    "paid": [
+      0.3544438316994887,
+      0.39309603077327365,
+      0.4062882965687094
+    ],
+    "name": [
+      0.3147987132352874,
+      0.4281026688452004,
+      0.443257421024069
+    ],
+    "lines": [
+      0.3190540350399462,
+      0.35580209468047386,
+      0.3582817038852136
+    ],
+    "whole": [
+      0.587268666031102,
+      0.6853553694625679,
+      0.6960078522148722
+    ],
+    "swap": [
+      0.40785763888889687,
+      0.5544197303924093,
+      0.5651202909405001
+    ],
+    "screen": [
+      0.524893972403785,
+      0.5590587327524811,
+      0.5703409018698206
+    ],
+    "write": [
+      0.44995878721858507,
+      0.5520435049020405,
+      0.5030026892700568
+    ],
+    "friday": [
+      0.41720988789043595,
+      0.5023071441539336,
+      0.5255327251270322
+    ],
+    "last": [
+      0.3912428853486209,
+      0.545505060820538,
+      0.5875549881989933
+    ]
+  },
+  "views": {
+    "paid": {
+      "yaw": 12,
+      "pitch": 57.8228533182011,
+      "wide": 1.3043528943627605,
+      "at": [
+        0.72,
+        0,
+        0.3
+      ],
+      "set": ""
+    },
+    "name": {
+      "yaw": -21.547619504093632,
+      "pitch": 37.033332694268914,
+      "wide": 1.5868470890479478,
+      "at": [
+        0.04,
+        0.07483333652865543,
+        -0.5032142925614045
+      ],
+      "set": ""
+    },
+    "lines": {
+      "yaw": -7.668836982971243,
+      "pitch": 66.33116301702876,
+      "wide": 1.3408219154043868,
+      "at": [
+        0.04,
+        0,
+        -0.0984092944039935
+      ],
+      "set": ""
+    },
+    "whole": {
+      "yaw": -3.962827685107667,
+      "pitch": 45.03717231489233,
+      "wide": 3.4,
+      "at": [
+        0,
+        0.15,
+        -0.3
+      ],
+      "set": ""
+    },
+    "swap": {
+      "yaw": -3.5511254027104378,
+      "pitch": 65.26516612971942,
+      "wide": 3.0681297812155255,
+      "at": [
+        3.2,
+        0,
+        -0.23632583064859708
+      ],
+      "set": ""
+    },
+    "screen": {
+      "yaw": -0.6294756578088943,
+      "pitch": 0.6573689144522236,
+      "wide": 1.804387278461263,
+      "at": [
+        0.05,
+        0.82,
+        -0.7
+      ],
+      "set": ""
+    },
+    "write": {
+      "yaw": 0.675277058026964,
+      "pitch": 0.668819264506741,
+      "wide": 1.8058932851465814,
+      "at": [
+        0.05,
+        0.82,
+        -0.7
+      ],
+      "set": ""
+    },
+    "friday": {
+      "yaw": -10,
+      "pitch": 54.13191998603897,
+      "wide": 2.1297927848781844,
+      "at": [
+        -0.23219080188473884,
+        0,
+        0.13472320055844114
+      ],
+      "set": ""
+    },
+    "last": {
+      "yaw": -0.06657354841538043,
+      "pitch": 68,
+      "wide": 3.334409429984534,
+      "at": [
+        0.02,
+        0,
+        -0.03
+      ],
+      "set": ""
+    }
+  },
+  "draft": "6135807aaed5",
+  "weakest": {},
+  "reviewed": "6135807aaed5",
+  "known": [
+    "whole: a list: small envelopes and a tests card",
+    "write: a second proof that adds less than the first",
+    "screen: the whole page is only readable once the finding comes forward"
+  ]
+}

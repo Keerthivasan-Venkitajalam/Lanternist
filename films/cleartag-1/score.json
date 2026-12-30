@@ -1,0 +1,70 @@
+{
+  "chords": [
+    1,
+    6,
+    4,
+    5
+  ],
+  "scenes": {
+    "tray": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "belief": {
+      "play": [
+        "musicbox"
+      ],
+      "energy": 1
+    },
+    "name": {
+      "play": [
+        "felt",
+        "musicbox"
+      ],
+      "energy": 1
+    },
+    "lift": {
+      "play": [
+        "felt"
+      ],
+      "energy": 2
+    },
+    "rows": {
+      "play": [
+        "musicbox"
+      ],
+      "energy": 3
+    },
+    "untouched": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "code": {
+      "play": [
+        "musicbox"
+      ],
+      "energy": 1
+    },
+    "test": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "limits": {
+      "play": [],
+      "energy": 0
+    },
+    "return": {
+      "play": [
+        "felt",
+        "musicbox"
+      ],
+      "energy": 2
+    }
+  }
+}

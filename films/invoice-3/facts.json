@@ -1,0 +1,136 @@
+{
+  "product": "eu-einvoice",
+  "address": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+  "mechanism": {
+    "input": "One invoice as plain JSON, or a received e-invoice file",
+    "decision": "It never trusts a total: it adds the lines again with exact decimals and applies the rules",
+    "at": "src/app.ts:311",
+    "output": "An e-invoice the official validators accept, or the sentence saying which number is wrong",
+    "usual": "A file that looks right gets paid as written",
+    "surprise": "Two swapped digits, 2486.56 for 2468.56, are caught by name",
+    "verb": "recounts"
+  },
+  "whole": {
+    "now": "From 1 January 2027 more businesses in Germany, Croatia, Poland and Slovakia have to issue or send structured e-invoices",
+    "does": "You give it one JSON invoice and it writes the e-invoice each EU market asks for, and checks the ones you receive.",
+    "can": [
+      "formats",
+      "onejson",
+      "checkin",
+      "studio",
+      "verified",
+      "offline"
+    ]
+  },
+  "facts": [
+    {
+      "id": "formats",
+      "says": "Peppol, XRechnung, Factur-X, Croatian eRačun, Romanian and Polish formats",
+      "file": "README.md",
+      "quote": "Peppol BIS, XRechnung, Factur-X/ZUGFeRD, Croatia's eRačun, Romania's CIUS-RO and Poland's KSeF FA(3), checked against the official validators"
+    },
+    {
+      "id": "onejson",
+      "says": "Send one simple JSON invoice; the engine computes every total",
+      "file": "README.md",
+      "quote": "Clients send one simple JSON invoice; the engine computes every total and the VAT breakdown with exact decimal arithmetic"
+    },
+    {
+      "id": "checkin",
+      "says": "Drop in a received file and see whether totals match lines",
+      "file": "README.md",
+      "quote": "Drop in a received UBL, CII or Factur-X PDF and see the invoice itself, whether it follows the rules, and whether its totals match its lines."
+    },
+    {
+      "id": "swap",
+      "says": "A file says 2486.56 while its lines add up to 2468.56",
+      "number": "2486.56",
+      "file": "README.md",
+      "quote": "rule BR-CO-16 reports that the file says 2486.56 while its lines add up to 2468.56"
+    },
+    {
+      "id": "studio",
+      "says": "A studio that checks every rule while you type, in plain words",
+      "file": "README.md",
+      "quote": "**Every rule is checked while you type.** Empty fields are listed as \"to fill in\", mistakes as \"to correct\"."
+    },
+    {
+      "id": "verified",
+      "says": "415 tests check output against the official artefacts",
+      "number": "415",
+      "file": "README.md",
+      "quote": "The test suite (415 tests) checks generated invoices against the official artefacts, not just against itself"
+    },
+    {
+      "id": "offline",
+      "says": "The Studio builds into one file that makes no network requests",
+      "number": "1 MB",
+      "file": "README.md",
+      "quote": "It is one file of about 1 MB (a quarter of it the Croatian product codes) that makes no network requests"
+    },
+    {
+      "id": "exact",
+      "says": "Totals use exact decimal arithmetic",
+      "file": "src/decimal.ts",
+      "quote": "// Exact decimal arithmetic for invoice amounts."
+    },
+    {
+      "id": "mismatch",
+      "says": "The message names what the file says and what its lines add up to",
+      "file": "src/app.ts",
+      "quote": "message: `The file says ${formatCents(stated)}, but its lines add up to ${formatCents(computed)}.`,"
+    },
+    {
+      "id": "de",
+      "says": "Germany: issuing from 1 January 2027 above 800,000 euro turnover",
+      "number": "2027",
+      "file": "README.md",
+      "quote": "Issuing from 1 January 2027 above €800,000 turnover in the year before"
+    },
+    {
+      "id": "mit",
+      "says": "It is MIT licensed",
+      "file": "README.md",
+      "quote": "MIT. Third-party components are listed in [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md)."
+    }
+  ],
+  "pictures": [
+    {
+      "file": "docs/studio-check-light.png",
+      "shows": "A received invoice, and beside it: 1 problem found, the file says 2486.56 but its lines add up to 2468.56"
+    },
+    {
+      "file": "docs/studio-light.png",
+      "shows": "The studio: a form on the left, the finished invoice on the right, Every rule passes"
+    },
+    {
+      "file": "docs/studio-croatia.png",
+      "shows": "A Croatian invoice: typing Croatian words finds official product codes"
+    },
+    {
+      "file": "docs/studio-check-dark.png",
+      "shows": "The same check in dark mode"
+    }
+  ],
+  "limits": [
+    {
+      "id": "peppolnet",
+      "says": "It does not send on the real Peppol network by itself; you plug in a certified Access Point",
+      "file": "README.md",
+      "quote": "That requires a certified Access Point"
+    },
+    {
+      "id": "live",
+      "says": "The Romanian and Polish clients have never talked to the real services",
+      "file": "README.md",
+      "quote": "The ANAF and KSeF clients have not talked to the real services"
+    },
+    {
+      "id": "france",
+      "says": "French platform connection and French-specific rules are not implemented",
+      "file": "README.md",
+      "quote": "so neither was implemented"
+    }
+  ],
+  "scene": "A desk at the end of December: an invoice that looks perfectly right, eighteen euros wrong, and a program that adds its lines again and says so."
+}

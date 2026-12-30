@@ -1,0 +1,506 @@
+{
+ "title": "Eighteen euros",
+ "bpm": 96,
+ "silent": "Somebody pays an invoice on Friday as printed, but nobody added the lines. eu-einvoice adds it up again: the lines make 18 euros less. It turns one invoice into six national formats, checks received ones, is free and MIT, and the real screen names the fault with its rule number.",
+ "scenes": [
+  {
+   "id": "friday",
+   "beats": 8,
+   "job": "open",
+   "sees": "A dark blue desk under an evening lamp. A printed invoice lies on it, its total large in black: 2,486.56. A pen and a payment slip wait beside it.",
+   "changes": "The lamp light settles on the total.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Friday evening. One invoice left."
+    }
+   ],
+   "words": [
+    {
+     "text": "Friday, 17:00. One invoice left.",
+     "from": 0.3,
+     "to": 5,
+     "at": "top-left",
+     "role": "title"
+    },
+    {
+     "text": "Example data, made-up companies.",
+     "from": 0.2,
+     "to": 2.4,
+     "at": "bottom-left",
+     "role": "small"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "paper"
+    },
+    {
+     "at": 2.4,
+     "sound": "tick"
+    }
+   ]
+  },
+  {
+   "id": "paid",
+   "beats": 16,
+   "job": "break",
+   "sees": "The payment slip beside the invoice. The number on the invoice is copied onto the slip, digit by digit, then a rubber stamp says PAID.",
+   "changes": "The wrong amount becomes a payment.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "It says 2,486.56.",
+     "fact": [
+      "rulerun"
+     ],
+     "say": "It says two thousand four hundred eighty six, fifty six."
+    },
+    {
+     "at": 4.55,
+     "text": "So that is what you pay."
+    },
+    {
+     "at": 7.3,
+     "text": "The lines were never added up.",
+     "fact": [
+      "example"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "You pay what the file says.",
+     "from": 0.4,
+     "to": 5.8,
+     "at": "bottom-left",
+     "role": "title"
+    },
+    {
+     "text": "The lines were not added up.",
+     "from": 6.6,
+     "to": 10,
+     "at": "bottom-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.9,
+     "sound": "key",
+     "times": 6,
+     "every": 0.3
+    },
+    {
+     "at": 5.2,
+     "sound": "stamp",
+     "loud": 1.2
+    },
+    {
+     "at": 7.0,
+     "sound": "wrong",
+     "loud": 0.6
+    }
+   ],
+   "link": "so the number on the page goes straight to the bank"
+  },
+  {
+   "id": "name",
+   "beats": 8,
+   "job": "name",
+   "sees": "The same desk before the payment. A small adding machine stands by the invoice and its narrow tape starts to come out, printed in green.",
+   "changes": "The tape starts to move.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "But eu-einvoice adds it up again.",
+     "say": "But E U e invoice adds it up again."
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice adds it up again.",
+     "from": 0.5,
+     "to": 5,
+     "at": "top-left",
+     "role": "display"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "sound": "switch"
+    },
+    {
+     "at": 1.2,
+     "sound": "motor"
+    },
+    {
+     "at": 1.4,
+     "sound": "clack",
+     "times": 6,
+     "every": 0.35
+    }
+   ],
+   "link": "but before anything is paid, something else adds"
+  },
+  {
+   "id": "whole",
+   "beats": 28,
+   "job": "whole",
+   "sees": "The tape from the machine runs to six envelopes laid in a fan, each labelled with its country format. Then one envelope comes back to the machine and is checked. A small screen stands behind; a box of 415 ticks by the lamp.",
+   "changes": "One invoice becomes six, one comes back.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "One simple invoice goes in.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 2.7,
+     "text": "Out come six national formats.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 5.6,
+     "text": "It checks the ones you receive.",
+     "fact": [
+      "check"
+     ]
+    },
+    {
+     "at": 8.2,
+     "text": "It has a studio in the browser.",
+     "fact": [
+      "studio"
+     ]
+    },
+    {
+     "at": 10.6,
+     "text": "It does the sums exactly.",
+     "fact": [
+      "totals"
+     ]
+    },
+    {
+     "at": 12.8,
+     "text": "Official rules test it.",
+     "fact": [
+      "verified"
+     ]
+    },
+    {
+     "at": 15,
+     "text": "And it is free.",
+     "fact": [
+      "mit"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "One invoice in. Six formats out.",
+     "from": 0.4,
+     "to": 6,
+     "at": "top-left",
+     "role": "title"
+    },
+    {
+     "text": "It checks the ones you receive.",
+     "from": 6.5,
+     "to": 9.8,
+     "at": "top-left",
+     "role": "title"
+    },
+    {
+     "text": "Free, open source, MIT licence.",
+     "from": 11.5,
+     "to": 17,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 3.0,
+     "sound": "paper",
+     "times": 6,
+     "every": 0.3
+    },
+    {
+     "at": 7.2,
+     "sound": "whoosh"
+    },
+    {
+     "at": 9.0,
+     "sound": "tick"
+    }
+   ],
+   "link": "so the same machine writes invoices as well as checking them"
+  },
+  {
+   "id": "lines",
+   "beats": 16,
+   "job": "part",
+   "sees": "Close on the tape. It prints the two invoice lines and their VAT in green, one by one, and draws the sum.",
+   "changes": "Each line lands on the tape and the sum grows.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "So it ignores the printed total.",
+     "fact": [
+      "totals"
+     ]
+    },
+    {
+     "at": 3.4,
+     "text": "It works out every line, with VAT.",
+     "fact": [
+      "totals"
+     ]
+    },
+    {
+     "at": 6.6,
+     "text": "To the exact cent.",
+     "fact": [
+      "totals"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "The lines decide, not the total.",
+     "from": 0.4,
+     "to": 10,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1.0,
+     "sound": "clack",
+     "times": 5,
+     "every": 1.2
+    },
+    {
+     "at": 7.4,
+     "sound": "chime"
+    }
+   ],
+   "link": "so it works the total out from the lines alone"
+  },
+  {
+   "id": "swap",
+   "beats": 12,
+   "job": "turn",
+   "sees": "The black total 2,486.56 on the invoice and the green 2,468.56 on the tape, side by side and huge. The 8 and the 6 change places.",
+   "changes": "Two digits trade places and the two numbers match, then part again.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "But look. Two digits, swapped.",
+     "fact": [
+      "example"
+     ]
+    },
+    {
+     "at": 4,
+     "text": "Eighteen euros that were never owed.",
+     "fact": [
+      "example"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "18 euros too much.",
+     "from": 3.6,
+     "to": 7.5,
+     "at": "top",
+     "role": "display"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1.6,
+     "sound": "whoosh"
+    },
+    {
+     "at": 2.4,
+     "sound": "clack"
+    },
+    {
+     "at": 3.8,
+     "sound": "thud"
+    }
+   ],
+   "link": "but the two numbers differ by one small slip"
+  },
+  {
+   "id": "screen",
+   "beats": 20,
+   "job": "proof",
+   "sees": "A lit screen on the desk shows the real Check a file page. The camera comes close to the panel: 1 problem found, amount to pay, BR-CO-16.",
+   "changes": "The camera moves from the whole page to the finding.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "So here is the real screen.",
+     "fact": [
+      "check"
+     ]
+    },
+    {
+     "at": 3.4,
+     "text": "It shows the invoice, and what is wrong.",
+     "fact": [
+      "studio"
+     ]
+    },
+    {
+     "at": 7,
+     "text": "With the official rule number.",
+     "fact": [
+      "rulerun"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "The real screen, a received invoice.",
+     "from": 0.3,
+     "to": 3.0,
+     "at": "top-left",
+     "role": "line"
+    },
+    {
+     "text": "The broken rule is named.",
+     "from": 6.4,
+     "to": 12.5,
+     "at": "top-left",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "sound": "switch"
+    },
+    {
+     "at": 3.4,
+     "sound": "tick"
+    }
+   ],
+   "link": "so you see it before you pay"
+  },
+  {
+   "id": "write",
+   "beats": 16,
+   "job": "proof",
+   "sees": "The same screen shows the Studio writing an invoice: the form, the finished invoice, and the green line Every rule passes.",
+   "changes": "The camera goes to the green line.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Writing your own? Rules are checked as you type.",
+     "fact": [
+      "studio"
+     ]
+    },
+    {
+     "at": 4.6,
+     "text": "Sending over Peppol needs a certified partner.",
+     "fact": [
+      "peppol"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Writing one? Checked as you type.",
+     "from": 0.4,
+     "to": 2.3,
+     "at": "top-left",
+     "role": "line"
+    },
+    {
+     "text": "Peppol sending needs a certified partner.",
+     "from": 5.2,
+     "to": 10,
+     "at": "top-left",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "page"
+    },
+    {
+     "at": 4.0,
+     "sound": "chime"
+    }
+   ],
+   "link": "so the same checks guard what you send",
+   "proof": true
+  },
+  {
+   "id": "last",
+   "beats": 12,
+   "job": "return",
+   "sees": "The first desk again. The payment slip now reads 2,468.56 in green, the tape lies beside the invoice. The name is large above, with the address.",
+   "changes": "The slip holds the right number.",
+   "says": [
+    {
+     "at": 0.8,
+     "text": "Add it up before you pay it."
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 2.6,
+     "to": 7.5,
+     "at": "top",
+     "role": "display"
+    },
+    {
+     "text": "E-invoices, added up and checked.",
+     "from": 3.1,
+     "to": 7.5,
+     "at": "top",
+     "role": "line"
+    },
+    {
+     "text": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+     "from": 3.6,
+     "to": 7.5,
+     "at": "bottom",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.4,
+     "sound": "paper"
+    },
+    {
+     "at": 1.0,
+     "sound": "stamp"
+    },
+    {
+     "at": 3,
+     "sound": "chime",
+     "loud": 0.6
+    }
+   ],
+   "link": "so the next Friday ends differently"
+  }
+ ]
+}

@@ -1,0 +1,74 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "studio",
+  "colours": {
+    "enamel": "#14433f",
+    "brass": "#b58a3c",
+    "card": "#dcd3b8",
+    "steel": "#5d6a70",
+    "flag": "#e2462a"
+  },
+  "ink": "#f4f1e6",
+  "quiet": "#b9c6c2",
+  "accent": "#ff6a45",
+  "ground": "#17302f",
+  "fonts": {
+    "head": "Big Shoulders",
+    "body": "Hanken Grotesk",
+    "code": "IBM Plex Mono"
+  },
+  "weights": {
+    "head": 800,
+    "body": 500
+  },
+  "light": {
+    "from": "window",
+    "key": {
+      "yaw": -48,
+      "pitch": 38,
+      "size": 0.25,
+      "power": 1.5,
+      "colour": "#fff1da"
+    },
+    "sky": {
+      "power": 0.45
+    },
+    "exposure": 1
+  },
+  "room": {
+    "kind": "cove",
+    "colour": "#1d3836",
+    "surface": "plaster",
+    "wall": "#17302f"
+  },
+  "way": {
+    "picture": "film",
+    "lens": "long",
+    "clock": "smooth",
+    "camera": "still",
+    "words": "stamped",
+    "music": "machine",
+    "size": "real"
+  },
+  "kept_because": {
+    "clock": "a needle that settles has to move without steps, or it looks like it is jumping",
+    "picture": "brass, enamel and printed card are only worth looking at in real light and depth"
+  },
+  "materials": [
+    "brass",
+    "dark green enamel",
+    "printed card",
+    "painted steel"
+  ],
+  "hero": "a small weighbridge: a thick painted-steel plate with a worn brass edge and bolts, sunk a little into a plank table; beside it an enamel dial with a brass bezel whose needle sits slightly bent, and a counter that shows the figure",
+  "rule": "only the scale writes totals",
+  "instruments": [
+    "marimba",
+    "organ"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "dorian"
+  }
+}

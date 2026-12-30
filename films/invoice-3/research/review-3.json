@@ -1,0 +1,30 @@
+{
+  "does": "It writes one JSON invoice out in six national e-invoice formats, and adds up a received invoice to name the total that is wrong.",
+  "does_not": "It does not connect to France's platform, and it needs a certified provider to send on Peppol.",
+  "remember": "2,486.56 over 2,468.56 with 86 and 68 ringed in red pencil.",
+  "bored": {
+    "scene": "formats",
+    "why": "It still shows six sheets again, now with a country under each."
+  },
+  "advert": "Free, open source European e-invoices",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "formats",
+      "why": "Visually close to the six sheets of the whole scene.",
+      "change": "Would show each format's own file."
+    },
+    {
+      "scene": "proofs",
+      "why": "A stack says many tests, not what they check.",
+      "change": "Would name the official validators on the sheets."
+    },
+    {
+      "scene": "whole",
+      "why": "Five jobs in fifteen seconds go by fast without a voice.",
+      "change": "Would give it more time."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "Every scene reads with the sound off, the facts shown are quoted from the project, the real screens are large, and both limits are on screen; what is left is taste."
+}

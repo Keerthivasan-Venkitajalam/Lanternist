@@ -1,0 +1,585 @@
+{
+ "concepts": [
+  {
+   "id": "tape",
+   "source": "object",
+   "sentence": "The engine is a ticket roll in an adding machine, because both add up the lines themselves instead of taking a typed total.",
+   "maps": [
+    {
+     "picture": "a line printed on the roll",
+     "means": "one invoice line"
+    },
+    {
+     "picture": "the machine pulling a rule across the paper",
+     "means": "the engine adding"
+    },
+    {
+     "picture": "the total that prints by itself",
+     "means": "the computed amount due"
+    },
+    {
+     "picture": "the roll tearing off",
+     "means": "the finished file"
+    }
+   ],
+   "data": [
+    {
+     "fact": "run",
+     "sets": "2468.56: the figure the roll prints"
+    },
+    {
+     "fact": "tests",
+     "sets": "415: the length of the roll in marks"
+    }
+   ],
+   "turn": "A clerk has already written a total by hand beside it; the printed one differs.",
+   "rule": "Only the machine writes below the rule.",
+   "breaks": "A roll has no rules to refuse with.",
+   "first": "An empty roll with no total key.",
+   "limit": "A torn end: it prints but posts nothing.",
+   "medium": "print",
+   "materials": [
+    "paper",
+    "ink"
+   ],
+   "odds": 0.5
+  },
+  {
+   "id": "balance",
+   "source": "object",
+   "sentence": "The engine is a brass balance, because both only rest when the lines really equal the total.",
+   "maps": [
+    {
+     "picture": "a weight sized by its amount",
+     "means": "a line or a VAT sum"
+    },
+    {
+     "picture": "the other pan",
+     "means": "the stated total"
+    },
+    {
+     "picture": "the beam level",
+     "means": "a matching file"
+    },
+    {
+     "picture": "the beam tipped",
+     "means": "rule BR-CO-16"
+    }
+   ],
+   "data": [
+    {
+     "fact": "run",
+     "sets": "1900 and 159.96: weight sizes"
+    },
+    {
+     "fact": "eighteen",
+     "sets": "18: the small weight that tips it"
+    }
+   ],
+   "turn": "Two totals with the same digits look equal and the beam still tips.",
+   "rule": "Level means passed.",
+   "breaks": "Weights cannot show a missing buyer reference.",
+   "first": "Two weights lowered on one pan.",
+   "limit": "A pan hanging with no parcel to the post.",
+   "medium": "studio",
+   "materials": [
+    "brass",
+    "walnut"
+   ],
+   "odds": 0.45
+  },
+  {
+   "id": "customs",
+   "source": "trade",
+   "sentence": "The engine is a customs officer, because both add up the lines themselves and give no file when a rule is broken.",
+   "maps": [
+    {
+     "picture": "the open suitcase",
+     "means": "the invoice lines"
+    },
+    {
+     "picture": "the declaration form",
+     "means": "the stated total"
+    },
+    {
+     "picture": "the officer counting",
+     "means": "recomputing"
+    },
+    {
+     "picture": "the barrier",
+     "means": "422"
+    }
+   ],
+   "data": [
+    {
+     "fact": "caught",
+     "sets": "2486.56: written on the form"
+    },
+    {
+     "fact": "run",
+     "sets": "2468.56: counted on the table"
+    }
+   ],
+   "turn": "The form looks correct; the count says otherwise.",
+   "rule": "Only what is on the table counts.",
+   "breaks": "An officer can be persuaded; the engine cannot.",
+   "first": "A form sliding across a counter.",
+   "limit": "The barrier opens onto a painted road: sandbox only.",
+   "medium": "print",
+   "materials": [
+    "card",
+    "ink"
+   ],
+   "odds": 0.25
+  },
+  {
+   "id": "signaller",
+   "source": "trade",
+   "sentence": "The engine is a railway signaller with an interlocking frame, because both cannot give the clear signal while one lever is wrong.",
+   "maps": [
+    {
+     "picture": "a lever",
+     "means": "one rule"
+    },
+    {
+     "picture": "the locking bars",
+     "means": "the order of checks"
+    },
+    {
+     "picture": "the signal arm",
+     "means": "file or no file"
+    },
+    {
+     "picture": "the lever number plate",
+     "means": "the rule number"
+    }
+   ],
+   "data": [
+    {
+     "fact": "tests",
+     "sets": "415: rivets counted along the frame"
+    },
+    {
+     "fact": "refuses",
+     "sets": "422: the number on the signal post"
+    }
+   ],
+   "turn": "All levers look thrown; one is a hair short and the arm will not drop.",
+   "rule": "The arm moves only when every lever does.",
+   "breaks": "Levers do no arithmetic.",
+   "first": "A signal arm at danger over an empty track.",
+   "limit": "The track ends at a buffer: nothing goes out.",
+   "medium": "studio",
+   "materials": [
+    "iron",
+    "brass"
+   ],
+   "odds": 0.08
+  },
+  {
+   "id": "stereo",
+   "source": "genre",
+   "sentence": "The check is a stereoscope card of one invoice seen twice, because both add the lines again and show the one figure that the file has wrong.",
+   "maps": [
+    {
+     "picture": "left view",
+     "means": "what the file says"
+    },
+    {
+     "picture": "right view",
+     "means": "what its lines add up to"
+    },
+    {
+     "picture": "the fused picture",
+     "means": "all that agrees"
+    },
+    {
+     "picture": "the digits that shimmer",
+     "means": "the mismatch"
+    }
+   ],
+   "data": [
+    {
+     "fact": "caught",
+     "sets": "2486.56: left print"
+    },
+    {
+     "fact": "run",
+     "sets": "2468.56: right print"
+    }
+   ],
+   "turn": "The views look identical; fused, two digits jump forward.",
+   "rule": "Whatever floats is wrong.",
+   "breaks": "A stereoscope does not refuse anything.",
+   "first": "A sepia card with two small invoices.",
+   "limit": "The card is a picture, not a sent letter.",
+   "medium": "print",
+   "materials": [
+    "sepia card",
+    "ink"
+   ],
+   "odds": 0.05
+  },
+  {
+   "id": "safety",
+   "source": "genre",
+   "sentence": "The API is an airline safety card for an invoice, because both hand over nothing while one rule is broken.",
+   "maps": [
+    {
+     "picture": "numbered panels",
+     "means": "the checks in order"
+    },
+    {
+     "picture": "the figure",
+     "means": "the sender"
+    },
+    {
+     "picture": "the crossed-out panel",
+     "means": "a broken rule"
+    },
+    {
+     "picture": "the slide",
+     "means": "the finished file"
+    }
+   ],
+   "data": [
+    {
+     "fact": "refuses",
+     "sets": "422: panel number"
+    },
+    {
+     "fact": "tests",
+     "sets": "415: drills rehearsed"
+    }
+   ],
+   "turn": "The calm figure hands in a total and is crossed out for it.",
+   "rule": "A red cross stops the sequence.",
+   "breaks": "Cards do not compute.",
+   "first": "A card pulled from a seat pocket.",
+   "limit": "A panel showing a sea that is only painted.",
+   "medium": "print",
+   "materials": [
+    "laminate card",
+    "flat inks"
+   ],
+   "odds": 0.07
+  },
+  {
+   "id": "cloakroom",
+   "source": "place",
+   "sentence": "The engine is a cloakroom, because both give back only what matches the ticket exactly.",
+   "maps": [
+    {
+     "picture": "the coat",
+     "means": "the invoice"
+    },
+    {
+     "picture": "the ticket number",
+     "means": "the rule"
+    },
+    {
+     "picture": "the hook",
+     "means": "the field path"
+    },
+    {
+     "picture": "the refusal",
+     "means": "no file"
+    }
+   ],
+   "data": [
+    {
+     "fact": "refuses",
+     "sets": "422: the ticket"
+    },
+    {
+     "fact": "computes",
+     "sets": "9: coats on the rail"
+    }
+   ],
+   "turn": "A ticket with two digits swapped fetches no coat.",
+   "rule": "Numbers must match.",
+   "breaks": "A cloakroom does not add.",
+   "first": "A rail of coats.",
+   "limit": "The back door is bricked: no network.",
+   "medium": "studio",
+   "materials": [
+    "wool",
+    "wood"
+   ],
+   "odds": 0.04
+  },
+  {
+   "id": "observatory",
+   "source": "place",
+   "sentence": "The check is an observatory, because both add up the lines themselves before believing the total the file claims.",
+   "maps": [
+    {
+     "picture": "the computed cross-hair",
+     "means": "the sum of the lines"
+    },
+    {
+     "picture": "the star on the plate",
+     "means": "the stated total"
+    },
+    {
+     "picture": "the gap between them",
+     "means": "18 euros"
+    },
+    {
+     "picture": "the logbook entry",
+     "means": "the error message"
+    }
+   ],
+   "data": [
+    {
+     "fact": "eighteen",
+     "sets": "18: divisions between cross-hair and star"
+    },
+    {
+     "fact": "run",
+     "sets": "2468.56: the reading on the dial"
+    }
+   ],
+   "turn": "The star sits almost on the mark; the dial shows it is off by 18.",
+   "rule": "The mark is computed, never dragged.",
+   "breaks": "Money is not a position in the sky.",
+   "first": "A dome opening.",
+   "limit": "The dome stays closed for two countries never visited.",
+   "medium": "studio",
+   "materials": [
+    "brass",
+    "glass"
+   ],
+   "odds": 0.05
+  },
+  {
+   "id": "type",
+   "source": "artefact",
+   "sentence": "The invoice is a forme of metal type in which the total cannot be set by hand, because both the file and the forme lock only when every piece fits.",
+   "maps": [
+    {
+     "picture": "lines of type",
+     "means": "invoice lines"
+    },
+    {
+     "picture": "the empty total slot",
+     "means": "no total in the JSON"
+    },
+    {
+     "picture": "digit sorts sliding down",
+     "means": "the adding"
+    },
+    {
+     "picture": "the forme that will not lock",
+     "means": "422"
+    }
+   ],
+   "data": [
+    {
+     "fact": "run",
+     "sets": "2468.56: the sorts that drop into the slot"
+    },
+    {
+     "fact": "caught",
+     "sets": "2486.56: the sorts somebody forces in"
+    }
+   ],
+   "turn": "Two sorts are swapped and the type falls loose.",
+   "rule": "Only computed figures stay put.",
+   "breaks": "Type does not add by itself.",
+   "first": "A composing stick with a gap.",
+   "limit": "The press bed ends before the post.",
+   "medium": "print",
+   "materials": [
+    "lead type",
+    "ink"
+   ],
+   "odds": 0.12
+  },
+  {
+   "id": "leaflet",
+   "source": "genre",
+   "sentence": "The invoice is a folded instruction leaflet with no box for the total, because both leave the reader only the parts to fill in.",
+   "maps": [
+    {
+     "picture": "the boxes to fill",
+     "means": "the lines"
+    },
+    {
+     "picture": "the box that is missing",
+     "means": "the total"
+    },
+    {
+     "picture": "the arrows",
+     "means": "the adding"
+    },
+    {
+     "picture": "the warning triangle",
+     "means": "a rule number"
+    }
+   ],
+   "data": [
+    {
+     "fact": "run",
+     "sets": "2468.56: printed by the arrows"
+    },
+    {
+     "fact": "run",
+     "sets": "4: books in figure B"
+    }
+   ],
+   "turn": "A reader draws their own total box and the arrows point away from it.",
+   "rule": "Arrows only come from lines.",
+   "breaks": "Leaflets cannot refuse.",
+   "first": "A leaflet unfolding.",
+   "limit": "A last fold that opens to blank: no real network.",
+   "medium": "print",
+   "materials": [
+    "thin paper",
+    "one ink"
+   ],
+   "odds": 0.08
+  },
+  {
+   "id": "columns",
+   "source": "artefact",
+   "sentence": "The invoice is its own sheet of cut paper whose amounts come loose and add themselves at the foot, because both the sheet and the engine make the total out of the lines and nothing else.",
+   "maps": [
+    {
+     "picture": "amount strips lifting off the lines",
+     "means": "the engine reading each line"
+    },
+    {
+     "picture": "strips stacking into columns",
+     "means": "exact decimal addition"
+    },
+    {
+     "picture": "the figure that forms at the foot",
+     "means": "the computed amount due"
+    },
+    {
+     "picture": "a pasted label saying another figure",
+     "means": "a received total"
+    },
+    {
+     "picture": "a red paper tab on the exact field",
+     "means": "the rule number and path"
+    }
+   ],
+   "data": [
+    {
+     "fact": "run",
+     "sets": "1900.00 and 159.96: the two strips and their widths"
+    },
+    {
+     "fact": "run",
+     "sets": "399.00 and 9.60: the two VAT strips"
+    },
+    {
+     "fact": "eighteen",
+     "sets": "18: the small red offcut left between 2486.56 and 2468.56"
+    }
+   ],
+   "turn": "A pasted total uses the very same digits and looks right; the sum underneath shows two have changed places, and the difference is cut out as a red offcut of 18.",
+   "rule": "Money only moves downward, from lines to foot; anything pasted on from outside is red when it disagrees.",
+   "breaks": "Paper cannot send: the sheet never leaves the table.",
+   "first": "A paper invoice on a dark green table with an empty foot.",
+   "limit": "The envelope beside it is drawn but has no address: only a sandbox.",
+   "medium": "print",
+   "materials": [
+    "cut paper",
+    "printing ink",
+    "red tab"
+   ],
+   "odds": 0.15
+  },
+  {
+   "id": "dock",
+   "source": "place",
+   "sentence": "The engine is a dry dock, because both let no file out while one rule is broken.",
+   "maps": [
+    {
+     "picture": "the hull plates",
+     "means": "fields"
+    },
+    {
+     "picture": "the chalk mark",
+     "means": "field path"
+    },
+    {
+     "picture": "the sluice gate",
+     "means": "file written"
+    },
+    {
+     "picture": "the plate number",
+     "means": "rule"
+    }
+   ],
+   "data": [
+    {
+     "fact": "tests",
+     "sets": "415: rivets"
+    },
+    {
+     "fact": "refuses",
+     "sets": "422: gate number"
+    }
+   ],
+   "turn": "The ship looks whole; one plate is loose and the sluice stays shut.",
+   "rule": "No water while a mark is on the hull.",
+   "breaks": "Ships are not sums.",
+   "first": "A ship on blocks.",
+   "limit": "The sluice opens into a basin with no sea.",
+   "medium": "studio",
+   "materials": [
+    "steel",
+    "concrete"
+   ],
+   "odds": 0.03
+  },
+  {
+   "id": "switchboard",
+   "source": "object",
+   "sentence": "The engine is a switchboard, because both connect the call only when the number is complete and right.",
+   "maps": [
+    {
+     "picture": "jacks",
+     "means": "fields"
+    },
+    {
+     "picture": "cords",
+     "means": "formats"
+    },
+    {
+     "picture": "the lamp",
+     "means": "a rule"
+    },
+    {
+     "picture": "the dead line",
+     "means": "no file"
+    }
+   ],
+   "data": [
+    {
+     "fact": "formats",
+     "sets": "10: countries as jacks"
+    },
+    {
+     "fact": "refuses",
+     "sets": "422: the lamp code"
+    }
+   ],
+   "turn": "The number looks right; one lamp stays lit and the cord will not seat.",
+   "rule": "A lit lamp blocks the plug.",
+   "breaks": "No sum is made.",
+   "first": "A dark board with one lamp.",
+   "limit": "Some jacks have no wire behind them.",
+   "medium": "studio",
+   "materials": [
+    "bakelite",
+    "brass"
+   ],
+   "odds": 0.15
+  }
+ ]
+}

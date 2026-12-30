@@ -1,0 +1,22 @@
+Stamps, each one the same height.
+
+To make a PDF readable, people think it must be redrawn.
+Redrawing is the usual way.
+
+ClearTag tags the page.
+Only labels are added.
+
+Taller than 1.15 times the common height, it goes up.
+
+Six rows at most, tallest in front.
+
+The tray is never touched.
+
+This is the line that decides it.
+
+A test checks what each page draws, before and after.
+
+Passing every check does not make a document compliant.
+Handwriting stays in the tray.
+
+ClearTag. For Chrome, Firefox and the web.

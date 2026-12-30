@@ -1,0 +1,29 @@
+{
+  "does": "It takes one invoice as JSON, writes it in six national e-invoice formats, and adds up received invoices to say which total is wrong.",
+  "does_not": "It does not connect to France's platform, and sending on Peppol needs your own access provider (the second is only spoken in the script, so with no voice it is not shown).",
+  "remember": "2,486.56 above 2,468.56 with 86 and 68 circled in red pencil.",
+  "bored": {
+    "scene": "formats",
+    "why": "It shows the same six sheets the whole scene already showed."
+  },
+  "advert": "European e-invoices, written and recounted",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "formats",
+      "why": "A repeat of six sheets with nothing new to learn.",
+      "change": "Write under each format the country that asks for it."
+    },
+    {
+      "scene": "checkproof",
+      "why": "The label wraps into two lines and runs over the screenshot.",
+      "change": "Shorten the label."
+    },
+    {
+      "scene": "studioproof",
+      "why": "The limit about sending on Peppol is nowhere on screen without a voice.",
+      "change": "Say it as a small line under the screenshot."
+    }
+  ],
+  "by": "myself"
+}

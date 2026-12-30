@@ -1,0 +1,925 @@
+{
+  "concepts": [
+    {
+      "id": "tally",
+      "source": "artefact",
+      "sentence": "The invoice is a sheet that is counted again line by line, because both add the lines again and never trust a total",
+      "maps": [
+        {
+          "picture": "the printed invoice",
+          "means": "the received file"
+        },
+        {
+          "picture": "each line lifting off the sheet",
+          "means": "the engine reading a line"
+        },
+        {
+          "picture": "a second column of figures growing beside it",
+          "means": "the recomputed total"
+        },
+        {
+          "picture": "a red ring round two digits",
+          "means": "rule BR-CO-16"
+        }
+      ],
+      "data": [
+        {
+          "fact": "swap",
+          "sets": "the two totals differ in exactly two digits"
+        },
+        {
+          "fact": "verified",
+          "sets": "the height of the proof stack"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same sheet is printed again in six national editions"
+        },
+        {
+          "fact": "onejson",
+          "shown": "one short slip of JSON feeds the press that prints the sheet"
+        },
+        {
+          "fact": "checkin",
+          "shown": "a sheet from a stranger is laid on the table and counted"
+        },
+        {
+          "fact": "studio",
+          "shown": "on the sheet, a mistyped field is underlined as it is typed"
+        },
+        {
+          "fact": "verified",
+          "shown": "a stack of 415 checked proofs stands beside it"
+        },
+        {
+          "fact": "offline",
+          "shown": "the whole table folds into one envelope with no wire leaving it"
+        }
+      ],
+      "turn": "The sheet looks perfect, then its own lines add to another number; 86 turns out to be 68",
+      "rule": "Only what has been added again turns solid black",
+      "breaks": "A real engine does not lift lines, it parses XML",
+      "first": "An invoice filling the frame, total 2,486.56",
+      "limit": "France's platform stands as a closed door the sheet does not go through",
+      "medium": "print",
+      "odds": 0.5,
+      "materials": [
+        "paper",
+        "ink",
+        "red pencil"
+      ]
+    },
+    {
+      "id": "balance",
+      "source": "object",
+      "sentence": "An invoice check is a brass balance, because both add the lines again and never trust a total",
+      "maps": [
+        {
+          "picture": "brass weights engraved with line amounts",
+          "means": "the invoice lines"
+        },
+        {
+          "picture": "the weight on the other pan",
+          "means": "the stated total"
+        },
+        {
+          "picture": "the beam",
+          "means": "the rule BR-CO-16"
+        },
+        {
+          "picture": "a small 18 weight",
+          "means": "the error found"
+        }
+      ],
+      "data": [
+        {
+          "fact": "swap",
+          "sets": "the beam tilts by the 18 euro difference"
+        },
+        {
+          "fact": "onejson",
+          "sets": "one card, many weights"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same weights are stamped with six countries' marks"
+        },
+        {
+          "fact": "onejson",
+          "shown": "one card laid in the tray pours out all the weights"
+        },
+        {
+          "fact": "checkin",
+          "shown": "a stranger's weight is set on the pan and the beam answers"
+        },
+        {
+          "fact": "studio",
+          "shown": "a needle moves as each weight is added"
+        },
+        {
+          "fact": "verified",
+          "shown": "a row of 415 certified test weights"
+        },
+        {
+          "fact": "offline",
+          "shown": "the balance stands alone on a table, no cable"
+        }
+      ],
+      "turn": "The big weight looks right, the beam will not rest",
+      "rule": "The beam is level only when the sums are equal",
+      "breaks": "Money does not have mass",
+      "first": "A brass balance, tilted, in a dark room",
+      "limit": "A locked drawer labelled access point",
+      "medium": "studio",
+      "odds": 0.3,
+      "materials": [
+        "brass",
+        "walnut",
+        "velvet"
+      ]
+    },
+    {
+      "id": "tuner",
+      "source": "trade",
+      "sentence": "An invoice engine is a piano tuner, because both add the lines again and never trust a total",
+      "maps": [
+        {
+          "picture": "a piano",
+          "means": "the invoice"
+        },
+        {
+          "picture": "a key",
+          "means": "a line"
+        },
+        {
+          "picture": "the tuning fork",
+          "means": "the official rules"
+        },
+        {
+          "picture": "a sour string",
+          "means": "the wrong total"
+        }
+      ],
+      "data": [
+        {
+          "fact": "verified",
+          "sets": "number of forks"
+        },
+        {
+          "fact": "swap",
+          "sets": "the string pitched 18 too high"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six rooms with six differently voiced pianos"
+        },
+        {
+          "fact": "onejson",
+          "shown": "one score on the stand plays all of them"
+        },
+        {
+          "fact": "checkin",
+          "shown": "a stranger's piano is opened and tested"
+        },
+        {
+          "fact": "studio",
+          "shown": "the tuner listens while you play"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 forks on the wall"
+        },
+        {
+          "fact": "offline",
+          "shown": "the tuner's bag holds everything, no phone"
+        }
+      ],
+      "turn": "A chord sounds fine until one note is checked",
+      "rule": "A wrong string glows",
+      "breaks": "Sound is not sum",
+      "first": "One felt hammer above a string",
+      "limit": "The tuner will not carry the piano to the concert hall",
+      "medium": "studio",
+      "odds": 0.03,
+      "materials": [
+        "wood",
+        "felt",
+        "steel"
+      ]
+    },
+    {
+      "id": "seedtray",
+      "source": "object",
+      "sentence": "A recount is a seed tray, because both add the lines again and never trust a total",
+      "maps": [
+        {
+          "picture": "cells",
+          "means": "euros"
+        },
+        {
+          "picture": "seeds",
+          "means": "line amounts"
+        },
+        {
+          "picture": "the label",
+          "means": "the stated total"
+        },
+        {
+          "picture": "empty cells",
+          "means": "the difference"
+        }
+      ],
+      "data": [
+        {
+          "fact": "swap",
+          "sets": "18 cells stay empty"
+        },
+        {
+          "fact": "verified",
+          "sets": "trays"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six trays for six markets"
+        },
+        {
+          "fact": "onejson",
+          "shown": "one packet sows them all"
+        },
+        {
+          "fact": "checkin",
+          "shown": "a delivered tray is counted"
+        },
+        {
+          "fact": "studio",
+          "shown": "cells light as you sow"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 germinated test trays"
+        },
+        {
+          "fact": "offline",
+          "shown": "the tray sits on a windowsill unplugged"
+        }
+      ],
+      "turn": "We believe the label on the tray, then we see 18 cells stay empty as the seeds are laid in",
+      "rule": "One seed one cell",
+      "breaks": "Money is not grown",
+      "first": "A label: 2486.56",
+      "limit": "An untended tray: live services",
+      "medium": "studio",
+      "odds": 0.02,
+      "materials": [
+        "soil",
+        "terracotta",
+        "paper"
+      ]
+    },
+    {
+      "id": "typesetter",
+      "source": "trade",
+      "sentence": "A validator is a typesetter's proofreader, because both add the lines again and never trust a total",
+      "maps": [
+        {
+          "picture": "metal sorts",
+          "means": "digits"
+        },
+        {
+          "picture": "the composing stick",
+          "means": "the invoice lines"
+        },
+        {
+          "picture": "the proof sheet",
+          "means": "the output document"
+        },
+        {
+          "picture": "the swapped 8 and 6",
+          "means": "the transposed total"
+        }
+      ],
+      "data": [
+        {
+          "fact": "swap",
+          "sets": "the 8 and 6 change places"
+        },
+        {
+          "fact": "verified",
+          "sets": "proofs on the line"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the same metal sorts are locked in six national formes"
+        },
+        {
+          "fact": "onejson",
+          "shown": "one line of sorts in the composing stick sets every proof sheet"
+        },
+        {
+          "fact": "checkin",
+          "shown": "a proof sheet brought from outside is reread sort by sort"
+        },
+        {
+          "fact": "studio",
+          "shown": "the composing stick refuses a wrong sort as it is set"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 proof sheets hang corrected"
+        },
+        {
+          "fact": "offline",
+          "shown": "the composing stick and sorts work by hand, no wire"
+        }
+      ],
+      "turn": "We believe the handsome proof sheet, then we see the sorts 8 and 6 stand in the wrong order",
+      "rule": "Red ink touches only what was reread",
+      "breaks": "A proofreader does not compute",
+      "first": "Two metal sorts, mirrored, 8 and 6",
+      "limit": "The press does not post the letters",
+      "medium": "print",
+      "odds": 0.08,
+      "materials": [
+        "paper",
+        "lead type",
+        "red ink"
+      ]
+    },
+    {
+      "id": "dig",
+      "source": "trade",
+      "sentence": "A recount is an archaeologist's brush, because both add the lines again and never trust a total",
+      "maps": [
+        {
+          "picture": "sand",
+          "means": "the file format"
+        },
+        {
+          "picture": "shards",
+          "means": "lines"
+        },
+        {
+          "picture": "the museum label",
+          "means": "the stated total"
+        },
+        {
+          "picture": "the reassembled pot",
+          "means": "the recomputed total"
+        }
+      ],
+      "data": [
+        {
+          "fact": "swap",
+          "sets": "a gap in the pot of 18"
+        },
+        {
+          "fact": "verified",
+          "sets": "find tags"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six trays of shards, one for each market"
+        },
+        {
+          "fact": "onejson",
+          "shown": "one museum label plan rebuilds every pot from shards"
+        },
+        {
+          "fact": "checkin",
+          "shown": "a crate of shards from elsewhere is brushed from the sand"
+        },
+        {
+          "fact": "studio",
+          "shown": "each shard is checked as the brush uncovers it"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 catalogued shards under the brush"
+        },
+        {
+          "fact": "offline",
+          "shown": "the shards, sand and brush need no cable"
+        }
+      ],
+      "turn": "We believe the museum label, then we see the reassembled pot has a hole in it",
+      "rule": "Only brushed things are counted",
+      "breaks": "Invoices are not buried",
+      "first": "A brush uncovering a number",
+      "limit": "Unexcavated ground: French rules",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "sand",
+        "clay",
+        "canvas"
+      ]
+    },
+    {
+      "id": "sorter",
+      "source": "trade",
+      "sentence": "One JSON invoice is a letter at a postal sorter's frame, because both add the lines again and never trust a total",
+      "maps": [
+        {
+          "picture": "the letter",
+          "means": "the JSON invoice"
+        },
+        {
+          "picture": "pigeonholes",
+          "means": "the six formats"
+        },
+        {
+          "picture": "postmark",
+          "means": "the profile"
+        },
+        {
+          "picture": "returned letter",
+          "means": "a rule error"
+        }
+      ],
+      "data": [
+        {
+          "fact": "formats",
+          "sets": "six pigeonholes"
+        },
+        {
+          "fact": "swap",
+          "sets": "the enclosed total is ringed"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six labelled pigeonholes"
+        },
+        {
+          "fact": "onejson",
+          "shown": "one letter in, a fitting envelope out"
+        },
+        {
+          "fact": "checkin",
+          "shown": "a letter from outside is opened and added"
+        },
+        {
+          "fact": "studio",
+          "shown": "the sorter marks as you address"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 test letters"
+        },
+        {
+          "fact": "offline",
+          "shown": "the frame is in a closed room"
+        }
+      ],
+      "turn": "We believe the sealed letter, then we see the pigeonholes refuse it because its sum is 18 out",
+      "rule": "Only correct letters drop through",
+      "breaks": "Sending needs an Access Point",
+      "first": "A hand holding one envelope",
+      "limit": "The mail bag to Peppol waits for a carrier",
+      "medium": "print",
+      "odds": 0.25,
+      "materials": [
+        "kraft paper",
+        "string",
+        "stamp ink"
+      ]
+    },
+    {
+      "id": "observatory",
+      "source": "place",
+      "sentence": "A recount is an observatory's second reading, because both add the lines again and never trust a total",
+      "maps": [
+        {
+          "picture": "sightings",
+          "means": "lines"
+        },
+        {
+          "picture": "the logbook entry",
+          "means": "the stated total"
+        },
+        {
+          "picture": "the computed orbit",
+          "means": "the recount"
+        },
+        {
+          "picture": "the telescope dome",
+          "means": "the engine"
+        }
+      ],
+      "data": [
+        {
+          "fact": "swap",
+          "sets": "the star sits 18 off"
+        },
+        {
+          "fact": "verified",
+          "sets": "stars"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six logbook pages for six markets, one dome"
+        },
+        {
+          "fact": "onejson",
+          "shown": "one sighting fills every logbook entry"
+        },
+        {
+          "fact": "checkin",
+          "shown": "a colleague's logbook entry is recomputed under the dome"
+        },
+        {
+          "fact": "studio",
+          "shown": "the computed orbit corrects each sighting as written"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 sightings in the logbook confirm the orbit"
+        },
+        {
+          "fact": "offline",
+          "shown": "the telescope dome works on a mountain with no line"
+        }
+      ],
+      "turn": "We believe the logbook entry, then we see the computed orbit miss it and the star is not there",
+      "rule": "A star shines only where computed",
+      "breaks": "Invoices are not orbits",
+      "first": "A logbook under a red lamp",
+      "limit": "Cloud covers one sky: France",
+      "medium": "studio",
+      "odds": 0.02,
+      "materials": [
+        "brass",
+        "glass",
+        "paper"
+      ]
+    },
+    {
+      "id": "quarry",
+      "source": "place",
+      "sentence": "A recount is a quarry weighbridge, because both add the lines again and never trust a total",
+      "maps": [
+        {
+          "picture": "trucks",
+          "means": "invoices"
+        },
+        {
+          "picture": "stone blocks",
+          "means": "lines"
+        },
+        {
+          "picture": "the docket",
+          "means": "stated total"
+        },
+        {
+          "picture": "the barrier",
+          "means": "validation"
+        }
+      ],
+      "data": [
+        {
+          "fact": "swap",
+          "sets": "barrier stays for 18"
+        },
+        {
+          "fact": "verified",
+          "sets": "loads"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six trucks leave for six markets under one barrier"
+        },
+        {
+          "fact": "onejson",
+          "shown": "one docket loads stone blocks for every truck"
+        },
+        {
+          "fact": "checkin",
+          "shown": "an arriving truck's stone blocks pass the barrier"
+        },
+        {
+          "fact": "studio",
+          "shown": "the barrier warns while stone blocks are loaded"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 test trucks weighed at the barrier"
+        },
+        {
+          "fact": "offline",
+          "shown": "trucks, barrier and docket work with no cable"
+        }
+      ],
+      "turn": "We believe the stamped docket, then we see the barrier stay down when the stone blocks are added",
+      "rule": "The barrier lifts only when equal",
+      "breaks": "Euros are not tonnes",
+      "first": "A barrier and a docket",
+      "limit": "A road not built: France",
+      "medium": "studio",
+      "odds": 0.08,
+      "materials": [
+        "concrete",
+        "steel",
+        "stone"
+      ]
+    },
+    {
+      "id": "poster",
+      "source": "genre",
+      "sentence": "The check is a railway safety poster, because both add the lines again and never trust a total",
+      "maps": [
+        {
+          "picture": "a poster figure",
+          "means": "the sender"
+        },
+        {
+          "picture": "the gap",
+          "means": "18 euros"
+        },
+        {
+          "picture": "the signal",
+          "means": "the rule"
+        },
+        {
+          "picture": "platforms",
+          "means": "formats"
+        }
+      ],
+      "data": [
+        {
+          "fact": "de",
+          "sets": "the date on the timetable"
+        },
+        {
+          "fact": "swap",
+          "sets": "two figures on the ticket"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six platforms, one poster figure"
+        },
+        {
+          "fact": "onejson",
+          "shown": "one gap ticket fits the signal on every platform"
+        },
+        {
+          "fact": "checkin",
+          "shown": "the poster figure inspects a ticket at the gap"
+        },
+        {
+          "fact": "studio",
+          "shown": "the signal turns while the figure is still writing"
+        },
+        {
+          "fact": "verified",
+          "shown": "the signal tested 415 times beside the gap"
+        },
+        {
+          "fact": "offline",
+          "shown": "the figure's manual signal needs no wire"
+        }
+      ],
+      "turn": "The ticket looks fine; the inspector stops it",
+      "rule": "Danger is always red",
+      "breaks": "No physical danger",
+      "first": "MIND THE DIGITS",
+      "limit": "A closed platform",
+      "medium": "print",
+      "odds": 0.07,
+      "materials": [
+        "poster paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "cookery",
+      "source": "genre",
+      "sentence": "An invoice engine is a cookery film, because both add the lines again and never trust a total",
+      "maps": [
+        {
+          "picture": "ingredients",
+          "means": "lines"
+        },
+        {
+          "picture": "recipe card",
+          "means": "JSON"
+        },
+        {
+          "picture": "six dishes",
+          "means": "formats"
+        },
+        {
+          "picture": "kitchen scale",
+          "means": "the recount"
+        }
+      ],
+      "data": [
+        {
+          "fact": "swap",
+          "sets": "scale shows 18 over"
+        },
+        {
+          "fact": "formats",
+          "sets": "six plates"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six dishes on the set"
+        },
+        {
+          "fact": "onejson",
+          "shown": "one card on the set"
+        },
+        {
+          "fact": "checkin",
+          "shown": "a delivered dish is weighed"
+        },
+        {
+          "fact": "studio",
+          "shown": "the cook tastes as they go"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 tasted dishes"
+        },
+        {
+          "fact": "offline",
+          "shown": "a kitchen with no phone"
+        }
+      ],
+      "turn": "The plate looks right, the scale says no",
+      "rule": "Nothing is served unweighed",
+      "breaks": "Food is not money",
+      "first": "A recipe card",
+      "limit": "The delivery rider is someone else",
+      "medium": "studio",
+      "odds": 0.12,
+      "materials": [
+        "ceramic",
+        "steel"
+      ]
+    },
+    {
+      "id": "xml",
+      "source": "artefact",
+      "sentence": "The e-invoice file is a tree of lines that the engine opens up, because both add the lines again and never trust a total",
+      "maps": [
+        {
+          "picture": "the XML file enlarged",
+          "means": "the received document"
+        },
+        {
+          "picture": "its line tags",
+          "means": "the lines"
+        },
+        {
+          "picture": "the PayableAmount tag",
+          "means": "the stated total"
+        },
+        {
+          "picture": "a column beside the tags",
+          "means": "the recomputed total"
+        }
+      ],
+      "data": [
+        {
+          "fact": "swap",
+          "sets": "the PayableAmount tag reads 2486.56, the column 2468.56"
+        },
+        {
+          "fact": "verified",
+          "sets": "count of files"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "the XML file takes six national shapes"
+        },
+        {
+          "fact": "onejson",
+          "shown": "a short JSON grows into the XML file"
+        },
+        {
+          "fact": "checkin",
+          "shown": "a received XML file is opened and its line tags read"
+        },
+        {
+          "fact": "studio",
+          "shown": "the column beside the tags moves as a tag is typed"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 XML files checked against the PayableAmount"
+        },
+        {
+          "fact": "offline",
+          "shown": "the XML file and column sit inside one page file"
+        }
+      ],
+      "turn": "We believe the tidy XML file, then we see the column land on another number",
+      "rule": "Only the column is trusted",
+      "breaks": "Strangers do not read XML",
+      "first": "A tag: PayableAmount 2486.56",
+      "limit": "The line to Peppol is drawn cut off",
+      "medium": "print",
+      "odds": 0.2,
+      "materials": [
+        "paper",
+        "mono type"
+      ]
+    },
+    {
+      "id": "plumb",
+      "source": "object",
+      "sentence": "A recount is a plumb line, because both add the lines again and never trust a total",
+      "maps": [
+        {
+          "picture": "the line",
+          "means": "the recount"
+        },
+        {
+          "picture": "a wall",
+          "means": "the invoice"
+        },
+        {
+          "picture": "the lean",
+          "means": "18 euros"
+        },
+        {
+          "picture": "bricks",
+          "means": "lines"
+        }
+      ],
+      "data": [
+        {
+          "fact": "swap",
+          "sets": "the lean"
+        },
+        {
+          "fact": "verified",
+          "sets": "walls"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "formats",
+          "shown": "six walls on the set"
+        },
+        {
+          "fact": "onejson",
+          "shown": "one drawing builds them"
+        },
+        {
+          "fact": "checkin",
+          "shown": "an old wall is tested"
+        },
+        {
+          "fact": "studio",
+          "shown": "the line swings while you lay"
+        },
+        {
+          "fact": "verified",
+          "shown": "415 test walls"
+        },
+        {
+          "fact": "offline",
+          "shown": "a string needs no battery"
+        }
+      ],
+      "turn": "We believe the wall is straight, then we see the plumb line hang 18 away from it",
+      "rule": "The line never bends",
+      "breaks": "Totals do not fall",
+      "first": "A weight on a string",
+      "limit": "A wall not yet built",
+      "medium": "studio",
+      "odds": 0.06,
+      "materials": [
+        "brick",
+        "brass",
+        "cord"
+      ]
+    }
+  ],
+  "out": []
+}

@@ -1,0 +1,7 @@
+import { betterOrder } from './order';
+import { type Box, runBox } from './text';
+
+// Tags an untagged PDF on this computer. Every drawing operation in the page content is wrapped,
+// without changing a single byte of what it draws, in a marked-content sequence: text gets an
+// MCID and a tag in a new structure tree, everything else (lines, fills, backgrounds, running
+// headers, footers and page numbers) is marked as an artifact. Headings come from type size and

@@ -1,0 +1,28 @@
+{
+  "product": "ClearTag",
+  "address": "Chrome and Firefox extension, and a website; PDF accessibility on your own computer",
+  "mechanism": {
+    "input": "An untagged PDF: plain text with no structure a screen reader can follow",
+    "decision": "A block of text becomes a heading when its type is at least 1.15 times the size most characters are set in, and its rank is set by how big it is",
+    "at": "src/core/autotag.ts:657",
+    "output": "The block gets an H1 to H6 tag, and the page is drawn exactly as before",
+    "usual": "Without tags a screen reader reads the page as one flat run of words",
+    "surprise": "Nothing is redrawn: every drawing operation keeps its bytes, and only tags are added around them",
+    "verb": "tags"
+  },
+  "facts": [
+    { "id": "f1", "says": "Body size is the size most characters are set in", "file": "src/core/autotag.ts", "quote": "Body size: the size most characters are set in." },
+    { "id": "f2", "says": "Only paragraphs and list items at least 1.15 times body size can become headings", "number": "1.15", "file": "src/core/autotag.ts", "quote": "b.size >= body * 1.15" },
+    { "id": "f3", "says": "Heading levels are ranked by size, up to six levels", "number": "6", "file": "src/core/autotag.ts", "quote": "slice(0, 6)" },
+    { "id": "f4", "says": "Tagging does not change a single byte of what the page draws", "file": "src/core/autotag.ts", "quote": "without changing a single byte of what it draws" },
+    { "id": "f5", "says": "The author reports 80 real untagged PDFs were tagged with all content tagged", "number": "80", "file": "README.md", "quote": "On 80 real untagged PDFs" },
+    { "id": "f6", "says": "Words the OCR was more than 90% sure of were right 99% of the time", "number": "99", "file": "README.md", "quote": "Words it was more than 90% sure of were right 99% of the time" },
+    { "id": "f7", "says": "The Matterhorn Protocol lists 47 failure conditions only a person can judge", "number": "47", "file": "README.md", "quote": "The Matterhorn Protocol lists 47 failure conditions only a person can judge" }
+  ],
+  "limits": [
+    { "id": "l1", "says": "A passing automated check does not make a document accessible or legally compliant", "file": "README.md", "quote": "Passing every automated check does not make a document accessible or legally compliant." },
+    { "id": "l2", "says": "Tables with cells merged down several rows or several header rows are not yet handled", "file": "README.md", "quote": "tables with cells merged down several rows or several header rows" },
+    { "id": "l3", "says": "Handwriting is not yet handled", "file": "README.md", "quote": "handwriting, scanned pages inside a PDF that already has tags" }
+  ],
+  "scene": "rule-headings"
+}

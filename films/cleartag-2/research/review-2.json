@@ -1,0 +1,30 @@
+{
+  "does": "It checks a PDF for accessibility, tags it, and reads scanned pages on your own computer, so nothing is uploaded.",
+  "does_not": "It does not read handwriting yet, and passing its checks is not legal compliance.",
+  "remember": "The lamp lit beside a doubtful word on the switchboard panel.",
+  "bored": {
+    "scene": "proof",
+    "why": "The same sheet stays on screen for about seventeen seconds, with two shots of the same sheet."
+  },
+  "advert": "ClearTag keeps the line open.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "return",
+      "why": "The panel is cropped at the right edge and the lit lamp is small.",
+      "change": "Frame the whole panel and enlarge the lit lamp."
+    },
+    {
+      "scene": "proof",
+      "why": "The proof sheet runs long and repeats the same frame.",
+      "change": "Shorten the proof scene and cut one of the two sheet shots."
+    },
+    {
+      "scene": "open",
+      "why": "The panel is seen from almost the same angle as the break and the name, so the film repeats one picture.",
+      "change": "Vary the camera angle in open."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The product is clear with the sound off, the lamp rule is shown on screen, each limit is stated, and the real output is readable. The weak places are the return framing, the long proof sheet, and the repeated panel angles, which go into WHY.md."
+}

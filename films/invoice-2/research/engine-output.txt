@@ -1,0 +1,172 @@
+INPUT [{"name":"Brand identity workshop","quantity":2,"unitCode":"DAY","unitPrice":950,"vat":{"category":"S","rate":21}},{"name":"Design books","quantity":4,"unitPrice":39.99,"vat":{"category":"S","rate":6}}]
+VALIDATE {"valid":true,"errors":[],"warnings":[]}
+TOTALS {"lines":[{"id":"1","net":"190000"},{"id":"2","net":"15996"}],"lineExtension":"205996","allowanceTotal":"0","chargeTotal":"0","taxExclusive":"205996","taxTotal":"40860","taxInclusive":"246856","prepaid":"0","payable":"246856","breakdown":[{"vat":{"category":"S","rate":21},"taxable":"190000","tax":"39900"},{"vat":{"category":"S","rate":6},"taxable":"15996","tax":"960"}]}
+BROKEN {
+ "valid": false,
+ "errors": [
+  {
+   "rule": "PEPPOL-EN16931-R003",
+   "path": "buyerReference",
+   "message": "Peppol requires a buyer reference or an order reference."
+  },
+  {
+   "rule": "BE-VAT",
+   "path": "seller.vatId",
+   "message": "This Belgian VAT number fails its check digits."
+  }
+ ],
+ "warnings": []
+}
+{
+  xml: '<?xml version="1.0" encoding="UTF-8"?>\n' +
+    '<Invoice xmlns="urn:oasis:names:specification:ubl:schema:xsd:Invoice-2" xmlns:cac="urn:oasis:names:specification:ubl:schema:xsd:CommonAggregateComponents-2" xmlns:cbc="urn:oasis:names:specification:ubl:schema:xsd:CommonBasicComponents-2">\n' +
+    '  <cbc:CustomizationID>urn:cen.eu:en16931:2017#compliant#urn:fdc:peppol.eu:2017:poacc:billing:3.0</cbc:CustomizationID>\n' +
+    '  <cbc:ProfileID>urn:fdc:peppol.eu:2017:poacc:billing:01:1.0</cbc:ProfileID>\n' +
+    '  <cbc:ID>INV-2026-0042</cbc:ID>\n' +
+    '  <cbc:IssueDate>2026-12-28</cbc:IssueDate>\n' +
+    '  <cbc:DueDate>2027-01-27</cbc:DueDate>\n' +
+    '  <cbc:InvoiceTypeCode>380</cbc:InvoiceTypeCode>\n' +
+    '  <cbc:DocumentCurrencyCode>EUR</cbc:DocumentCurrencyCode>\n' +
+    '  <cbc:BuyerReference>PO-77881</cbc:BuyerReference>\n' +
+    '  <cac:AccountingSupplierParty>\n' +
+    '    <cac:Party>\n' +
+    '      <cbc:EndpointID schemeID="0208">0123456749</cbc:EndpointID>\n' +
+    '      <cac:PartyName>\n' +
+    '        <cbc:Name>Lumière Studio</cbc:Name>\n' +
+    '      </cac:PartyName>\n' +
+    '      <cac:PostalAddress>\n' +
+    '        <cbc:StreetName>Rue de la Loi 16</cbc:StreetName>\n' +
+    '        <cbc:CityName>Brussel</cbc:CityName>\n' +
+    '        <cbc:PostalZone>1000</cbc:PostalZone>\n' +
+    '        <cac:Country>\n' +
+    '          <cbc:IdentificationCode>BE</cbc:IdentificationCode>\n' +
+    '        </cac:Country>\n' +
+    '      </cac:PostalAddress>\n' +
+    '      <cac:PartyTaxScheme>\n' +
+    '        <cbc:CompanyID>BE0123456749</cbc:CompanyID>\n' +
+    '        <cac:TaxScheme>\n' +
+    '          <cbc:ID>VAT</cbc:ID>\n' +
+    '        </cac:TaxScheme>\n' +
+    '      </cac:PartyTaxScheme>\n' +
+    '      <cac:PartyLegalEntity>\n' +
+    '        <cbc:RegistrationName>Atelier Lumière BV</cbc:RegistrationName>\n' +
+    '        <cbc:CompanyID schemeID="0208">0123456749</cbc:CompanyID>\n' +
+    '        <cbc:CompanyLegalForm>RPR Brussel</cbc:CompanyLegalForm>\n' +
+    '      </cac:PartyLegalEntity>\n' +
+    '      <cac:Contact>\n' +
+    '        <cbc:Name>Lea Peeters</cbc:Name>\n' +
+    '        <cbc:ElectronicMail>billing@lumiere.example</cbc:ElectronicMail>\n' +
+    '      </cac:Contact>\n' +
+    '    </cac:Party>\n' +
+    '  </cac:AccountingSupplierParty>\n' +
+    '  <cac:AccountingCustomerParty>\n' +
+    '    <cac:Party>\n' +
+    '      <cbc:EndpointID schemeID="0208">0765432146</cbc:EndpointID>\n' +
+    '      <cac:PostalAddress>\n' +
+    '        <cbc:StreetName>Grote Markt 1</cbc:StreetName>\n' +
+    '        <cbc:CityName>Gent</cbc:CityName>\n' +
+    '        <cbc:PostalZone>9000</cbc:PostalZone>\n' +
+    '        <cac:Country>\n' +
+    '          <cbc:IdentificationCode>BE</cbc:IdentificationCode>\n' +
+    '        </cac:Country>\n' +
+    '      </cac:PostalAddress>\n' +
+    '      <cac:PartyTaxScheme>\n' +
+    '        <cbc:CompanyID>BE0765432146</cbc:CompanyID>\n' +
+    '        <cac:TaxScheme>\n' +
+    '          <cbc:ID>VAT</cbc:ID>\n' +
+    '        </cac:TaxScheme>\n' +
+    '      </cac:PartyTaxScheme>\n' +
+    '      <cac:PartyLegalEntity>\n' +
+    '        <cbc:RegistrationName>Brouwerij De Kroon NV</cbc:RegistrationName>\n' +
+    '        <cbc:CompanyID schemeID="0208">0765432146</cbc:CompanyID>\n' +
+    '      </cac:PartyLegalEntity>\n' +
+    '    </cac:Party>\n' +
+    '  </cac:AccountingCustomerParty>\n' +
+    '  <cac:PaymentMeans>\n' +
+    '    <cbc:PaymentMeansCode>30</cbc:PaymentMeansCode>\n' +
+    '    <cac:PayeeFinancialAccount>\n' +
+    '      <cbc:ID>BE68539007547034</cbc:ID>\n' +
+    '    </cac:PayeeFinancialAccount>\n' +
+    '  </cac:PaymentMeans>\n' +
+    '  <cac:TaxTotal>\n' +
+    '    <cbc:TaxAmount currencyID="EUR">408.60</cbc:TaxAmount>\n' +
+    '    <cac:TaxSubtotal>\n' +
+    '      <cbc:TaxableAmount currencyID="EUR">1900.00</cbc:TaxableAmount>\n' +
+    '      <cbc:TaxAmount currencyID="EUR">399.00</cbc:TaxAmount>\n' +
+    '      <cac:TaxCategory>\n' +
+    '        <cbc:ID>S</cbc:ID>\n' +
+    '        <cbc:Percent>21.00</cbc:Percent>\n' +
+    '        <cac:TaxScheme>\n' +
+    '          <cbc:ID>VAT</cbc:ID>\n' +
+    '        </cac:TaxScheme>\n' +
+    '      </cac:TaxCategory>\n' +
+    '    </cac:TaxSubtotal>\n' +
+    '    <cac:TaxSubtotal>\n' +
+    '      <cbc:TaxableAmount currencyID="EUR">159.96</cbc:TaxableAmount>\n' +
+    '      <cbc:TaxAmount currencyID="EUR">9.60</cbc:TaxAmount>\n' +
+    '      <cac:TaxCategory>\n' +
+    '        <cbc:ID>S</cbc:ID>\n' +
+    '        <cbc:Percent>6.00</cbc:Percent>\n' +
+    '        <cac:TaxScheme>\n' +
+    '          <cbc:ID>VAT</cbc:ID>\n' +
+    '        </cac:TaxScheme>\n' +
+    '      </cac:TaxCategory>\n' +
+    '    </cac:TaxSubtotal>\n' +
+    '  </cac:TaxTotal>\n' +
+    '  <cac:LegalMonetaryTotal>\n' +
+    '    <cbc:LineExtensionAmount currencyID="EUR">2059.96</cbc:LineExtensionAmount>\n' +
+    '    <cbc:TaxExclusiveAmount currencyID="EUR">2059.96</cbc:TaxExclusiveAmount>\n' +
+    '    <cbc:TaxInclusiveAmount currencyID="EUR">2468.56</cbc:TaxInclusiveAmount>\n' +
+    '    <cbc:PayableAmount currencyID="EUR">2468.56</cbc:PayableAmount>\n' +
+    '  </cac:LegalMonetaryTotal>\n' +
+    '  <cac:InvoiceLine>\n' +
+    '    <cbc:ID>1</cbc:ID>\n' +
+    '    <cbc:InvoicedQuantity unitCode="DAY">2</cbc:InvoicedQuantity>\n' +
+    '    <cbc:LineExtensionAmount currencyID="EUR">1900.00</cbc:LineExtensionAmount>\n' +
+    '    <cac:Item>\n' +
+    '      <cbc:Name>Brand identity workshop</cbc:Name>\n' +
+    '      <cac:ClassifiedTaxCategory>\n' +
+    '        <cbc:ID>S</cbc:ID>\n' +
+    '        <cbc:Percent>21.00</cbc:Percent>\n' +
+    '        <cac:TaxScheme>\n' +
+    '          <cbc:ID>VAT</cbc:ID>\n' +
+    '        </cac:TaxScheme>\n' +
+    '      </cac:ClassifiedTaxCategory>\n' +
+    '    </cac:Item>\n' +
+    '    <cac:Price>\n' +
+    '      <cbc:PriceAmount currencyID="EUR">950.00</cbc:PriceAmount>\n' +
+    '    </cac:Price>\n' +
+    '  </cac:InvoiceLine>\n' +
+    '  <cac:InvoiceLine>\n' +
+    '    <cbc:ID>2</cbc:ID>\n' +
+    '    <cbc:InvoicedQuantity unitCode="C62">4</cbc:InvoicedQuantity>\n' +
+    '    <cbc:LineExtensionAmount currencyID="EUR">159.96</cbc:LineExtensionAmount>\n' +
+    '    <cac:Item>\n' +
+    '      <cbc:Name>Design books</cbc:Name>\n' +
+    '      <cac:ClassifiedTaxCategory>\n' +
+    '        <cbc:ID>S</cbc:ID>\n' +
+    '        <cbc:Percent>6.00</cbc:Percent>\n' +
+    '        <cac:TaxScheme>\n' +
+    '          <cbc:ID>VAT</cbc:ID>\n' +
+    '        </cac:TaxScheme>\n' +
+    '      </cac:ClassifiedTaxCategory>\n' +
+    '    </cac:Item>\n' +
+    '    <cac:Price>\n' +
+    '      <cbc:PriceAmount currencyID="EUR">39.99</cbc:PriceAmount>\n' +
+    '    </cac:Price>\n' +
+    '  </cac:InvoiceLine>\n' +
+    '</Invoice>\n',
+  totals: {
+    taxTotalAccounting: undefined,
+    lines: [ [Object], [Object] ],
+    lineExtension: 205996n,
+    allowanceTotal: 0n,
+    chargeTotal: 0n,
+    taxExclusive: 205996n,
+    taxTotal: 40860n,
+    taxInclusive: 246856n,
+    prepaid: 0n,
+    payable: 246856n,
+    breakdown: [ [Object], [Object] ]
+  }
+}

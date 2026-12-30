@@ -30,6 +30,7 @@
   },
   "scripts": {
     "build": "node scripts/build.mjs",
+    "build:site": "node site/build.mjs",
     "prepare": "npm run build",
     "test": "vitest run",
     "typecheck": "tsc --noEmit",

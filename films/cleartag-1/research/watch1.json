@@ -1,0 +1,14 @@
+{
+  "does": "It tags the headings of a PDF by their size, on the computer, and changes nothing that is drawn.",
+  "does_not": "It does not check that a heading says the right thing, and it does not make a document compliant on its own.",
+  "remember": "The one tall dark-red stamp standing above the row of plain stamps, then lifted onto the velvet.",
+  "bored": { "scene": "untouched", "why": "The camera only orbits a tray that does not change, so nothing is learned on screen." },
+  "advert": "ClearTag. For Chrome, Firefox and the web.",
+  "untrue": "none",
+  "weakest": [
+    { "scene": "code", "why": "The real line is too small to read on the sheet, so the proof is only a grey strip.", "change": "Narrow the sheet and move the camera closer so the line fills the frame." },
+    { "scene": "untouched", "why": "The camera orbits a still tray and nothing is learned.", "change": "Push the camera in from wide onto the tall stamp while the tray stays still." },
+    { "scene": "limits", "why": "The note is a blank sheet with faint lines, so the limit is not clear.", "change": "Set the words 'not yet: handwriting' larger so the limit reads at once." }
+  ],
+  "by": "myself"
+}

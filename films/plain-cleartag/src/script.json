@@ -1,0 +1,110 @@
+[
+ {
+  "id": "n1",
+  "who": "narrator",
+  "text": "This notice says your water goes off on Tuesday. If you can see it, that takes a second.",
+  "rate": 1.06
+ },
+ {
+  "id": "n2",
+  "who": "narrator",
+  "text": "Now hear it, the way a screen reader gets it.",
+  "rate": 1.06
+ },
+ {
+  "id": "u1",
+  "who": "reader",
+  "rate": 1.35,
+  "text": "Alder Creek Water District. 40 Weir Street. Notice 2027, 0 3."
+ },
+ {
+  "id": "u2",
+  "who": "reader",
+  "rate": 1.6,
+  "text": "Fill a jug for drinking. Keep medicine that needs water close by. Leave your taps closed."
+ },
+ {
+  "id": "u3",
+  "who": "reader",
+  "rate": 2.3,
+  "text": "Run the cold tap afterwards until it is clear. If someone in your home depends on water for medical care, call us. Street. Day. Water off. Back on. Juniper Street. Tuesday 12. 9. 15."
+ },
+ {
+  "id": "u4",
+  "who": "reader",
+  "rate": 1.0,
+  "text": "Your water will be off."
+ },
+ {
+  "id": "n3",
+  "who": "narrator",
+  "text": "The headline came twenty fourth.",
+  "rate": 1.06
+ },
+ {
+  "id": "n4",
+  "who": "narrator",
+  "text": "Most P D Fs fail. And large public bodies in the U S have to fix theirs by April 2027.",
+  "rate": 1.06
+ },
+ {
+  "id": "n5",
+  "who": "narrator",
+  "text": "This is Clear Tag. It studies the layout, and gives the page its structure.",
+  "rate": 1.06
+ },
+ {
+  "id": "n6",
+  "who": "narrator",
+  "text": "Headings. A real table. A list. A picture. In the order you would read them. And nothing you can see has moved.",
+  "rate": 1.06
+ },
+ {
+  "id": "r1",
+  "who": "reader",
+  "rate": 1.1,
+  "text": "Heading level 1. Your water will be off."
+ },
+ {
+  "id": "r2",
+  "who": "reader",
+  "rate": 1.15,
+  "text": "Table, 4 rows, 4 columns."
+ },
+ {
+  "id": "r3",
+  "who": "reader",
+  "rate": 1.15,
+  "text": "Mill Lane. Water off, 9. Back on, 15."
+ },
+ {
+  "id": "n7",
+  "who": "narrator",
+  "text": "The map needs your words. Clear Tag asks you for them.",
+  "rate": 1.06
+ },
+ {
+  "id": "r4",
+  "who": "reader",
+  "rate": 1.1,
+  "text": "Graphic. Map: water off on Juniper Street and Mill Lane."
+ },
+ {
+  "id": "n8",
+  "who": "narrator",
+  "text": "It reads scanned pages. It finds text too faint to see. It fixes a whole folder at once.",
+  "rate": 1.06
+ },
+ {
+  "id": "n9",
+  "who": "narrator",
+  "text": "All on your own computer. Nothing is uploaded. What only a person can judge stays with a person.",
+  "rate": 1.06
+ },
+ {
+  "id": "r5",
+  "who": "reader",
+  "rate": 1.0,
+  "text": "Heading level 1. Clear Tag. Free, open source, in your browser."
+ }
+]

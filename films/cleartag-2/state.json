@@ -1,0 +1,417 @@
+{
+  "film": "cleartag",
+  "seed": 2232993211,
+  "step": "done",
+  "tries": {
+    "facts": 2,
+    "concepts": 1,
+    "look": 1,
+    "script": 2,
+    "world": 4,
+    "seen-open": 1,
+    "seen-break": 1,
+    "seen-name": 1,
+    "seen-whole": 1,
+    "seen-part-lamp": 1,
+    "seen-part-number": 1,
+    "seen-proof": 0,
+    "sound": 1,
+    "review": 2,
+    "seen-limits": 0,
+    "seen-return": 0
+  },
+  "takes": {
+    "open": [
+      {
+        "n": 1,
+        "hash": "fb9c2f521a23",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "39bea976837b",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "ecd92202dba6",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "break": [
+      {
+        "n": 1,
+        "hash": "250b0cf44b9e",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "29aacba25e9d",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "19239b48816b",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "dbc369abeee6",
+        "hard": 2,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "aa6fa260c91a",
+        "hard": 3,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "a95a49a8cd33",
+        "hard": 2,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "1b887cde1003",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "dc97d9905ad1",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "42a93155576c",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "part-lamp": [
+      {
+        "n": 1,
+        "hash": "48500a008e25",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b4e66e6532a2",
+        "hard": 2,
+        "soft": 0
+      }
+    ],
+    "part-number": [
+      {
+        "n": 1,
+        "hash": "6fc495680383",
+        "hard": 3,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "dd754878bd46",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "c5ea988dc731",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "limits": [
+      {
+        "n": 1,
+        "hash": "ba85161f521f",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "02ba59c2c39e",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "proof": [
+      {
+        "n": 1,
+        "hash": "17dca01ade66",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "7e2a98e44655",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "return": [
+      {
+        "n": 1,
+        "hash": "445ee7a05ed8",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "47d26c317a95",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "open": "ecd92202dba6",
+    "name": "a95a49a8cd33",
+    "break": "dbc369abeee6",
+    "whole": "42a93155576c",
+    "part-lamp": "b4e66e6532a2",
+    "part-number": "c5ea988dc731",
+    "proof": "7e2a98e44655",
+    "return": "47d26c317a95",
+    "limits": "02ba59c2c39e"
+  },
+  "results": [
+    {
+      "a": "c1-switchboard",
+      "b": "c2-foundry-stamp",
+      "winner": "c1-switchboard",
+      "why": "The lit lamp is visible with the sound off, and the turn of a call that stays connected is the decision itself."
+    },
+    {
+      "a": "c3-dye-swatch",
+      "b": "c2-foundry-stamp",
+      "winner": "c3-dye-swatch",
+      "why": "A swatch pinned beside cloth reads at once, and it is the decision made physical."
+    },
+    {
+      "a": "c3-dye-swatch",
+      "b": "c4-catalogue-slips",
+      "winner": "c4-catalogue-slips",
+      "why": "Red flags on index slips show the doubt more plainly than a swatch does."
+    },
+    {
+      "a": "c5-well-rope",
+      "b": "c4-catalogue-slips",
+      "winner": "c4-catalogue-slips",
+      "why": "The well's cloth on the rope is a looser mapping than the flagged slip."
+    },
+    {
+      "a": "c5-well-rope",
+      "b": "c6-accession-book",
+      "winner": "c6-accession-book",
+      "why": "A pencil question mark in a real ledger is a clearer, more solid picture than a cloth on a well."
+    },
+    {
+      "a": "c7-pencil-comic",
+      "b": "c6-accession-book",
+      "winner": "c7-pencil-comic",
+      "why": "Pencil balloons beside inked ones show the turn at a glance and are sound-off clear."
+    },
+    {
+      "a": "c7-pencil-comic",
+      "b": "c8-tea-tins",
+      "winner": "c7-pencil-comic",
+      "why": "The inked-versus-pencil contrast is the sharper visual rule of the two."
+    },
+    {
+      "a": "c9-blueprint-boxes",
+      "b": "c8-tea-tins",
+      "winner": "c8-tea-tins",
+      "why": "A labelled tin of kept odd leaves is a real object with a clear turn, while the blueprint turn is weak."
+    },
+    {
+      "a": "c9-blueprint-boxes",
+      "b": "c10-lost-property",
+      "winner": "c10-lost-property",
+      "why": "Tagged items on a shelf are solid, legible and easy to build."
+    },
+    {
+      "a": "c11-clear-parcel",
+      "b": "c10-lost-property",
+      "winner": "c11-clear-parcel",
+      "why": "A parcel with one question-marked tag is the same rule in a single clear picture."
+    },
+    {
+      "a": "c11-clear-parcel",
+      "b": "c12-cookery-film",
+      "winner": "c11-clear-parcel",
+      "why": "The parcel needs no crowd or cook and shows the decision without narration."
+    },
+    {
+      "a": "c1-switchboard",
+      "b": "c12-cookery-film",
+      "winner": "c1-switchboard",
+      "why": "The switchboard's lamp shows the rule without a person speaking, which the cook needs."
+    },
+    {
+      "a": "c4-catalogue-slips",
+      "b": "c1-switchboard",
+      "winner": "c1-switchboard",
+      "why": "A lit lamp on a board is the more surprising picture for a call kept rather than dropped."
+    },
+    {
+      "a": "c2-foundry-stamp",
+      "b": "c5-well-rope",
+      "winner": "c2-foundry-stamp",
+      "why": "A stamped casting set apart on a shelf is solid and the rule is plain."
+    },
+    {
+      "a": "c6-accession-book",
+      "b": "c3-dye-swatch",
+      "winner": "c6-accession-book",
+      "why": "The question mark in the ledger is the more direct picture of an entry left open for checking."
+    },
+    {
+      "a": "c4-catalogue-slips",
+      "b": "c7-pencil-comic",
+      "winner": "c7-pencil-comic",
+      "why": "The pencil balloon is the more surprising turn, since the lettering itself is the guess."
+    },
+    {
+      "a": "c8-tea-tins",
+      "b": "c5-well-rope",
+      "winner": "c8-tea-tins",
+      "why": "A labelled tin of kept leaves is a real material and a clear keep-not-discard rule."
+    },
+    {
+      "a": "c6-accession-book",
+      "b": "c9-blueprint-boxes",
+      "winner": "c6-accession-book",
+      "why": "A ledger with a question mark is more direct than a drawing that is said to be unchanged."
+    },
+    {
+      "a": "c7-pencil-comic",
+      "b": "c1-switchboard",
+      "winner": "c1-switchboard",
+      "why": "The lamp lit over a connected call is a physical picture that needs no words."
+    },
+    {
+      "a": "c7-pencil-comic",
+      "b": "c11-clear-parcel",
+      "winner": "c7-pencil-comic",
+      "why": "Pencil balloons beside inked ones make the turn of the film; the parcel is a plainer label."
+    },
+    {
+      "a": "c7-pencil-comic",
+      "b": "c6-accession-book",
+      "winner": "c7-pencil-comic",
+      "why": "The pencil-against-ink contrast shows the rule more sharply than a question mark in a ledger."
+    },
+    {
+      "a": "c1-switchboard",
+      "b": "c7-pencil-comic",
+      "winner": "c1-switchboard",
+      "why": "The lit lamp on a board reads with the sound off, and it is the surprise that a dropped call stays up."
+    },
+    {
+      "a": "c1-switchboard",
+      "b": "c11-clear-parcel",
+      "winner": "c1-switchboard",
+      "why": "The board shows the keep-the-call rule as a live object; the parcel shows it as a label."
+    },
+    {
+      "a": "c1-switchboard",
+      "b": "c6-accession-book",
+      "winner": "c1-switchboard",
+      "why": "The lamp is a stronger visual than a question mark, and it is a real piece of the mechanism."
+    },
+    {
+      "a": "c11-clear-parcel",
+      "b": "c7-pencil-comic",
+      "winner": "c7-pencil-comic",
+      "why": "The pencil balloon has the stronger turn, and no other product could use it unchanged."
+    },
+    {
+      "a": "c11-clear-parcel",
+      "b": "c1-switchboard",
+      "winner": "c1-switchboard",
+      "why": "The switchboard shows the keep-not-drop turn in motion, not in a label."
+    },
+    {
+      "a": "c11-clear-parcel",
+      "b": "c6-accession-book",
+      "winner": "c6-accession-book",
+      "why": "A ledger entry left open for a curator is the more solid and specific picture."
+    },
+    {
+      "a": "c6-accession-book",
+      "b": "c7-pencil-comic",
+      "winner": "c7-pencil-comic",
+      "why": "The comic's pencil balloons give the stronger surprise."
+    },
+    {
+      "a": "c6-accession-book",
+      "b": "c1-switchboard",
+      "winner": "c1-switchboard",
+      "why": "The lit lamp beats a question mark for the turn, and it is the real rule."
+    },
+    {
+      "a": "c6-accession-book",
+      "b": "c11-clear-parcel",
+      "winner": "c6-accession-book",
+      "why": "The ledger is a real object with a clear question mark; the parcel tag is generic."
+    }
+  ],
+  "let": [
+    {
+      "where": "limits at 1.0 s, \"not yet:\"",
+      "says": "Something runs behind it: an edge, a line or other letters",
+      "why": "A handwritten note on the desk with no lamp lit. Known weakness: the words still measure as running over something behind them, and the note is small and shows little handwriting. Kept as it is."
+    },
+    {
+      "where": "limits at 1.0 s, \"handwriting\"",
+      "says": "Something runs behind it: an edge, a line or other letters",
+      "why": "A handwritten note on the desk with no lamp lit. Known weakness: the words still measure as running over something behind them, and the note is small and shows little handwriting. Kept as it is."
+    },
+    {
+      "where": "limits at 2.9 s, \"not yet:\"",
+      "says": "It stands on the thing the scene is about",
+      "why": "A handwritten note on the desk with no lamp lit. Known weakness: the words still measure as running over something behind them, and the note is small and shows little handwriting. Kept as it is."
+    }
+  ],
+  "concept": "c1-switchboard",
+  "dealt": [
+    {
+      "row": "picture",
+      "not": "film",
+      "but": "spot"
+    },
+    {
+      "row": "music",
+      "not": "song",
+      "but": "answer"
+    },
+    {
+      "row": "words",
+      "not": "set",
+      "but": "stamped"
+    }
+  ],
+  "draft": "46a3364547c6",
+  "weakest": {},
+  "reviewed": "46a3364547c6",
+  "known": [
+    "return: The panel is cropped at the right edge and the lit lamp is small.",
+    "proof: The proof sheet runs long and repeats the same frame.",
+    "open: The panel is seen from almost the same angle as the break and the name, so the film repeats one picture."
+  ]
+}

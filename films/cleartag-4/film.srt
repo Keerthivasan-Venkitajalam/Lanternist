@@ -1,0 +1,119 @@
+1
+00:00:00,600 --> 00:00:02,820
+Here is a city's annual report.
+
+2
+00:00:02,900 --> 00:00:04,460
+It looks finished.
+
+3
+00:00:05,500 --> 00:00:07,859
+Now hear it through a screen reader.
+
+4
+00:00:08,300 --> 00:00:10,450
+Find the part about parks.
+
+5
+00:00:11,000 --> 00:00:14,310
+No headings. Start at the top.
+
+6
+00:00:15,500 --> 00:00:18,010
+ClearTag writes those names in.
+
+7
+00:00:20,400 --> 00:00:22,720
+It checks and tags your PDFs.
+
+8
+00:00:22,800 --> 00:00:24,510
+It reads scans.
+
+9
+00:00:24,600 --> 00:00:27,520
+It fixes one file, or a folder.
+
+10
+00:00:27,600 --> 00:00:29,370
+Nothing is uploaded.
+
+11
+00:00:30,300 --> 00:00:32,570
+Now hear the same page again.
+
+12
+00:00:32,700 --> 00:00:35,320
+Heading level one. Annual Report.
+
+13
+00:00:35,400 --> 00:00:37,620
+Heading level two. Summary.
+
+14
+00:00:37,700 --> 00:00:39,620
+List, three items.
+
+15
+00:00:39,700 --> 00:00:42,720
+Graphic. A person must describe it.
+
+16
+00:00:42,800 --> 00:00:44,950
+Find the part about parks.
+
+17
+00:00:45,200 --> 00:00:48,220
+Heading level three. Parks.
+
+18
+00:00:48,300 --> 00:00:49,610
+One jump.
+
+19
+00:00:50,300 --> 00:00:51,820
+And the page itself?
+
+20
+00:00:51,900 --> 00:00:54,400
+Not one byte of drawing changes.
+
+21
+00:00:54,900 --> 00:00:57,450
+Tried on eighty real PDFs.
+
+22
+00:00:57,800 --> 00:00:59,620
+This is ClearTag itself.
+
+23
+00:00:59,700 --> 00:01:01,910
+You see what gets read aloud.
+
+24
+00:01:02,400 --> 00:01:05,220
+Here, ten failures become one.
+
+25
+00:01:05,300 --> 00:01:07,809
+But some pages are photographs.
+
+26
+00:01:07,900 --> 00:01:09,580
+It reads those too.
+
+27
+00:01:10,300 --> 00:01:12,420
+And there is rarely just one file.
+
+28
+00:01:12,500 --> 00:01:14,520
+Fix all does the whole folder.
+
+29
+00:01:14,600 --> 00:01:18,220
+Some deadlines are April 2027.
+
+30
+00:01:18,300 --> 00:01:22,339
+ClearTag. So people can find the parks.

@@ -1,0 +1,21 @@
+[
+ ["l01", "This is an invoice."],
+ ["l02", "From the first of January, more of Europe wants something else."],
+ ["l03", "Data."],
+ ["l04", "And every country wants it written its own way."],
+ ["l05", "So write it one way. As plain, simple data."],
+ ["l06", "Then let the engine translate."],
+ ["f1", "Peppol, for Belgium and beyond."],
+ ["f2", "X Rechnung, for Germany."],
+ ["f3", "Factur X, for France."],
+ ["f4", "<phoneme alphabet='ipa' ph='ˈeɪ.rɑː.tʃuːn'>eRačun</phoneme>, for Croatia."],
+ ["f5", "<sub alias='C I U S'>CIUS</sub>, for Romania."],
+ ["f6", "And <sub alias='K seff'>KSeF</sub>, for Poland."],
+ ["l07", "Every total is worked out to the exact cent."],
+ ["l08", "Every format is tested against the official validators."],
+ ["l09", "Swap two digits in a file you receive,"],
+ ["l10", "and it names the rule that broke, in plain words."],
+ ["l11", "There's a studio, too. Type, and the rules are checked as you go."],
+ ["l12", "<say-as interpret-as='characters'>EU</say-as> e-invoice."],
+ ["l13", "Write it once. Be understood across borders."]
+]

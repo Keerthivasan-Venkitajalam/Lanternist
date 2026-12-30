@@ -1,0 +1,29 @@
+{
+  "does": "Adds an invoice up again from its lines, catches a wrong total, writes e-invoices in six national formats and checks received ones.",
+  "does_not": "It does not send over Peppol by itself; a certified partner is needed.",
+  "remember": "The 8 and the 6 hopping over each other so that 2,486.56 becomes 2,468.56.",
+  "bored": {
+    "scene": "whole",
+    "why": "the longest scene, with small envelopes and a tests card that cannot be read at a glance"
+  },
+  "advert": "Free, open source, MIT licence.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "whole",
+      "why": "country labels and the tests card are too small; eRacun has a broken accented letter",
+      "change": "bigger labels in one font that has the letter, a bigger tests card"
+    },
+    {
+      "scene": "swap",
+      "why": "at first the lower row is a plain copy of the upper number, which reads as a mistake",
+      "change": "the lower row drops out of the upper one while the digits trade places"
+    },
+    {
+      "scene": "screen",
+      "why": "the whole page is small and pale for too long before the finding comes forward",
+      "change": "bring the finding forward earlier"
+    }
+  ],
+  "by": "myself"
+}

@@ -1,0 +1,334 @@
+{
+  "title": "ClearTag: the tall stamp goes up",
+  "bpm": 96,
+  "scenes": [
+    {
+      "id": "tray",
+      "beats": 8,
+      "job": "open",
+      "sees": "A wooden tray of plain stamps under a lamp, seen from the front, with one stamp standing taller",
+      "changes": "The light moves slowly along the row",
+      "says": [
+        {
+          "at": 0.8,
+          "text": "Stamps in a row, one of them not like the rest."
+        }
+      ],
+      "words": [
+        {
+          "text": "a tray, under a lamp",
+          "from": 0,
+          "to": 5,
+          "at": "bottom-left",
+          "role": "small",
+          "wash": true
+        }
+      ],
+      "cues": [
+        {
+          "at": 1,
+          "sound": "wood",
+          "loud": 0.4
+        }
+      ]
+    },
+    {
+      "id": "belief",
+      "beats": 12,
+      "job": "break",
+      "sees": "The usual answer: a whole new stamp is printed over each old one, the tray is emptied and filled again",
+      "changes": "The old stamp under the pen is pushed off the tray",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "To make a PDF readable, people think it must be redrawn."
+        },
+        {
+          "at": 5,
+          "text": "Redrawing is the usual way."
+        }
+      ],
+      "words": [],
+      "cues": [
+        {
+          "at": 4,
+          "sound": "wrong",
+          "loud": 0.6
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "beats": 8,
+      "job": "name",
+      "sees": "The same tray, and a small brass label slid under each stamp, not a stamp moved",
+      "changes": "Labels appear, no stamp is moved",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "ClearTag tags the page."
+        },
+        {
+          "at": 3,
+          "text": "Only labels are added."
+        }
+      ],
+      "words": [
+        {
+          "text": "ClearTag",
+          "from": 0,
+          "to": 4,
+          "at": "top",
+          "role": "display"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.6,
+          "sound": "chime",
+          "loud": 0.5
+        }
+      ]
+    },
+    {
+      "id": "lift",
+      "beats": 16,
+      "job": "part",
+      "sees": "A brass pincer lifts one stamp that stands 1.15 times the common height, and it rises above the rest",
+      "changes": "The stamp settles into the velvet row",
+      "says": [
+        {
+          "at": 0.8,
+          "text": "Taller than 1.15 times the common height, it goes up.",
+          "fact": [
+            "f2"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "1.15 x body size",
+          "from": 2,
+          "to": 9,
+          "at": "top-right",
+          "role": "number",
+          "wash": true
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.4,
+          "sound": "metal",
+          "loud": 0.7
+        },
+        {
+          "at": 6,
+          "sound": "clack",
+          "loud": 0.5
+        }
+      ]
+    },
+    {
+      "id": "rows",
+      "beats": 16,
+      "job": "part",
+      "sees": "The velvet row fills with stamps in ranks, the tallest in front, one rank per height",
+      "changes": "The tallest stamps move forward",
+      "says": [
+        {
+          "at": 0.8,
+          "text": "Six rows at most, tallest in front.",
+          "fact": [
+            "f3"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "slice(0, 6)",
+          "from": 1,
+          "to": 8,
+          "at": "top-left",
+          "role": "code",
+          "wash": true
+        }
+      ],
+      "cues": [
+        {
+          "at": 3,
+          "sound": "clack",
+          "loud": 0.5,
+          "times": 6,
+          "every": 0.4
+        }
+      ]
+    },
+    {
+      "id": "untouched",
+      "beats": 8,
+      "job": "part",
+      "sees": "The tray itself, left exactly where it was, with the same lamp on it",
+      "changes": "Only a thin label is left on each stamp",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "The tray is never touched.",
+          "fact": [
+            "f4"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "without changing a single byte of what it draws",
+          "from": 0.5,
+          "to": 4.5,
+          "at": "bottom",
+          "role": "line",
+          "wash": true
+        }
+      ],
+      "cues": [
+        {
+          "at": 1,
+          "sound": "paper",
+          "loud": 0.4
+        }
+      ]
+    },
+    {
+      "id": "code",
+      "beats": 12,
+      "job": "proof",
+      "sees": "The real line of the source file on a dark page, with its file name and line number",
+      "changes": "The number 1.15 lights up in the line",
+      "says": [
+        {
+          "at": 1,
+          "text": "This is the line that decides it."
+        }
+      ],
+      "words": [
+        {
+          "text": "b.size >= body * 1.15",
+          "from": 0.5,
+          "to": 7,
+          "at": "top",
+          "role": "title",
+          "wash": true
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.5,
+          "sound": "key",
+          "loud": 0.4,
+          "times": 2,
+          "every": 0.3
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "test",
+      "beats": 8,
+      "job": "proof",
+      "sees": "The real test line in the test file, comparing the drawing before and after tagging",
+      "changes": "The word true stays on the line",
+      "says": [
+        {
+          "at": 0.8,
+          "text": "A test checks what each page draws, before and after."
+        }
+      ],
+      "words": [
+        {
+          "text": "toBe(true)",
+          "from": 0.5,
+          "to": 5,
+          "at": "top",
+          "role": "title",
+          "wash": true
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.2,
+          "sound": "switch",
+          "loud": 0.4
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "limits",
+      "beats": 16,
+      "job": "limits",
+      "sees": "The tray dims. One stamp stays on the table, a note cut from paper, its writing too faint to read",
+      "changes": "The lamp goes down, slowly",
+      "says": [
+        {
+          "at": 0.8,
+          "text": "Passing every check does not make a document compliant.",
+          "fact": [
+            "l1"
+          ]
+        },
+        {
+          "at": 6,
+          "text": "Handwriting stays in the tray.",
+          "fact": [
+            "l3"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "not yet: handwriting",
+          "from": 5,
+          "to": 9.5,
+          "at": "top-right",
+          "role": "title",
+          "wash": true
+        }
+      ],
+      "cues": [
+        {
+          "at": 0,
+          "sound": "hum",
+          "loud": 0.3
+        }
+      ]
+    },
+    {
+      "id": "return",
+      "beats": 12,
+      "job": "return",
+      "sees": "The first picture again, the same tray under the lamp, now with one tall stamp resting on the velvet row",
+      "changes": "The velvet row has one stamp in it",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "ClearTag. For Chrome, Firefox and the web."
+        }
+      ],
+      "words": [
+        {
+          "text": "Chrome and Firefox extension, and a website",
+          "from": 0,
+          "to": 7,
+          "at": "bottom",
+          "role": "small",
+          "wash": true
+        }
+      ],
+      "cues": [
+        {
+          "at": 2,
+          "sound": "chime",
+          "loud": 0.5
+        }
+      ]
+    }
+  ]
+}

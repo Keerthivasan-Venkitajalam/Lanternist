@@ -1,0 +1,38 @@
+/** Headings from size and weight, and running headers and footers, across the whole document. */
+export function classify(pages: Array<{ blocks: Block[]; view: Box }>): void {
+  // Body size: the size most characters are set in.
+  const weight = new Map<number, number>();
+  for (const p of pages) for (const b of p.blocks) for (const u of b.units) weight.set(round(u.size), (weight.get(round(u.size)) ?? 0) + u.text.length);
+  const body = [...weight].sort((a, b) => b[1] - a[1])[0]?.[0] ?? 11;
+
+  // Running headers and footers: in the top or bottom band, the same text (numbers aside) on many pages.
+  const n = pages.length;
+  const key = (t: string) => t.replace(/\d+/g, '#').replace(/\s+/g, ' ').trim().toLowerCase();
+  const seen = new Map<string, Set<number>>();
+  const band = (b: Block, view: Box) => {
+    const h = view.y1 - view.y0;
+    if (b.lines.length > 2) return undefined;
+    if (b.box.y0 >= view.y1 - h * 0.085) return 'Header' as const;
+    if (b.box.y1 <= view.y0 + h * 0.085) return 'Footer' as const;
+    return undefined;
+  };
+  for (const [i, p] of pages.entries())
+    for (const b of p.blocks) if (band(b, p.view)) (seen.get(key(b.text)) ?? seen.set(key(b.text), new Set()).get(key(b.text))!).add(i);
+  const need = Math.max(2, Math.ceil(n * 0.4));
+  for (const p of pages)
+    for (const b of p.blocks) {
+      const where = band(b, p.view);
+      if (!where) continue;
+      if (PAGE_NUMBER.test(b.text) || (n >= 2 && (seen.get(key(b.text))?.size ?? 0) >= need)) b.artifact = where;
+    }
+
+  const content = pages.flatMap((p) => p.blocks).filter((b) => !b.artifact);
+  const letters = (b: Block) => /\p{L}/u.test(b.text);
+  // Headings are short, level, and do not read like a finished sentence.
+  const headingLike = (b: Block) => !b.rotated && letters(b) && b.lines.length <= 3 && b.text.length <= 200 && !(b.text.length > 80 && /[.!?]$/.test(b.text));
+  const big = content.filter((b) => (b.role === 'P' || b.role === 'LI') && b.size >= body * 1.15 && headingLike(b));
+  const sizes = [...new Set(big.map((b) => round(b.size)))].sort((a, b) => b - a).slice(0, 6);
+  for (const b of big) {
+    const level = Math.min(6, sizes.indexOf(round(b.size)) + 1);
+    if (level > 0) b.role = `H${level}` as Block['role'];
+  }

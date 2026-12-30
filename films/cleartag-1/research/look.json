@@ -1,0 +1,13 @@
+{ "aspect": "16:9", "fps": 30, "medium": "studio",
+  "colours": { "brass": "#b5894a", "velvet": "#5b1f2e", "stamp": "#e6dcc4", "felt": "#1f3b33" },
+  "ink": "#f4efe2", "quiet": "#a9b3a8", "accent": "#e0b43c", "ground": "#1f3b33",
+  "fonts": { "head": "Fraunces", "body": "Newsreader", "code": "DM Mono" },
+  "weights": { "head": 600, "body": 450 },
+  "light": "window",
+  "room": { "kind": "table", "colour": "#6b4a2b", "surface": "wood", "wall": "#1f3b33" },
+  "finish": { "grain": 0.3, "vignette": 0.5, "bloom": 0.4, "contrast": 1, "colour": 1 },
+  "materials": ["brass tray", "stamps", "velvet"],
+  "hero": "one tall stamp, perforated edges, a slight curl at one corner, lifted from a tray of level stamps",
+  "rule": "A stamp taller than the tray's common height goes to the velvet row",
+  "instruments": ["felt", "musicbox"],
+  "key": { "root": "Bb", "mode": "major" } }

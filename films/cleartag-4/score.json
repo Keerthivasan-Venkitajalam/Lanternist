@@ -1,0 +1,99 @@
+{
+  "chords": [
+    1,
+    5,
+    6,
+    4
+  ],
+  "scenes": {
+    "open": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "break": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1,
+      "chords": [
+        6,
+        3,
+        6,
+        3
+      ]
+    },
+    "name": {
+      "play": [
+        "glass"
+      ],
+      "energy": 1
+    },
+    "whole": {
+      "play": [
+        "glass",
+        "felt"
+      ],
+      "energy": 2
+    },
+    "tags": {
+      "play": [
+        "glass"
+      ],
+      "energy": 2
+    },
+    "parks": {
+      "play": [
+        "glass",
+        "felt"
+      ],
+      "energy": 3
+    },
+    "same": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1,
+      "chords": [
+        4,
+        1,
+        4,
+        5
+      ]
+    },
+    "app": {
+      "play": [
+        "glass",
+        "felt"
+      ],
+      "energy": 2
+    },
+    "scan": {
+      "play": [
+        "glass"
+      ],
+      "energy": 1
+    },
+    "batch": {
+      "play": [
+        "glass",
+        "felt"
+      ],
+      "energy": 2
+    },
+    "return": {
+      "play": [
+        "felt",
+        "glass"
+      ],
+      "energy": 2,
+      "chords": [
+        4,
+        5,
+        1,
+        1
+      ]
+    }
+  }
+}

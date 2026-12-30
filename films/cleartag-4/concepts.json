@@ -1,0 +1,1005 @@
+{
+  "concepts": [
+    {
+      "id": "heard",
+      "source": "case",
+      "person": "A resident who is blind and opens the city's annual report",
+      "needs": "to jump to the part about parks",
+      "without": "the voice gets no headings and can only start from the top",
+      "with": "the voice says Heading level two, Projects, and goes there",
+      "sentence": "A resident who uses a screen reader needs the city's annual report, and the page that looks finished has no names for a machine to read, because ClearTag has not yet written them under the drawing without moving a dot.",
+      "maps": [
+        {
+          "picture": "the real first page of the report",
+          "means": "the PDF"
+        },
+        {
+          "picture": "a plain strip of captions saying what the voice can say",
+          "means": "what a screen reader announces"
+        },
+        {
+          "picture": "a box appearing around a thing",
+          "means": "a tag written for it"
+        },
+        {
+          "picture": "the old page laid on the new one, no difference",
+          "means": "the drawing was not changed"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "the counter falls from 10 to 1"
+        },
+        {
+          "fact": "eighty",
+          "sets": "the small line of files tried: 80"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "boxes land on the real places of the page one by one"
+        },
+        {
+          "fact": "same",
+          "shown": "before and after laid over each other: nothing differs"
+        },
+        {
+          "fact": "scan",
+          "shown": "the same moment with a tilted scan of a library notice, which gets boxes too"
+        },
+        {
+          "fact": "reader",
+          "shown": "the captions are the real announcements"
+        },
+        {
+          "fact": "batch",
+          "shown": "a stack of six files with their real counts falling"
+        },
+        {
+          "fact": "private",
+          "shown": "one computer outline around everything, nothing leaves it"
+        }
+      ],
+      "turn": "The page looks perfect, and the voice can name nothing in it. Then the same page is heard again and it has headings, a list, a graphic.",
+      "rule": "What has a box can be named; what has none is silent.",
+      "breaks": "A real screen reader still reads loose text; the film shows structure, not silence of letters.",
+      "first": "The clean report page, and a voice that says it finds no heading.",
+      "limit": "The graphic is read as 'graphic' with no words: a person still has to write them.",
+      "medium": "studio",
+      "odds": 0.3,
+      "materials": [
+        "white paper",
+        "dark room",
+        "coloured light"
+      ]
+    },
+    {
+      "id": "clerk",
+      "source": "case",
+      "person": "A town clerk",
+      "needs": "to put the annual report on the city website tonight",
+      "without": "the list shows ten failed checks in red rows",
+      "with": "the rows turn green after the button and one stays red",
+      "sentence": "A town clerk with a deadline needs the report on the website tonight, and it fails ten checks, because the export wrote no tags.",
+      "maps": [
+        {
+          "picture": "the clerk's file",
+          "means": "the PDF"
+        },
+        {
+          "picture": "a list of red rows",
+          "means": "failed checks"
+        },
+        {
+          "picture": "a button pressed",
+          "means": "auto tag"
+        },
+        {
+          "picture": "rows turning green",
+          "means": "fixes"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "10 rows, 9 turn green"
+        },
+        {
+          "fact": "deadline",
+          "sets": "the calendar date"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "the button adds names and red rows turn green"
+        },
+        {
+          "fact": "same",
+          "shown": "the clerk's file page is identical beside the rows"
+        },
+        {
+          "fact": "scan",
+          "shown": "a scanned clerk's file gets rows too"
+        },
+        {
+          "fact": "reader",
+          "shown": "the list of red rows is read aloud"
+        },
+        {
+          "fact": "batch",
+          "shown": "a pile of the clerk's files each get rows"
+        },
+        {
+          "fact": "private",
+          "shown": "the clerk's file never leaves the desk"
+        }
+      ],
+      "turn": "The export looked done and fails ten times.",
+      "rule": "Red is not yet, green is done.",
+      "breaks": "Green checks are not full accessibility.",
+      "first": "A calendar on April 2027.",
+      "limit": "One row stays red: fonts.",
+      "medium": "print",
+      "odds": 0.6,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "firstday",
+      "source": "case",
+      "person": "A new office worker",
+      "needs": "to make a folder of course handouts readable",
+      "without": "each file in the folder is opened and repaired by hand",
+      "with": "the folder is dropped once and every file shows its counts falling",
+      "sentence": "A new office worker is asked to make sixty course handouts readable and has no tool that runs on the office laptop, because the others upload or need Windows.",
+      "maps": [
+        {
+          "picture": "a folder",
+          "means": "the files"
+        },
+        {
+          "picture": "a laptop",
+          "means": "this computer"
+        },
+        {
+          "picture": "counts per file",
+          "means": "triage"
+        },
+        {
+          "picture": "a ZIP",
+          "means": "result"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "failed counts per file"
+        },
+        {
+          "fact": "textbook",
+          "sets": "8 seconds for the thickest"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "each file gets counts"
+        },
+        {
+          "fact": "same",
+          "shown": "one page laid over itself"
+        },
+        {
+          "fact": "scan",
+          "shown": "a scanned handout is read"
+        },
+        {
+          "fact": "reader",
+          "shown": "one file is opened and heard"
+        },
+        {
+          "fact": "batch",
+          "shown": "the whole folder runs"
+        },
+        {
+          "fact": "private",
+          "shown": "the laptop's lid around everything"
+        }
+      ],
+      "turn": "A day of work turns out to be one button.",
+      "rule": "Struck numbers are what was fixed.",
+      "breaks": "It cannot write alt text.",
+      "first": "A folder of handouts.",
+      "limit": "Alt text rows stay.",
+      "medium": "print",
+      "odds": 0.2,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "labels",
+      "source": "object",
+      "sentence": "A PDF is a ship in a bottle with no label, because both look complete from outside while nobody can say what any part is.",
+      "maps": [
+        {
+          "picture": "the glass",
+          "means": "the page"
+        },
+        {
+          "picture": "mast, hull, sail",
+          "means": "heading, paragraph, figure"
+        },
+        {
+          "picture": "paper labels slid in",
+          "means": "tags"
+        },
+        {
+          "picture": "the unmoved ship",
+          "means": "unchanged drawing"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "10 missing labels"
+        },
+        {
+          "fact": "eighty",
+          "sets": "80 bottles on a shelf"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "labels go in through the neck"
+        },
+        {
+          "fact": "same",
+          "shown": "the ship is not touched"
+        },
+        {
+          "fact": "scan",
+          "shown": "a blurred old ship gets labels too"
+        },
+        {
+          "fact": "reader",
+          "shown": "a voice reads the labels"
+        },
+        {
+          "fact": "batch",
+          "shown": "a shelf of six bottles"
+        },
+        {
+          "fact": "private",
+          "shown": "the cork stays in"
+        }
+      ],
+      "turn": "A finished ship, and a visitor who cannot see learns nothing.",
+      "rule": "Only labelled parts can be named.",
+      "breaks": "Ships are not read in order.",
+      "first": "A ship in a bottle.",
+      "limit": "One part has a blank label: the sail's picture.",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "glass",
+        "wood",
+        "brass"
+      ]
+    },
+    {
+      "id": "pins",
+      "source": "object",
+      "sentence": "A tagged page is a pin cushion map of a garment pattern, because both hold the cloth and say where each piece goes without cutting it.",
+      "maps": [
+        {
+          "picture": "cloth",
+          "means": "page"
+        },
+        {
+          "picture": "pins with flags",
+          "means": "tags"
+        },
+        {
+          "picture": "flag order",
+          "means": "reading order"
+        },
+        {
+          "picture": "uncut cloth",
+          "means": "unchanged"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "10 bare spots"
+        },
+        {
+          "fact": "textbook",
+          "sets": "352 pins"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "pins go in, seen in the picture"
+        },
+        {
+          "fact": "same",
+          "shown": "cloth unchanged under the pins"
+        },
+        {
+          "fact": "scan",
+          "shown": "a wrinkled cloth is smoothed"
+        },
+        {
+          "fact": "reader",
+          "shown": "names read along the flags"
+        },
+        {
+          "fact": "batch",
+          "shown": "six cushions"
+        },
+        {
+          "fact": "private",
+          "shown": "the sewing box closes"
+        }
+      ],
+      "turn": "A neat cloth with no flags can't be sewn.",
+      "rule": "Flags give names.",
+      "breaks": "Pins pierce; tags don't.",
+      "first": "Bare cloth.",
+      "limit": "A flag left blank.",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "linen",
+        "steel"
+      ]
+    },
+    {
+      "id": "engraver",
+      "source": "trade",
+      "sentence": "ClearTag is a map engraver adding place names to a drawn map, because both name what is already there and move no line.",
+      "maps": [
+        {
+          "picture": "the map lines",
+          "means": "the drawing"
+        },
+        {
+          "picture": "engraved names",
+          "means": "tags"
+        },
+        {
+          "picture": "index of places",
+          "means": "screen reader list"
+        },
+        {
+          "picture": "untouched coastline",
+          "means": "same pixels"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "names missing 10"
+        },
+        {
+          "fact": "eighty",
+          "sets": "80 maps"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "names are cut in"
+        },
+        {
+          "fact": "same",
+          "shown": "coastline overlay matches"
+        },
+        {
+          "fact": "scan",
+          "shown": "an old faded map is traced"
+        },
+        {
+          "fact": "reader",
+          "shown": "the index is read out"
+        },
+        {
+          "fact": "batch",
+          "shown": "a drawer of six maps"
+        },
+        {
+          "fact": "private",
+          "shown": "the workshop door stays shut"
+        }
+      ],
+      "turn": "A beautiful map with no names is no use.",
+      "rule": "A thing with a name can be found.",
+      "breaks": "Names on maps are visible; tags are not.",
+      "first": "A nameless map.",
+      "limit": "A blank spot marked unknown: graphic.",
+      "medium": "print",
+      "odds": 0.15,
+      "materials": [
+        "copper",
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "baker",
+      "source": "trade",
+      "sentence": "A tag is the little flag a baker at four in the morning sticks in identical-looking loaves, because both name what looks alike without touching the bread.",
+      "maps": [
+        {
+          "picture": "loaves",
+          "means": "blocks of the page"
+        },
+        {
+          "picture": "flags",
+          "means": "tags"
+        },
+        {
+          "picture": "a blind customer asking",
+          "means": "screen reader"
+        },
+        {
+          "picture": "same loaf weight",
+          "means": "unchanged"
+        }
+      ],
+      "data": [
+        {
+          "fact": "textbook",
+          "sets": "8 seconds"
+        },
+        {
+          "fact": "run",
+          "sets": "10 to 1"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "flags go in, seen in the picture"
+        },
+        {
+          "fact": "same",
+          "shown": "loaf unchanged"
+        },
+        {
+          "fact": "scan",
+          "shown": "a burnt ticket is read"
+        },
+        {
+          "fact": "reader",
+          "shown": "the baker reads flags aloud"
+        },
+        {
+          "fact": "batch",
+          "shown": "six trays, seen in the picture"
+        },
+        {
+          "fact": "private",
+          "shown": "the shop's own oven"
+        }
+      ],
+      "turn": "Every loaf looks the same until the flags show which is rye and which is white.",
+      "rule": "A flag is a name.",
+      "breaks": "Bread is not read in order.",
+      "first": "A tray of loaves.",
+      "limit": "One loaf the baker cannot name.",
+      "medium": "studio",
+      "odds": 0.04,
+      "materials": [
+        "bread",
+        "paper",
+        "wood"
+      ]
+    },
+    {
+      "id": "theatre",
+      "source": "place",
+      "sentence": "A PDF is a body in an anatomy theatre, because both look like one skin while the names of the parts lie underneath.",
+      "maps": [
+        {
+          "picture": "surface",
+          "means": "what the eye sees"
+        },
+        {
+          "picture": "layer under",
+          "means": "tag tree"
+        },
+        {
+          "picture": "labels",
+          "means": "roles"
+        },
+        {
+          "picture": "lifted skin set back",
+          "means": "unchanged"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "10 to 1"
+        },
+        {
+          "fact": "eighty",
+          "sets": "80 seats"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "the layer under the surface is lifted with labels"
+        },
+        {
+          "fact": "same",
+          "shown": "the lifted skin is set back and matches"
+        },
+        {
+          "fact": "scan",
+          "shown": "an old chart under the surface gets labels"
+        },
+        {
+          "fact": "reader",
+          "shown": "the labels are read from the layer under"
+        },
+        {
+          "fact": "batch",
+          "shown": "six surfaces each get their layer"
+        },
+        {
+          "fact": "private",
+          "shown": "the labels are written on this surface only"
+        }
+      ],
+      "turn": "One smooth page hides no names at all.",
+      "rule": "Under-layer lit means named.",
+      "breaks": "Anatomy is found, tags are written.",
+      "first": "A page on a table under a lamp.",
+      "limit": "One organ unnamed.",
+      "medium": "studio",
+      "odds": 0.08,
+      "materials": [
+        "paper",
+        "brass",
+        "dark wood"
+      ]
+    },
+    {
+      "id": "allotment",
+      "source": "place",
+      "sentence": "A tagged page is an allotment with seed markers, because both say what grows where without moving the soil.",
+      "maps": [
+        {
+          "picture": "beds",
+          "means": "blocks"
+        },
+        {
+          "picture": "markers",
+          "means": "tags"
+        },
+        {
+          "picture": "path order",
+          "means": "reading order"
+        },
+        {
+          "picture": "soil",
+          "means": "drawing"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "10 to 1"
+        },
+        {
+          "fact": "textbook",
+          "sets": "352 beds"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "markers are pushed into the beds"
+        },
+        {
+          "fact": "same",
+          "shown": "the soil under the markers is unmoved"
+        },
+        {
+          "fact": "scan",
+          "shown": "a muddy bed gets its markers"
+        },
+        {
+          "fact": "reader",
+          "shown": "the markers are read along the path order"
+        },
+        {
+          "fact": "batch",
+          "shown": "six beds get markers in one walk"
+        },
+        {
+          "fact": "private",
+          "shown": "the markers are written inside the soil fence"
+        }
+      ],
+      "turn": "The beds look the same green until markers show which holds carrots.",
+      "rule": "A marker is a name.",
+      "breaks": "Plants change; pages do not.",
+      "first": "Unmarked beds.",
+      "limit": "One bed: unknown seedling.",
+      "medium": "studio",
+      "odds": 0.04,
+      "materials": [
+        "soil",
+        "wood",
+        "leaves"
+      ]
+    },
+    {
+      "id": "popup",
+      "source": "genre",
+      "sentence": "A tagged PDF is a pop-up book, because both write a structure under the drawing and name each piece while it looks flat.",
+      "maps": [
+        {
+          "picture": "flat spread",
+          "means": "page"
+        },
+        {
+          "picture": "lifted pieces",
+          "means": "tags"
+        },
+        {
+          "picture": "pull order",
+          "means": "reading order"
+        },
+        {
+          "picture": "closed book",
+          "means": "unchanged page"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "10 to 1"
+        },
+        {
+          "fact": "eighty",
+          "sets": "80"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "pieces lift, seen in the picture"
+        },
+        {
+          "fact": "same",
+          "shown": "folds flat again, same"
+        },
+        {
+          "fact": "scan",
+          "shown": "a photo page lifts"
+        },
+        {
+          "fact": "reader",
+          "shown": "the narrator follows the lifts"
+        },
+        {
+          "fact": "batch",
+          "shown": "six books, seen in the picture"
+        },
+        {
+          "fact": "private",
+          "shown": "the book's cover"
+        }
+      ],
+      "turn": "The spread looks flat until the pieces lift and show a structure that was never there.",
+      "rule": "What lifts has a name.",
+      "breaks": "Pop-ups change the look; tags do not.",
+      "first": "A flat spread.",
+      "limit": "One piece does not lift.",
+      "medium": "print",
+      "odds": 0.1,
+      "materials": [
+        "card",
+        "ink"
+      ]
+    },
+    {
+      "id": "court",
+      "source": "genre",
+      "sentence": "What a screen reader gets is a court sketch, because both are drawn only from what has a name.",
+      "maps": [
+        {
+          "picture": "sketch",
+          "means": "announcements"
+        },
+        {
+          "picture": "blank patches",
+          "means": "untagged"
+        },
+        {
+          "picture": "captions",
+          "means": "roles"
+        },
+        {
+          "picture": "the real room",
+          "means": "page"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "10 to 1"
+        },
+        {
+          "fact": "textbook",
+          "sets": "8 s"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "captions are written on the blank patches"
+        },
+        {
+          "fact": "same",
+          "shown": "the real room stays exactly as it was"
+        },
+        {
+          "fact": "scan",
+          "shown": "the blank patches of a foggy room get captions"
+        },
+        {
+          "fact": "reader",
+          "shown": "the captions of the sketch are read out"
+        },
+        {
+          "fact": "batch",
+          "shown": "six sketch sheets get captions at once"
+        },
+        {
+          "fact": "private",
+          "shown": "the sketch never leaves the room"
+        }
+      ],
+      "turn": "The room is rich, the sketch is empty.",
+      "rule": "Drawn means heard.",
+      "breaks": "A sketch is art, tags are data.",
+      "first": "An empty sketch.",
+      "limit": "A face not drawn: the graphic.",
+      "medium": "print",
+      "odds": 0.07,
+      "materials": [
+        "paper",
+        "charcoal"
+      ]
+    },
+    {
+      "id": "overlay",
+      "source": "artefact",
+      "sentence": "The report is its own x-ray sheet: a second sheet of names slid under the first, because both lie on the same page and only one is ink.",
+      "maps": [
+        {
+          "picture": "the real page render",
+          "means": "the PDF"
+        },
+        {
+          "picture": "a sheet of boxes below it",
+          "means": "tags"
+        },
+        {
+          "picture": "the stack turned sideways",
+          "means": "the file's layers"
+        },
+        {
+          "picture": "front view",
+          "means": "identical pixels"
+        }
+      ],
+      "data": [
+        {
+          "fact": "pixels",
+          "sets": "identical front view"
+        },
+        {
+          "fact": "run",
+          "sets": "10 to 1"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "boxes appear on the under sheet"
+        },
+        {
+          "fact": "same",
+          "shown": "front view identical"
+        },
+        {
+          "fact": "scan",
+          "shown": "the scan gets a sheet"
+        },
+        {
+          "fact": "reader",
+          "shown": "the sheet is read aloud"
+        },
+        {
+          "fact": "batch",
+          "shown": "six stacks, seen in the picture"
+        },
+        {
+          "fact": "private",
+          "shown": "the frame of one computer"
+        }
+      ],
+      "turn": "Front view says nothing changed; side view shows a whole new layer.",
+      "rule": "Ink is for eyes, the lower sheet for ears.",
+      "breaks": "A PDF is not literally two sheets.",
+      "first": "The page, flat.",
+      "limit": "Graphic's label is empty.",
+      "medium": "studio",
+      "odds": 0.2,
+      "materials": [
+        "paper",
+        "glass",
+        "light"
+      ]
+    },
+    {
+      "id": "ticket",
+      "source": "object",
+      "sentence": "The reading order is a ticket roll, because both write a number on each piece of the drawing so it is taken in turn.",
+      "maps": [
+        {
+          "picture": "ticket",
+          "means": "number"
+        },
+        {
+          "picture": "roll",
+          "means": "reading order"
+        },
+        {
+          "picture": "tearing",
+          "means": "announce"
+        },
+        {
+          "picture": "page",
+          "means": "hall"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "10"
+        },
+        {
+          "fact": "textbook",
+          "sets": "352"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "a ticket number is torn off for each part"
+        },
+        {
+          "fact": "same",
+          "shown": "the page stands as it was after the tickets"
+        },
+        {
+          "fact": "scan",
+          "shown": "a crumpled page gets its ticket numbers"
+        },
+        {
+          "fact": "reader",
+          "shown": "the ticket roll is read out in number order"
+        },
+        {
+          "fact": "batch",
+          "shown": "six rolls of tickets are torn at once"
+        },
+        {
+          "fact": "private",
+          "shown": "the ticket roll stays in the hall"
+        }
+      ],
+      "turn": "Without numbers, the wrong one is served first.",
+      "rule": "Numbers give order.",
+      "breaks": "Queue was used before.",
+      "first": "A roll.",
+      "limit": "A blank ticket.",
+      "medium": "studio",
+      "odds": 0.3,
+      "materials": [
+        "paper",
+        "steel"
+      ]
+    },
+    {
+      "id": "teardown",
+      "source": "artefact",
+      "sentence": "The report page is taken apart into its own pieces and put back, because ClearTag writes a name on every piece of the drawing and each goes back without a byte changed.",
+      "maps": [
+        {
+          "picture": "the page's real pieces lifted",
+          "means": "drawing operations"
+        },
+        {
+          "picture": "a name printed on the underside",
+          "means": "tag"
+        },
+        {
+          "picture": "pieces put back",
+          "means": "unchanged drawing"
+        },
+        {
+          "picture": "a voice naming each",
+          "means": "screen reader"
+        }
+      ],
+      "data": [
+        {
+          "fact": "run",
+          "sets": "10 to 1"
+        },
+        {
+          "fact": "textbook",
+          "sets": "352 pages"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "pieces lift and each gets a name"
+        },
+        {
+          "fact": "same",
+          "shown": "they go back and nothing differs"
+        },
+        {
+          "fact": "scan",
+          "shown": "a scan page is cut into pieces too"
+        },
+        {
+          "fact": "reader",
+          "shown": "the names of the pieces are read"
+        },
+        {
+          "fact": "batch",
+          "shown": "six pages' pieces at once"
+        },
+        {
+          "fact": "private",
+          "shown": "the pieces never leave the table"
+        }
+      ],
+      "turn": "Put back together, the page is the same, and now it speaks.",
+      "rule": "A named piece can be heard.",
+      "breaks": "A PDF's pieces are not loose paper.",
+      "first": "The whole page.",
+      "limit": "The chart piece gets the name graphic and no more.",
+      "medium": "studio",
+      "odds": 0.12,
+      "materials": [
+        "paper",
+        "dark table",
+        "light"
+      ]
+    }
+  ],
+  "out": []
+}

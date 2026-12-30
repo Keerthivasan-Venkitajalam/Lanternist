@@ -1,0 +1,457 @@
+{
+ "title": "eu-einvoice: the total is never taken on trust",
+ "bpm": 96,
+ "scenes": [
+  {
+   "id": "sheet",
+   "beats": 8,
+   "job": "open",
+   "sees": "A white paper invoice lies on a pale blue blotter: two ruled lines and, at its foot, a pasted label reading To pay 2,486.56.",
+   "changes": "The yellow label is pressed onto the foot.",
+   "says": [
+    {
+     "at": 0.8,
+     "text": "An invoice arrives. It asks for money."
+    }
+   ],
+   "words": [],
+   "cues": [
+    {
+     "at": 0.2,
+     "sound": "paper",
+     "loud": 1
+    },
+    {
+     "at": 1.6,
+     "sound": "stamp",
+     "loud": 0.6
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "beats": 12,
+   "job": "break",
+   "sees": "The same invoice, closer. Two lines with their amounts above the pasted total. Everything looks tidy.",
+   "changes": "A pencil tick is drawn beside the pasted total, as a hurried reader would.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "Two lines, one total. Looks fine.",
+     "fact": [
+      "run"
+     ]
+    },
+    {
+     "at": 4.2,
+     "text": "So the eye jumps to the total."
+    }
+   ],
+   "words": [
+    {
+     "text": "not added up yet",
+     "from": 4.5,
+     "to": 7.2,
+     "at": "right",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 3,
+     "sound": "scratch",
+     "loud": 0.7
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "beats": 8,
+   "job": "name",
+   "sees": "The invoice slides aside and the name is printed on a fresh slip of paper beside it.",
+   "changes": "The pencil tick is struck through by a red strip.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "eu-einvoice adds it up again.",
+     "say": "E U e-invoice adds it up again.",
+     "fact": [
+      "computes"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 0.4,
+     "to": 5.6,
+     "at": "right",
+     "role": "display"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "whoosh",
+     "loud": 0.6
+    },
+    {
+     "at": 2.4,
+     "sound": "paper",
+     "loud": 0.7
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "beats": 12,
+   "job": "part",
+   "sees": "The amount of each line is cut free as a strip and hangs above the empty foot: 1,900.00 from two workshop days at 950.00, and 159.96 from four design books at 39.99.",
+   "changes": "The two amount strips lift off their lines and slide down.",
+   "says": [
+    {
+     "at": 0.8,
+     "text": "It takes the lines, one by one."
+    },
+    {
+     "at": 3.8,
+     "text": "Two days. Four design books.",
+     "fact": [
+      "run"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "2 × 950.00 · 4 × 39.99",
+     "from": 5.6,
+     "to": 7.4,
+     "at": "top-right",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1.5,
+     "sound": "paper",
+     "loud": 1
+    },
+    {
+     "at": 3.2,
+     "sound": "paper",
+     "loud": 0.8
+    }
+   ]
+  },
+  {
+   "id": "vat",
+   "beats": 12,
+   "job": "part",
+   "sees": "Two narrower strips are cut for the VAT, 399.00 at 21 percent and 9.60 at 6 percent, and join the two amount strips above the foot.",
+   "changes": "The two VAT strips drop into the column.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "Then the tax, rate by rate."
+    },
+    {
+     "at": 4.2,
+     "text": "Exact decimals, down to the cent.",
+     "fact": [
+      "computes"
+     ]
+    }
+   ],
+   "words": [],
+   "cues": [
+    {
+     "at": 1.4,
+     "sound": "drop",
+     "loud": 1
+    },
+    {
+     "at": 2.6,
+     "sound": "drop",
+     "loud": 0.8
+    }
+   ]
+  },
+  {
+   "id": "sum",
+   "beats": 16,
+   "job": "part",
+   "sees": "The four strips stack into one column and the figure 2,468.56 is formed directly under the pasted label 2,486.56.",
+   "changes": "The computed figure appears under the pasted one.",
+   "says": [
+    {
+     "at": 1,
+     "text": "Now compare it with the label."
+    },
+    {
+     "at": 5.2,
+     "text": "Same digits. Two have changed places.",
+     "fact": [
+      "caught"
+     ]
+    }
+   ],
+   "words": [],
+   "cues": [
+    {
+     "at": 0.8,
+     "sound": "clack",
+     "loud": 1
+    },
+    {
+     "at": 1.4,
+     "sound": "clack",
+     "loud": 0.8
+    },
+    {
+     "at": 2,
+     "sound": "clack",
+     "loud": 0.8
+    },
+    {
+     "at": 3.4,
+     "sound": "chime",
+     "loud": 1
+    },
+    {
+     "at": 5.4,
+     "sound": "wrong",
+     "loud": 0.6
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "offcut",
+   "beats": 12,
+   "job": "turn",
+   "sees": "The pasted label turns red. The difference between the two figures is cut out as a small red offcut marked 18, and a tab points at the total field.",
+   "changes": "A red offcut of 18 drops out between the two figures.",
+   "says": [
+    {
+     "at": 1.4,
+     "text": "Eighteen euros nobody ordered.",
+     "fact": [
+      "eighteen"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "BR-CO-16 · PayableAmount",
+     "from": 3.2,
+     "to": 7.5,
+     "at": "bottom",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "scratch",
+     "loud": 1
+    },
+    {
+     "at": 1,
+     "sound": "drop",
+     "loud": 1
+    },
+    {
+     "at": 3.2,
+     "sound": "stamp",
+     "loud": 0.8
+    }
+   ]
+  },
+  {
+   "id": "send",
+   "beats": 12,
+   "job": "part",
+   "sees": "A blank order form with lines only and no total box. One field lacks its buyer reference; a red tab sticks to that field and no file comes out below.",
+   "changes": "The red tab lands on the empty field.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "Making one? You send no total.",
+     "fact": [
+      "computes"
+     ]
+    },
+    {
+     "at": 3.8,
+     "text": "Break one rule: no file.",
+     "fact": [
+      "refuses"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "422 · PEPPOL-EN16931-R003",
+     "from": 4.2,
+     "to": 7.5,
+     "at": "bottom",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1.2,
+     "sound": "page",
+     "loud": 1
+    },
+    {
+     "at": 4,
+     "sound": "stamp",
+     "loud": 1
+    }
+   ]
+  },
+  {
+   "id": "real",
+   "beats": 24,
+   "job": "proof",
+   "sees": "The real screen of the Studio checking a received file, pasted on the blotter like a photograph, with the message: the file says 2486.56, but its lines add up to 2468.56.",
+   "changes": "A red ring is drawn around the message on the real screen.",
+   "says": [
+    {
+     "at": 1,
+     "text": "This is the real screen."
+    },
+    {
+     "at": 4.4,
+     "text": "It names the figure, and the rule.",
+     "fact": [
+      "message",
+      "errors"
+     ]
+    },
+    {
+     "at": 9.6,
+     "text": "Behind it: four hundred fifteen tests.",
+     "fact": [
+      "tests"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "docs/studio-check-light.png",
+     "from": 1,
+     "to": 3.8,
+     "at": "bottom-left",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "page",
+     "loud": 1
+    },
+    {
+     "at": 5,
+     "sound": "scratch",
+     "loud": 0.7
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "limits",
+   "beats": 16,
+   "job": "limits",
+   "sees": "The finished file is folded into an envelope. The envelope has no address and lies still at the edge of the blotter, inside a drawn box marked sandbox.",
+   "changes": "The envelope stops at the edge of the sandbox box.",
+   "says": [
+    {
+     "at": 0.8,
+     "text": "It cannot post to Peppol itself.",
+     "fact": [
+      "sandbox"
+     ]
+    },
+    {
+     "at": 3.8,
+     "text": "Only a pretend post office ships.",
+     "fact": [
+      "sandbox"
+     ]
+    },
+    {
+     "at": 6.8,
+     "text": "Romania and Poland: never tried live.",
+     "fact": [
+      "live"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Peppol: sandbox only",
+     "from": 2,
+     "to": 9.4,
+     "at": "top-right",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "paper",
+     "loud": 0.7
+    },
+    {
+     "at": 2.4,
+     "sound": "thud",
+     "loud": 0.6
+    }
+   ]
+  },
+  {
+   "id": "return",
+   "beats": 12,
+   "job": "return",
+   "sees": "The first invoice again. The pasted label is peeled half off and the foot now carries the computed 2,468.56, the red offcut of 18 beside it.",
+   "changes": "The label peels away from the foot.",
+   "says": [
+    {
+     "at": 1,
+     "text": "Count the lines, not the label."
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 2.8,
+     "to": 7.5,
+     "at": "right",
+     "role": "display"
+    },
+    {
+     "text": "keerthivasan-venkitajalam.github.io/eu-einvoice",
+     "from": 3.4,
+     "to": 7.5,
+     "at": "bottom",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "paper",
+     "loud": 1
+    },
+    {
+     "at": 2.8,
+     "sound": "chime",
+     "loud": 1
+    }
+   ]
+  }
+ ]
+}

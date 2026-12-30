@@ -1,0 +1,90 @@
+{
+  "chords": [
+    1,
+    4,
+    6,
+    5
+  ],
+  "scenes": {
+    "arrives": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "recount": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "name": {
+      "play": [
+        "felt",
+        "marimba"
+      ],
+      "energy": 2
+    },
+    "whole": {
+      "play": [
+        "marimba",
+        "felt"
+      ],
+      "energy": 2
+    },
+    "formats": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 2
+    },
+    "ring": {
+      "play": [
+        "felt"
+      ],
+      "energy": 0
+    },
+    "proofs": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 2,
+      "chords": [
+        4,
+        5,
+        4,
+        5
+      ]
+    },
+    "checkproof": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "studioproof": {
+      "play": [
+        "marimba",
+        "felt"
+      ],
+      "energy": 2
+    },
+    "return": {
+      "play": [
+        "felt",
+        "marimba"
+      ],
+      "energy": 1,
+      "chords": [
+        6,
+        4,
+        5,
+        1
+      ]
+    },
+    "limits": {
+      "play": [],
+      "energy": 0
+    }
+  }
+}

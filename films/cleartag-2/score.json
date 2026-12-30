@@ -1,0 +1,68 @@
+{
+  "chords": [
+    1,
+    6,
+    4,
+    5
+  ],
+  "scenes": {
+    "open": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "break": {
+      "play": [],
+      "energy": 0
+    },
+    "name": {
+      "play": [
+        "bells"
+      ],
+      "energy": 2
+    },
+    "whole": {
+      "play": [
+        "felt"
+      ],
+      "energy": 3
+    },
+    "part-lamp": {
+      "play": [
+        "bells"
+      ],
+      "energy": 1
+    },
+    "part-number": {
+      "play": [
+        "felt"
+      ],
+      "energy": 2
+    },
+    "limits": {
+      "play": [],
+      "energy": 0
+    },
+    "proof": {
+      "play": [
+        "felt",
+        "bells"
+      ],
+      "energy": 2
+    },
+    "return": {
+      "play": [
+        "felt",
+        "bells"
+      ],
+      "energy": 3,
+      "chords": [
+        1,
+        4,
+        6,
+        5
+      ]
+    }
+  }
+}

@@ -1,0 +1,378 @@
+{
+  "title": "ClearTag: a call that stays connected",
+  "bpm": 96,
+  "scenes": [
+    {
+      "id": "open",
+      "beats": 10,
+      "job": "open",
+      "sees": "A hand pushes a cord into a brass jack on a dark switchboard. The lamps are all dark.",
+      "changes": "The cord goes home into the jack.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "Each call has to land somewhere."
+        }
+      ],
+      "words": [],
+      "cues": [
+        {
+          "at": 0.3,
+          "sound": "clack",
+          "loud": 1
+        }
+      ]
+    },
+    {
+      "id": "break",
+      "beats": 14,
+      "job": "break",
+      "sees": "A call that cannot be placed. The cord is pulled out and the line goes silent, with no lamp lit.",
+      "changes": "The call drops and the jack goes dark.",
+      "says": [
+        {
+          "at": 1,
+          "text": "To a screen reader, a scan is silence.",
+          "fact": [
+            "f-scan-picture"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "a call with no lamp",
+          "from": 4,
+          "to": 8,
+          "at": "bottom",
+          "role": "line",
+          "wash": 1.4
+        }
+      ],
+      "cues": [
+        {
+          "at": 3,
+          "sound": "drop",
+          "loud": 1
+        },
+        {
+          "at": 3.4,
+          "sound": "wind",
+          "loud": 0.4
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "beats": 12,
+      "job": "name",
+      "sees": "The switchboard panel with its brass plate. The plate is engraved as the film speaks.",
+      "changes": "A lamp lights beside the open line.",
+      "says": [
+        {
+          "at": 0.8,
+          "text": "ClearTag keeps the line open."
+        }
+      ],
+      "words": [
+        {
+          "text": "ClearTag",
+          "from": 1.5,
+          "to": 6,
+          "at": "left",
+          "role": "title",
+          "wash": 1.4
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.8,
+          "sound": "switch",
+          "loud": 1
+        },
+        {
+          "at": 1.2,
+          "sound": "chime",
+          "loud": 0.5
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "beats": 26,
+      "job": "whole",
+      "sees": "The whole board: calls come in, each is checked on the panel, and everything stays on this one computer.",
+      "changes": "The panel lights one row at a time, all in the same room.",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "It checks PDFs on your own computer.",
+          "fact": [
+            "f-nothing-uploaded"
+          ]
+        },
+        {
+          "at": 3.4,
+          "text": "It tags untagged pages, and reads scans.",
+          "fact": [
+            "f-writes-text-layer"
+          ]
+        },
+        {
+          "at": 6.9,
+          "text": "Eighty real PDFs came out fully tagged.",
+          "fact": [
+            "f-80-pdfs"
+          ]
+        },
+        {
+          "at": 9.9,
+          "text": "It reads scans a screen cannot.",
+          "fact": [
+            "f-scan-picture"
+          ]
+        },
+        {
+          "at": 12.9,
+          "text": "Doubt is flagged for a person.",
+          "fact": [
+            "f-doubt-threshold-numbers"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Scanned pages and tagged PDFs",
+          "from": 1,
+          "to": 9,
+          "at": "left",
+          "role": "display",
+          "wash": 1.4
+        }
+      ],
+      "cues": [
+        {
+          "at": 1,
+          "sound": "tick",
+          "loud": 0.5
+        },
+        {
+          "at": 6,
+          "sound": "tick",
+          "loud": 0.5
+        }
+      ]
+    },
+    {
+      "id": "part-lamp",
+      "beats": 16,
+      "job": "part",
+      "sees": "A scanned page on the board. One word is read as under 80% sure, and only its lamp lights beside it.",
+      "changes": "A single lamp lights beside a single word.",
+      "says": [
+        {
+          "at": 1.5,
+          "text": "Each doubtful word gets its own lamp.",
+          "fact": [
+            "f-doubt-code"
+          ]
+        },
+        {
+          "at": 6,
+          "text": "Under 80% sure, the lamp lights.",
+          "fact": [
+            "f-doubt-code"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "under 80% sure: lit",
+          "from": 2,
+          "to": 8,
+          "at": "top-left",
+          "role": "display",
+          "wash": 1.4
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.5,
+          "sound": "spark",
+          "loud": 0.6
+        },
+        {
+          "at": 1.5,
+          "sound": "hum",
+          "loud": 0.3
+        }
+      ],
+      "proof": false
+    },
+    {
+      "id": "part-number",
+      "beats": 12,
+      "job": "part",
+      "sees": "A clean scan on the board. The count fills, and the lamps stay dark where the words are sure.",
+      "changes": "The count fills and the dark lamps stay dark.",
+      "says": [
+        {
+          "at": 1,
+          "text": "Above 90% sure, a word is right 99 times in 100.",
+          "fact": [
+            "f-doubt-threshold-numbers"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "98.0% found",
+          "from": 3,
+          "to": 7,
+          "at": "top-left",
+          "role": "number",
+          "wash": 1.4
+        }
+      ],
+      "cues": [
+        {
+          "at": 1,
+          "sound": "coin",
+          "loud": 0.5
+        }
+      ]
+    },
+    {
+      "id": "limits",
+      "beats": 8,
+      "job": "limits",
+      "sees": "A handwritten note is laid on the board, and no lamp lights for it.",
+      "changes": "The note stays dark.",
+      "says": [
+        {
+          "at": 0.8,
+          "text": "It does not read handwriting yet.",
+          "fact": [
+            "l-handwriting"
+          ]
+        },
+        {
+          "at": 3,
+          "text": "Passing checks is not legal compliance.",
+          "fact": [
+            "l-not-compliant"
+          ]
+        }
+      ],
+      "words": [],
+      "cues": [
+        {
+          "at": 0.5,
+          "sound": "paper",
+          "loud": 0.6
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "beats": 28,
+      "job": "proof",
+      "sees": "The real output on the page: the OCR table row for a clean scan, and the test line that expects the doubtful word Online.",
+      "changes": "The table row and the test line are read in turn.",
+      "says": [
+        {
+          "at": 1,
+          "text": "On a clean 300 dpi scan, 98.0% found.",
+          "fact": [
+            "f-table-clean-scan"
+          ]
+        },
+        {
+          "at": 6.5,
+          "text": "The test expects the word Online flagged.",
+          "fact": [
+            "f-real-case"
+          ]
+        },
+        {
+          "at": 12,
+          "text": "These are 40 simulated scans, not paper.",
+          "fact": [
+            "l-simulated"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "| Clean, 300 dpi | 98.0% | 97.3% |",
+          "from": 2,
+          "to": 7,
+          "at": "top",
+          "role": "code",
+          "wash": 1.4
+        },
+        {
+          "text": "expect(doubtful).toContain('Online');",
+          "from": 8,
+          "to": 14,
+          "at": "bottom",
+          "role": "code",
+          "wash": 1.4
+        }
+      ],
+      "cues": [
+        {
+          "at": 6,
+          "sound": "page",
+          "loud": 0.6
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "return",
+      "beats": 8,
+      "job": "return",
+      "sees": "The first picture again: the same brass jack, but now the lamp is lit over a call still connected, under the plate.",
+      "changes": "The call stays connected, and the plate reads ClearTag.",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "A PDF checker that keeps each doubtful call."
+        }
+      ],
+      "words": [
+        {
+          "text": "ClearTag",
+          "from": 0.5,
+          "to": 5,
+          "at": "top-left",
+          "role": "title",
+          "wash": 1.4
+        },
+        {
+          "text": "checks PDF accessibility, on your own computer",
+          "from": 1.5,
+          "to": 5,
+          "at": "left",
+          "role": "small",
+          "wash": 1.4
+        },
+        {
+          "text": "keerthivasan-venkitajalam.github.io/cleartag",
+          "from": 2.5,
+          "to": 5,
+          "at": "bottom",
+          "role": "small",
+          "wash": 2.2
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.4,
+          "sound": "clack",
+          "loud": 0.8
+        }
+      ]
+    }
+  ]
+}

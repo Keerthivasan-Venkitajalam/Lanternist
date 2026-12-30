@@ -1,0 +1,11 @@
+{ "does": "It adds an invoice up again from its lines and catches a total that does not match; when making one you send no total, and a broken rule gives a rule number instead of a file.",
+  "does_not": "It cannot post to Peppol itself (only a sandbox ships), and the Romanian and Polish clients were never tried live.",
+  "remember": "2,486.56 over 2,468.56 with 86 and 68 framed and crossed.",
+  "bored": { "scene": "real", "why": "It is the longest hold, on one screenshot." },
+  "advert": "eu-einvoice adds it up again.",
+  "untrue": "none",
+  "weakest": [
+    { "scene": "trust", "why": "It looks much like the opening.", "change": "the pencil tick is the only new event" },
+    { "scene": "real", "why": "Small interface text in the first wide view.", "change": "move in sooner" },
+    { "scene": "sheet", "why": "The arrival is slow before anything happens.", "change": "none needed beyond pace" }
+  ], "by": "myself" }

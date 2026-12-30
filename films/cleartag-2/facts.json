@@ -1,0 +1,103 @@
+{
+  "product": "ClearTag",
+  "address": "keerthivasan-venkitajalam.github.io/cleartag",
+  "mechanism": {
+    "input": "a scanned page: a picture of text, with no words in the file",
+    "decision": "each word the reader is less than 80% sure of is kept and marked for a person to check",
+    "at": "src/core/ocr.ts:65",
+    "output": "the page gets an invisible text layer, and a list of the unsure words for a person to check",
+    "usual": "a scan is a picture, so a screen reader finds nothing in it",
+    "surprise": "a word the reader doubts is kept and flagged, not dropped or silently accepted",
+    "verb": "keeps"
+  },
+  "whole": {
+    "does": "ClearTag checks a PDF against accessibility rules, tags it, and reads its scanned pages, all on your own computer, so nothing is uploaded.",
+    "can": [
+      "f-nothing-uploaded",
+      "f-80-pdfs",
+      "f-scan-picture",
+      "f-writes-text-layer",
+      "f-doubt-threshold-numbers"
+    ]
+  },
+  "facts": [
+    {
+      "id": "f-nothing-uploaded",
+      "says": "The whole product runs on the computer and uploads nothing.",
+      "file": "README.md",
+      "quote": "Nothing is uploaded."
+    },
+    {
+      "id": "f-80-pdfs",
+      "says": "Tested on 80 real untagged PDFs, every file came out with all content tagged or marked as an artifact.",
+      "number": "80",
+      "file": "film/research/source-quotes.txt",
+      "quote": "On 80 real untagged PDFs"
+    },
+    {
+      "id": "f-scan-picture",
+      "says": "A scan is a picture, so a screen reader finds nothing in it.",
+      "file": "README.md",
+      "quote": "A scan is a picture, so a screen reader finds nothing in it."
+    },
+    {
+      "id": "f-writes-text-layer",
+      "says": "The pages are read and the text is written invisibly under the print, word on word.",
+      "file": "README.md",
+      "quote": "writes the text invisibly under the print, word on word"
+    },
+    {
+      "id": "f-doubt-threshold-numbers",
+      "says": "Words it was more than 90% sure of were right 99% of the time; those under 80% were right about two times in three, which is why a person is shown them.",
+      "number": "99",
+      "file": "film/research/source-quotes.txt",
+      "quote": "Words it was more than 90% sure of were right 99% of the time"
+    },
+    {
+      "id": "f-table-clean-scan",
+      "says": "On a clean 300 dpi simulated scan, 98.0% of the words were found and 97.3% were right.",
+      "number": "98",
+      "file": "film/research/source-quotes.txt",
+      "quote": "| Clean, 300 dpi | 98.0% | 97.3% |"
+    },
+    {
+      "id": "f-doubt-code",
+      "says": "The code shows a person the words the engine was 80 or less sure of.",
+      "file": "src/core/ocr.ts",
+      "quote": "Words the engine was this sure of or less are shown to a person."
+    },
+    {
+      "id": "f-doubt-kept",
+      "says": "In a line that reads clearly, a word the engine does not believe in is kept, because a person can check it.",
+      "file": "src/ocr/engine.ts",
+      "quote": "a word it does not believe in is still a word: a person can check it"
+    },
+    {
+      "id": "f-real-case",
+      "says": "A real test of the scanned fixture expects the doubtful word Online to be flagged.",
+      "file": "film/research/source-quotes.txt",
+      "quote": "expect(doubtful).toContain('Online');"
+    }
+  ],
+  "limits": [
+    {
+      "id": "l-handwriting",
+      "says": "Handwriting is not yet handled, and neither are scanned pages inside a PDF that already has tags.",
+      "file": "README.md",
+      "quote": "handwriting, scanned pages inside a PDF that already has tags"
+    },
+    {
+      "id": "l-simulated",
+      "says": "The OCR accuracy table comes from 40 simulated scans, not real paper.",
+      "file": "README.md",
+      "quote": "On 40 simulated scans (10 English pages"
+    },
+    {
+      "id": "l-not-compliant",
+      "says": "Passing every automated check does not make a document accessible or legally compliant.",
+      "file": "README.md",
+      "quote": "Passing every automated check does not make a document accessible or legally compliant."
+    }
+  ],
+  "scene": "doubt-kept"
+}

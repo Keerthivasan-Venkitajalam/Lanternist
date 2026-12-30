@@ -1,0 +1,14 @@
+{ "results": [
+  { "a": "c1", "b": "c2", "winner": "c1", "why": "The stamp is lifted out of the tray at a visible height, and the tray is never touched, which is the rule itself." },
+  { "a": "c3", "b": "c2", "winner": "c3", "why": "A bubble that drifts past a mark is a threshold anyone can see with the sound off." },
+  { "a": "c3", "b": "c4", "winner": "c3", "why": "The level shows the 1.15 cut as one line, while the dig needs a story about depth that the rule does not have." },
+  { "a": "c7", "b": "c4", "winner": "c4", "why": "Finds lying above the common layer is a truthful picture of bigger type standing out, with the layer left standing." },
+  { "a": "c7", "b": "c9", "winner": "c9", "why": "The shoe that spills past the last shows the threshold and the ring rank in one object." },
+  { "a": "c10", "b": "c9", "winner": "c10", "why": "The page itself is cut apart and laid back on the same sheet, so the picture is the rule and the drawing kept." },
+  { "a": "c10", "b": "c11", "winner": "c10", "why": "Cut headings on card show the document's real parts, where the family tree is an analogy for ranking." },
+  { "a": "c1", "b": "c11", "winner": "c1", "why": "Stamp sorting is the concrete decision, and the tray is the page's drawing kept whole." },
+  { "a": "c4", "b": "c1", "winner": "c1", "why": "Sorting stamps by height is a more exact picture of the rule than digging for finds." },
+  { "a": "c2", "b": "c7", "winner": "c7", "why": "A standard size chart with one collar cut larger matches the body and heading threshold more closely than grain sorting." },
+  { "a": "c9", "b": "c3", "winner": "c3", "why": "The level keeps the page flat and shows the threshold as a single mark, a clearer thing to watch than a shoe." },
+  { "a": "c4", "b": "c10", "winner": "c10", "why": "Cutting the headings out of the real page is closer to the tool's actual output than digging a site." }
+] }

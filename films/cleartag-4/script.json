@@ -1,0 +1,542 @@
+{
+ "title": "The report with no headings",
+ "bpm": 96,
+ "silent": "A city report looks finished, but a screen reader finds no headings in it. ClearTag names its parts: it checks, tags and fixes PDFs on your own computer, scans and whole folders too. The page looks the same, a listener can jump to Parks, and US public bodies have an April 2027 deadline.",
+ "scenes": [
+  {
+   "id": "open",
+   "beats": 8,
+   "job": "open",
+   "sees": "The first page of a city's annual report, a real sheet on a deep blue sweep, large and finished.",
+   "changes": "The camera settles on the page.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "Here is a city's annual report."
+    },
+    {
+     "at": 2.9,
+     "text": "It looks finished."
+    }
+   ],
+   "words": [
+    {
+     "text": "A city's annual report",
+     "from": 0.4,
+     "to": 4.8,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "sound": "paper",
+     "loud": 0.7
+    }
+   ]
+  },
+  {
+   "id": "break",
+   "beats": 16,
+   "job": "break",
+   "sees": "The same page. A grey reading line starts at the very top and creeps down line by line; no part of the page gets a frame.",
+   "changes": "The grey line crawls from the running header and never reaches the parks.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Now hear it through a screen reader."
+    },
+    {
+     "at": 3.3,
+     "text": "Find the part about parks."
+    },
+    {
+     "at": 6.0,
+     "text": "No headings. Start at the top."
+    }
+   ],
+   "words": [
+    {
+     "text": "A screen reader finds no headings",
+     "from": 0.6,
+     "to": 5.2,
+     "at": "left",
+     "role": "title"
+    },
+    {
+     "text": "So it starts at the top",
+     "from": 5.6,
+     "to": 9.8,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 2.9,
+     "sound": "tick",
+     "loud": 0.6,
+     "times": 10,
+     "every": 0.65
+    },
+    {
+     "at": 8.8,
+     "sound": "wrong",
+     "loud": 0.5
+    }
+   ],
+   "link": "but to a screen reader it has no names"
+  },
+  {
+   "id": "name",
+   "beats": 8,
+   "job": "name",
+   "sees": "The logo and name stand beside the page; the first coloured card frame drops onto the title.",
+   "changes": "One frame lands on the title.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "ClearTag writes those names in.",
+     "say": "Clear Tag writes those names in."
+    }
+   ],
+   "words": [
+    {
+     "text": "ClearTag names the parts",
+     "from": 0.4,
+     "to": 4.8,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 2.2,
+     "sound": "wood",
+     "loud": 0.8
+    }
+   ],
+   "link": "so ClearTag writes the names into the file"
+  },
+  {
+   "id": "whole",
+   "beats": 16,
+   "job": "whole",
+   "sees": "The framed page in the middle; a scanned page on the left, a stack of report sheets on the right, and one thin frame drawn around all of them: your computer.",
+   "changes": "The other things arrive one by one and the outline closes round them.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "It checks and tags your PDFs.",
+     "fact": [
+      "tags"
+     ]
+    },
+    {
+     "at": 2.8,
+     "text": "It reads scans.",
+     "fact": [
+      "scan"
+     ]
+    },
+    {
+     "at": 4.6,
+     "text": "It fixes one file, or a folder.",
+     "fact": [
+      "batch"
+     ]
+    },
+    {
+     "at": 7.6,
+     "text": "Nothing is uploaded.",
+     "fact": [
+      "private"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Check, tag and fix PDFs",
+     "from": 0.4,
+     "to": 7.2,
+     "at": "top",
+     "role": "title"
+    },
+    {
+     "text": "On your own computer",
+     "from": 7.5,
+     "to": 9.8,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 3.1,
+     "sound": "paper",
+     "loud": 0.7
+    },
+    {
+     "at": 5.3,
+     "sound": "paper",
+     "loud": 0.7,
+     "times": 4,
+     "every": 0.18
+    },
+    {
+     "at": 8.6,
+     "sound": "switch",
+     "loud": 0.7
+    }
+   ],
+   "link": "so it checks, tags, reads and fixes, on one machine"
+  },
+  {
+   "id": "tags",
+   "beats": 20,
+   "job": "part",
+   "sees": "The page, straight on. Coloured frames drop onto the heading, the summary, the list and the chart, one after another, and a strip of caption names what each is.",
+   "changes": "Frames land in reading order as the voice says each name.",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "Now hear the same page again.",
+     "fact": [
+      "reader"
+     ]
+    },
+    {
+     "at": 2.7,
+     "text": "Heading level one. Annual Report."
+    },
+    {
+     "at": 5.4,
+     "text": "Heading level two. Summary.",
+     "fact": [
+      "run"
+     ]
+    },
+    {
+     "at": 7.7,
+     "text": "List, three items.",
+     "fact": [
+      "run"
+     ]
+    },
+    {
+     "at": 9.7,
+     "text": "Graphic. A person must describe it.",
+     "fact": [
+      "person"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Every part gets a name",
+     "from": 0.4,
+     "to": 12,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 2.8,
+     "sound": "wood",
+     "loud": 0.8
+    },
+    {
+     "at": 5.5,
+     "sound": "wood",
+     "loud": 0.8
+    },
+    {
+     "at": 7.8,
+     "sound": "wood",
+     "loud": 0.8
+    },
+    {
+     "at": 9.8,
+     "sound": "wood",
+     "loud": 0.8
+    }
+   ],
+   "link": "so the same page is heard again, with names"
+  },
+  {
+   "id": "parks",
+   "beats": 12,
+   "job": "proof",
+   "sees": "Page two of the report as ClearTag renders it, frames on every part. The grey line jumps straight to the heading Parks, which lifts.",
+   "changes": "The reading line jumps over everything above Parks in one move.",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "Find the part about parks."
+    },
+    {
+     "at": 2.7,
+     "text": "Heading level three. Parks.",
+     "fact": [
+      "run"
+     ]
+    },
+    {
+     "at": 5.8,
+     "text": "One jump."
+    }
+   ],
+   "words": [
+    {
+     "text": "Now one jump to Parks",
+     "from": 3.0,
+     "to": 7.3,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 2.4,
+     "sound": "whoosh",
+     "loud": 0.6
+    },
+    {
+     "at": 2.9,
+     "sound": "chime",
+     "loud": 0.6
+    }
+   ],
+   "link": "so the listener can jump where they want",
+   "proof": true
+  },
+  {
+   "id": "same",
+   "beats": 12,
+   "job": "part",
+   "sees": "The page before and the page after slide together from two sides and lie exactly on each other; the difference between them is empty.",
+   "changes": "Two pages become one, and nothing differs.",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "And the page itself?"
+    },
+    {
+     "at": 1.9,
+     "text": "Not one byte of drawing changes.",
+     "fact": [
+      "same"
+     ]
+    },
+    {
+     "at": 4.9,
+     "text": "Tried on eighty real PDFs.",
+     "fact": [
+      "eighty"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "The page looks exactly the same",
+     "from": 0.5,
+     "to": 7.3,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 3.0,
+     "sound": "clack",
+     "loud": 0.7
+    }
+   ],
+   "link": "but none of this shows on the page"
+  },
+  {
+   "id": "app",
+   "beats": 12,
+   "job": "proof",
+   "sees": "A screenshot of ClearTag itself after tagging: numbered frames on the report, and the list of announcements at the right.",
+   "changes": "The camera moves from the framed page to the list of announcements.",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "This is ClearTag itself.",
+     "say": "This is Clear Tag itself."
+    },
+    {
+     "at": 2.2,
+     "text": "You see what gets read aloud.",
+     "fact": [
+      "reader"
+     ]
+    },
+    {
+     "at": 4.9,
+     "text": "Here, ten failures become one.",
+     "fact": [
+      "run"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "See what will be read aloud",
+     "from": 0.4,
+     "to": 7.3,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "sound": "switch",
+     "loud": 0.6
+    }
+   ],
+   "link": "so you can check it with your own eyes",
+   "proof": true
+  },
+  {
+   "id": "scan",
+   "beats": 8,
+   "job": "proof",
+   "sees": "The real screenshot of a tilted, shadowed library notice read by ClearTag, with frames on its title, list and timetable.",
+   "changes": "The camera closes on the framed scan.",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "But some pages are photographs."
+    },
+    {
+     "at": 2.9,
+     "text": "It reads those too.",
+     "fact": [
+      "scan"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Scanned pages get read too",
+     "from": 0.4,
+     "to": 4.8,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "sound": "paper",
+     "loud": 0.7
+    }
+   ],
+   "link": "but some reports are only scans",
+   "proof": true
+  },
+  {
+   "id": "batch",
+   "beats": 12,
+   "job": "proof",
+   "sees": "The real table after Fix all: six files, failed checks struck out and replaced by smaller ones.",
+   "changes": "The camera moves down the column of failed checks.",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "And there is rarely just one file."
+    },
+    {
+     "at": 2.5,
+     "text": "Fix all does the whole folder.",
+     "fact": [
+      "batch"
+     ]
+    },
+    {
+     "at": 4.6,
+     "text": "Some deadlines are April 2027.",
+     "say": "Some deadlines are April, twenty twenty seven.",
+     "fact": [
+      "deadline"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Fix a whole folder at once",
+     "from": 0.4,
+     "to": 4.5,
+     "at": "left",
+     "role": "title"
+    },
+    {
+     "text": "Large US public bodies: April 2027",
+     "from": 4.8,
+     "to": 7.3,
+     "at": "left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 3.3,
+     "sound": "stamp",
+     "loud": 0.7
+    }
+   ],
+   "link": "so one file is not the end of it",
+   "proof": true
+  },
+  {
+   "id": "return",
+   "beats": 12,
+   "job": "return",
+   "sees": "The first page again, now wearing its coloured frames, beside the logo, the name, one line and the address.",
+   "changes": "The frames light up on the page from the beginning.",
+   "says": [
+    {
+     "at": 0.8,
+     "text": "ClearTag. So people can find the parks.",
+     "say": "Clear Tag. So people can find the parks."
+    }
+   ],
+   "words": [
+    {
+     "text": "ClearTag",
+     "from": 2.6,
+     "to": 7.5,
+     "at": "left",
+     "role": "display"
+    },
+    {
+     "text": "Accessible PDFs, fixed on your computer",
+     "from": 3.1,
+     "to": 7.5,
+     "at": "left",
+     "role": "line"
+    },
+    {
+     "text": "keerthivasan-venkitajalam.github.io/cleartag",
+     "from": 3.6,
+     "to": 7.5,
+     "at": "bottom-left",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "chime",
+     "loud": 0.6
+    }
+   ],
+   "link": "so the report that looked finished now is findable"
+  }
+ ]
+}

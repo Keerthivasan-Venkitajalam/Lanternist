@@ -1,0 +1,51 @@
+1
+00:00:00,800 --> 00:00:04,320
+Stamps in a row, one of them not like the rest.
+
+2
+00:00:05,500 --> 00:00:09,790
+To make a PDF readable, people think it must be redrawn.
+
+3
+00:00:10,000 --> 00:00:12,120
+Redrawing is the usual way.
+
+4
+00:00:13,000 --> 00:00:15,180
+ClearTag tags the page.
+
+5
+00:00:15,500 --> 00:00:17,340
+Only labels are added.
+
+6
+00:00:18,300 --> 00:00:22,790
+Taller than 1.15 times the common height, it goes up.
+
+7
+00:00:28,300 --> 00:00:31,700
+Six rows at most, tallest in front.
+
+8
+00:00:38,100 --> 00:00:40,130
+The tray is never touched.
+
+9
+00:00:43,500 --> 00:00:45,680
+This is the line that decides it.
+
+10
+00:00:50,800 --> 00:00:54,850
+A test checks what each page draws, before and after.
+
+11
+00:00:55,800 --> 00:00:59,480
+Passing every check does not make a document compliant.
+
+12
+00:01:01,000 --> 00:01:03,290
+Handwriting stays in the tray.
+
+13
+00:01:05,500 --> 00:01:10,000
+ClearTag. For Chrome, Firefox and the web.

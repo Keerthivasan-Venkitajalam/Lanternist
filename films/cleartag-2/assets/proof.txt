@@ -1,0 +1,2 @@
+| Clean, 300 dpi | 98.0% | 97.3% |
+expect(doubtful).toContain('Online');

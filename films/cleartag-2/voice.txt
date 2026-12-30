@@ -1,0 +1,25 @@
+Each call has to land somewhere.
+
+To a screen reader, a scan is silence.
+
+ClearTag keeps the line open.
+
+It checks PDFs on your own computer.
+It tags untagged pages, and reads scans.
+Eighty real PDFs came out fully tagged.
+It reads scans a screen cannot.
+Doubt is flagged for a person.
+
+Each doubtful word gets its own lamp.
+Under 80% sure, the lamp lights.
+
+Above 90% sure, a word is right 99 times in 100.
+
+It does not read handwriting yet.
+Passing checks is not legal compliance.
+
+On a clean 300 dpi scan, 98.0% found.
+The test expects the word Online flagged.
+These are 40 simulated scans, not paper.
+
+A PDF checker that keeps each doubtful call.

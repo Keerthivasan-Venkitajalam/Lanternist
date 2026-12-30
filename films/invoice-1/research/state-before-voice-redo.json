@@ -1,0 +1,362 @@
+{
+  "film": "eu-einvoice",
+  "seed": 4071435042,
+  "step": "review",
+  "tries": {
+    "facts": 1,
+    "concepts": 1,
+    "script": 1,
+    "seen-sheet": 0,
+    "seen-trust": 0,
+    "seen-name": 0,
+    "seen-lines": 0,
+    "seen-vat": 0,
+    "seen-sum": 0,
+    "seen-send": 0,
+    "seen-real": 0,
+    "seen-limits": 0,
+    "seen-return": 0
+  },
+  "takes": {
+    "sheet": [
+      {
+        "n": 1,
+        "hash": "679f71897462",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e8ee7fadf2bf",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "trust": [
+      {
+        "n": 1,
+        "hash": "a370d308051d",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "9044ee17b153",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "b48ead191e96",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e74dd1ee7577",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "lines": [
+      {
+        "n": 1,
+        "hash": "c1e3736e391c",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e9fe1c077a30",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "vat": [
+      {
+        "n": 1,
+        "hash": "112d8c57d7cc",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "10f332c42d8f",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "d7b210371b09",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "72cace700f16",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "9817402926a8",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "sum": [
+      {
+        "n": 1,
+        "hash": "462b788bb41e",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "15b44b5e8be1",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "offcut": [
+      {
+        "n": 1,
+        "hash": "67ef9b53be1e",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "d7620592f90e",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "69634a5970a5",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "send": [
+      {
+        "n": 1,
+        "hash": "2cd63d105185",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "0905e6a072af",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "543a24adb966",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "eb0320886e52",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "86a7a9b912fb",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "real": [
+      {
+        "n": 1,
+        "hash": "0d64ff4fed96",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "846b41602c1a",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "limits": [
+      {
+        "n": 1,
+        "hash": "39c981fa8bf8",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "7c8aac722dfc",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "return": [
+      {
+        "n": 1,
+        "hash": "ae80566eaa9d",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "2e2250ef68a6",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "sheet": "e8ee7fadf2bf",
+    "trust": "9044ee17b153",
+    "name": "e74dd1ee7577",
+    "lines": "e9fe1c077a30",
+    "vat": "9817402926a8",
+    "sum": "15b44b5e8be1",
+    "offcut": "69634a5970a5",
+    "send": "86a7a9b912fb",
+    "real": "846b41602c1a",
+    "limits": "7c8aac722dfc",
+    "return": "2e2250ef68a6"
+  },
+  "results": [
+    {
+      "a": "tape",
+      "b": "balance",
+      "winner": "balance",
+      "why": "A tipping beam shows a wrong sum without a single word, while a printed roll is just the output."
+    },
+    {
+      "a": "customs",
+      "b": "balance",
+      "winner": "balance",
+      "why": "The beam adds physically; an officer counting needs a figure the style cannot show well."
+    },
+    {
+      "a": "customs",
+      "b": "signaller",
+      "winner": "customs",
+      "why": "Counting what is on the table is the real decision; levers do no sums."
+    },
+    {
+      "a": "stereo",
+      "b": "signaller",
+      "winner": "stereo",
+      "why": "Two digits jumping out of identical pictures is a turn the picture forces."
+    },
+    {
+      "a": "stereo",
+      "b": "safety",
+      "winner": "stereo",
+      "why": "The safety card could advertise any validator unchanged."
+    },
+    {
+      "a": "cloakroom",
+      "b": "safety",
+      "winner": "safety",
+      "why": "A safety card at least orders the checks; a cloakroom has no sums or lines."
+    },
+    {
+      "a": "cloakroom",
+      "b": "observatory",
+      "winner": "observatory",
+      "why": "It computes a figure and compares, which is what the engine does."
+    },
+    {
+      "a": "type",
+      "b": "observatory",
+      "winner": "type",
+      "why": "Metal type on a press is a real material and the total is literally set from pieces."
+    },
+    {
+      "a": "type",
+      "b": "leaflet",
+      "winner": "type",
+      "why": "Loose sorts can be seen and touched; a leaflet is only a diagram."
+    },
+    {
+      "a": "columns",
+      "b": "leaflet",
+      "winner": "columns",
+      "why": "The amounts themselves move and make the sum, so nothing is a mood."
+    },
+    {
+      "a": "columns",
+      "b": "dock",
+      "winner": "columns",
+      "why": "A dock is mood; the paper invoice is the product output itself."
+    },
+    {
+      "a": "switchboard",
+      "b": "dock",
+      "winner": "switchboard",
+      "why": "Jacks map to fields more honestly than hull plates do."
+    },
+    {
+      "a": "switchboard",
+      "b": "tape",
+      "winner": "tape",
+      "why": "The tape adds, which is the verb; the switchboard does not."
+    },
+    {
+      "a": "signaller",
+      "b": "tape",
+      "winner": "tape",
+      "why": "Levers cannot add up lines."
+    },
+    {
+      "a": "balance",
+      "b": "stereo",
+      "winner": "balance",
+      "why": "The beam is readable with the sound off by anyone."
+    },
+    {
+      "a": "safety",
+      "b": "customs",
+      "winner": "customs",
+      "why": "Customs counts for itself; the card only forbids."
+    },
+    {
+      "a": "signaller",
+      "b": "cloakroom",
+      "winner": "signaller",
+      "why": "Interlocking really is one broken rule and nothing moves."
+    },
+    {
+      "a": "observatory",
+      "b": "stereo",
+      "winner": "stereo",
+      "why": "The stereoscope shows the difference itself, not a needle pointing at it."
+    },
+    {
+      "a": "safety",
+      "b": "type",
+      "winner": "type",
+      "why": "Type that will not lock is a physical refusal from the invoice itself."
+    },
+    {
+      "a": "leaflet",
+      "b": "cloakroom",
+      "winner": "leaflet",
+      "why": "It at least shows lines becoming a total."
+    }
+  ],
+  "let": [
+    {
+      "where": "vat at 3.0 s",
+      "says": "43 % of it is full of small detail",
+      "why": "The already-read upper rows competed with the column; they now fade back so only the sum and the two rate slips are crisp."
+    }
+  ],
+  "concept": "columns",
+  "draft": "c966993c3cb6"
+}

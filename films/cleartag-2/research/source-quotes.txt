@@ -1,0 +1,51 @@
+# Research notes: ClearTag, read from source (no install; tests not run, node_modules absent)
+
+## src/core/ocr.ts
+63:/** Words the engine was unsure of, in reading order. Lone marks are not worth a person's time. */
+64:export const doubtfulWords = (layer: OcrLayer): number[] =>
+65:  layer.words.flatMap((w, k) => (w.text && w.confidence < DOUBTFUL && /[\p{L}\p{N}]/u.test(w.text) ? [k] : []));
+148:/** Words the engine was this sure of or less are shown to a person. */
+149:export const DOUBTFUL = 80;
+
+## src/ocr/engine.ts
+/**
+ * Specks and lines come out as lone marks the engine itself does not believe in. In a line that
+ * reads clearly, a word it does not believe in is still a word: a person can check it, and only
+ * knows to if it is there.
+ */
+function isWord(text: string, confidence: number, clear: boolean): boolean {
+  if (!text.trim() || /^[|¦\s]+$/.test(text)) return false;
+  if (clear && /[\p{L}\p{N}]{2}/u.test(text)) return true;
+  if (/[\p{L}\p{N}]/u.test(text)) return confidence >= ([...text].length > 1 ? 15 : 30);
+  return confidence >= 60;
+}
+
+## tests/ocr.test.ts (real case: 'Online permits' line of scanned.pdf)
+  it('keeps words that touch a rule or a bullet, and marks them as doubtful', () => {
+    const all = said(result).join('\n');
+    expect(all).toContain('Online permits for all building work');
+    // The "1" of "Page 1 of 3" reads as a bare stroke; with it, the line is known for a page number.
+    expect(layer.words.map((w) => w.text).join(' ')).toContain('Page 1 of 3');
+    expect(all).not.toContain('Page');
+    const doubtful = doubtfulWords(layer).map((k) => layer.words[k].text);
+    expect(doubtful).toContain('Online');
+    expect(doubtful).toContain('1');
+
+## README.md
+43:  Then the result opens for review in the screen-reader view and the tag editor. On 80 real untagged PDFs (papers, theses, slides, forms, a 352-page textbook), every file came out with all content tagged or marked as an artifact, every tag reachable, and identical drawing; the textbook took 8 seconds.
+44:- **Reads scanned pages** (OCR), on the computer. A scan is a picture, so a screen reader finds nothing in it. ClearTag reads the pages, writes the text invisibly under the print, word on word, and then tags it like any other PDF, so the scan can be searched, copied and read aloud and looks the same as before:
+51:  On 40 simulated scans (10 English pages, among them journal papers with tables and charts, a report and a syllabus, each at four qualities) it found this share of the words:
+60:  Words it was more than 90% sure of were right 99% of the time; those under 80% were right about two times in three, which is why a person is shown them. A page takes a few seconds.
+120:Passing every automated check does not make a document accessible or legally compliant. The Matterhorn Protocol lists 47 failure conditions only a person can judge, and ClearTag keeps those as an explicit "needs a person" list, never counted as passed.
+122:**Not yet:** tables with cells merged down several rows or several header rows (automatic tagging reads the first row as headers), two columns drawn line by line straight across the page, handwriting, scanned pages inside a PDF that already has tags, contrast of non-text graphics (1.4.11), and comparison against veraPDF across a public corpus. See the [roadmap](#roadmap). The on-device alt-tex
+
+## README.md OCR accuracy table (grep output, lines 53-58)
+  | Scan | Words found | Words right |
+  |---|---|---|
+  | Clean, 300 dpi | 98.0% | 97.3% |
+  | Office, 200 dpi | 98.1% | 97.6% |
+  | Poor, 150 dpi | 96.6% | 97.0% |
+  | Fax, 100 dpi | 95.8% | 95.9% |
+
+## tests/ocr.test.ts line 140 (grep output)
+140:    expect(doubtful).toContain('Online');

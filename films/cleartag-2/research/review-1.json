@@ -1,0 +1,29 @@
+{
+  "does": "It checks a PDF for accessibility, tags it, and reads scanned pages on your own computer, so nothing is uploaded.",
+  "does_not": "It does not read handwriting yet, and passing its checks is not legal compliance.",
+  "remember": "The lamp lit beside a doubtful word on the switchboard panel.",
+  "bored": {
+    "scene": "proof",
+    "why": "The same sheet sits at the edge of the frame for seventeen seconds and is cut off on the right."
+  },
+  "advert": "ClearTag keeps the line open.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "limits",
+      "why": "The handwritten note is a plain yellow sheet with no visible handwriting, and its words are hard to read.",
+      "change": "Make the note larger and its strokes thick enough to read as handwriting, and place it in front of the panel."
+    },
+    {
+      "scene": "proof",
+      "why": "The sheet is cut off at the right edge and runs too long on one shot.",
+      "change": "Remove the side offset and frame the whole sheet at about half the picture."
+    },
+    {
+      "scene": "return",
+      "why": "The lit lamp is dim in the last moments, so the return does not show the call still connected.",
+      "change": "Brighten the lit lamp and the key light for the return."
+    }
+  ],
+  "by": "myself"
+}

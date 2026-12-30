@@ -1,0 +1,74 @@
+{
+ "aspect": "16:9",
+ "fps": 24,
+ "medium": "studio",
+ "colours": {
+  "linoleum": "#2f5566",
+  "bond": "#f6f5f0",
+  "inkwell": "#15181c",
+  "tapeink": "#0f8a4d",
+  "brass": "#b9914f",
+  "bottle": "#6b4a2b"
+ },
+ "ink": "#f8f6ef",
+ "quiet": "#c5d8e1",
+ "accent": "#7fe3ac",
+ "ground": "#2a4a59",
+ "fonts": {
+  "head": "Bricolage Grotesque",
+  "body": "Atkinson Hyperlegible Next",
+  "code": "DM Mono"
+ },
+ "weights": {
+  "head": 700,
+  "body": 450
+ },
+ "light": {
+  "from": "evening",
+  "key": {
+   "yaw": -48,
+   "pitch": 40,
+   "size": 0.35,
+   "power": 1.6,
+   "colour": "#ffe2bd"
+  },
+  "sky": {
+   "power": 0.55,
+   "colour": "#bcd4ea"
+  },
+  "exposure": 1.05
+ },
+ "room": {
+  "kind": "table",
+  "colour": "#2f5566",
+  "surface": "rubber"
+ },
+ "way": {
+  "lens": "long",
+  "clock": "twelves",
+  "camera": "still",
+  "words": "stamped",
+  "music": "canon",
+  "size": "real"
+ },
+ "kept_because": {
+  "clock": "twelve poses a second keeps the printing tape and the digits readable, which eight would make jump"
+ },
+ "materials": [
+  "white bond paper with a fold in it",
+  "black printer ink",
+  "green ribbon ink on a narrow tape",
+  "dark blue desk linoleum",
+  "brass"
+ ],
+ "hero": "an adding tape, 9 cm wide, curling up off the desk from a small brass-and-steel adding machine; its paper is thin, its edge torn, its end curls",
+ "rule": "what the file says is printed in black; what the lines make is printed in green on the tape",
+ "instruments": [
+  "kalimba",
+  "strings"
+ ],
+ "key": {
+  "root": "D",
+  "mode": "dorian"
+ }
+}

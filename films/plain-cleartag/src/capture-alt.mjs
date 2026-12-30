@@ -1,0 +1,22 @@
+// Types alt text for the map in the app, applies it, and keeps the screen reader tab as proof.
+import { join } from 'node:path';
+import { launch, serve, FILM, PROJECT } from './lib.mjs';
+const srv = await serve({ '/': join(PROJECT, '.output/chrome-mv3') });
+const b = await launch();
+const p = await b.newPage({ viewport: { width: 1440, height: 900 }, colorScheme: 'dark', deviceScaleFactor: 2 });
+await p.goto(srv.url + '/studio.html');
+await p.setInputFiles('#file', join(FILM, 'assets/notice.pdf'));
+await p.waitForSelector('#work:not([hidden])');
+await p.getByRole('button', { name: 'Add tags automatically' }).first().click();
+await p.waitForTimeout(5000);
+await p.click('#tab-fix'); await p.waitForTimeout(800);
+const box = p.locator('#pane-fix textarea').first();
+await box.fill('Map: water off on Juniper Street and Mill Lane.');
+await box.scrollIntoViewIfNeeded(); await p.waitForTimeout(500);
+await p.screenshot({ path: join(FILM, 'assets/ui-alt.png') });
+await p.getByRole('button', { name: /Apply fixes/ }).click(); await p.waitForTimeout(5000);
+await p.click('#tab-reader'); await p.waitForTimeout(1000);
+await p.screenshot({ path: join(FILM, 'assets/ui-done.png') });
+console.log((await p.innerText('#pane-reader')).match(/Graphic\n.*\n/)?.[0]);
+console.log((await p.innerText('#summary')));
+await b.close(); srv.close();

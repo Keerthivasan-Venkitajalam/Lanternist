@@ -1,0 +1,54 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "print",
+  "colours": {
+    "blotter": "#b7d0df",
+    "bond": "#fbfcfd",
+    "blueblack": "#14213d",
+    "duplicate": "#f2d367",
+    "correction": "#d52b1e"
+  },
+  "ink": "#14213d",
+  "quiet": "#3d5273",
+  "accent": "#d52b1e",
+  "ground": "#b7d0df",
+  "fonts": {
+    "head": "Archivo",
+    "body": "Hanken Grotesk",
+    "code": "IBM Plex Mono"
+  },
+  "weights": {
+    "head": 700,
+    "body": 500
+  },
+  "light": "window",
+  "room": {
+    "kind": "none",
+    "colour": "#b7d0df"
+  },
+  "finish": {
+    "grain": 0.3,
+    "vignette": 0.25,
+    "bloom": 0.1,
+    "contrast": 1.05,
+    "colour": 1
+  },
+  "materials": [
+    "white bond paper, cut with scissors",
+    "blue-black printing ink",
+    "pale blue desk blotter",
+    "yellow carbonless duplicate paper",
+    "red correction paper"
+  ],
+  "hero": "One invoice sheet, A4 proportion, heavy bond with a visible cut edge and a soft shadow that lifts at the lower right corner. It has a single fold line across the middle where it was once posted, rows ruled in thin blue-black ink, and a double rule above the foot, which is blank until the amounts arrive. The amount strips are cut slightly out of square.",
+  "rule": "Money only moves downward, from the lines to the foot; anything pasted on from outside turns red when it disagrees with what arrived from above.",
+  "instruments": [
+    "marimba",
+    "felt"
+  ],
+  "key": {
+    "root": "G",
+    "mode": "major"
+  }
+}

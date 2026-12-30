@@ -1,0 +1,120 @@
+{
+  "product": "eu-einvoice",
+  "address": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+  "mechanism": {
+    "input": "one simple invoice as JSON, or a received e-invoice file",
+    "decision": "no total is taken on trust: the lines are added up again, and a stated total that differs is named with the official rule number",
+    "at": "src/app.ts:326",
+    "output": "a validated e-invoice in the format the country asks for, or the exact thing that is wrong",
+    "usual": "the total printed in a file is believed and paid",
+    "surprise": "the total a file states is only a claim; the lines decide",
+    "verb": "add up"
+  },
+  "whole": {
+    "now": "e-invoicing becomes law country by country, with more duties from 1 January 2027",
+    "does": "Turns one simple invoice into the e-invoice each EU country asks for, and checks the ones you receive.",
+    "can": [
+      "formats",
+      "check",
+      "studio",
+      "totals",
+      "verified",
+      "mit"
+    ]
+  },
+  "facts": [
+    {
+      "id": "formats",
+      "says": "Peppol, XRechnung, Factur-X/ZUGFeRD, eRačun, CIUS-RO and KSeF from one JSON invoice",
+      "file": "README.md",
+      "quote": "Peppol BIS, XRechnung, Factur-X/ZUGFeRD, Croatia's eRačun, Romania's CIUS-RO and Poland's KSeF FA(3), checked against the official validators"
+    },
+    {
+      "id": "totals",
+      "says": "The engine computes every total with exact decimal arithmetic",
+      "file": "README.md",
+      "quote": "the engine computes every total and the VAT breakdown with exact decimal arithmetic"
+    },
+    {
+      "id": "check",
+      "says": "A received UBL, CII or Factur-X PDF can be dropped in and checked",
+      "file": "README.md",
+      "quote": "Drop in a received UBL, CII or Factur-X PDF and see the invoice itself, whether it follows the rules, and whether its totals match its lines."
+    },
+    {
+      "id": "example",
+      "says": "Amount due raised by 18 euros is caught",
+      "number": "18",
+      "file": "README.md",
+      "quote": "a CII file whose amount due was raised by 18 euros"
+    },
+    {
+      "id": "rulerun",
+      "says": "The engine wrote a CII file with 2468.56 to pay; edited to 2486.56 the lines still add up to 2468.56",
+      "number": "2468.56",
+      "file": "film/research/run.txt",
+      "quote": "same file, amount edited: 2486.56  lines add up to 2468.56  difference 18.00"
+    },
+    {
+      "id": "studio",
+      "says": "Invoice Studio shows the invoice as the customer sees it and checks rules while you type",
+      "file": "README.md",
+      "quote": "**Every rule is checked while you type.**"
+    },
+    {
+      "id": "verified",
+      "says": "415 tests check invoices against the official artefacts",
+      "number": "415",
+      "file": "README.md",
+      "quote": "The test suite (415 tests) checks generated invoices against the official artefacts"
+    },
+    {
+      "id": "germany",
+      "says": "Germany: issuing from 1 January 2027 above 800,000 euro turnover",
+      "number": "2027",
+      "file": "README.md",
+      "quote": "Issuing from 1 January 2027 above €800,000 turnover in the year before"
+    },
+    {
+      "id": "mit",
+      "says": "MIT licence",
+      "file": "README.md",
+      "quote": "MIT. Third-party components are listed in"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "docs/studio-check-light.png",
+      "shows": "a received invoice INV-2026-0042 with 1 problem found: the file says 2486.56 but its lines add up to 2468.56 (BR-CO-16)"
+    },
+    {
+      "file": "docs/studio-light.png",
+      "shows": "the Studio with the form on the left, the finished invoice on the right, and \"Every rule passes\""
+    },
+    {
+      "file": "docs/studio-croatia.png",
+      "shows": "a Croatian invoice; typing Croatian words finds the official product code"
+    }
+  ],
+  "limits": [
+    {
+      "id": "peppol",
+      "says": "It does not send on the real Peppol network: that needs a certified Access Point",
+      "file": "README.md",
+      "quote": "**Sending on the real Peppol network.** That requires a certified Access Point"
+    },
+    {
+      "id": "live",
+      "says": "The Romanian and Polish clients have not talked to the real tax services yet",
+      "file": "README.md",
+      "quote": "The ANAF and KSeF clients have not talked to the real services"
+    },
+    {
+      "id": "spain",
+      "says": "Spain's Verifactu and Italy's FatturaPA are later phases, not covered",
+      "file": "README.md",
+      "quote": "**Spain's Verifactu**, **Italy's FatturaPA**"
+    }
+  ],
+  "scene": "A bookkeeper about to pay an invoice whose total is 18 euros too high: two digits swapped."
+}

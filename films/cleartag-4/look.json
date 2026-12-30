@@ -1,0 +1,72 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "studio",
+  "colours": {
+    "night": "#232a55",
+    "page": "#fbfbf8",
+    "tag": "#ffc24b",
+    "heading": "#8b3fd1",
+    "list": "#c67400",
+    "figure": "#d02c7c"
+  },
+  "ink": "#f4f5fb",
+  "quiet": "#b9c0e6",
+  "accent": "#ffc24b",
+  "ground": "#232a55",
+  "fonts": {
+    "head": "Atkinson Hyperlegible Next",
+    "body": "Atkinson Hyperlegible Next",
+    "code": "Atkinson Hyperlegible Mono"
+  },
+  "weights": {
+    "head": 700,
+    "body": 450
+  },
+  "light": {
+    "from": "studio",
+    "key": {
+      "yaw": -35,
+      "pitch": 45,
+      "size": 0.5,
+      "power": 1.15,
+      "colour": "#fff4e4"
+    },
+    "sky": {
+      "power": 0.65
+    },
+    "exposure": 1
+  },
+  "room": {
+    "kind": "cove",
+    "colour": "#2a3266"
+  },
+  "way": {
+    "picture": "film",
+    "lens": "long",
+    "clock": "smooth",
+    "camera": "still",
+    "words": "shutter",
+    "music": "answer",
+    "size": "real"
+  },
+  "kept_because": {
+    "picture": "The real words of the real report page have to stay readable, pixel for pixel, or the claim that nothing changed cannot be seen.",
+    "lens": "The page is a flat thing that must stay square and undistorted so that the before and after lie exactly on each other."
+  },
+  "materials": [
+    "white report paper",
+    "coloured card tags",
+    "a deep blue studio sweep"
+  ],
+  "hero": "The first page of a city's annual report, a real sheet of office paper with a slight curl at one corner, printed with the project's own test report, on a deep blue sweep. Thin raised frames of coloured card, 3 mm thick, settle onto its headings, lists and chart.",
+  "rule": "What has a frame has a name and is spoken; what has no frame is silent.",
+  "instruments": [
+    "felt",
+    "glass"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "major"
+  }
+}

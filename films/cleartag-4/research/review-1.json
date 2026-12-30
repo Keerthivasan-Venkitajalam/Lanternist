@@ -1,0 +1,29 @@
+{
+  "does": "ClearTag checks PDFs and adds names to their headings, lists and pictures so a screen reader can find them, on your own computer, also for scans and whole folders.",
+  "does_not": "It does not describe pictures: a person still has to.",
+  "remember": "The report page with coloured frames landing on it, then one jump to 2.1 Parks.",
+  "bored": {
+    "scene": "batch",
+    "why": "a table on a screen, the least like the rest"
+  },
+  "advert": "Accessible PDFs, fixed on your computer",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "batch",
+      "why": "the columns were too small to read",
+      "change": "show only file and failed columns, large"
+    },
+    {
+      "scene": "whole",
+      "why": "a soft white wash smeared the top of the page",
+      "change": "remove the wash and give the headline a clear place"
+    },
+    {
+      "scene": "return",
+      "why": "the address ran into the page",
+      "change": "move the page further right"
+    }
+  ],
+  "by": "myself"
+}

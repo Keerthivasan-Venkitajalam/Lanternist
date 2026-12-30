@@ -1,0 +1,30 @@
+{
+  "does": "Adds an invoice up again from its lines, names a wrong total with its rule, writes six national e-invoice formats and checks received ones.",
+  "does_not": "It does not send over Peppol by itself; that needs a certified partner.",
+  "remember": "The 8 and the 6 trading places so that 2,486.56 becomes 2,468.56.",
+  "bored": {
+    "scene": "whole",
+    "why": "it is the longest scene and lists abilities rather than telling the case"
+  },
+  "advert": "Free, open source, MIT licence.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "whole",
+      "why": "a list: small envelopes and a tests card",
+      "change": "nothing more within this film"
+    },
+    {
+      "scene": "write",
+      "why": "a second proof that adds less than the first",
+      "change": "nothing; it carries the limit"
+    },
+    {
+      "scene": "screen",
+      "why": "the whole page is only readable once the finding comes forward",
+      "change": "nothing; the finding does come forward"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The case reads without sound, the real screen is large and legible, nothing measurable is wrong and the one overclaim in the voice is corrected."
+}

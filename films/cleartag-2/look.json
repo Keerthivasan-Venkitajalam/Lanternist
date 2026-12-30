@@ -1,0 +1,68 @@
+{
+  "aspect": "16:9",
+  "fps": 24,
+  "medium": "studio",
+  "colours": {
+    "brass": "#b08d57",
+    "bakelite": "#2b2724",
+    "cord": "#9c2f2a",
+    "lamp": "#ffb347"
+  },
+  "ink": "#efe6d2",
+  "quiet": "#a9b3a8",
+  "accent": "#ffb347",
+  "ground": "#26302b",
+  "fonts": {
+    "head": "Big Shoulders",
+    "body": "Atkinson Hyperlegible Next",
+    "code": "DM Mono"
+  },
+  "weights": {
+    "head": 700,
+    "body": 450
+  },
+  "light": {
+    "from": "lamp",
+    "key": {
+      "yaw": -30,
+      "pitch": 40,
+      "size": 0.2,
+      "power": 1.2,
+      "colour": "#ffb347"
+    },
+    "sky": {
+      "power": 0.2
+    },
+    "exposure": 1
+  },
+  "room": {
+    "kind": "table",
+    "colour": "#3b2f26",
+    "surface": "wood",
+    "wall": "#1c2420"
+  },
+  "way": {
+    "picture": "spot",
+    "lens": "normal",
+    "clock": "twelves",
+    "camera": "still",
+    "words": "stamped",
+    "music": "answer",
+    "size": "miniature"
+  },
+  "materials": [
+    "brass plugs",
+    "cords",
+    "glass lamps"
+  ],
+  "hero": "a brass jack panel with one glass lamp lit over a cord still plugged in",
+  "rule": "A lit lamp beside every unsure word, and nothing cut off.",
+  "instruments": [
+    "felt",
+    "bells"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "dorian"
+  }
+}

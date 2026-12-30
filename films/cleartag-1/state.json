@@ -1,0 +1,350 @@
+{
+  "film": "cleartag",
+  "seed": 4265567560,
+  "step": "done",
+  "tries": {
+    "look": 1,
+    "script": 1,
+    "world": 3,
+    "seen-tray": 0,
+    "seen-belief": 1,
+    "seen-name": 1,
+    "seen-lift": 1,
+    "seen-rows": 1,
+    "seen-untouched": 0,
+    "seen-code": 0,
+    "seen-test": 1,
+    "seen-limits": 0,
+    "seen-return": 0,
+    "review": 2
+  },
+  "takes": {
+    "tray": [
+      {
+        "n": 1,
+        "hash": "12313c0f579d",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "cc32655e5cb1",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "belief": [
+      {
+        "n": 1,
+        "hash": "70d30873a9a6",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "e89f856b6fbc",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "11319b95f654",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "b86a3636935c",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "448403c172a1",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "3e3ed8c4dd99",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "lift": [
+      {
+        "n": 1,
+        "hash": "5e845e27f992",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "83d8768b6666",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "7d9ca3c5f778",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "65459574c4b9",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "rows": [
+      {
+        "n": 1,
+        "hash": "c0017af0f072",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "4151fa18fdf3",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "untouched": [
+      {
+        "n": 1,
+        "hash": "d3f978cf119a",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "3fdd93af66c1",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "code": [
+      {
+        "n": 1,
+        "hash": "3deceacd92e2",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "0eebb55204c0",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "test": [
+      {
+        "n": 1,
+        "hash": "afd6bfcda648",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "a582e028ebfb",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "limits": [
+      {
+        "n": 1,
+        "hash": "7bc97aac9dc9",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "487c102e671d",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "return": [
+      {
+        "n": 1,
+        "hash": "a712bde537aa",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "86eb868c5441",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "belief": "b86a3636935c",
+    "name": "3e3ed8c4dd99",
+    "lift": "65459574c4b9",
+    "rows": "4151fa18fdf3",
+    "test": "a582e028ebfb",
+    "tray": "cc32655e5cb1",
+    "return": "86eb868c5441",
+    "untouched": "3fdd93af66c1",
+    "code": "0eebb55204c0",
+    "limits": "487c102e671d"
+  },
+  "results": [
+    {
+      "a": "c1",
+      "b": "c2",
+      "winner": "c1",
+      "why": "The stamp is lifted out of the tray at a visible height, and the tray is never touched, which is the rule itself."
+    },
+    {
+      "a": "c3",
+      "b": "c2",
+      "winner": "c3",
+      "why": "A bubble that drifts past a mark is a threshold anyone can see with the sound off."
+    },
+    {
+      "a": "c3",
+      "b": "c4",
+      "winner": "c3",
+      "why": "The level shows the 1.15 cut as one line, while the dig needs a story about depth that the rule does not have."
+    },
+    {
+      "a": "c7",
+      "b": "c4",
+      "winner": "c4",
+      "why": "Finds lying above the common layer is a truthful picture of bigger type standing out, with the layer left standing."
+    },
+    {
+      "a": "c7",
+      "b": "c9",
+      "winner": "c9",
+      "why": "The shoe that spills past the last shows the threshold and the ring rank in one object."
+    },
+    {
+      "a": "c10",
+      "b": "c9",
+      "winner": "c10",
+      "why": "The page itself is cut apart and laid back on the same sheet, so the picture is the rule and the drawing kept."
+    },
+    {
+      "a": "c10",
+      "b": "c11",
+      "winner": "c10",
+      "why": "Cut headings on card show the document's real parts, where the family tree is an analogy for ranking."
+    },
+    {
+      "a": "c1",
+      "b": "c11",
+      "winner": "c1",
+      "why": "Stamp sorting is the concrete decision, and the tray is the page's drawing kept whole."
+    },
+    {
+      "a": "c4",
+      "b": "c1",
+      "winner": "c1",
+      "why": "Sorting stamps by height is a more exact picture of the rule than digging for finds."
+    },
+    {
+      "a": "c2",
+      "b": "c7",
+      "winner": "c7",
+      "why": "A standard size chart with one collar cut larger matches the body and heading threshold more closely than grain sorting."
+    },
+    {
+      "a": "c9",
+      "b": "c3",
+      "winner": "c3",
+      "why": "The level keeps the page flat and shows the threshold as a single mark, a clearer thing to watch than a shoe."
+    },
+    {
+      "a": "c4",
+      "b": "c10",
+      "winner": "c10",
+      "why": "Cutting the headings out of the real page is closer to the tool's actual output than digging a site."
+    },
+    {
+      "a": "c10",
+      "b": "c3",
+      "winner": "c10",
+      "why": "The page itself is cut apart and laid back, so the picture is the document, not an analogy."
+    },
+    {
+      "a": "c10",
+      "b": "c1",
+      "winner": "c1",
+      "why": "The stamp is lifted at a visible height while the tray stays untouched, which the sound-off test favours."
+    },
+    {
+      "a": "c10",
+      "b": "c9",
+      "winner": "c10",
+      "why": "Cut headings show the real output, while the shoe last only mimics the threshold."
+    },
+    {
+      "a": "c3",
+      "b": "c10",
+      "winner": "c10",
+      "why": "The cut page carries the truth of the rule better than a level reading a line."
+    },
+    {
+      "a": "c3",
+      "b": "c1",
+      "winner": "c1",
+      "why": "The stamp lifted from the tray is a clearer turn: the tray is never touched."
+    },
+    {
+      "a": "c3",
+      "b": "c9",
+      "winner": "c3",
+      "why": "The level shows the threshold as one mark, which is easier to see with the sound off."
+    },
+    {
+      "a": "c1",
+      "b": "c10",
+      "winner": "c1",
+      "why": "Lifting one stamp is simpler to film and to understand than cutting a page apart."
+    },
+    {
+      "a": "c1",
+      "b": "c3",
+      "winner": "c1",
+      "why": "The stamp rule is concrete and nothing in the picture is decoration."
+    },
+    {
+      "a": "c1",
+      "b": "c9",
+      "winner": "c1",
+      "why": "A tall stamp pulled from the tray matches the threshold more exactly than a shoe spilling past a last."
+    },
+    {
+      "a": "c9",
+      "b": "c10",
+      "winner": "c10",
+      "why": "Cut headings are the document; a shoe is a metaphor for it."
+    },
+    {
+      "a": "c9",
+      "b": "c3",
+      "winner": "c3",
+      "why": "The level's single mark reads with the sound off."
+    },
+    {
+      "a": "c9",
+      "b": "c1",
+      "winner": "c1",
+      "why": "The stamp dealer's tray is a more faithful picture than the spill on a last."
+    }
+  ],
+  "let": [],
+  "concept": "c1",
+  "draft": "0d1898cd4708",
+  "weakest": {},
+  "reviewed": "0d1898cd4708"
+}

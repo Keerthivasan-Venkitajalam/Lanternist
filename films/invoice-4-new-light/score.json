@@ -1,0 +1,85 @@
+{
+  "chords": [
+    1,
+    7,
+    4,
+    5
+  ],
+  "scenes": {
+    "friday": {
+      "play": [
+        "kalimba"
+      ],
+      "energy": 1
+    },
+    "paid": {
+      "play": [
+        "strings"
+      ],
+      "energy": 1,
+      "chords": [
+        6,
+        4
+      ]
+    },
+    "name": {
+      "play": [
+        "kalimba"
+      ],
+      "energy": 2
+    },
+    "whole": {
+      "play": [
+        "kalimba",
+        "strings"
+      ],
+      "energy": 3
+    },
+    "lines": {
+      "play": [
+        "kalimba"
+      ],
+      "energy": 2,
+      "chords": [
+        1,
+        4
+      ]
+    },
+    "swap": {
+      "play": [
+        "strings"
+      ],
+      "energy": 0
+    },
+    "screen": {
+      "play": [
+        "kalimba",
+        "strings"
+      ],
+      "energy": 1,
+      "chords": [
+        4,
+        5
+      ]
+    },
+    "write": {
+      "play": [
+        "strings",
+        "kalimba"
+      ],
+      "energy": 2
+    },
+    "last": {
+      "play": [
+        "kalimba",
+        "strings"
+      ],
+      "energy": 3,
+      "chords": [
+        1,
+        4,
+        1
+      ]
+    }
+  }
+}

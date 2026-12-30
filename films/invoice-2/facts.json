@@ -1,0 +1,111 @@
+{
+  "product": "eu-einvoice",
+  "address": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+  "mechanism": {
+    "input": "one simple JSON invoice: who, to whom, and the lines. No totals.",
+    "decision": "you send only quantities and prices; every total is added up for you, and a broken rule is named instead of a file",
+    "at": "src/validate.ts:47",
+    "output": "the e-invoice in the format that country asks for",
+    "usual": "you work out the totals yourself and find out from a rejection that something was wrong",
+    "surprise": "you never send a total. A received file that claims 2486.56 is caught, because its lines add up to 2468.56",
+    "verb": "add up"
+  },
+  "whole": {
+    "does": "Turns one simple invoice into each EU format, and checks received ones",
+    "can": [
+      "sums",
+      "formats",
+      "rules",
+      "inbound",
+      "studio",
+      "verified"
+    ]
+  },
+  "facts": [
+    {
+      "id": "sums",
+      "says": "Clients send a simple JSON invoice; the engine computes every total and the VAT with exact decimal arithmetic.",
+      "file": "README.md",
+      "quote": "the engine computes every total and the VAT breakdown with exact decimal arithmetic"
+    },
+    {
+      "id": "formats",
+      "says": "Peppol BIS, XRechnung, Factur-X/ZUGFeRD, Croatia's eRacun, Romania's CIUS-RO and Poland's KSeF FA(3).",
+      "file": "README.md",
+      "quote": "Peppol BIS, XRechnung, Factur-X/ZUGFeRD, Croatia's eRačun, Romania's CIUS-RO and Poland's KSeF FA(3), checked against the official validators"
+    },
+    {
+      "id": "rules",
+      "says": "A broken invoice gets the rule id, the field and a readable message.",
+      "file": "README.md",
+      "quote": "Errors carry the rule id, a JSON path and a readable message"
+    },
+    {
+      "id": "inbound",
+      "says": "A received UBL, CII or Factur-X PDF can be dropped in: you see the invoice, its rules and whether totals match its lines.",
+      "file": "README.md",
+      "quote": "Drop in a received UBL, CII or Factur-X PDF and see the invoice itself, whether it follows the rules, and whether its totals match its lines."
+    },
+    {
+      "id": "caught",
+      "says": "A file whose amount due was raised by 18 euros is reported: it says 2486.56, its lines add up to 2468.56.",
+      "number": "18",
+      "file": "README.md",
+      "quote": "a CII file whose amount due was raised by 18 euros"
+    },
+    {
+      "id": "studio",
+      "says": "Invoice Studio shows the invoice as the customer sees it and checks every rule while you type.",
+      "file": "README.md",
+      "quote": "**Every rule is checked while you type.**"
+    },
+    {
+      "id": "verified",
+      "says": "The test suite of 415 tests checks generated invoices against the official artefacts.",
+      "number": "415",
+      "file": "README.md",
+      "quote": "The test suite (415 tests) checks generated invoices against the official artefacts"
+    },
+    {
+      "id": "payable",
+      "says": "The engine's own run of the two lines gives 2468.56 to pay.",
+      "number": "2468.56",
+      "file": "film/research/engine-output.txt",
+      "quote": "<cbc:PayableAmount currencyID=\"EUR\">2468.56</cbc:PayableAmount>"
+    },
+    {
+      "id": "germany",
+      "says": "In Germany paper and plain PDF are still allowed until 31 December 2026; issuing starts 1 January 2027 above 800,000 euros turnover.",
+      "number": "2027",
+      "file": "README.md",
+      "quote": "Issuing from 1 January 2027 above €800,000 turnover in the year before"
+    },
+    {
+      "id": "mit",
+      "says": "MIT licensed.",
+      "file": "README.md",
+      "quote": "MIT. Third-party components are listed in"
+    }
+  ],
+  "limits": [
+    {
+      "id": "nopeppol",
+      "says": "It does not send on the real Peppol network; that needs a certified Access Point. Only a sandbox ships.",
+      "file": "README.md",
+      "quote": "**Sending on the real Peppol network.** That requires a certified Access Point"
+    },
+    {
+      "id": "nofrance",
+      "says": "It has no connection to France's accredited platforms and no French-specific rules.",
+      "file": "README.md",
+      "quote": "**France's platform connection and French-specific rules.** French invoices must travel through an accredited platform"
+    },
+    {
+      "id": "nolive",
+      "says": "The ANAF and KSeF clients have not talked to the real services.",
+      "file": "README.md",
+      "quote": "The ANAF and KSeF clients have not talked to the real services"
+    }
+  ],
+  "scene": "A supplier's invoice file says 2486.56 to pay. The lines are added up in front of you and come to 2468.56."
+}

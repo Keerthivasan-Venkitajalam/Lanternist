@@ -1,0 +1,522 @@
+{
+  "concepts": [
+    {
+      "id": "c1",
+      "source": "trade",
+      "sentence": "ClearTag is a stamp dealer sorting a tray, because both pull out whatever stands taller than the common size",
+      "maps": [
+        {
+          "picture": "a tray of common stamps, all the same height",
+          "means": "body text, the size most characters are set in"
+        },
+        {
+          "picture": "one tall stamp lifted out and set on a velvet row",
+          "means": "a block at least 1.15 times the body size, a heading"
+        },
+        {
+          "picture": "the tallest stamps moved to the front row",
+          "means": "the bigger headings ranked first, up to six rows"
+        },
+        {
+          "picture": "the tray itself left exactly as it was",
+          "means": "the drawing is not changed, only tags are added"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f2",
+          "sets": "the lift: a stamp is pulled out at 1.15 times the common height"
+        },
+        {
+          "fact": "f3",
+          "sets": "six rows at most"
+        }
+      ],
+      "turn": "We expect the dealer to rewrite the stamps; the tray is never touched, only labels are slipped under each stamp",
+      "rule": "A stamp taller than the tray's common height goes to the velvet row",
+      "breaks": "Stamps of one size have no tall one; a film set in one big type gets no headings",
+      "first": "a tray of plain stamps under a lamp",
+      "limit": "Handwriting is not a stamp and stays in the tray (l3)",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "brass tray",
+        "stamps",
+        "velvet"
+      ]
+    },
+    {
+      "id": "c2",
+      "source": "place",
+      "sentence": "ClearTag is a salt works grading crystals, because both sort by size against the grain that is most common",
+      "maps": [
+        {
+          "picture": "salt pans with a sieve stack",
+          "means": "the body size as the usual grain"
+        },
+        {
+          "picture": "a coarse crystal dropped on the upper screen",
+          "means": "a heading, 1.15 times the usual grain"
+        },
+        {
+          "picture": "screens labelled one to six",
+          "means": "six heading ranks"
+        },
+        {
+          "picture": "a sack of salt that is only fine grain",
+          "means": "a document with no headings"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f1",
+          "sets": "the most common grain is the zero line"
+        },
+        {
+          "fact": "f3",
+          "sets": "six screens"
+        }
+      ],
+      "turn": "We expect a salt works to add salt; it only sorts what is already there",
+      "rule": "Coarser than the usual grain, it goes up a screen",
+      "breaks": "Grain is measured by weight not by the page; a real size chart is not kept",
+      "first": "a pan of grey salt in sunlight",
+      "limit": "A sieve cannot tell a coarse crystal from a crystal that is only tilted (l1)",
+      "medium": "studio",
+      "odds": 0.08,
+      "materials": [
+        "sea salt",
+        "sieves",
+        "tin tray"
+      ]
+    },
+    {
+      "id": "c3",
+      "source": "object",
+      "sentence": "ClearTag is a spirit level laid on a page, because both show a mark only when the surface tilts past a set angle",
+      "maps": [
+        {
+          "picture": "a level bubble centred on the body line",
+          "means": "the common size, no tag"
+        },
+        {
+          "picture": "a line sloping past 15 percent of the bubble's length",
+          "means": "a heading"
+        },
+        {
+          "picture": "the bubble drifting to the top end",
+          "means": "a larger heading level"
+        },
+        {
+          "picture": "the level lying flat, nothing moved",
+          "means": "the page drawn unchanged"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f2",
+          "sets": "the tilt is 1.15 times the body"
+        }
+      ],
+      "turn": "We expect the level to lift the page; it only reads it",
+      "rule": "A line that sits above the bubble's mark is a heading",
+      "breaks": "A spirit level reads two axes; a page has one size axis only",
+      "first": "a brass level across a printed page",
+      "limit": "The level does not write what the heading says; a person checks the words (l1)",
+      "medium": "studio",
+      "odds": 0.15,
+      "materials": [
+        "brass level",
+        "paper",
+        "glass vial"
+      ]
+    },
+    {
+      "id": "c4",
+      "source": "trade",
+      "sentence": "ClearTag is an archaeologist clearing a dig, because both measure the layer most found and call the bigger finds headings",
+      "maps": [
+        {
+          "picture": "the brush clearing down to the common layer",
+          "means": "the body size"
+        },
+        {
+          "picture": "a bronze find lying above that layer",
+          "means": "a heading"
+        },
+        {
+          "picture": "finds laid out by depth, deepest last",
+          "means": "heading ranks by size"
+        },
+        {
+          "picture": "the trench walls left standing",
+          "means": "no change to the drawing"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f1",
+          "sets": "the layer most letters sit in"
+        },
+        {
+          "fact": "f5",
+          "sets": "80 documents tested"
+        }
+      ],
+      "turn": "We expect the dig to move the earth; the earth stays, only labels go on the finds",
+      "rule": "What is bigger than the layer is a heading",
+      "breaks": "A dig has depth as well as size",
+      "first": "a brush and a cut trench in grey light",
+      "limit": "Not every find is labelled right: tables merged over rows are out (l2)",
+      "medium": "studio",
+      "odds": 0.1,
+      "materials": [
+        "brush",
+        "clay",
+        "bronze"
+      ]
+    },
+    {
+      "id": "c7",
+      "source": "genre",
+      "sentence": "ClearTag is a sewing pattern whose size chart marks the body piece, because both cut every piece against one standard size",
+      "maps": [
+        {
+          "picture": "the body piece in the standard size",
+          "means": "body text"
+        },
+        {
+          "picture": "a collar cut one size bigger",
+          "means": "a heading"
+        },
+        {
+          "picture": "sizes printed in ranks down the chart",
+          "means": "six heading levels"
+        },
+        {
+          "picture": "the cloth left whole",
+          "means": "the drawing kept"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f1",
+          "sets": "the standard size"
+        },
+        {
+          "fact": "f2",
+          "sets": "one size and a fifth"
+        }
+      ],
+      "turn": "We expect the pattern to be cut again; the cloth stays and only labels are sewn on",
+      "rule": "A piece bigger than the standard size is a collar",
+      "breaks": "Patterns are read from paper, not from a page of marks",
+      "first": "a sewing envelope with the pattern pieces laid out",
+      "limit": "Tables that merge rows are not sewn yet (l2)",
+      "medium": "print",
+      "odds": 0.1,
+      "materials": [
+        "tissue paper",
+        "ink",
+        "card"
+      ]
+    },
+    {
+      "id": "c9",
+      "source": "object",
+      "sentence": "ClearTag is a shoe last, a foot-shaped mould, because both fit each block to the usual size and mark the ones that spill over",
+      "maps": [
+        {
+          "picture": "the last at the usual foot size",
+          "means": "body size"
+        },
+        {
+          "picture": "a shoe spilling over the toe",
+          "means": "a heading, 1.15 times the body"
+        },
+        {
+          "picture": "the spill marked with a brass ring by depth",
+          "means": "heading rank"
+        },
+        {
+          "picture": "the leather left unstitched",
+          "means": "the page drawn unchanged"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f3",
+          "sets": "six rings"
+        }
+      ],
+      "turn": "We expect the last to make the shoe; it only measures the shoe that is already there",
+      "rule": "A shoe that spills past the last gets a ring",
+      "breaks": "A shoe is worn; a page is not",
+      "first": "a wooden last in a workshop",
+      "limit": "A ring does not show what the shoe is for (l1)",
+      "medium": "studio",
+      "odds": 0.12,
+      "materials": [
+        "beech wood",
+        "brass ring",
+        "leather"
+      ]
+    },
+    {
+      "id": "c10",
+      "source": "artefact",
+      "sentence": "ClearTag is a page of this document with its headings cut out and laid on card, because both lift the bigger type off the body",
+      "maps": [
+        {
+          "picture": "the page with its body text as one sheet",
+          "means": "the body"
+        },
+        {
+          "picture": "the headings cut out and mounted on card",
+          "means": "tagged headings"
+        },
+        {
+          "picture": "the cut-outs numbered by size",
+          "means": "heading rank"
+        },
+        {
+          "picture": "the sheet beneath, unchanged",
+          "means": "the drawing kept"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f2",
+          "sets": "the cut is at 1.15 times the body"
+        },
+        {
+          "fact": "f5",
+          "sets": "80 documents"
+        }
+      ],
+      "turn": "We expect the page to be rewritten; it is only cut apart and laid back on the same sheet",
+      "rule": "Anything bigger than the body is cut out and labelled",
+      "breaks": "Cut paper does not read itself",
+      "first": "a page with a large heading on it",
+      "limit": "The cut-out cannot tell the reader what the heading means (l1)",
+      "medium": "print",
+      "odds": 0.3,
+      "materials": [
+        "card",
+        "scissors",
+        "paste"
+      ]
+    },
+    {
+      "id": "c11",
+      "source": "artefact",
+      "sentence": "ClearTag is a family tree of the page on paper, because both give each block a rank by how big it is",
+      "maps": [
+        {
+          "picture": "the root card for the whole page",
+          "means": "the document"
+        },
+        {
+          "picture": "the big blocks set as branches",
+          "means": "headings"
+        },
+        {
+          "picture": "the smaller blocks hanging under them",
+          "means": "paragraphs under a heading"
+        },
+        {
+          "picture": "the page itself, unmoved",
+          "means": "the drawing kept"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f3",
+          "sets": "six generations"
+        }
+      ],
+      "turn": "We expect the tree to grow new people; it only reads who is already there",
+      "rule": "The bigger the block, the higher the branch",
+      "breaks": "A family is not sized by type",
+      "first": "a root card above a page of cut shapes",
+      "limit": "The tree shows structure, not whether it is right (l1)",
+      "medium": "print",
+      "odds": 0.25,
+      "materials": [
+        "card",
+        "ink",
+        "string"
+      ]
+    }
+  ],
+  "out": [
+    {
+      "id": "c5",
+      "source": "trade",
+      "sentence": "ClearTag is a baker grading loaves by height, because both call the usual loaf the body and any loaf taller by a fifth a special",
+      "maps": [
+        {
+          "picture": "a row of standard loaves on a rack",
+          "means": "body text"
+        },
+        {
+          "picture": "a loaf rising a fifth above the rest",
+          "means": "a heading, 1.15 times the body"
+        },
+        {
+          "picture": "tall loaves ranked on the top shelf",
+          "means": "heading rank by size"
+        },
+        {
+          "picture": "the rack kept as it stood",
+          "means": "the page drawn unchanged"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f2",
+          "sets": "the rise is 15 percent"
+        }
+      ],
+      "turn": "We expect the baker to shape the bread; the rack only gets a label",
+      "rule": "A loaf a fifth taller than the rest is labelled a heading",
+      "breaks": "Bread is not read by eye alone; the crust matters too",
+      "first": "a rack of loaves at four in the morning",
+      "limit": "The label names the heading, not what it says (l1)",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "flour loaves",
+        "wood rack",
+        "tin"
+      ]
+    },
+    {
+      "id": "c6",
+      "source": "place",
+      "sentence": "ClearTag is a village well with a line painted at the usual water level, because both mark anything standing above it",
+      "maps": [
+        {
+          "picture": "the water at the painted line",
+          "means": "the body size"
+        },
+        {
+          "picture": "a stone rising above the line",
+          "means": "a heading"
+        },
+        {
+          "picture": "stones numbered up the wall",
+          "means": "heading rank"
+        },
+        {
+          "picture": "the well kept dry and whole",
+          "means": "the drawing unchanged"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f3",
+          "sets": "six numbered stones"
+        }
+      ],
+      "turn": "We expect the well to be drained; it is only marked",
+      "rule": "Whatever stands above the painted line is a heading",
+      "breaks": "Water level changes with the rain; the page does not",
+      "first": "a well wall with a painted line in shade",
+      "limit": "A line does not show whether a stone is a heading or a crack (l1)",
+      "medium": "studio",
+      "odds": 0.04,
+      "materials": [
+        "stone",
+        "paint",
+        "water"
+      ]
+    },
+    {
+      "id": "c8",
+      "source": "genre",
+      "sentence": "ClearTag is a field guide that sorts birds by wingspan above the usual, because both group the rare by how far they stand out from the common",
+      "maps": [
+        {
+          "picture": "a page of common sparrows",
+          "means": "body text"
+        },
+        {
+          "picture": "a bird with wings a fifth wider",
+          "means": "a heading"
+        },
+        {
+          "picture": "wide-winged birds in ranked plates",
+          "means": "heading rank by size"
+        },
+        {
+          "picture": "the guide's own page untouched",
+          "means": "the drawing unchanged"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f2",
+          "sets": "the spread is 1.15 times the common"
+        }
+      ],
+      "turn": "We expect the guide to redraw the birds; it only sorts the plates",
+      "rule": "A bird with wings a fifth wider than the usual is set on its own plate",
+      "breaks": "A bird is alive; a page is fixed",
+      "first": "a plate of sparrows in a field guide",
+      "limit": "The guide does not name the bird from its shape alone (l1)",
+      "medium": "print",
+      "odds": 0.2,
+      "materials": [
+        "plate paper",
+        "ink",
+        "gouache"
+      ]
+    },
+    {
+      "id": "c12",
+      "source": "genre",
+      "sentence": "ClearTag is an airline safety card with the exit word set larger, because both make one word stand out from the rest so the eye finds it",
+      "maps": [
+        {
+          "picture": "the small print of the safety card",
+          "means": "body text"
+        },
+        {
+          "picture": "the word EXIT set larger in a red box",
+          "means": "a heading"
+        },
+        {
+          "picture": "three sizes of red lettering",
+          "means": "heading levels"
+        },
+        {
+          "picture": "the card printed in the same ink as before",
+          "means": "the drawing kept"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f2",
+          "sets": "the exit word is at least 1.15 times the body"
+        },
+        {
+          "fact": "f5",
+          "sets": "80 documents"
+        }
+      ],
+      "turn": "We expect the card to be reprinted; it is only read and the big word gets a label",
+      "rule": "The word bigger than the print is the exit",
+      "breaks": "A safety card is one page, a document has many",
+      "first": "a safety card in a seat pocket",
+      "limit": "The card does not tell the reader which exit is open (l1)",
+      "medium": "print",
+      "odds": 0.2,
+      "materials": [
+        "card",
+        "red ink",
+        "gloss"
+      ]
+    }
+  ]
+}

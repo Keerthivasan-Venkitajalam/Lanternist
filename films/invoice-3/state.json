@@ -1,0 +1,445 @@
+{
+  "film": "eu-einvoice",
+  "seed": 2269149420,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 1,
+    "script": 5,
+    "seen-arrives": 1,
+    "seen-recount": 1,
+    "seen-name": 0,
+    "seen-whole": 0,
+    "seen-ring": 1,
+    "seen-proofs": 0,
+    "seen-checkproof": 0,
+    "seen-studioproof": 0,
+    "seen-return": 1,
+    "script-again": 3,
+    "review": 3,
+    "seen-formats": 0,
+    "seen-limits": 0
+  },
+  "takes": {
+    "arrives": [
+      {
+        "n": 1,
+        "hash": "2491f47815a6",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "05c3705d7651",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "recount": [
+      {
+        "n": 1,
+        "hash": "a842737916e7",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "0d72abcaab1a",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "018997873653",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "3bdde3da49ff",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "f07be92643b5",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "735394f686fa",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "00282929922f",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "8d595bf1430f",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "formats": [
+      {
+        "n": 1,
+        "hash": "cc1de3d9b817",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "d2c8e7c3d279",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "ring": [
+      {
+        "n": 1,
+        "hash": "5947526d8d92",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "fb905155dc0a",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "proofs": [
+      {
+        "n": 1,
+        "hash": "93d40546b2fc",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "55d614ed05d1",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "ea1ad466f8e6",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "checkproof": [
+      {
+        "n": 1,
+        "hash": "bb498116de1a",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "4d79ca85b00a",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "studioproof": [
+      {
+        "n": 1,
+        "hash": "0205fba58578",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "eaf0ea9fbb88",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "return": [
+      {
+        "n": 1,
+        "hash": "1d01fe99890d",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e351fdf675e3",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "dbf74642f1bc",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "limits": [
+      {
+        "n": 1,
+        "hash": "571350b41956",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "325028149ad5",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "arrives": "05c3705d7651",
+    "recount": "018997873653",
+    "name": "735394f686fa",
+    "whole": "8d595bf1430f",
+    "ring": "fb905155dc0a",
+    "proofs": "ea1ad466f8e6",
+    "return": "dbf74642f1bc",
+    "formats": "d2c8e7c3d279",
+    "checkproof": "4d79ca85b00a",
+    "studioproof": "eaf0ea9fbb88",
+    "limits": "325028149ad5"
+  },
+  "results": [
+    {
+      "a": "tally",
+      "b": "balance",
+      "winner": "tally",
+      "why": "The sheet and its column are the mechanism itself, while weights only stand for money."
+    },
+    {
+      "a": "tuner",
+      "b": "balance",
+      "winner": "balance",
+      "why": "The beam answers to addition; a tuner compares pitch and adds nothing."
+    },
+    {
+      "a": "tuner",
+      "b": "seedtray",
+      "winner": "tuner",
+      "why": "A tuner checking a chord has a material and a turn that soil cells lack."
+    },
+    {
+      "a": "typesetter",
+      "b": "seedtray",
+      "winner": "typesetter",
+      "why": "Two sorts in the wrong order is exactly the real error."
+    },
+    {
+      "a": "typesetter",
+      "b": "dig",
+      "winner": "typesetter",
+      "why": "The sorts make one forme print many editions, which a brush cannot."
+    },
+    {
+      "a": "sorter",
+      "b": "dig",
+      "winner": "sorter",
+      "why": "One envelope into six pigeonholes shows the reach without new props."
+    },
+    {
+      "a": "sorter",
+      "b": "observatory",
+      "winner": "sorter",
+      "why": "A letter and slots read with the sound off; an orbit does not."
+    },
+    {
+      "a": "quarry",
+      "b": "observatory",
+      "winner": "quarry",
+      "why": "A barrier that stays down is understood silently."
+    },
+    {
+      "a": "quarry",
+      "b": "poster",
+      "winner": "quarry",
+      "why": "Weighing the load is closer to adding lines than a safety slogan."
+    },
+    {
+      "a": "cookery",
+      "b": "poster",
+      "winner": "cookery",
+      "why": "A scale saying no is a truer check than an inspector."
+    },
+    {
+      "a": "cookery",
+      "b": "xml",
+      "winner": "xml",
+      "why": "The file and its line tags are the real thing, not a kitchen."
+    },
+    {
+      "a": "plumb",
+      "b": "xml",
+      "winner": "xml",
+      "why": "The wall and string are a mood; the XML column is the recount."
+    },
+    {
+      "a": "plumb",
+      "b": "tally",
+      "winner": "tally",
+      "why": "The tally shows every ability with the same sheet."
+    },
+    {
+      "a": "seedtray",
+      "b": "tally",
+      "winner": "tally",
+      "why": "The tally is made of the product output itself."
+    },
+    {
+      "a": "balance",
+      "b": "typesetter",
+      "winner": "typesetter",
+      "why": "The swapped sorts show the surprise, a brass beam only shows a difference."
+    },
+    {
+      "a": "dig",
+      "b": "tuner",
+      "winner": "tuner",
+      "why": "The sour string is found by testing each, the dig is slow and vague."
+    },
+    {
+      "a": "seedtray",
+      "b": "sorter",
+      "winner": "sorter",
+      "why": "Envelope and slots carry every format."
+    },
+    {
+      "a": "observatory",
+      "b": "typesetter",
+      "winner": "typesetter",
+      "why": "Paper and lead type are nearer to documents than a dome."
+    },
+    {
+      "a": "dig",
+      "b": "quarry",
+      "winner": "quarry",
+      "why": "The barrier gives a clear yes or no."
+    },
+    {
+      "a": "poster",
+      "b": "sorter",
+      "winner": "sorter",
+      "why": "Pigeonholes show the formats; the poster is a slogan."
+    },
+    {
+      "a": "xml",
+      "b": "tally",
+      "winner": "tally",
+      "why": "The sheet and its counted column are the mechanism itself and also show every format."
+    },
+    {
+      "a": "xml",
+      "b": "typesetter",
+      "winner": "typesetter",
+      "why": "Two sorts set in the wrong order force the surprise in a picture a stranger reads silently."
+    },
+    {
+      "a": "xml",
+      "b": "sorter",
+      "winner": "xml",
+      "why": "The real file beside a recomputed column is truer than an envelope that hides its sum."
+    },
+    {
+      "a": "tally",
+      "b": "xml",
+      "winner": "tally",
+      "why": "The sheet and its counted column are the mechanism itself and also show every format."
+    },
+    {
+      "a": "tally",
+      "b": "typesetter",
+      "winner": "tally",
+      "why": "The sheet and its counted column are the mechanism itself and also show every format."
+    },
+    {
+      "a": "tally",
+      "b": "sorter",
+      "winner": "tally",
+      "why": "The sheet and its counted column are the mechanism itself and also show every format."
+    },
+    {
+      "a": "typesetter",
+      "b": "xml",
+      "winner": "typesetter",
+      "why": "Two sorts set in the wrong order force the surprise in a picture a stranger reads silently."
+    },
+    {
+      "a": "typesetter",
+      "b": "tally",
+      "winner": "tally",
+      "why": "The sheet and its counted column are the mechanism itself and also show every format."
+    },
+    {
+      "a": "typesetter",
+      "b": "sorter",
+      "winner": "typesetter",
+      "why": "Two sorts set in the wrong order force the surprise in a picture a stranger reads silently."
+    },
+    {
+      "a": "sorter",
+      "b": "xml",
+      "winner": "xml",
+      "why": "The real file beside a recomputed column is truer than an envelope that hides its sum."
+    },
+    {
+      "a": "sorter",
+      "b": "tally",
+      "winner": "tally",
+      "why": "The sheet and its counted column are the mechanism itself and also show every format."
+    },
+    {
+      "a": "sorter",
+      "b": "typesetter",
+      "winner": "typesetter",
+      "why": "Two sorts set in the wrong order force the surprise in a picture a stranger reads silently."
+    }
+  ],
+  "let": [
+    {
+      "where": "script",
+      "says": "No sentence in the limits scene names a limit from facts.json",
+      "why": "Two sentences already carry limit ids from facts.json: 'French platform rules are not included.' (france, scene formats) and 'Sending on Peppol needs a certified provider.' (peppolnet, scene studioproof). The limits are said aloud inside working scenes, as the card asks, so there is no separate limits scene."
+    }
+  ],
+  "concept": "tally",
+  "dealt": [
+    {
+      "row": "words",
+      "not": "set",
+      "but": "typed"
+    },
+    {
+      "row": "music",
+      "not": "song",
+      "but": "canon"
+    },
+    {
+      "row": "clock",
+      "not": "smooth",
+      "but": "eights"
+    }
+  ],
+  "away": [],
+  "views": {},
+  "draft": "5ce300ff3647",
+  "weakest": {},
+  "reviewed": "5ce300ff3647",
+  "known": [
+    "formats: Visually close to the six sheets of the whole scene.",
+    "proofs: A stack says many tests, not what they check.",
+    "whole: Five jobs in fifteen seconds go by fast without a voice."
+  ]
+}

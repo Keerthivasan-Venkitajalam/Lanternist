@@ -1,0 +1,14 @@
+{ "results": [
+  { "a": "c10", "b": "c3", "winner": "c10", "why": "The page itself is cut apart and laid back, so the picture is the document, not an analogy." },
+  { "a": "c10", "b": "c1", "winner": "c1", "why": "The stamp is lifted at a visible height while the tray stays untouched, which the sound-off test favours." },
+  { "a": "c10", "b": "c9", "winner": "c10", "why": "Cut headings show the real output, while the shoe last only mimics the threshold." },
+  { "a": "c3", "b": "c10", "winner": "c10", "why": "The cut page carries the truth of the rule better than a level reading a line." },
+  { "a": "c3", "b": "c1", "winner": "c1", "why": "The stamp lifted from the tray is a clearer turn: the tray is never touched." },
+  { "a": "c3", "b": "c9", "winner": "c3", "why": "The level shows the threshold as one mark, which is easier to see with the sound off." },
+  { "a": "c1", "b": "c10", "winner": "c1", "why": "Lifting one stamp is simpler to film and to understand than cutting a page apart." },
+  { "a": "c1", "b": "c3", "winner": "c1", "why": "The stamp rule is concrete and nothing in the picture is decoration." },
+  { "a": "c1", "b": "c9", "winner": "c1", "why": "A tall stamp pulled from the tray matches the threshold more exactly than a shoe spilling past a last." },
+  { "a": "c9", "b": "c10", "winner": "c10", "why": "Cut headings are the document; a shoe is a metaphor for it." },
+  { "a": "c9", "b": "c3", "winner": "c3", "why": "The level's single mark reads with the sound off." },
+  { "a": "c9", "b": "c1", "winner": "c1", "why": "The stamp dealer's tray is a more faithful picture than the spill on a last." }
+] }

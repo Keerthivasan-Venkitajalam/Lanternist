@@ -1,0 +1,475 @@
+{
+ "title": "The weighbridge",
+ "bpm": 96,
+ "scenes": [
+  {
+   "id": "slip",
+   "beats": 12,
+   "job": "open",
+   "sees": "A small weighbridge on a plank table, dial needle at zero, counter blank. A printed card slip drops in beside it showing 2486.56.",
+   "changes": "The slip lands.",
+   "says": [
+    {
+     "at": 1.2,
+     "text": "An invoice arrives. It names a total."
+    }
+   ],
+   "words": [
+    {
+     "text": "A supplier's invoice says: pay this",
+     "from": 1.6,
+     "to": 7,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "paper",
+     "loud": 1
+    }
+   ]
+  },
+  {
+   "id": "weigh",
+   "beats": 16,
+   "job": "break",
+   "sees": "The two invoice lines are set one after the other on the steel plate as labelled blocks; the needle swings and the counter climbs, then settles at 2468.56 while the slip still says 2486.56. A red flag drops.",
+   "changes": "The counter settles eighteen below the slip.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "You might just pay it."
+    },
+    {
+     "at": 4.2,
+     "text": "Now weigh the lines."
+    },
+    {
+     "at": 7.2,
+     "text": "Eighteen euros less.",
+     "fact": [
+      "caught"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "The lines add up to less",
+     "from": 7.2,
+     "to": 10,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1.6,
+     "sound": "thud",
+     "loud": 1
+    },
+    {
+     "at": 3.2,
+     "sound": "thud",
+     "loud": 1
+    },
+    {
+     "at": 6.6,
+     "sound": "metal",
+     "loud": 1
+    },
+    {
+     "at": 7,
+     "sound": "wrong",
+     "loud": 0.8
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "beats": 8,
+   "job": "name",
+   "sees": "The scale at rest with its brass name plate reading eu-einvoice.",
+   "changes": "The name plate is pressed on.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "eu-einvoice adds up every line itself.",
+     "say": "E U e-invoice adds up every line itself.",
+     "fact": [
+      "sums"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Every line, added up",
+     "from": 1.2,
+     "to": 5,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.5,
+     "sound": "stamp",
+     "loud": 1
+    }
+   ]
+  },
+  {
+   "id": "whole",
+   "beats": 20,
+   "job": "whole",
+   "sees": "One ticket with the lines goes on the plate; six printed cards slide out around it, each stamped with a format name, and a seventh slip marked 'received' comes back onto the plate.",
+   "changes": "Six cards arrive one by one.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "One simple invoice goes on.",
+     "fact": [
+      "sums"
+     ]
+    },
+    {
+     "at": 3.2,
+     "text": "Six formats come off.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 6.4,
+     "text": "Invoices you receive get checked too.",
+     "fact": [
+      "inbound"
+     ]
+    },
+    {
+     "at": 9.4,
+     "text": "By an API or in your browser.",
+     "say": "By an A P I, or in your browser.",
+     "fact": [
+      "studio"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Send JSON. Check what arrives.",
+     "from": 9.4,
+     "to": 12.4,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 3.4,
+     "sound": "paper",
+     "loud": 0.9,
+     "times": 6,
+     "every": 0.4
+    },
+    {
+     "at": 6.6,
+     "sound": "paper",
+     "loud": 1
+    }
+   ]
+  },
+  {
+   "id": "lines",
+   "beats": 16,
+   "job": "part",
+   "sees": "Close on the plate: the line blocks, each with only quantity and price on its face, and no total anywhere until the counter shows it: 2 x 950.00 and 4 x 39.99, VAT 21 and 6 percent.",
+   "changes": "The counter turns up 2468.56.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "You send quantities and prices.",
+     "fact": [
+      "sums"
+     ]
+    },
+    {
+     "at": 3.6,
+     "text": "Never a total.",
+     "fact": [
+      "sums"
+     ]
+    },
+    {
+     "at": 6,
+     "text": "The sums are exact, to the cent.",
+     "fact": [
+      "sums"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "No total is sent",
+     "from": 3.6,
+     "to": 9.5,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "wood",
+     "loud": 1
+    },
+    {
+     "at": 2,
+     "sound": "wood",
+     "loud": 1
+    },
+    {
+     "at": 6,
+     "sound": "tick",
+     "loud": 1,
+     "times": 6,
+     "every": 0.2
+    },
+    {
+     "at": 7.4,
+     "sound": "coin",
+     "loud": 1
+    }
+   ]
+  },
+  {
+   "id": "flag",
+   "beats": 16,
+   "job": "part",
+   "sees": "A card with a wrong Belgian VAT number is set on the plate; the plate stays level, a red flag drops and no card comes out.",
+   "changes": "The flag drops.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "A wrong VAT number stops it.",
+     "fact": [
+      "rules"
+     ]
+    },
+    {
+     "at": 4,
+     "text": "You get the rule and the field.",
+     "fact": [
+      "rules"
+     ]
+    },
+    {
+     "at": 7.2,
+     "text": "No broken file leaves the scale."
+    }
+   ],
+   "words": [
+    {
+     "text": "BE-VAT · seller.vatId",
+     "from": 3.6,
+     "to": 9.5,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1.4,
+     "sound": "thud",
+     "loud": 1
+    },
+    {
+     "at": 2.4,
+     "sound": "clack",
+     "loud": 1
+    },
+    {
+     "at": 2.5,
+     "sound": "wrong",
+     "loud": 0.6
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "germany",
+   "beats": 12,
+   "job": "part",
+   "sees": "A desk calendar leaf beside the scale turns to 1 January 2027.",
+   "changes": "The leaf turns.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "In Germany, issuing starts January.",
+     "fact": [
+      "germany"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Germany: above €800,000 turnover",
+     "from": 2.0,
+     "to": 7,
+     "at": "top-right",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.8,
+     "sound": "page",
+     "loud": 1
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "beats": 12,
+   "job": "limits",
+   "sees": "The road off the weighbridge ends at the table edge; a closed brass gate stands across it.",
+   "changes": "The gate stays shut.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "It does not send over real Peppol.",
+     "say": "It does not send over real Pep-ol.",
+     "fact": [
+      "nopeppol"
+     ]
+    },
+    {
+     "at": 3.8,
+     "text": "A certified access point does that.",
+     "fact": [
+      "nopeppol"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Sandbox only",
+     "from": 1.6,
+     "to": 6.8,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.8,
+     "sound": "metal",
+     "loud": 1
+    }
+   ]
+  },
+  {
+   "id": "proof",
+   "beats": 28,
+   "job": "proof",
+   "sees": "The real Studio screenshot of checking a received file, large; then the real UBL XML the engine wrote, with PayableAmount 2468.56.",
+   "changes": "From the Studio page to the XML lines.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "This is the real checking page.",
+     "fact": [
+      "inbound"
+     ]
+    },
+    {
+     "at": 4,
+     "text": "It caught the eighteen euros.",
+     "fact": [
+      "caught"
+     ]
+    },
+    {
+     "at": 8.4,
+     "text": "And this is what it writes.",
+     "fact": [
+      "payable"
+     ]
+    },
+    {
+     "at": 12.2,
+     "text": "Four hundred fifteen tests check it.",
+     "fact": [
+      "verified"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "415 tests, official validators",
+     "from": 12.4,
+     "to": 17,
+     "at": "top",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.4,
+     "sound": "switch",
+     "loud": 1
+    },
+    {
+     "at": 8.2,
+     "sound": "page",
+     "loud": 1
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "return",
+   "beats": 16,
+   "job": "return",
+   "sees": "The same scale as at first; the slip now reads 2468.56 and lies squarely on the plate, needle at rest.",
+   "changes": "The slip has the right figure.",
+   "says": [
+    {
+     "at": 0.8,
+     "text": "Let the scale write the total."
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 1.0,
+     "to": 10,
+     "at": "top-left",
+     "role": "display"
+    },
+    {
+     "text": "JSON in, EU e-invoices out",
+     "from": 2.6,
+     "to": 10,
+     "at": "top-right",
+     "role": "title"
+    },
+    {
+     "text": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+     "from": 3.8,
+     "to": 10,
+     "at": "bottom",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "chime",
+     "loud": 1
+    }
+   ]
+  }
+ ]
+}

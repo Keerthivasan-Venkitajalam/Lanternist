@@ -1,0 +1,546 @@
+{
+  "concepts": [
+    {
+      "id": "c1-switchboard",
+      "source": "object",
+      "sentence": "ClearTag is a telephone switchboard, because both keep a doubtful call connected and light a lamp until a person answers.",
+      "maps": [
+        {
+          "picture": "a call put through to the board",
+          "means": "a word the reader saw"
+        },
+        {
+          "picture": "a lamp lit beside a call",
+          "means": "a word under 80% sure, kept for a person"
+        },
+        {
+          "picture": "the operator's chair",
+          "means": "the person who checks the lit lamps"
+        },
+        {
+          "picture": "a call cut off with no lamp",
+          "means": "what a tool does when it silently drops a word"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f-doubt-code",
+          "sets": "the lamp lights for every word the engine is 80 or less sure of"
+        },
+        {
+          "fact": "f-table-clean-scan",
+          "sets": "on a clean 300 dpi scan, 98.0% of the calls are connected"
+        }
+      ],
+      "turn": "It looks like a board that drops calls it cannot place. Then every doubtful call stays on the line with its lamp lit.",
+      "rule": "A lit lamp beside every unsure word, and nothing cut off.",
+      "breaks": "An operator hears the caller; the board does not read the page, it only keeps the lines open.",
+      "first": "An operator's board with one lamp lit over a call still connected.",
+      "limit": "A call that never reached the board has no lamp: handwriting never lights.",
+      "medium": "studio",
+      "odds": 0.2,
+      "materials": [
+        "brass plugs",
+        "cords",
+        "glass lamps"
+      ]
+    },
+    {
+      "id": "c2-foundry-stamp",
+      "source": "trade",
+      "sentence": "ClearTag is a foundry inspector's stamp, because both pass the sound castings and mark the doubtful ones instead of scrapping them.",
+      "maps": [
+        {
+          "picture": "a casting out of the mould",
+          "means": "a page read from the scan"
+        },
+        {
+          "picture": "a stamp on a casting",
+          "means": "a word flagged for a person"
+        },
+        {
+          "picture": "the good castings on the shelf",
+          "means": "words the engine is sure of"
+        },
+        {
+          "picture": "a scrap heap",
+          "means": "a word thrown away silently"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f-80-pdfs",
+          "sets": "80 real untagged PDFs passed through the same mould"
+        },
+        {
+          "fact": "f-doubt-threshold-numbers",
+          "sets": "castings the stamp catches are under 80% sure"
+        }
+      ],
+      "turn": "The stamp seems to reject the doubtful casting. It goes on the shelf, stamped, for a person to check.",
+      "rule": "One stamp on every doubtful casting, and no casting scrapped.",
+      "breaks": "A foundry stamp is pressed once; the doubtful word here stays readable and can be corrected in place.",
+      "first": "A shelf of castings, with one stamped and set apart.",
+      "limit": "The inspector checks only what the stamp catches; the sound castings are passed unexamined.",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "iron castings",
+        "a brass stamp",
+        "a wooden shelf"
+      ]
+    },
+    {
+      "id": "c3-dye-swatch",
+      "source": "object",
+      "sentence": "ClearTag is a dyer's swatch card, because both pin each unsure shade beside the cloth for a person to match.",
+      "maps": [
+        {
+          "picture": "a cloth dipped in the vat",
+          "means": "a scanned page read into words"
+        },
+        {
+          "picture": "a swatch pinned beside it",
+          "means": "a doubtful word, shown beside its picture"
+        },
+        {
+          "picture": "the dyer's loupe",
+          "means": "the person who compares them"
+        },
+        {
+          "picture": "a shade quietly changed",
+          "means": "a silent guess"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f-doubt-threshold-numbers",
+          "sets": "words above 90% sure match 99 times in 100"
+        },
+        {
+          "fact": "f-real-case",
+          "sets": "the word Online is one swatch the test expects to see flagged"
+        }
+      ],
+      "turn": "The cloth looks finished and fine. The swatch shows one shade is a guess, and it is pinned for checking.",
+      "rule": "Every unsure shade pinned beside the cloth.",
+      "breaks": "Dye fades with time; a word read from a scan does not change once it is flagged.",
+      "first": "A bolt of cloth with one small swatch pinned to its edge.",
+      "limit": "The swatch shows only the shades the dyer thought to sample.",
+      "medium": "studio",
+      "odds": 0.1,
+      "materials": [
+        "wool cloth",
+        "paper swatch cards",
+        "a dye vat"
+      ]
+    },
+    {
+      "id": "c4-catalogue-slips",
+      "source": "genre",
+      "sentence": "ClearTag is a catalogue clerk's slip file, because both keep every unsure item and clip a red flag on it.",
+      "maps": [
+        {
+          "picture": "an item entered in the catalogue",
+          "means": "a word in the text layer"
+        },
+        {
+          "picture": "a red flag clipped to a slip",
+          "means": "a word marked for a person"
+        },
+        {
+          "picture": "a clerk's pencil ticking the sure ones",
+          "means": "the confident words"
+        },
+        {
+          "picture": "a slip thrown in the bin",
+          "means": "a word dropped without a flag"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f-doubt-code",
+          "sets": "any word under 80% gets a flag"
+        },
+        {
+          "fact": "f-table-clean-scan",
+          "sets": "98.0% of words on a clean scan are entered"
+        }
+      ],
+      "turn": "The slips seem to be a neat filing system. Each red flag is a word the clerk was not sure of, and it asks for a check.",
+      "rule": "A red flag on every unsure slip, and no slip binned.",
+      "breaks": "A catalogue slip is typed once; a scanned word can be corrected later and keeps its tag.",
+      "first": "A drawer of index slips, one with a red flag.",
+      "limit": "The clerk cannot file an item that was never printed in the catalogue.",
+      "medium": "print",
+      "odds": 0.3,
+      "materials": [
+        "index card",
+        "red paper flags",
+        "ink"
+      ]
+    },
+    {
+      "id": "c5-well-rope",
+      "source": "place",
+      "sentence": "ClearTag is a village well, because both draw everything up and keep each word the reader is less than 80% sure of, marked for a person to check.",
+      "maps": [
+        {
+          "picture": "the bucket drawn up",
+          "means": "the page read in full"
+        },
+        {
+          "picture": "a cloth tied to the rope",
+          "means": "a doubtful word, marked"
+        },
+        {
+          "picture": "the villagers who drink",
+          "means": "the person who checks before use"
+        },
+        {
+          "picture": "cloudy water poured in unmarked",
+          "means": "a wrong word sent on silently"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f-doubt-threshold-numbers",
+          "sets": "cloudy water is the 1 in 10 words that are less than 90% sure"
+        },
+        {
+          "fact": "f-80-pdfs",
+          "sets": "80 buckets drawn up from the same well"
+        }
+      ],
+      "turn": "The bucket seems to bring up clean water. The cloth on the rope is the one word the villagers must taste first.",
+      "rule": "A cloth tied to every cloudy bucket's rope.",
+      "breaks": "A well has one water; a scan's doubt is per word, not per page.",
+      "first": "A stone well with a bucket on a rope and a cloth tied to it.",
+      "limit": "A cloth shows only the cloudiness the eye can see, so a clear-looking word can still be wrong.",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "stone",
+        "rope",
+        "wooden bucket",
+        "cloth"
+      ]
+    },
+    {
+      "id": "c6-accession-book",
+      "source": "artefact",
+      "sentence": "ClearTag is a museum store accession book, because both record every object and mark for a person to check each word the reader is less than 80% sure of.",
+      "maps": [
+        {
+          "picture": "an object entered in the ledger",
+          "means": "a word in the text layer"
+        },
+        {
+          "picture": "a pencil question mark",
+          "means": "a word flagged for a person"
+        },
+        {
+          "picture": "a curator at the case",
+          "means": "the person who confirms"
+        },
+        {
+          "picture": "an unrecorded object",
+          "means": "a word that was never read"
+        }
+      ],
+      "data": [
+        {
+          "fact": "l-simulated",
+          "sets": "40 scans, at four qualities, filled the ledger"
+        },
+        {
+          "fact": "f-table-clean-scan",
+          "sets": "98.0% of objects recorded on a clean 300 dpi scan"
+        }
+      ],
+      "turn": "The ledger seems to record only sure things. Each question mark is an object the curator must confirm.",
+      "rule": "A question mark beside every unsure entry, and every object recorded.",
+      "breaks": "A ledger entry is written once; here the question mark can be erased by a correction.",
+      "first": "A museum ledger open, one entry with a pencil question mark.",
+      "limit": "A curator cannot identify an object that was never brought into the store.",
+      "medium": "print",
+      "odds": 0.15,
+      "materials": [
+        "ledger paper",
+        "graphite pencil",
+        "archival ink"
+      ]
+    },
+    {
+      "id": "c7-pencil-comic",
+      "source": "genre",
+      "sentence": "ClearTag is a pencil-lettered comic, because both keep each guessed word in pencil so a reader can check it.",
+      "maps": [
+        {
+          "picture": "the inked balloon",
+          "means": "a word the reader is sure of"
+        },
+        {
+          "picture": "the pencil balloon",
+          "means": "a word under 80% sure, flagged"
+        },
+        {
+          "picture": "the reader's eraser",
+          "means": "the person who corrects in place"
+        },
+        {
+          "picture": "a balloon left blank",
+          "means": "a word that was never read"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f-doubt-threshold-numbers",
+          "sets": "the pencil balloons are the words under 80% sure"
+        },
+        {
+          "fact": "f-real-case",
+          "sets": "Online is a pencil balloon in the test"
+        }
+      ],
+      "turn": "The inked balloons look finished. Then the pencil balloons show where the lettering is a guess.",
+      "rule": "Pencil for every guess, ink for every sure word.",
+      "breaks": "A comic's pencil is never meant to print; here the guessed words print under the picture, invisibly.",
+      "first": "A 1910 comic panel with one balloon in pencil.",
+      "limit": "A balloon drawn over a blot is still a blot; a faint scan keeps its faint words.",
+      "medium": "print",
+      "odds": 0.2,
+      "materials": [
+        "ink",
+        "graphite",
+        "paper"
+      ]
+    },
+    {
+      "id": "c8-tea-tins",
+      "source": "trade",
+      "sentence": "ClearTag is a tea blender's sample tins, because both keep the doubtful leaves in a labelled tin rather than throwing them out.",
+      "maps": [
+        {
+          "picture": "a blend poured from the scoop",
+          "means": "the words read from the page"
+        },
+        {
+          "picture": "a labelled tin of odd leaves",
+          "means": "the doubtful words kept, with a label"
+        },
+        {
+          "picture": "the blender's nose",
+          "means": "the person who tastes and decides"
+        },
+        {
+          "picture": "leaves swept into the bin",
+          "means": "a word dropped without a trace"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f-table-clean-scan",
+          "sets": "98.0% of the blend is kept on a clean scan"
+        },
+        {
+          "fact": "f-doubt-threshold-numbers",
+          "sets": "the odd tin holds the words under 80% sure"
+        }
+      ],
+      "turn": "The blend looks uniform. The labelled tin shows where the leaves are a guess and were kept on purpose.",
+      "rule": "No leaf swept away; every odd one in its labelled tin.",
+      "breaks": "Tea leaves do not get corrected; a flagged word can be fixed and keep its place.",
+      "first": "A row of tea tins, one with a hand-written label.",
+      "limit": "The blender tastes only the tins that are opened.",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "tea leaves",
+        "tin",
+        "paper label"
+      ]
+    },
+    {
+      "id": "c9-blueprint-boxes",
+      "source": "artefact",
+      "sentence": "a scanned page is a blueprint, because both leave the drawing as it was and box what needs checking in red pencil.",
+      "maps": [
+        {
+          "picture": "the blue drawing",
+          "means": "the page as scanned"
+        },
+        {
+          "picture": "a red pencil box",
+          "means": "a word under 80% sure"
+        },
+        {
+          "picture": "the drafter's margin note",
+          "means": "the place to correct"
+        },
+        {
+          "picture": "a dimension missing",
+          "means": "a word never read"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f-doubt-code",
+          "sets": "a box for every word the engine is 80 or less sure of"
+        },
+        {
+          "fact": "f-80-pdfs",
+          "sets": "80 drawings left as they were"
+        }
+      ],
+      "turn": "The drawing looks unchanged, which it is. The red boxes are the only mark, and they mark the words to check.",
+      "rule": "Leave the drawing alone; box only the doubtful words.",
+      "breaks": "A blueprint is drawn by hand; the text layer here is written by the engine.",
+      "first": "A blue drawing with one small red box around a word.",
+      "limit": "A box drawn on an illegible mark still needs a person to decide what it says.",
+      "medium": "print",
+      "odds": 0.4,
+      "materials": [
+        "blue ink",
+        "red pencil",
+        "tracing paper"
+      ]
+    },
+    {
+      "id": "c10-lost-property",
+      "source": "place",
+      "sentence": "ClearTag is a lost-property office, because both keep every item and tag the ones whose owner is not yet certain.",
+      "maps": [
+        {
+          "picture": "an item on a shelf",
+          "means": "a word in the text layer"
+        },
+        {
+          "picture": "a tag saying unclaimed",
+          "means": "a word flagged for a person"
+        },
+        {
+          "picture": "the clerk at the desk",
+          "means": "the person who checks"
+        },
+        {
+          "picture": "an item thrown out",
+          "means": "a word silently dropped"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f-doubt-threshold-numbers",
+          "sets": "the tagged items are those under 80% sure"
+        },
+        {
+          "fact": "l-simulated",
+          "sets": "40 simulated scans put items on the shelf"
+        }
+      ],
+      "turn": "The office looks like it keeps only claimed items. The tags show which ones the clerk still has to check.",
+      "rule": "A tag on every uncertain item; nothing thrown out.",
+      "breaks": "A lost item has one owner; a word can be checked against the page and corrected.",
+      "first": "A shelf of labelled bags, one with a question tag.",
+      "limit": "The clerk can only tag what has been brought to the desk.",
+      "medium": "studio",
+      "odds": 0.15,
+      "materials": [
+        "cardboard tags",
+        "string",
+        "shelving"
+      ]
+    },
+    {
+      "id": "c11-clear-parcel",
+      "source": "name",
+      "sentence": "ClearTag is a clear parcel tag, because both say plainly what is inside, and mark for a person to check each word the reader is less than 80% sure of.",
+      "maps": [
+        {
+          "picture": "the parcel",
+          "means": "the PDF"
+        },
+        {
+          "picture": "a tag written in clear type",
+          "means": "a word that was read sure"
+        },
+        {
+          "picture": "a tag with a question mark",
+          "means": "a word under 80% sure"
+        },
+        {
+          "picture": "the courier who checks the tag",
+          "means": "the person who reviews"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f-80-pdfs",
+          "sets": "80 parcels labelled"
+        },
+        {
+          "fact": "f-nothing-uploaded",
+          "sets": "no parcel leaves the sender's desk"
+        }
+      ],
+      "turn": "The tag looks like a plain label. The question mark shows the courier to check before delivery.",
+      "rule": "Clear tags for sure words, question marks for doubtful words.",
+      "breaks": "A parcel tag is printed once; here the words stay editable and correctable.",
+      "first": "A brown parcel with a clear tag and one question-marked tag.",
+      "limit": "A tag cannot read what is written on the box; it only reports what the courier can see.",
+      "medium": "print",
+      "odds": 0.2,
+      "materials": [
+        "brown card",
+        "string",
+        "printed tags"
+      ]
+    },
+    {
+      "id": "c12-cookery-film",
+      "source": "genre",
+      "sentence": "ClearTag is a cookery film in which the cook tastes each sauce, because both keep each word the reader is less than 80% sure of and mark it for a person to check.",
+      "maps": [
+        {
+          "picture": "the sauce on the spoon",
+          "means": "the words read from the page"
+        },
+        {
+          "picture": "the cook's tasting spoon",
+          "means": "the reader checking each word"
+        },
+        {
+          "picture": "a note on the seasoning",
+          "means": "a word flagged as uncertain"
+        },
+        {
+          "picture": "the dish served with no note",
+          "means": "a silently accepted word"
+        }
+      ],
+      "data": [
+        {
+          "fact": "f-doubt-threshold-numbers",
+          "sets": "seasonings under 80% sure are noted"
+        },
+        {
+          "fact": "f-table-clean-scan",
+          "sets": "98.0% of the sauce is sure on a clean scan"
+        }
+      ],
+      "turn": "The sauce tastes finished. Then the cook says which seasoning was a guess and asks the viewer to taste it.",
+      "rule": "A spoken note for each uncertain seasoning.",
+      "breaks": "A dish cannot be re-seasoned after serving; a word flagged here can still be corrected.",
+      "first": "A cook tasting a sauce from a spoon, with one note raised.",
+      "limit": "The cook cannot taste what was never put in the pan.",
+      "medium": "studio",
+      "odds": 0.1,
+      "materials": [
+        "copper pan",
+        "wooden spoon",
+        "sauce"
+      ]
+    }
+  ],
+  "out": []
+}

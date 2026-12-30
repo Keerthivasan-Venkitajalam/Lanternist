@@ -1,0 +1,67 @@
+1
+00:00:00,600 --> 00:00:02,930
+Each call has to land somewhere.
+
+2
+00:00:07,250 --> 00:00:10,490
+To a screen reader, a scan is silence.
+
+3
+00:00:15,800 --> 00:00:18,090
+ClearTag keeps the line open.
+
+4
+00:00:22,900 --> 00:00:25,820
+It checks PDFs on your own computer.
+
+5
+00:00:25,900 --> 00:00:29,320
+It tags untagged pages, and reads scans.
+
+6
+00:00:29,400 --> 00:00:32,320
+Eighty real PDFs came out fully tagged.
+
+7
+00:00:32,400 --> 00:00:34,720
+It reads scans a screen cannot.
+
+8
+00:00:35,400 --> 00:00:37,600
+Doubt is flagged for a person.
+
+9
+00:00:40,250 --> 00:00:42,820
+Each doubtful word gets its own lamp.
+
+10
+00:00:44,750 --> 00:00:48,120
+Under 80% sure, the lamp lights.
+
+11
+00:00:49,750 --> 00:00:55,040
+Above 90% sure, a word is right 99 times in 100.
+
+12
+00:00:57,050 --> 00:00:59,170
+It does not read handwriting yet.
+
+13
+00:00:59,250 --> 00:01:02,150
+Passing checks is not legal compliance.
+
+14
+00:01:02,250 --> 00:01:07,089
+On a clean 300 dpi scan, 98.0% found.
+
+15
+00:01:07,750 --> 00:01:10,660
+The test expects the word Online flagged.
+
+16
+00:01:13,250 --> 00:01:16,979
+These are 40 simulated scans, not paper.
+
+17
+00:01:19,350 --> 00:01:22,619
+A PDF checker that keeps each doubtful call.

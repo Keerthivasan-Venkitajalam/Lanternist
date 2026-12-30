@@ -1,0 +1,64 @@
+{
+  "aspect": "16:9",
+  "fps": 24,
+  "medium": "print",
+  "colours": {
+    "greenbar": "#cfe3d4",
+    "sheet": "#fbfcf8",
+    "carbon": "#17233f",
+    "pencil": "#d92d20",
+    "ledger": "#2f6b52"
+  },
+  "ink": "#17233f",
+  "quiet": "#4a5a63",
+  "accent": "#d92d20",
+  "ground": "#cfe3d4",
+  "fonts": {
+    "head": "Archivo",
+    "body": "Inter",
+    "code": "IBM Plex Mono"
+  },
+  "weights": {
+    "head": 750,
+    "body": 500
+  },
+  "light": "window",
+  "room": {
+    "kind": "table",
+    "colour": "#cfe3d4",
+    "surface": "wood",
+    "wall": "#cfe3d4"
+  },
+  "way": {
+    "picture": "film",
+    "lens": "long",
+    "clock": "eights",
+    "camera": "still",
+    "words": "typed",
+    "music": "canon",
+    "size": "real"
+  },
+  "finish": {
+    "grain": 0.15,
+    "vignette": 0.1,
+    "bloom": 0,
+    "contrast": 1,
+    "colour": 1
+  },
+  "materials": [
+    "bond paper",
+    "green-bar accounting paper",
+    "blue-black ink",
+    "red pencil"
+  ],
+  "hero": "One A4 invoice on real bond paper, lying on a sheet of green-bar accounting paper. It was folded in three for an envelope, so two soft creases cross it, one corner is lifted and it sits a degree off straight.",
+  "rule": "Only what has been added again turns solid ink; red pencil touches only the figure that does not add up.",
+  "instruments": [
+    "marimba",
+    "felt"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "dorian"
+  }
+}

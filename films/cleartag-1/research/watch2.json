@@ -1,0 +1,14 @@
+{
+  "does": "It gives a PDF's headings their tags from their size, on the computer, without redrawing the page.",
+  "does_not": "It does not check that a heading says the right thing, and a clean check does not make a document compliant.",
+  "remember": "The one tall dark-red stamp standing above the plain row, then set down on the velvet.",
+  "bored": { "scene": "limits", "why": "A blank note with faint lines and words on it; it says the limit but shows little." },
+  "advert": "ClearTag. For Chrome, Firefox and the web.",
+  "untrue": "none",
+  "weakest": [
+    { "scene": "belief", "why": "A red sheet drops over the tall stamp and the meaning of a new print over an old one is not clear.", "change": "Replace the red sheet with a stamp-sized print that lands on the old stamp." },
+    { "scene": "lift", "why": "The brass jaws are thin and the lift is small, so the stamp barely leaves the row.", "change": "Make the jaws thicker and lift the stamp higher, with the frame moving with it." },
+    { "scene": "limits", "why": "The note is a blank sheet, so the limit depends on the words alone.", "change": "Put a small plain-stamp row in front of the note so the limit reads as a fact about the stamps." }
+  ],
+  "by": "myself"
+}

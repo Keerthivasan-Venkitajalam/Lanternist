@@ -1,0 +1,40 @@
+Here is a city's annual report.
+It looks finished.
+
+Now hear it through a screen reader.
+Find the part about parks.
+No headings. Start at the top.
+
+Clear Tag writes those names in.
+
+It checks and tags your PDFs.
+It reads scans.
+It fixes one file, or a folder.
+Nothing is uploaded.
+
+Now hear the same page again.
+Heading level one. Annual Report.
+Heading level two. Summary.
+List, three items.
+Graphic. A person must describe it.
+
+Find the part about parks.
+Heading level three. Parks.
+One jump.
+
+And the page itself?
+Not one byte of drawing changes.
+Tried on eighty real PDFs.
+
+This is Clear Tag itself.
+You see what gets read aloud.
+Here, ten failures become one.
+
+But some pages are photographs.
+It reads those too.
+
+And there is rarely just one file.
+Fix all does the whole folder.
+Some deadlines are April, twenty twenty seven.
+
+Clear Tag. So people can find the parks.

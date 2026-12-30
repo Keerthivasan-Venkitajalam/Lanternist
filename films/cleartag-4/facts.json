@@ -1,0 +1,136 @@
+{
+  "product": "ClearTag",
+  "address": "keerthivasan-venkitajalam.github.io/cleartag",
+  "mechanism": {
+    "input": "an untagged PDF: a page a screen reader gets no headings, lists or tables from",
+    "decision": "ClearTag writes a name around every piece of the drawing (heading, list, figure, decoration) without changing a byte of what it draws",
+    "at": "src/core/autotag.ts:28",
+    "output": "the same page, pixel for pixel, that a screen reader can now announce element by element",
+    "usual": "checkers that are Windows programs, costly plug-ins, or web services you upload the file to",
+    "surprise": "nothing on the page moves, yet it goes from silent to fully named",
+    "verb": "names"
+  },
+  "whole": {
+    "now": "US public bodies of 50,000 people or more must have accessible web documents by April 26, 2027",
+    "does": "Checks, tags and fixes PDF accessibility on your own computer, for one file or a whole folder, and uploads nothing.",
+    "can": [
+      "tags",
+      "same",
+      "scan",
+      "reader",
+      "batch",
+      "private"
+    ]
+  },
+  "facts": [
+    {
+      "id": "tags",
+      "says": "Tags untagged PDFs automatically, on the computer",
+      "file": "README.md",
+      "quote": "**Tags untagged PDFs automatically,** on the computer."
+    },
+    {
+      "id": "same",
+      "says": "The drawing is not changed by a byte",
+      "file": "src/core/autotag.ts",
+      "quote": "without changing a single byte of what it draws, in a marked-content sequence"
+    },
+    {
+      "id": "scan",
+      "says": "Reads scanned pages on the computer",
+      "file": "README.md",
+      "quote": "**Reads scanned pages** (OCR), on the computer."
+    },
+    {
+      "id": "reader",
+      "says": "Shows what a screen reader announces",
+      "file": "README.md",
+      "quote": "Lists what a screen reader announces, element by element"
+    },
+    {
+      "id": "batch",
+      "says": "Fix all over a folder, one ZIP",
+      "file": "README.md",
+      "quote": "to every file, shows failed checks before and after, and downloads the fixed files as one ZIP"
+    },
+    {
+      "id": "private",
+      "says": "Nothing is uploaded; no server",
+      "file": "PRIVACY.md",
+      "quote": "**No uploads.** Files are read and changed in memory on your computer. ClearTag has no server."
+    },
+    {
+      "id": "deadline",
+      "says": "Deadline April 26, 2027 for entities serving 50,000 or more",
+      "number": "2027",
+      "file": "README.md",
+      "quote": "by **April 26, 2027** for entities serving 50,000 people or more"
+    },
+    {
+      "id": "eighty",
+      "says": "On 80 real untagged PDFs all content was tagged or marked, with identical drawing",
+      "number": "80",
+      "file": "README.md",
+      "quote": "On 80 real untagged PDFs (papers, theses, slides, forms, a 352-page textbook), every file came out with all content tagged or marked as an artifact"
+    },
+    {
+      "id": "textbook",
+      "says": "A 352-page textbook took 8 seconds",
+      "number": "8",
+      "file": "README.md",
+      "quote": "the textbook took 8 seconds."
+    },
+    {
+      "id": "run",
+      "says": "On the example report, failed checks went from 10 to 1 after tagging and fixing",
+      "number": "10",
+      "file": "film/research/run.txt",
+      "quote": "Fixed copy: 10 → 1 failed checks. 7 changes applied."
+    },
+    {
+      "id": "pixels",
+      "says": "The first page renders with identical pixels before and after tagging",
+      "file": "film/research/run.txt",
+      "quote": "before and after tagging, pixel data identical: true"
+    },
+    {
+      "id": "free",
+      "says": "MIT licence",
+      "file": "README.md",
+      "quote": "MIT. ClearTag uses"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "film/assets/app-after.png",
+      "shows": "ClearTag with numbered boxes over the title, headings, list and chart of a report, and the list of what a screen reader announces"
+    },
+    {
+      "file": "film/assets/app-before.png",
+      "shows": "The same report, plain, with '10 failed', 'not tagged' and a button 'Add tags automatically'"
+    },
+    {
+      "file": "film/assets/app-batch.png",
+      "shows": "Six files fixed at once, 38 failed checks down to 6"
+    },
+    {
+      "file": "film/assets/scan.jpg",
+      "shows": "A tilted scan of a library notice with boxes and read-out text"
+    }
+  ],
+  "limits": [
+    {
+      "id": "person",
+      "says": "Passing the automated checks does not make a document accessible; a person still has to judge",
+      "file": "README.md",
+      "quote": "Passing every automated check does not make a document accessible or legally compliant."
+    },
+    {
+      "id": "notyet",
+      "says": "No handwriting, no cells merged down several rows",
+      "file": "README.md",
+      "quote": "**Not yet:** tables with cells merged down several rows or several header rows"
+    }
+  ],
+  "scene": "A professor's office the night before term: a report that looks perfectly fine on the screen, and a blind student's screen reader that finds no heading in it."
+}

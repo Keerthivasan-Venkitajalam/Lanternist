@@ -1,0 +1,6 @@
+$ node --import ./film/build/hook.mjs film/build/run.mjs
+INPUT {"lines":[{"name":"Brand identity workshop","quantity":2,"unitCode":"DAY","unitPrice":950,"vat":{"category":"S","rate":21}},{"name":"Design books","quantity":4,"unitCode":"C62","unitPrice":39.99,"vat":{"category":"S","rate":6}}]}
+rule check: valid=true errors=0
+computed: net 2059.96  VAT 408.60  to pay 2468.56
+CII written by the engine: <ram:DuePayableAmount>2468.56</ram:DuePayableAmount>
+same file, amount edited: 2486.56  lines add up to 2468.56  difference 18.00

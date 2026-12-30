@@ -1,0 +1,563 @@
+{
+ "title": "Count before you pay",
+ "bpm": 96,
+ "silent": "An invoice looks fine but its lines add up to less. eu-einvoice checks and writes e-invoices: one JSON in, six national formats out, received files recounted, mistakes shown in plain words, no network needed. It has 415 tests, a real screen, is free, and does not send on Peppol by itself.",
+ "scenes": [
+  {
+   "id": "arrives",
+   "beats": 8,
+   "job": "open",
+   "sees": "An A4 invoice on green-bar accounting paper, seen from above, its total 2,486.56 large at the foot.",
+   "changes": "The sheet slides in and settles; the eye is led to the total.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "An invoice arrives. It looks fine."
+    }
+   ],
+   "words": [
+    {
+     "text": "Would you pay this?",
+     "from": 2.4,
+     "to": 4.8,
+     "at": "right",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "paper",
+     "loud": 0.55
+    }
+   ]
+  },
+  {
+   "id": "recount",
+   "beats": 12,
+   "link": "but its own lines add up to another number",
+   "job": "break",
+   "sees": "The four amounts lift off the sheet one by one into a column beside it, a rule is drawn, the sum 2,468.56 appears under them and the printed total gets a red pencil ring.",
+   "changes": "The column grows; the sum lands on another number than the sheet says.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "But add up its own lines."
+    },
+    {
+     "at": 5.2,
+     "text": "Eighteen euros appear from nowhere.",
+     "fact": [
+      "swap"
+     ]
+    }
+   ],
+   "words": [],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "tick",
+     "times": 4,
+     "every": 0.7,
+     "loud": 0.55
+    },
+    {
+     "at": 4.4,
+     "sound": "scratch",
+     "loud": 0.55
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "beats": 8,
+   "link": "so meet the tool that adds them again",
+   "job": "name",
+   "sees": "The sheet and its column move left; the name eu-einvoice is typed large on the green-bar paper.",
+   "changes": "The name arrives.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "This is eu-einvoice. It counts again.",
+     "say": "This is E U e-invoice. It counts again.",
+     "fact": [
+      "checkin"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 0.3,
+     "to": 4.9,
+     "at": "right",
+     "role": "display"
+    },
+    {
+     "text": "checks and writes e-invoices",
+     "from": 1.6,
+     "to": 4.9,
+     "at": "bottom-right",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "key",
+     "times": 5,
+     "every": 0.09,
+     "loud": 0.55
+    }
+   ]
+  },
+  {
+   "id": "whole",
+   "beats": 24,
+   "link": "so the same sheet does the whole job",
+   "job": "whole",
+   "sees": "A short slip of JSON on the left feeds the sheet; the sheet fans into six national editions; a stranger's sheet is laid on top and counted; one field is underlined in red; a stack of proofs and a closing envelope.",
+   "changes": "One by one the sheet does each job while its label is printed.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "Give it one plain invoice.",
+     "fact": [
+      "onejson"
+     ]
+    },
+    {
+     "at": 2.9,
+     "text": "It writes six national formats.",
+     "fact": [
+      "formats"
+     ]
+    },
+    {
+     "at": 5.8,
+     "text": "It checks the ones you receive.",
+     "fact": [
+      "checkin"
+     ]
+    },
+    {
+     "at": 8.6,
+     "text": "It flags mistakes while you type.",
+     "fact": [
+      "studio"
+     ]
+    },
+    {
+     "at": 11.6,
+     "text": "Its studio can run offline.",
+     "fact": [
+      "offline"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "One JSON invoice in",
+     "from": 0.4,
+     "to": 2.8,
+     "at": "top-left",
+     "role": "line"
+    },
+    {
+     "text": "Six national formats out",
+     "from": 3,
+     "to": 5.6,
+     "at": "top-left",
+     "role": "line"
+    },
+    {
+     "text": "Received files, recounted",
+     "from": 5.9,
+     "to": 8.4,
+     "at": "top-left",
+     "role": "line"
+    },
+    {
+     "text": "Mistakes, in plain words",
+     "from": 8.7,
+     "to": 11.3,
+     "at": "top-left",
+     "role": "line"
+    },
+    {
+     "text": "Runs from one local file",
+     "from": 11.7,
+     "to": 14.6,
+     "at": "top-left",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.4,
+     "sound": "paper",
+     "loud": 0.55
+    },
+    {
+     "at": 3,
+     "sound": "stamp",
+     "times": 6,
+     "every": 0.22,
+     "loud": 0.55
+    },
+    {
+     "at": 5.9,
+     "sound": "page",
+     "loud": 0.55
+    },
+    {
+     "at": 9.4,
+     "sound": "scratch",
+     "loud": 0.55
+    },
+    {
+     "at": 12.4,
+     "sound": "paper",
+     "loud": 0.55
+    }
+   ]
+  },
+  {
+   "id": "formats",
+   "beats": 12,
+   "link": "so from one slip, each country gets its own sheet",
+   "job": "part",
+   "sees": "Six sheets, each headed with its format name, arrive one by one with a green tick.",
+   "changes": "The six sheets are stamped one after another.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "Germany starts issuing in January 2027.",
+     "fact": [
+      "de"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Each country wants its own",
+     "from": 0.5,
+     "to": 3.9,
+     "at": "top",
+     "role": "title"
+    },
+    {
+     "text": "Germany, over €800,000: from January 2027",
+     "from": 0.6,
+     "to": 3.8,
+     "at": "bottom",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.5,
+     "sound": "stamp",
+     "times": 6,
+     "every": 0.3,
+     "loud": 0.55
+    }
+   ]
+  },
+  {
+   "id": "limits",
+   "beats": 8,
+   "job": "limits",
+   "link": "but France's platform stays outside",
+   "sees": "The invoice moves towards a closed grey folder marked France platform and stops in front of it.",
+   "changes": "The sheet stops at the closed folder.",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "French platform rules are not included.",
+     "fact": [
+      "france"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "France platform: not included",
+     "from": 1,
+     "to": 4.8,
+     "at": "bottom",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1.6,
+     "sound": "wood",
+     "loud": 0.55
+    }
+   ]
+  },
+  {
+   "id": "ring",
+   "beats": 12,
+   "link": "so back to the sheet: it never trusts the total",
+   "job": "part",
+   "sees": "Very close on the two totals, one above the other: the file says 2,486.56, the lines say 2,468.56. The 8 and 6 are ringed in red and trade places.",
+   "changes": "The two ringed digits swap, and the rule number BR-CO-16 is typed beside them.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "It adds every line by itself.",
+     "fact": [
+      "exact"
+     ]
+    },
+    {
+     "at": 4,
+     "text": "Two digits had changed places.",
+     "fact": [
+      "swap"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Two digits, traded places",
+     "from": 4.4,
+     "to": 7.3,
+     "at": "top-left",
+     "role": "line"
+    },
+    {
+     "text": "BR-CO-16",
+     "from": 2,
+     "to": 7.3,
+     "at": "top-right",
+     "role": "code"
+    },
+    {
+     "text": "exact decimal arithmetic",
+     "from": 2.6,
+     "to": 7.3,
+     "at": "bottom-right",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 4.2,
+     "sound": "switch",
+     "loud": 0.55
+    },
+    {
+     "at": 4.9,
+     "sound": "scratch",
+     "loud": 0.55
+    }
+   ]
+  },
+  {
+   "id": "proofs",
+   "beats": 12,
+   "link": "but why believe its counting? because it is tested",
+   "job": "part",
+   "sees": "A stack of proof sheets grows beside the invoice, a counter runs up to 415, each sheet gets a small green tick.",
+   "changes": "The stack grows to 415.",
+   "says": [
+    {
+     "at": 0.4,
+     "text": "Its arithmetic gets checked too.",
+     "fact": [
+      "verified"
+     ]
+    },
+    {
+     "at": 3.4,
+     "text": "Four hundred fifteen tests, against official rules.",
+     "fact": [
+      "verified"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "415 tests",
+     "from": 1.6,
+     "to": 7.3,
+     "at": "right",
+     "role": "display"
+    },
+    {
+     "text": "official validation rules",
+     "from": 3.6,
+     "to": 7.3,
+     "at": "bottom-right",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.5,
+     "sound": "page",
+     "times": 10,
+     "every": 0.25,
+     "loud": 0.55
+    },
+    {
+     "at": 3.4,
+     "sound": "stamp",
+     "loud": 0.55
+    }
+   ]
+  },
+  {
+   "id": "checkproof",
+   "beats": 16,
+   "link": "so here is the real screen doing it",
+   "job": "proof",
+   "sees": "The real screenshot of Check a file, first whole, then close on 1 problem found: the file says 2486.56 but its lines add up to 2468.56.",
+   "changes": "The view goes close to the finding and a red pencil underlines it.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "This is the real thing."
+    },
+    {
+     "at": 3,
+     "text": "Drop in a file. It reads it.",
+     "fact": [
+      "checkin"
+     ]
+    },
+    {
+     "at": 6.6,
+     "text": "And it says which number is wrong.",
+     "fact": [
+      "mismatch"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "It names the wrong number",
+     "from": 6,
+     "to": 9.6,
+     "at": "top",
+     "role": "line"
+    },
+    {
+     "text": "The real screen",
+     "from": 0.4,
+     "to": 9.6,
+     "at": "bottom-left",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.3,
+     "sound": "paper",
+     "loud": 0.55
+    },
+    {
+     "at": 5.8,
+     "sound": "scratch",
+     "loud": 0.55
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "studioproof",
+   "beats": 12,
+   "link": "but writing one is just as easy",
+   "job": "proof",
+   "sees": "The real screenshot of the studio: form on the left, finished invoice on the right, then close on Every rule passes.",
+   "changes": "The view goes close to the green line.",
+   "says": [
+    {
+     "at": 0.5,
+     "text": "Or write your own, in a form.",
+     "fact": [
+      "studio"
+     ]
+    },
+    {
+     "at": 3.9,
+     "text": "Sending on Peppol needs a certified provider.",
+     "fact": [
+      "peppolnet"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Every rule checked as you type",
+     "from": 0.6,
+     "to": 3.8,
+     "at": "top",
+     "role": "line"
+    },
+    {
+     "text": "Peppol sending needs a certified provider",
+     "from": 1,
+     "to": 7.3,
+     "at": "bottom",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 4,
+     "sound": "chime",
+     "loud": 0.55
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "return",
+   "beats": 12,
+   "link": "so the invoice comes back, counted",
+   "job": "return",
+   "sees": "The same sheet on green-bar paper, now every line in solid ink and the total 2,468.56; the name, one line and the address beside it.",
+   "changes": "The total is struck and rewritten as 2,468.56.",
+   "says": [
+    {
+     "at": 1,
+     "text": "Count before you pay."
+    }
+   ],
+   "words": [
+    {
+     "text": "eu-einvoice",
+     "from": 1.4,
+     "to": 7.5,
+     "at": "top-right",
+     "role": "title"
+    },
+    {
+     "text": "Free, open source European e-invoices",
+     "from": 2,
+     "to": 7.5,
+     "at": "right",
+     "role": "line"
+    },
+    {
+     "text": "github.com/Keerthivasan-Venkitajalam/eu-einvoice",
+     "from": 2.6,
+     "to": 7.5,
+     "at": "bottom-right",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "stamp",
+     "loud": 0.55
+    }
+   ]
+  }
+ ]
+}
