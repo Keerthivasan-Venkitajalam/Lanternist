@@ -86,3 +86,21 @@ it('measures letters in an svg at the size its viewBox gives them, and keeps the
   await th.load();
   expect((await at(1)).info.prints!.find((x) => x.text === 'Riverside')!.high).toBeCloseTo(80 / 1080, 2);
 });
+it('lets text be pale on purpose, and says when the hero has no size', async () => {
+  put(
+    '',
+    '<p class="line" data-faint style="color:#ddd;font-size:40px">pale because it is the fault</p><p class="line" style="color:#ddd;font-size:40px">pale by mistake</p>',
+  );
+  await th.load();
+  const i = (await th.shoot({ times: [1], width: 960, samples: 4, measure: true })).info,
+    texts = i.boxes.map((x) => x.text);
+  expect(texts).toContain('pale by mistake');
+  expect(texts).not.toContain('pale because it is the fault');
+  expect(i.hollow).toBeUndefined();
+  writeFileSync(
+    join(dir, 'film', 'shots', `${first.id}.mjs`),
+    'export default { page: { html: \'<div data-hero style="width:0;height:0"><p style="font-size:60px">there</p></div>\', css: ".stage{background:#fff}", play() {} } };',
+  );
+  await th.load();
+  expect((await th.shoot({ times: [1], width: 960, samples: 4, measure: true })).info.hollow).toBe(true);
+});

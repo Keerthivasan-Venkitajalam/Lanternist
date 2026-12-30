@@ -1,0 +1,23 @@
+Monday, the school bus times change.
+
+But one parent listens to it.
+Stop, bus, leaves at, Mill Lane, four,
+seven oh five, Station Road, seven, seven twenty.
+Which bus was theirs?
+
+ClearTag gives each thing a name.
+
+Now their reader can walk the table.
+Mill Lane. Bus: four. Leaves at: seven oh five.
+Every word knows its column.
+
+But the school should not have to redo it.
+It writes the names without changing a byte of the drawing.
+Pictures still need a person's words.
+
+A scan of it gets read, too.
+It checks, finds faint text, and fixes what it can.
+A whole folder goes through at once.
+And nothing is uploaded.
+
+Mill Lane, bus four, seven oh five.

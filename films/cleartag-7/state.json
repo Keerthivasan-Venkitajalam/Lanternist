@@ -1,0 +1,300 @@
+{
+  "film": "cleartag",
+  "seed": 2911733541,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 1,
+    "script": 0,
+    "seen-notice": 1,
+    "seen-string": 1,
+    "seen-name": 1,
+    "seen-row": 0,
+    "seen-ink": 0,
+    "seen-whole": 1,
+    "seen-back": 1,
+    "sound": 1,
+    "review": 3
+  },
+  "takes": {
+    "notice": [
+      {
+        "n": 1,
+        "hash": "bca28ba73102",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "9c4c47508dac",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "string": [
+      {
+        "n": 1,
+        "hash": "d77463d8b82e",
+        "hard": 19,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "60b5d0bda0a2",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "b1cd875b487c",
+        "hard": 0,
+        "soft": 3
+      },
+      {
+        "n": 4,
+        "hash": "51f7b4519664",
+        "hard": 0,
+        "soft": 3
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "c1a4ed5df533",
+        "hard": 5,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "fbb7982ca480",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "row": [
+      {
+        "n": 1,
+        "hash": "9eaee40581b8",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "ink": [
+      {
+        "n": 1,
+        "hash": "b41a7710220f",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "04e9d6c71b84",
+        "hard": 4,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "016895854bdb",
+        "hard": 11,
+        "soft": 2
+      },
+      {
+        "n": 3,
+        "hash": "b1bf1a683ef1",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "f8cab3e2b627",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "back": [
+      {
+        "n": 1,
+        "hash": "a0848cc67744",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "d15c5525e97e",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "eaa63908beec",
+        "hard": 0,
+        "soft": 1
+      }
+    ]
+  },
+  "kept": {
+    "notice": "9c4c47508dac",
+    "string": "51f7b4519664",
+    "name": "fbb7982ca480",
+    "whole": "f8cab3e2b627",
+    "ink": "b41a7710220f",
+    "row": "9eaee40581b8",
+    "back": "eaa63908beec"
+  },
+  "results": [],
+  "let": [],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "bus",
+  "dealt": [
+    {
+      "row": "words",
+      "not": "set",
+      "but": "shutter"
+    },
+    {
+      "row": "clock",
+      "not": "smooth",
+      "but": "twelves"
+    },
+    {
+      "row": "music",
+      "not": "song",
+      "but": "answer"
+    }
+  ],
+  "numbers": {
+    "notice": [
+      "4",
+      "7:05",
+      "7",
+      "7:20",
+      "9",
+      "7:35",
+      "12",
+      "7:50"
+    ],
+    "string": [
+      "4",
+      "7:05",
+      "7",
+      "7:20",
+      "9",
+      "7:35",
+      "12",
+      "7:50"
+    ],
+    "name": [
+      "4",
+      "7:05",
+      "7",
+      "7:20",
+      "9",
+      "7:35",
+      "12",
+      "7:50",
+      "Heading 1"
+    ],
+    "row": [
+      "4",
+      "7:05"
+    ],
+    "ink": [
+      "4",
+      "7:05",
+      "7",
+      "7:20",
+      "9",
+      "7:35",
+      "12",
+      "7:50"
+    ],
+    "whole": [
+      "4",
+      "7:05",
+      "7",
+      "7:20",
+      "9",
+      "7:35",
+      "12",
+      "7:50",
+      "7 → 5 failed checks on this notice"
+    ],
+    "back": [
+      "4",
+      "7:05",
+      "7",
+      "7:20",
+      "9",
+      "7:35",
+      "12",
+      "7:50"
+    ]
+  },
+  "away": [],
+  "grounds": {
+    "notice": "rgb(242, 181, 29)",
+    "string": "rgb(20, 24, 43)",
+    "name": "rgb(242, 181, 29)",
+    "row": "rgb(233, 236, 251)",
+    "ink": "rgb(220, 222, 217)",
+    "whole": "rgb(23, 24, 28)",
+    "back": "rgb(242, 181, 29)"
+  },
+  "deep": {
+    "notice": false,
+    "string": false,
+    "name": false,
+    "row": true,
+    "ink": false,
+    "whole": false,
+    "back": false
+  },
+  "bright": {
+    "whole": [
+      0.3893122844042525,
+      0.39514325753454616,
+      0.40244714506154894
+    ],
+    "ink": [
+      0.8669461578608622,
+      0.8770075458417889,
+      0.8658110702610199
+    ],
+    "back": [
+      0.9227962168668083,
+      0.8035737109652521,
+      0.5024279343684286
+    ],
+    "string": [
+      0.4462142224945124,
+      0.4598357729667168,
+      0.4941616625820002
+    ],
+    "name": [
+      0.9204243373278626,
+      0.8204029820255613,
+      0.565640920025653
+    ],
+    "row": [
+      0.9012598493096536,
+      0.9137338530322765,
+      0.9530423474945592
+    ],
+    "notice": [
+      0.9389226125640424,
+      0.8215053331511509,
+      0.5185383986929276
+    ]
+  },
+  "views": {},
+  "draft": "f64dd58107ca",
+  "weakest": {},
+  "reviewed": "f64dd58107ca",
+  "known": [
+    "whole: the scan, faint line and folder are drawn illustrations, not ClearTag output",
+    "string: the drawing order stands for what a screen reader says",
+    "notice: the opening is quiet"
+  ]
+}

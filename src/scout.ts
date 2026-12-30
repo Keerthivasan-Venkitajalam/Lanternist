@@ -2,6 +2,7 @@
 import { spawnSync } from 'node:child_process';
 import { closeSync, type Dirent, existsSync, openSync, readdirSync, readFileSync, readSync, statSync } from 'node:fs';
 import { basename, extname, join, relative } from 'node:path';
+import { folderOf } from './film.ts';
 
 const SKIP = new Set([
     'node_modules',
@@ -16,7 +17,7 @@ const SKIP = new Set([
     '.venv',
     'venv',
     '.next',
-    'film',
+    'lanternist-film',
     '.idea',
     '.vscode',
     'site-packages',
@@ -89,6 +90,8 @@ export function scout(project: string): Scout {
     // Level by level, so that a large project is seen from the top and not from the letter A.
     folders: [string, number][] = [[project, 0]];
   let cut = false;
+  // A folder film/ that belongs to the project is a part of it. Ours is not.
+  const own = folderOf(project);
   for (let at = 0; at < folders.length; at++) {
     const [d, deep] = folders[at]!;
     if (all.length > 20000) {
@@ -102,7 +105,7 @@ export function scout(project: string): Scout {
     for (const e of here) {
       const p = join(d, e.name);
       if (e.isDirectory()) {
-        if (deep < 7 && !SKIP.has(e.name) && !(e.name.startsWith('.') && e.name !== '.github')) folders.push([p, deep + 1]);
+        if (deep < 7 && !SKIP.has(e.name) && (deep || e.name !== own) && !(e.name.startsWith('.') && e.name !== '.github')) folders.push([p, deep + 1]);
       } else if (e.isFile() && !SECRET.test(e.name))
         try {
           all.push({ file: relative(project, p).replaceAll('\\', '/'), size: statSync(p).size });

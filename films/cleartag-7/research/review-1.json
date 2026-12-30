@@ -1,0 +1,29 @@
+{
+  "does": "It reads a PDF and writes a name on each thing in it, headline, column head, cell, so a screen reader can read a table row together; the page looks the same.",
+  "does_not": "It does not describe pictures; a person still has to. The film says that only in the voice.",
+  "remember": "The bus notice by ear, one long block of words, and then three cards: Mill Lane, 4, 7:05.",
+  "bored": {
+    "scene": "ink",
+    "why": "two identical sheets slide together and nothing visibly differs or happens"
+  },
+  "advert": "Accessible PDFs, on your own computer.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "ink",
+      "why": "the after sheet carries no names, so the viewer cannot see that anything was added",
+      "change": "put the blue names on the after sheet so they land on the unmoved ink"
+    },
+    {
+      "scene": "row",
+      "why": "the real screenshot starts too small to read",
+      "change": "start closer on it"
+    },
+    {
+      "scene": "back",
+      "why": "nothing moves at the end",
+      "change": "let the notice drift slowly closer"
+    }
+  ],
+  "by": "myself"
+}

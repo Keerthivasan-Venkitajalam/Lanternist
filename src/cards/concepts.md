@@ -4,6 +4,8 @@ A film that explains a tool is dull, however true it is. There are two ways out,
 
 A CASE. No comparison at all: one person, one need, one real thing. First it goes wrong, then the same moment comes once more with the project, and the difference can be seen or heard. The best film in our tests was one: a notice on a door says the water will be off. A screen reader reads it aloud and reaches the headline as the 24th of 27 things. Then the same page is read again, after the project worked on it, and a person can ask when the water goes off in their street. Everybody understood it, and why it matters, without being told what the tool is. A case is right when somebody feels the fault. Ask what it costs that person: money, a date, their health, their job. An annual report that is read in the wrong order costs nobody anything, and the film about it lost every comparison. Take the invoice that is due today, the notice on the door, the form for the hospital. (The notice about the water is taken. Find your own.)
 
+And it has to go WRONG, not only be less nice. A bus notice that was read as one long string, but in the right order, lost every question but one: whoever listened still knew the bus. Run the project on three or four inputs and take the worst: the headline that comes last, the amount that is off by a digit. The result has to sound like a rescue as well: "7 faults became 5" made people think the tool does not work.
+
 A WORLD. A place in which the rule of the product can be SEEN happening. Not a decoration: every thing in the picture is a real part of the mechanism. A world is right when nobody can see the fault as it is, because it happens inside a machine.
 
 Worlds that worked:

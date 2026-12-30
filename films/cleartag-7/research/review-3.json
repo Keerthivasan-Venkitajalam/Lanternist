@@ -1,0 +1,30 @@
+{
+  "does": "It names each thing on a PDF page so a screen reader can read a table row together, without changing how the page looks.",
+  "does_not": "It does not describe pictures; a person still has to write that.",
+  "remember": "The words of the bus notice run together as one block, then Mill Lane, 4, 7:05.",
+  "bored": {
+    "scene": "whole",
+    "why": "the three copies for a folder are small"
+  },
+  "advert": "Accessible PDFs, on your own computer.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "whole",
+      "why": "the scan, faint line and folder are drawn illustrations, not ClearTag output",
+      "change": "run each of those for real in a later version"
+    },
+    {
+      "scene": "string",
+      "why": "the drawing order stands for what a screen reader says",
+      "change": "record a real screen reader in a later version"
+    },
+    {
+      "scene": "notice",
+      "why": "the opening is quiet",
+      "change": "leave the quiet opening as it is"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "It reads with the sound off, the notice is declared made up and redrawn, and the tags shown are the ones from a real run."
+}

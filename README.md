@@ -81,19 +81,19 @@ It draws in three ways: a **studio** with solid things in real light, a **print*
 
 It is measured against the same model without lanternist: same project, same request. Judges who do not know which is which look at both films, in both orders.
 
-| Votes for lanternist, of four | Round 1 | 2 | 3 | 4 | 5 | 6 |
-|---|--:|--:|--:|--:|--:|--:|
-| The more original idea | 4 | 4 | 4 | 4 | 0 | 0 |
-| Remembered tomorrow | 4 | 4 | 3 | 4 | 0 | 1 |
-| Understood with the sound off | 1 | 0 | 3 | 4 | 0 | 2 |
-| Looks more finished | 0 | 0 | 0 | 0 | 0 | 0 |
-| Would publish it | 0 | 0 | 1 | 1 | 0 | 0 |
+| Votes for lanternist, of four | Round 1 | 2 | 3 | 4 | 5 | 6 | 7 |
+|---|--:|--:|--:|--:|--:|--:|--:|
+| The more original idea | 4 | 4 | 4 | 4 | 0 | 0 | 0 |
+| Remembered tomorrow | 4 | 4 | 3 | 4 | 0 | 1 | 0 |
+| Understood with the sound off | 1 | 0 | 3 | 4 | 0 | 2 | 3 |
+| Looks more finished | 0 | 0 | 0 | 0 | 0 | 0 | 0 |
+| Would publish it | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
 
-Rounds 1 to 4 are films about an invoice checker, 5 and 6 about a PDF tool. So: on the invoice checker its ideas were remembered, but in six rounds nobody found its films more finished than what the same model makes alone. On the PDF tool it lost everything in round 5 and got 4 of 24 votes in round 6. What the judges criticised there is a check now, and those checks have not been judged yet.
+Rounds 1 to 4 are films about an invoice checker, 5 to 7 about a PDF tool. So: on the invoice checker its ideas were remembered, but in seven rounds nobody found its films more finished than what the same model makes alone. On the PDF tool it lost everything in round 5, got 4 of 24 votes in round 6 and 3 in round 7. That last film was made from one sentence in 16 minutes, with nobody in between. What the judges criticised is a check or a rule now, and those have not been judged yet.
 
-Every comparison is in the repository, the lost ones first: [1](docs/blind-1/README.md), [2](docs/blind-2/README.md), [3](docs/blind-3/README.md), [4](docs/blind-4/README.md), [5](docs/blind-5/README.md), [6](docs/blind-6/README.md). The judges are language models that see stills and read the words, which is weaker than people watching. [Every film that was made on the way, also the flops, is on the website](https://keerthivasan-venkitajalam.github.io/Lanternist/), step by step.
+Every comparison is in the repository, the lost ones first: [1](docs/blind-1/README.md), [2](docs/blind-2/README.md), [3](docs/blind-3/README.md), [4](docs/blind-4/README.md), [5](docs/blind-5/README.md), [6](docs/blind-6/README.md), [7](docs/blind-7/README.md). The judges are language models that see stills and read the words, which is weaker than people watching. [Every film that was made on the way, also the flops, is on the website](https://keerthivasan-venkitajalam.github.io/Lanternist/), step by step.
 
-Four films came first and were made by hand with an agent. [The engine is how they were made](docs/craft.md), turned into an MCP server.
+lanternist is how the films about [critwall, Wicketgate, vaultlint and hgc-jepa](https://keerthivasan-venkitajalam.github.io/Lanternist/#films) were made, turned into an MCP server. They came first, with the same steps and no server yet. [What was learned from them](docs/craft.md) is what it checks now.
 
 ## By hand
 
@@ -110,7 +110,8 @@ lanternist film . final
 
 - It does not make pictures with a generative model. No faces, no crowds, no filmed footage. Everything is built, drawn or taken from your project.
 - It is as good as the model that drives it. A small model gets a film that holds together, not a great one.
-- It takes a while. Count on an hour or more of your agent's work and the tokens that go with it.
+- It takes a while. A film took between 16 minutes and more than an hour of an agent's work, and the tokens that go with it.
+- Without a graphics card the processor draws. That takes many times as long, and it uses fewer light rays, so solid scenes are grainier.
 - The measurements find what is unreadable, empty, hidden or repeated. They cannot tell a good idea from a dull one.
 - A film is code your agent wrote. It runs in a browser that can reach the folder of the film and nothing else. [Details](SECURITY.md)
 

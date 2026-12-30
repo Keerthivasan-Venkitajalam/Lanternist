@@ -1,0 +1,34 @@
+$ node film/research/run.mjs film/assets/bus-notice.pdf bus-
+IN: film/assets/bus-notice.pdf
+BEFORE summary: 2/10checks passedbus-notice.pdf1 page · not tagged7 failed1 warning5 to reviewNo tags yet. ClearTag can add them from the layout, on this computer.Add tags automatically
+BEFORE screen reader tab: This PDF has no tags, so a screen reader has no headings, lists or tables to announce: it reads whatever text it finds, in the order it was drawn. The Export tab can rebuild a readable HTML version from the layout.
+BEFORE page 1 text in the order it was drawn (pdf.js): Elm Street School | School bus: new times from Monday | Please be at your stop five minutes early. | Stop | Bus | Leaves at | Mill Lane | 4 | 7:05 | Station Road | 7 | 7:20 | Church Green | 9 | 7:35 | Orchard End | 12 | 7:50 | The old times end on Friday.
+AFTER summary: 11/17checks passedbus-notice.pdf1 page · tagged5 failed1 warning5 to reviewFixed copy: 7 → 5 failed checks. 2 changes applied.
+AFTER screen reader tab, in order:
+  Text Elm Street School
+  Heading level 1 School bus: new times from Monday
+  Text Please be at your stop five minutes early.
+  Table, 5 rows, 3 columns
+  Row
+  Header (column) Stop
+  Header (column) Bus
+  Header (column) Leaves at
+  Row
+  Header (row) Mill Lane
+  Cell 4
+  Cell 7:05
+  Row
+  Header (row) Station Road
+  Cell 7
+  Cell 7:20
+  Row
+  Header (row) Church Green
+  Cell 9
+  Cell 7:35
+  Row
+  Header (row) Orchard End
+  Cell 12
+  Cell 7:50
+  Text The old times end on Friday.
+page canvas pixels identical before and after tagging: true
+requests to other hosts: 0

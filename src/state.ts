@@ -22,6 +22,8 @@ export interface State {
   takes: Record<string, Take[]>;
   kept: Record<string, string>;
   results: Result[];
+  /** What was judged before somebody went back to the contest. */
+  judged?: Result[];
   concept?: string;
   let: { where: string; says: string; why: string }[];
   wish?: string;

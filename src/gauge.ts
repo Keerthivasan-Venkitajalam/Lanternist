@@ -250,7 +250,7 @@ export function judgeFilm(m: Film): Fault[] {
   const f: Fault[] = [],
     p = (x: number) => `${Math.round(x * 100)} %`;
   if (m.busy > 0.31)
-    f.push(fault('film', `${p(m.busy)} of the usual picture is full of small detail`, 'Under 30 %. One thing to look at, larger, and quiet around it'));
+    f.push(fault('film', `${p(m.busy)} of the usual picture is full of small detail`, 'At most 31 %. One thing to look at, larger, and quiet around it'));
   if (m.flat < 0.36) f.push(fault('film', `Only ${p(m.flat)} of the usual picture is calm`, 'At least 40 %. Take things away, or move closer'));
   if (m.whip > 0.08)
     f.push(fault('film', 'The picture changes too fast: the camera whips', 'Longer moves, shorter ways. Let it arrive before the next one starts'));

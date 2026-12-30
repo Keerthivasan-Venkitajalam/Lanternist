@@ -314,7 +314,7 @@ export class Page {
   read() {
     const o = this.host.getBoundingClientRect(),
       k = o.width / this.W || 1,
-      texts: { text: string; x: number; y: number; w: number; h: number; size: number; ink: string; k: number; head: boolean }[] = [],
+      texts: { text: string; x: number; y: number; w: number; h: number; size: number; ink: string; k: number; head: boolean; meant: boolean }[] = [],
       photos: { file: string; sharp: number }[] = [],
       seen = (e: Element) => {
         let v = 1;
@@ -372,6 +372,8 @@ export class Page {
         ink: `#${[R, G, B].map((n) => Number(n).toString(16).padStart(2, '0')).join('')}`,
         k: v,
         head: Number.parseFloat(c.fontSize) * zoom >= 60,
+        // Pale because that is the fault the film is showing.
+        meant: !!e.closest('[data-faint]'),
       });
     }
     for (const i of this.stage.querySelectorAll('img')) {
@@ -403,6 +405,13 @@ export class Page {
       deep = [this.world, ...this.world.querySelectorAll<HTMLElement>('[style*="3d"], [style*="perspective"]')].some((e) =>
         /rotate[XY]\(-?(?!0deg)|matrix3d/.test(e.style.transform),
       );
-    return { texts, photos, ground, deep, hero: hero ? +Math.max(hero.w * (hero.h > 0 ? 1 : 0), hero.h * (hero.w > 0 ? 1 : 0)).toFixed(3) : undefined };
+    return {
+      texts,
+      photos,
+      ground,
+      deep,
+      hollow: !!h && (h.width < 1 || h.height < 1),
+      hero: hero ? +Math.max(hero.w * (hero.h > 0 ? 1 : 0), hero.h * (hero.w > 0 ? 1 : 0)).toFixed(3) : undefined,
+    };
   }
 }

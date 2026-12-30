@@ -21,7 +21,7 @@ export const wordsOf = (s: string): string[] =>
     ? [...new Intl.Segmenter(undefined, { granularity: 'word' }).segment(plain(s))].filter((x) => x.isWordLike).map((x) => x.segment)
     : plain(s).split(' ').filter(Boolean);
 const HYPE =
-  /\b(powerful|seamless(ly)?|revolutionary|revolutioni[sz]e|effortless(ly)?|unlock(s|ed)?|supercharge[sd]?|game.?chang(er|ing)|cutting.?edge|state.of.the.art|next.?gen(eration)?|blazing(ly)?|lightning.fast|robust|leverag(e|es|ing)|elevate[sd]?|empower(s|ed|ing)?|unleash(es|ed)?|delve|harness(es|ed)?|streamline[sd]?|world.?class|best.in.class|magic(al|ally)?|simply|just works|say goodbye|say hello|introducing|meet|imagine a world|in a world where|the future of|10x|disrupt(s|ive)?|transform(s|ative)?|journey|empower|holistic|synergy|ecosystem|solution|paradigm)\b/i;
+  /\b(powerful|seamless(ly)?|revolutionary|revolutioni[sz]e|effortless(ly)?|unlock(s|ed)?|supercharge[sd]?|game.?chang(er|ing)|cutting.?edge|state.of.the.art|next.?gen(eration)?|blazing(ly)?|lightning.fast|robust|leverag(e|es|ing)|elevate[sd]?|empower(s|ed|ing)?|unleash(es|ed)?|delve|harness(es|ed)?|streamline[sd]?|world.?class|best.in.class|magic(al|ally)?|simply|just works|say goodbye|say hello|introducing|imagine a world|in a world where|the future of|10x|disrupt(s|ive)?|transform(s|ative)?|journey|empower|holistic|synergy|ecosystem|solution|paradigm)\b/i;
 const MAKER = /\b(I|I'm|I've|[Mm]y|[Mm]ine|[Ww]e|[Ww]e're|[Ww]e've|[Oo]ur|[Oo]urs|us)\b|\b(built|made|created|developed) by (a|an|me|us|the team)\b/;
 const EMPTY = /\b(downloads?|stars?|trusted by|loved by|users? love|join thousands|thousands of)\b/i;
 const SWEEPING = /\b(all|every|never|always|any|nothing|everything|nobody|everyone|only|first|fastest|best|most)\b/i;
@@ -30,7 +30,8 @@ const SWEEPING = /\b(all|every|never|always|any|nothing|everything|nobody|everyo
 export function tone(where: string, s: string, name = ''): Fault[] {
   const f: Fault[] = [],
     text = name ? s.replaceAll(new RegExp(name.replace(/[.*+?^${}()|[\]\\]/g, '\\$&'), 'gi'), '') : s;
-  const h = HYPE.exec(text);
+  // "Meet Bella" sells. "It meets the standard" and "they meet at noon" do not.
+  const h = HYPE.exec(text) ?? /^\s*Meet\b/.exec(text);
   if (h) f.push(fault(where, `"${h[0]}" is an advertising word`, 'Say what happens instead: a thing, a verb, a number'));
   if (/—|–(?=\s)/.test(s)) f.push(fault(where, 'It has a long dash', 'Use a full stop or a comma'));
   if (/!/.test(s)) f.push(fault(where, 'It has an exclamation mark', 'Let the fact be loud'));

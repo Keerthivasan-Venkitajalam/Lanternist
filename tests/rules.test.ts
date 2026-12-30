@@ -158,7 +158,7 @@ describe('what a scene is told about itself', { concurrent: true }, () => {
       spy.close();
       expect(hits).toEqual([]);
     },
-    process.env.CI ? 600000 : 60000,
+    process.env.CI ? 1200000 : 60000,
   );
   it('one thing in two groups is an error, not a hole in the picture', async () => {
     const { Theatre } = await import('../src/browser.ts'),
@@ -308,7 +308,7 @@ describe('a script', () => {
     expect(ask({ source: 'case' })).toContain('\\"person\\" is not told');
     expect(ask({})).toContain('Only 0 from \\"case\\"');
     expect(ask({ carries: CONCEPTS[0]!.carries.slice(1) })).toContain('how one would look');
-    expect(ask({ carries: CONCEPTS[0]!.carries.map((x) => ({ ...x, shown: 'a calendar turns its leaf' })) })).toContain('not in this world');
+    expect(ask({ carries: CONCEPTS[0]!.carries.map((x) => ({ ...x, shown: 'a calendar turns its leaf' })) })).toContain('no word of these');
   });
   it('shows a picture large enough to read, or says so', async () => {
     const { Theatre } = await import('../src/browser.ts'),

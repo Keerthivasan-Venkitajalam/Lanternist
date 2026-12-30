@@ -1,4 +1,5 @@
 // Step 1. What does the project really do, and what is the evidence? A quotation that is not in the file is refused.
+import { folderOf } from '../film.ts';
 import { existsSync, readFileSync, statSync } from 'node:fs';
 import { resolve, sep } from 'node:path';
 import { z } from 'zod';
@@ -59,15 +60,15 @@ const flat = (s: string) =>
 export function inProject(project: string, file: string): string | null {
   const root = resolve(project),
     p = resolve(root, file),
-    q = existsSync(p) ? p : resolve(root, 'film', 'research', file);
+    q = existsSync(p) ? p : resolve(root, folderOf(root), 'research', file);
   if (!q.startsWith(root + sep) || !existsSync(q) || !statSync(q).isFile() || statSync(q).size > 4e6) return null;
   return readFileSync(q, 'utf8');
 }
 /** The numbers of a text, as numbers: "1,000" and "98.0 %" are 1000 and 98. Names like PDF/UA-1 have none. */
-const numbers = (s: string) => (s.match(/(?<![\w./-])\d[\d,]*(?:\.\d+)?(?![\w/-]|\.\d)/g) ?? []).map((x) => Number(x.replaceAll(',', '')));
+export const numbers = (s: string) => (s.match(/(?<![\w./-])\d[\d,]*(?:\.\d+)?(?![\w/-]|\.\d)/g) ?? []).map((x) => Number(x.replaceAll(',', '')));
 const WORDS = 'zero one two three four five six seven eight nine ten eleven twelve'.split(' ');
 /** Small numbers that are written as words. */
-const spelled = (s: string) => wordsOf(s).flatMap((w) => (WORDS.includes(w.toLowerCase()) ? [WORDS.indexOf(w.toLowerCase())] : []));
+export const spelled = (s: string) => wordsOf(s).flatMap((w) => (WORDS.includes(w.toLowerCase()) ? [WORDS.indexOf(w.toLowerCase())] : []));
 const CATEGORY = /\b(tool|platform|framework|library|app|application|service|engine|system|solution|software|server|proxy|plugin|extension|sdk|api|cli)\b/i;
 export function checkFacts(project: string, f: Facts): Fault[] {
   const out: Fault[] = [],
@@ -88,7 +89,7 @@ export function checkFacts(project: string, f: Facts): Fault[] {
     )
       out.push(fault(x.id, `"${x.number}" is not in the quotation`, 'Quote the words around the number'));
     // Notes an agent wrote for itself are not evidence. The output of a command is, when it says which command.
-    const mine = !existsSync(resolve(project, x.file)) || resolve(project, x.file).startsWith(resolve(project, 'film') + sep);
+    const mine = !existsSync(resolve(project, x.file)) || resolve(project, x.file).startsWith(resolve(project, folderOf(project)) + sep);
     if (mine && !/^\s*[$>] \S/m.test(text.slice(0, 400)))
       out.push(
         fault(

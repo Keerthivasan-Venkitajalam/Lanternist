@@ -25,6 +25,11 @@ describe('words', () => {
       expect(tone('x', s), s).not.toHaveLength(0);
     for (const s of ['The line for a small website.', 'It says who has to wait.', 'Forty presses, forty strokes.']) expect(tone('x', s), s).toHaveLength(0);
   });
+  it('lets a page meet a standard, and nobody meet a product', () => {
+    expect(tone('x', 'The page meets WCAG 2.1')).toHaveLength(0);
+    expect(tone('x', 'Files that meet the standard')).toHaveLength(0);
+    expect(tone('x', 'Meet the new way to count')).not.toHaveLength(0);
+  });
   it('does not call the name of the product an advertising word', () => expect(tone('x', 'Magic counts rings', 'Magic')).toHaveLength(0));
   it('takes numbers for longer than they look', () => expect(speech('It has 2026 rules')).toBeGreaterThan(speech('It has few rules')));
   it('sees the same words behind other endings', () => expect(alike('counting signals from bells', 'the bell counts a signal')).toBeGreaterThan(0.6));

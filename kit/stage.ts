@@ -341,6 +341,7 @@ export interface Info {
   /** Of a page: the colour behind it, how many of its texts are faded away, and whether it is seen from an angle. */
   ground?: string;
   faint?: [number, number];
+  hollow?: boolean;
   deep?: boolean;
   triangles: number;
 }
@@ -400,17 +401,18 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     info.prints = r.texts.map((x) => ({
       text: x.text,
       high: x.size / 1080,
-      cut: x.k < 0.6 ? 0 : Math.max(0, -x.x, x.x + x.w - film.W) / Math.max(1, x.w),
+      cut: x.k < 0.6 ? 0 : Math.max(Math.max(0, -x.x, x.x + x.w - film.W) / Math.max(1, x.w), Math.max(0, -x.y, x.y + x.h - 1080) / Math.max(1, x.h)),
     }));
     if (r.photos.length) info.photos = r.photos;
     if (r.hero !== undefined) info.hero = r.hero;
     if (r.ground) info.ground = r.ground;
     info.deep = r.deep;
+    if (r.hollow) info.hollow = true;
     // Words that are there and that nobody can read.
-    const on = r.texts.filter((x) => x.x + x.w > 0 && x.x < film.W);
+    const on = r.texts.filter((x) => !x.meant && x.x + x.w > 0 && x.x < film.W);
     info.faint = [on.filter((x) => x.k < 0.42).length, on.length];
     for (const x of r.texts)
-      if (x.size > 23 && x.x >= 0 && x.y >= 0 && x.x + x.w <= film.W && x.y + x.h <= 1080)
+      if (!x.meant && x.size > 23 && x.x >= 0 && x.y >= 0 && x.x + x.w <= film.W && x.y + x.h <= 1080)
         info.boxes.push({ text: x.text, role: x.head ? 'display' : 'page', x: x.x, y: x.y, w: x.w, h: x.h, size: x.size, ink: x.ink, k: x.k });
   }
   return { url: '', dom: { w, h }, info };
@@ -465,11 +467,18 @@ async function poster(p: {
   img.src = p.picture;
   await img.decode();
   const bw = wide ? p.w - mw : p.w,
-    bh = Math.min(ph, p.h * 0.7),
+    bh = wide ? p.h : Math.min(ph, p.h * 0.7),
     cover = Math.max(bw / img.width, bh / img.height),
     // The thing in the middle of the box, as far as the picture reaches.
     off = (c: number, size: number, box: number) => (size - box < 1 ? 50 : clamp((c * size - box / 2) / (size - box)) * 100);
-  img.style.cssText = `display:block;order:${wide ? 2 : 1};flex:none;width:${bw}px;height:${bh}px;object-fit:${p.whole && wide ? 'contain' : 'cover'};object-position:${off(p.at[0]!, img.width * cover, bw)}% ${off(p.at[1]!, img.height * cover, bh)}%`;
+  // The page keeps its shape. What is left above and below takes the colour of its own edge, so the side is full.
+  if (p.whole && wide) {
+    const c = new OffscreenCanvas(1, 1).getContext('2d')!;
+    c.drawImage(img, img.width * 0.01, img.height * 0.01, 4, 4, 0, 0, 1, 1);
+    const [r, g, b] = c.getImageData(0, 0, 1, 1).data;
+    img.style.background = `rgb(${r},${g},${b})`;
+  }
+  img.style.cssText += `;display:block;order:${wide ? 2 : 1};flex:none;width:${bw}px;height:${bh}px;object-fit:${p.whole && wide ? 'contain' : 'cover'};object-position:${off(p.at[0]!, img.width * cover, bw)}% ${off(p.at[1]!, img.height * cover, bh)}%`;
   text.style.cssText = `order:${wide ? 1 : 2};flex:1;min-width:0;padding:${wide ? '56px 44px 56px 56px' : '0 70px'};display:flex;flex-direction:column;justify-content:center;gap:${wide ? 20 : 28}px`;
   const head = word(p.name, `font:${inks.weights?.head ?? 700} 100px/1 "${inks.fonts.head}";letter-spacing:-.02em;white-space:nowrap;width:max-content`);
   text.append(head, word(p.line, `font:${inks.weights?.body ?? 450} ${wide ? 32 : 46}px/1.3 "${inks.fonts.body}";text-wrap:balance`));

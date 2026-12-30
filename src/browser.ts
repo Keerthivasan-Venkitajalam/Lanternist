@@ -116,6 +116,8 @@ export interface Info {
   /** Of a page: the colour behind it, how many of its texts are faded away, and whether it is seen from an angle. */
   ground?: string;
   faint?: [number, number];
+  /** The thing marked data-hero has no size of its own. */
+  hollow?: boolean;
   deep?: boolean;
   triangles: number;
 }
@@ -146,7 +148,16 @@ export class Theatre {
   constructor(readonly film: Film) {}
   /** Any browser of the Chrome family that is installed. The film needs nothing newer. */
   private async launch() {
-    const args = ['--ignore-gpu-blocklist', '--enable-gpu', '--force_high_performance_gpu', ...(process.platform === 'win32' ? ['--use-angle=d3d11'] : [])];
+    const args = [
+      '--ignore-gpu-blocklist',
+      '--enable-gpu',
+      '--force_high_performance_gpu',
+      ...(process.env.LANTERNIST_SOFTWARE
+        ? ['--use-angle=swiftshader', '--enable-unsafe-swiftshader']
+        : process.platform === 'win32'
+          ? ['--use-angle=d3d11']
+          : []),
+    ];
     const tried: string[] = [];
     sweep();
     this.den = join(DENS, `${process.pid}-${++dens}`);
@@ -258,7 +269,7 @@ export class Theatre {
     try {
       r = (await within(
         this.page!.evaluate((x) => (window as unknown as { stage: { load(x: unknown): Promise<never> } }).stage.load(x), ask),
-        45,
+        process.env.CI ? 120 : 45,
         'Building film/world.mjs',
       )) as never;
     } catch (e) {
@@ -298,7 +309,14 @@ export class Theatre {
         );
     return [lines[0], ...own, ...this.problems.slice(0, 3)].filter((x, i, a) => x && a.indexOf(x) === i).join('\n');
   }
-  async shoot(ask: Shoot): Promise<Picture> {
+  /** Without a graphics card the processor draws, many times slower. */
+  get soft() {
+    return /swiftshader|llvmpipe|softpipe|basic render|software/i.test(this.gpu);
+  }
+  async shoot(q: Shoot): Promise<Picture> {
+    // An eighth of the light rays: some grain in the shadows, and a film that ever gets finished.
+    const ask = this.soft ? { ...q, samples: Math.max(4, Math.round(q.samples / 8)), times: q.times.slice(0, 2) } : q,
+      patience = this.soft ? 160 : 40;
     for (let tries = 0; ; tries++) {
       let wait: NodeJS.Timeout | undefined,
         slow = false;
@@ -312,7 +330,7 @@ export class Theatre {
           wait = setTimeout(() => {
             slow = true;
             ok(null);
-          }, 40000);
+          }, patience * 1000);
         }),
       ])
         .catch((e: Error) => {
@@ -325,7 +343,7 @@ export class Theatre {
       if (slow && (ask.measure || tries)) {
         await this.close();
         throw new Error(
-          `Second ${ask.times[0]!.toFixed(1)} of the film took longer than 40 seconds for one picture. Is there a loop in play or draw that never ends there, or a hundred thousand things? If not, this computer is very busy: close other programs and try again.`,
+          `Second ${ask.times[0]!.toFixed(1)} of the film took longer than ${patience} seconds for one picture. Is there a loop in play or draw that never ends there, or a hundred thousand things? If not, this computer is very busy: close other programs and try again.`,
         );
       }
       if (tries > 2) throw new Error(`The graphics card gave no picture at second ${ask.times[0]}. Fewer samples or fewer things may help.`);

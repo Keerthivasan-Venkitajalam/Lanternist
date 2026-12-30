@@ -3,7 +3,7 @@ import { spawnSync } from 'node:child_process';
 import { existsSync, readdirSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { createRequire } from 'node:module';
-import { homedir } from 'node:os';
+import { homedir, tmpdir } from 'node:os';
 import { delimiter, join } from 'node:path';
 
 const win = process.platform === 'win32',
@@ -117,5 +117,7 @@ export function pathOf(given: string): string {
     } catch {}
   if (/^~(?=$|[\\/])/.test(p)) p = join(homedir(), p.slice(1));
   if (win) p = p.replace(/^\/(?:mnt\/|cygdrive\/)?([a-z])(?=\/|$)/i, (_, d: string) => `${d.toUpperCase()}:`).replace(/^([A-Z]:)$/, '$1\\');
+  // Git Bash has its own /tmp. On this computer it is the folder for temporary files.
+  if (win && /^\/tmp(?=\/|$)/.test(p) && !existsSync(p)) p = join(tmpdir(), p.slice(4));
   return p;
 }

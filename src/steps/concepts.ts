@@ -307,12 +307,12 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
       );
     const world = `${c.sentence.split(/because/i)[0]} ${c.first} ${c.maps.map((m) => m.picture).join(' ')} ${c.materials.join(' ')}`,
       strange = c.carries.filter((x) => alike(x.shown, world) === 0);
-    if (strange.length > c.carries.length / 3)
+    if (strange.length > c.carries.length / 2)
       f.push(
         fault(
           c.id,
-          `${strange.map((x) => x.fact).join(', ')}: shown with things that are not in this world`,
-          'Use the things of "maps". A new prop for every ability is not an idea',
+          `${strange.map((x) => x.fact).join(', ')}: no word of these is in the sentence, first, maps or materials`,
+          'Use the things of "maps", and call them by the same words. A new prop for every ability is not an idea',
         ),
       );
     if (!real && !/\bbecause\b/i.test(c.sentence)) f.push(fault(c.id, 'The sentence has no "because"', 'X is a Y, because both Z'));

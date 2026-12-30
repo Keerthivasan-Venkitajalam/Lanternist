@@ -63,7 +63,7 @@ const shape = (e: z.ZodError) =>
 const open = (given: string) => {
   const project = pathOf(given);
   if (!isAbsolute(project)) throw new Error(`"${given}" has to be the full path of the project folder`);
-  if (!existsSync(project)) throw new Error(`${project} is not there`);
+  if (!existsSync(project)) throw new Error(`${project} is not there. For the folder you are working in, leave "project" out.`);
   if (!statSync(project).isDirectory()) throw new Error(`${project} is a file. Give the folder of the project.`);
   return new Film(project);
 };
@@ -544,7 +544,7 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
     const f = hard(checkFacts(film.project, p.data));
     if (f.length) return refuse(show(f));
     film.write('facts.json', p.data);
-    return ok(`${data.more_facts.length} more facts, every quotation was found. Go on with "${s.step}".`);
+    return ok(`${data.more_facts.length} more fact${data.more_facts.length > 1 ? 's' : ''}, every quotation was found. Go on with "${s.step}".`);
   }
   scene ??= typeof data.scene === 'string' ? data.scene : undefined;
   if (s.step === 'shots' && data.finished && film.script.scenes.every((x) => kept(film, s, x.id)))
@@ -780,7 +780,10 @@ function back(film: Film, s: State, to: string): Answer {
         ? `From "${s.step}" you can go back to: ${can.join(', ')}`
         : `"${s.step}" is the first step that can be changed. There is nothing to go back to.`,
     );
-  if (to === 'contest') s.results = [];
+  if (to === 'contest') {
+    if (s.results.length) s.judged = s.results;
+    s.results = [];
+  }
   s.tries[to] = 0;
   return go(film, s, to as Step, `Back to "${to}".`);
 }
@@ -976,9 +979,17 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
     .filter((x) => /\d/.test(x))
     .slice(0, 14);
   // The film is about one thing. When it is gone, the idea is gone, and what is left is a list.
+  if (pictures.every((x) => x.info.hollow))
+    f.push(
+      fault(
+        me.id,
+        'The element with data-hero has no size of its own, so it counts as absent',
+        'Put data-hero on the box that has a width and a height, usually its child',
+      ),
+    );
   const heroes = pictures.map((x) => x.info.hero).filter((x) => x !== undefined);
   s.away = (s.away ?? []).filter((x) => x !== me.id && scenes.some((q) => q.id === x));
-  if (heroes.length && Math.max(...heroes) < 0.12 && me.job !== 'proof') {
+  if (heroes.length && !pictures.every((x) => x.info.hollow) && Math.max(...heroes) < 0.12 && me.job !== 'proof') {
     if (s.away.length)
       f.push(
         fault(
@@ -1019,8 +1030,10 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
       f.push(
         fault(
           me.id,
-          'So far every page lies flat in front of the camera',
+          'So far every page lies flat in front of the camera. This scene can stay as it is',
           "Once in the film, where the inside is shown: let the camera lean ({ nod: 38, yaw: -18 }) and lift the parts off the page with p.lift('.row', kit.ease(t, 1, 3), { step: 30 })",
+          // Said early it would push the lean into a scene that has no use for it.
+          Object.keys(s.deep).length >= scenes.length - 1,
         ),
       );
   }
@@ -1075,7 +1088,10 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
     ),
     now = takes.at(-1)!,
     measured = `${pictures.map((x) => `${(x.info.t - me.start).toFixed(1)} s`).join(', ')}. ${f.length ? `Measured:\n${show(f)}` : 'Nothing measurable is wrong.'}${problems.length ? `\nThe browser said: ${[...new Set(problems)].slice(0, 2).join(' | ')}` : ''}`,
-    worse = best !== now && best.hash !== h ? `\nTake ${best.n} measured better than this one. It is in film/build/takes/${me.id}-${best.n}.mjs.` : '',
+    worse =
+      best !== now && best.hash !== h
+        ? `\nTake ${best.n} measured better than this one: ${best.hard} hard and ${best.soft} soft faults there, ${bad} and ${soft} here. It is in film/build/takes/${me.id}-${best.n}.mjs.`
+        : '',
     seen = typeof data.seen === 'string' && wordsOf(data.seen).length > 7;
   const may = !bad || takes.length > 4,
     why = typeof data.because === 'string' ? data.because : undefined;
@@ -1102,7 +1118,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           ? 'NOT KEPT YET: a scene is kept from its second take on. Change the weakest thing in the file first.\n'
           : '';
   return (bad ? refuse : ok)(
-    `${not}Take ${now.n} of "${me.id}", at ${measured}${worse}\n\nIt should show: ${me.sees}\nIt should change: ${me.changes}\n\nLook at the pictures as a stranger, sound off. 1. What is this, in five words? 2. Is the right thing the largest and the lightest? 3. Where does it look cheap: too empty, too small, floating, everything grey, everything in the middle? 4. Does the last picture differ from the first in what it MEANS?\n${
+    `${not}Take ${now.n} of "${me.id}", at ${measured}${worse}\n\nIt should show: ${me.sees}\nIt should change: ${me.changes}\n\nLook at the pictures as a stranger, sound off. 1. What is this, in five words? 2. Is the right thing the largest and the lightest? 3. Where does it look cheap: too empty, too small, floating, everything grey, everything in the middle? 4. Does the last picture differ from the first in what it MEANS?${pictures.some((x) => x.info.photos?.length) ? ' 5. A picture of the real thing is in it: which is the smallest word on it that you can read here? If you cannot read the one that matters, crop closer.' : ''}\n${
       bad
         ? 'Change what was measured, and the weakest thing you saw.'
         : takes.length < 2
@@ -1510,12 +1526,10 @@ export function why(film: Film): string {
     sc = film.script,
     all = [...f.facts, ...f.limits],
     clock = (t: number) => `${Math.floor(t / 60)}:${String(Math.floor(t % 60)).padStart(2, '0')}`,
-    order = s.results.length
-      ? rank(
-          concepts(film).map((x) => x.id),
-          s.results,
-        )
-      : [];
+    judged = s.results.length ? s.results : (s.judged ?? []),
+    known = concepts(film).map((x) => x.id),
+    fair = judged.filter((m) => known.includes(m.a) && known.includes(m.b)),
+    order = fair.length ? rank(known, fair) : known.map((id) => ({ id }));
   return `# Why this film looks the way it does
 
 **${sc.title}**, ${film.length().toFixed(0)} seconds, ${l.aspect}. The product is ${f.product}: ${f.address}
@@ -1563,7 +1577,7 @@ ${film
   .join('\n')}
 
 ## Ideas that lost
-${
+${fair.length ? '' : 'Never judged in pairs: the idea was picked by hand.\n'}${
   order
     .filter((o) => o.id !== s.concept)
     .slice(0, 8)

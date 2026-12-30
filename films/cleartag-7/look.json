@@ -1,0 +1,56 @@
+{
+  "aspect": "16:9",
+  "fps": 24,
+  "medium": "page",
+  "colours": {
+    "busyellow": "#f2b51d",
+    "paper": "#fbfbf8",
+    "eveningblue": "#14182b",
+    "printink": "#17181c",
+    "tagblue": "#2f45e0",
+    "unnamed": "#8b8c90"
+  },
+  "ink": "#17181c",
+  "quiet": "#4a4636",
+  "accent": "#2f45e0",
+  "ground": "#f2b51d",
+  "fonts": {
+    "head": "Big Shoulders",
+    "body": "Atkinson Hyperlegible Next",
+    "code": "Atkinson Hyperlegible Mono"
+  },
+  "weights": {
+    "head": 800,
+    "body": 450
+  },
+  "light": "overcast",
+  "room": {
+    "kind": "none",
+    "colour": "#f2b51d"
+  },
+  "materials": [
+    "school notice paper",
+    "black laser print",
+    "blue name tags from the interface",
+    "school bus yellow"
+  ],
+  "hero": "The one-page school notice: white A4-like sheet, the bus table ruled with thin grey lines, printed black Helvetica, with blue name tags that slide on and never touch the ink.",
+  "rule": "Grey words have no name; a word with a blue tag has one. The ink never moves.",
+  "instruments": [
+    "kalimba",
+    "rhodes"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "major"
+  },
+  "way": {
+    "picture": "film",
+    "lens": "long",
+    "clock": "twelves",
+    "camera": "still",
+    "words": "shutter",
+    "music": "answer",
+    "size": "real"
+  }
+}

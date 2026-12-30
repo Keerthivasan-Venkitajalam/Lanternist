@@ -507,6 +507,37 @@ export const FILMS = [
     ],
   },
   {
+    id: 'cleartag-7',
+    engine: 7,
+    name: 'ClearTag, the school bus',
+    about: 'Makes PDFs readable for screen readers. Made by Claude Sonnet with the engine, from one sentence',
+    day: '30 Dec',
+    verdict: 'lost',
+    paper: 'buff',
+    blind: 7,
+    lesson: 'One sentence is enough for a film. A film about a small problem is still a small film.',
+    slides: [
+      [
+        5,
+        'One sentence went in',
+        'Make a film about this project with lanternist. Sixteen minutes and 58 calls later there was a film with captions and pictures for a post, and nobody had answered a question.',
+        'The whole way, without a person in between.',
+      ],
+      [
+        21,
+        'Not wrong enough',
+        'Without tags the bus notice is read as one long string. But in the right order, so whoever listens still knows the bus. The other film has a headline that comes 24th of 27.',
+        'Concepts: run the project on several inputs and take the worst.',
+      ],
+      [
+        57,
+        'Seven became five',
+        'True, and it sounds as if the tool did not help. Around it the same notice stands in nearly every picture, with another headline over it.',
+        'Script: an ability is shown with its own input and its own output.',
+      ],
+    ],
+  },
+  {
     id: 'plain-invoice',
     name: 'eu-einvoice, without the engine',
     about: 'The same model, the same project, no lanternist',
@@ -565,12 +596,12 @@ export const STEPS = [
 ];
 // How four judges voted, engine to plain film. From docs/blind-*.
 export const VOTES = [
-  ['Understood with the sound off', [1, 0, 3, 4, 0, 2]],
-  ['The more original idea', [4, 4, 4, 4, 0, 0]],
-  ['Looks more finished', [0, 0, 0, 0, 0, 0]],
-  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1]],
-  ['Tells more about the project', [0, 0, 1, 0, 0, 1]],
-  ['Would publish it', [0, 0, 1, 1, 0, 0]],
+  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3]],
+  ['The more original idea', [4, 4, 4, 4, 0, 0, 0]],
+  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0]],
+  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0]],
+  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0]],
+  ['Would publish it', [0, 0, 1, 1, 0, 0, 0]],
 ];
 // The pictures that went with the films and the posts: file, repository, what is on it.
 export const STILLS = [

@@ -1,0 +1,988 @@
+{
+  "concepts": [
+    {
+      "id": "bus",
+      "source": "case",
+      "person": "A parent who uses a screen reader",
+      "needs": "to know when the bus leaves Mill Lane on Monday",
+      "without": "hears stops, numbers and times as one long loose string",
+      "cost": "Their child waits for a bus that has already left, and misses the school day.",
+      "with": "moves to the Mill Lane row and hears bus 4, leaves at 7:05",
+      "sentence": "A parent who listens to the screen needs tomorrow's bus time for their child, and the school notice reads as loose words and numbers, because nobody wrote into the file which words head which column.",
+      "maps": [
+        {
+          "picture": "the school bus notice",
+          "means": "the PDF"
+        },
+        {
+          "picture": "the voice reading line by line",
+          "means": "what a screen reader finds"
+        },
+        {
+          "picture": "a blue name tag on each thing",
+          "means": "the tags ClearTag writes"
+        },
+        {
+          "picture": "the Mill Lane row read as one",
+          "means": "a table with headers"
+        }
+      ],
+      "data": [
+        {
+          "fact": "same",
+          "sets": "the page before and after is laid on itself and no dot differs"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "each thing on the school bus notice gets a blue name tag"
+        },
+        {
+          "fact": "reader",
+          "shown": "the voice reads the notice back line by line with its names"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a photo of the school bus notice gets words the voice can read"
+        },
+        {
+          "fact": "checkit",
+          "shown": "the notice shows how many name tags are still missing"
+        },
+        {
+          "fact": "contrast",
+          "shown": "a pale grey line on the school bus notice is ringed"
+        },
+        {
+          "fact": "fix",
+          "shown": "the school bus notice gets its title, and nothing on it moves"
+        },
+        {
+          "fact": "batch",
+          "shown": "a pile of school bus notices gets name tags one after another"
+        },
+        {
+          "fact": "local",
+          "shown": "the school bus notice stays on this one laptop, no wire leaves it"
+        }
+      ],
+      "turn": "The notice looks perfectly clear to the eye; by ear the times belong to nobody.",
+      "rule": "Grey words have no name; a word with a blue tag has one. The ink never moves.",
+      "breaks": "A real screen reader may guess more from raw text than the film's plain reading.",
+      "first": "A school notice, large, with the bus table, and the voice beginning to read it flat.",
+      "limit": "The pictures on a page still need a person to describe them.",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "paper",
+        "ink",
+        "interface type"
+      ]
+    },
+    {
+      "id": "form",
+      "source": "case",
+      "person": "A tenant who cannot see",
+      "needs": "to know the day the deposit is due",
+      "without": "hears nothing at all from the grey scan",
+      "cost": "A missed date means losing the flat they were promised.",
+      "with": "hears the date the deposit is due read out",
+      "sentence": "A new tenant needs to know the day the deposit is due, and the scanned letter says nothing at all to a screen reader, because a scan is a picture with no words in it.",
+      "maps": [
+        {
+          "picture": "a tilted grey scan",
+          "means": "the PDF"
+        },
+        {
+          "picture": "silence",
+          "means": "nothing to read"
+        },
+        {
+          "picture": "invisible words appearing under print",
+          "means": "text recognition"
+        },
+        {
+          "picture": "name tags",
+          "means": "the tags"
+        }
+      ],
+      "data": [
+        {
+          "fact": "eighty",
+          "sets": "a small stack behind the letter, eighty edges"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "names are tied on the letter's parts, seen on the tilted grey scan"
+        },
+        {
+          "fact": "reader",
+          "shown": "the list of announcements fills, seen on the tilted grey scan"
+        },
+        {
+          "fact": "ocr",
+          "shown": "the words are read out of the picture, seen on the tilted grey scan"
+        },
+        {
+          "fact": "checkit",
+          "shown": "failed checks fall, seen on the tilted grey scan"
+        },
+        {
+          "fact": "contrast",
+          "shown": "the faint footer is measured, seen on the tilted grey scan"
+        },
+        {
+          "fact": "fix",
+          "shown": "language and title are set, seen on the tilted grey scan"
+        },
+        {
+          "fact": "batch",
+          "shown": "the other letters in the folder follow, seen on the tilted grey scan"
+        },
+        {
+          "fact": "local",
+          "shown": "nothing is sent away, seen on the tilted grey scan"
+        }
+      ],
+      "turn": "A page full of words holds no words.",
+      "rule": "No outline, no sound; outlined word, sound.",
+      "breaks": "Recognition makes mistakes and a person checks them.",
+      "first": "A grey tilted letter and silence.",
+      "limit": "Handwriting on it stays unread.",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "paper",
+        "ink",
+        "interface type"
+      ]
+    },
+    {
+      "id": "menu",
+      "source": "case",
+      "person": "A guest with a nut allergy who listens",
+      "needs": "to know which dish on the menu has nuts",
+      "without": "hears a row of ticks that belong to no dish",
+      "cost": "A wrong guess can put them in hospital with an allergic reaction.",
+      "with": "hears the row Almond tart, nuts, yes",
+      "sentence": "A guest at a wedding needs to know which dish has nuts, and the menu reads as dishes and then marks with no owner, because the file never said which row is which.",
+      "maps": [
+        {
+          "picture": "a printed menu table",
+          "means": "the PDF"
+        },
+        {
+          "picture": "the voice",
+          "means": "screen reader"
+        },
+        {
+          "picture": "tags",
+          "means": "names"
+        },
+        {
+          "picture": "a row read whole",
+          "means": "table header"
+        }
+      ],
+      "data": [
+        {
+          "fact": "same",
+          "sets": "the printed menu is unchanged"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "rows and headers are tagged, seen on the printed menu table"
+        },
+        {
+          "fact": "reader",
+          "shown": "the list shows each row, seen on the printed menu table"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a photo of the menu is read, seen on the printed menu table"
+        },
+        {
+          "fact": "checkit",
+          "shown": "checks fall in this picture, seen on the printed menu table"
+        },
+        {
+          "fact": "contrast",
+          "shown": "pale allergen grey is measured, seen on the printed menu table"
+        },
+        {
+          "fact": "fix",
+          "shown": "title written, seen on the printed menu table"
+        },
+        {
+          "fact": "batch",
+          "shown": "all menus at once, seen on the printed menu table"
+        },
+        {
+          "fact": "local",
+          "shown": "stays on the phone, seen on the printed menu table"
+        }
+      ],
+      "turn": "The tick for nuts could belong to any dish.",
+      "rule": "A mark without a row is grey; with its row it turns blue.",
+      "breaks": "An allergy question should be asked of the kitchen too.",
+      "first": "A menu with tiny ticks.",
+      "limit": "A drawing of a nut needs a person to describe it.",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "paper",
+        "ink",
+        "interface type"
+      ]
+    },
+    {
+      "id": "seed",
+      "source": "object",
+      "sentence": "A PDF is a seed tray with no labels, because both look complete while only a written label says what grows in each cell.",
+      "maps": [
+        {
+          "picture": "tray cells",
+          "means": "things on the page"
+        },
+        {
+          "picture": "a white stick label",
+          "means": "a tag"
+        },
+        {
+          "picture": "the gardener reading labels",
+          "means": "screen reader"
+        },
+        {
+          "picture": "soil left untouched",
+          "means": "drawing unchanged"
+        }
+      ],
+      "data": [
+        {
+          "fact": "eighty",
+          "sets": "eighty trays on the bench"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "labels pushed into each cell"
+        },
+        {
+          "fact": "reader",
+          "shown": "labels read in a row"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a cell with no visible seed is examined"
+        },
+        {
+          "fact": "checkit",
+          "shown": "empty labels counted"
+        },
+        {
+          "fact": "contrast",
+          "shown": "faded ink on a label is measured"
+        },
+        {
+          "fact": "fix",
+          "shown": "a label's spelling corrected"
+        },
+        {
+          "fact": "batch",
+          "shown": "a whole bench of trays"
+        },
+        {
+          "fact": "local",
+          "shown": "the trays stay in the shed"
+        }
+      ],
+      "turn": "Full tray, and nobody can say what is in it.",
+      "rule": "No label, no name.",
+      "breaks": "Plants change; pages do not.",
+      "first": "A tray of identical soil cells.",
+      "limit": "One label stays blank for a person.",
+      "medium": "studio",
+      "odds": 0.08,
+      "materials": [
+        "clay",
+        "wood",
+        "card"
+      ]
+    },
+    {
+      "id": "scale",
+      "source": "object",
+      "sentence": "ClearTag is a parcel desk that ties a ticket on every parcel, because every drawing gets a name and none of it is redrawn.",
+      "maps": [
+        {
+          "picture": "parcel",
+          "means": "page"
+        },
+        {
+          "picture": "weight ticket",
+          "means": "tag"
+        },
+        {
+          "picture": "scale dial",
+          "means": "checks"
+        },
+        {
+          "picture": "string",
+          "means": "untouched drawing"
+        }
+      ],
+      "data": [
+        {
+          "fact": "checks",
+          "sets": "dial goes from 10 to 7"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "tickets tied on, seen on the parcel"
+        },
+        {
+          "fact": "reader",
+          "shown": "dial reads out, seen on the parcel"
+        },
+        {
+          "fact": "ocr",
+          "shown": "an unmarked parcel is read, seen on the parcel"
+        },
+        {
+          "fact": "checkit",
+          "shown": "dial needle falls, seen on the parcel"
+        },
+        {
+          "fact": "contrast",
+          "shown": "a faint stamp, seen on the parcel"
+        },
+        {
+          "fact": "fix",
+          "shown": "address label fixed, seen on the parcel"
+        },
+        {
+          "fact": "batch",
+          "shown": "a sack of parcels, seen on the parcel"
+        },
+        {
+          "fact": "local",
+          "shown": "the shop stays closed, seen on the parcel"
+        }
+      ],
+      "turn": "The viewer believes it is complete because it looks full; then the voice asks for one thing and cannot find it.",
+      "rule": "Nothing cut, only tagged.",
+      "breaks": "A weight is not a description.",
+      "first": "A wrapped parcel on a scale.",
+      "limit": "The photo inside is not described.",
+      "medium": "studio",
+      "odds": 0.05,
+      "materials": [
+        "brown paper",
+        "brass"
+      ]
+    },
+    {
+      "id": "dig",
+      "source": "trade",
+      "sentence": "Tagging is an archaeologist laying numbered markers on a floor, because both number every find in order and move none of them.",
+      "maps": [
+        {
+          "picture": "mosaic floor",
+          "means": "page"
+        },
+        {
+          "picture": "numbered marker",
+          "means": "tag"
+        },
+        {
+          "picture": "field book",
+          "means": "screen reader list"
+        },
+        {
+          "picture": "the floor untouched",
+          "means": "no redrawing"
+        }
+      ],
+      "data": [
+        {
+          "fact": "eighty",
+          "sets": "eighty markers"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "markers laid, seen on the mosaic floor"
+        },
+        {
+          "fact": "reader",
+          "shown": "book filled in order, seen on the mosaic floor"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a buried panel brushed clear, seen on the mosaic floor"
+        },
+        {
+          "fact": "checkit",
+          "shown": "missing markers counted, seen on the mosaic floor"
+        },
+        {
+          "fact": "contrast",
+          "shown": "a faded tile measured, seen on the mosaic floor"
+        },
+        {
+          "fact": "fix",
+          "shown": "the site name written, seen on the mosaic floor"
+        },
+        {
+          "fact": "batch",
+          "shown": "several trenches, seen on the mosaic floor"
+        },
+        {
+          "fact": "local",
+          "shown": "the site stays fenced, seen on the mosaic floor"
+        }
+      ],
+      "turn": "A floor in plain view is still unrecorded.",
+      "rule": "Markers sit beside, never on, the stones.",
+      "breaks": "Archaeologists do dig.",
+      "first": "A floor with no markers.",
+      "limit": "One marker reads unknown.",
+      "medium": "studio",
+      "odds": 0.1,
+      "materials": [
+        "stone",
+        "card"
+      ]
+    },
+    {
+      "id": "prompter",
+      "source": "trade",
+      "sentence": "ClearTag is a stage prompter's marked script, because every line gets a name in the margin and none of the page is redrawn.",
+      "maps": [
+        {
+          "picture": "script page",
+          "means": "PDF"
+        },
+        {
+          "picture": "margin mark",
+          "means": "tag"
+        },
+        {
+          "picture": "actor reading",
+          "means": "screen reader"
+        },
+        {
+          "picture": "print",
+          "means": "drawing"
+        }
+      ],
+      "data": [
+        {
+          "fact": "same",
+          "sets": "print identical under the marks"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "marks in the margin, seen on the script page"
+        },
+        {
+          "fact": "reader",
+          "shown": "the actor reads in turn, seen on the script page"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a photocopy is read, seen on the script page"
+        },
+        {
+          "fact": "checkit",
+          "shown": "cue errors counted, seen on the script page"
+        },
+        {
+          "fact": "contrast",
+          "shown": "faint print measured, seen on the script page"
+        },
+        {
+          "fact": "fix",
+          "shown": "title on the cover, seen on the script page"
+        },
+        {
+          "fact": "batch",
+          "shown": "all acts at once, seen on the script page"
+        },
+        {
+          "fact": "local",
+          "shown": "the script stays in the theatre, seen on the script page"
+        }
+      ],
+      "turn": "Clear print, and the actor speaks the stage directions aloud.",
+      "rule": "Pencil names, ink stays.",
+      "breaks": "A script has speakers; a page has headings.",
+      "first": "A script page read wrongly.",
+      "limit": "A drawing in the script needs a person.",
+      "medium": "print",
+      "odds": 0.06,
+      "materials": [
+        "cream paper",
+        "red pencil"
+      ]
+    },
+    {
+      "id": "bell",
+      "source": "place",
+      "sentence": "A tagged page is a bell tower where each rope gets a name card, because every rope gets a name and none is redrawn.",
+      "maps": [
+        {
+          "picture": "ropes",
+          "means": "things on page"
+        },
+        {
+          "picture": "name card",
+          "means": "tag"
+        },
+        {
+          "picture": "ringer",
+          "means": "screen reader"
+        },
+        {
+          "picture": "tower unchanged",
+          "means": "drawing"
+        }
+      ],
+      "data": [
+        {
+          "fact": "checks",
+          "sets": "10 bells silent, then 7"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "cards hung in this picture"
+        },
+        {
+          "fact": "reader",
+          "shown": "ringer calls names"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a rope behind a curtain"
+        },
+        {
+          "fact": "checkit",
+          "shown": "unnamed ropes counted"
+        },
+        {
+          "fact": "contrast",
+          "shown": "a faded card"
+        },
+        {
+          "fact": "fix",
+          "shown": "a plaque fixed"
+        },
+        {
+          "fact": "batch",
+          "shown": "many towers in this picture"
+        },
+        {
+          "fact": "local",
+          "shown": "the door stays shut"
+        }
+      ],
+      "turn": "The viewer believes it is complete because it looks full; then the voice asks for one thing and cannot find it.",
+      "rule": "Card or no card.",
+      "breaks": "Bells have no order to read.",
+      "first": "Identical ropes in a dim tower.",
+      "limit": "A rope still unnamed.",
+      "medium": "studio",
+      "odds": 0.02,
+      "materials": [
+        "rope",
+        "card"
+      ]
+    },
+    {
+      "id": "ferry",
+      "source": "place",
+      "sentence": "An untagged PDF is a ferry landing with no signs, because both have every boat there and nothing to say which goes where.",
+      "maps": [
+        {
+          "picture": "piers",
+          "means": "columns"
+        },
+        {
+          "picture": "signs",
+          "means": "tags"
+        },
+        {
+          "picture": "traveller",
+          "means": "screen reader user"
+        },
+        {
+          "picture": "boats unmoved",
+          "means": "drawing"
+        }
+      ],
+      "data": [
+        {
+          "fact": "batch",
+          "sets": "several landings"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "signs planted, seen on the piers"
+        },
+        {
+          "fact": "reader",
+          "shown": "an announcer reads them, seen on the piers"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a painted-over board is read, seen on the piers"
+        },
+        {
+          "fact": "checkit",
+          "shown": "missing signs counted, seen on the piers"
+        },
+        {
+          "fact": "contrast",
+          "shown": "a pale sign in this picture, seen on the piers"
+        },
+        {
+          "fact": "fix",
+          "shown": "harbour name set, seen on the piers"
+        },
+        {
+          "fact": "batch",
+          "shown": "every landing, seen on the piers"
+        },
+        {
+          "fact": "local",
+          "shown": "no radio out, seen on the piers"
+        }
+      ],
+      "turn": "The viewer believes it is complete because it looks full; then the voice asks for one thing and cannot find it.",
+      "rule": "Unsigned is grey.",
+      "breaks": "Boats leave; text stays.",
+      "first": "A landing at dusk.",
+      "limit": "One pier a person must sign.",
+      "medium": "print",
+      "odds": 0.03,
+      "materials": [
+        "cut paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "silent",
+      "source": "genre",
+      "sentence": "A screen reader on an untagged page is a silent film without title cards, because both show everything and name nothing.",
+      "maps": [
+        {
+          "picture": "frames",
+          "means": "things on page"
+        },
+        {
+          "picture": "title card",
+          "means": "tag"
+        },
+        {
+          "picture": "reel",
+          "means": "reading order"
+        },
+        {
+          "picture": "the footage",
+          "means": "unchanged drawing"
+        }
+      ],
+      "data": [
+        {
+          "fact": "eighty",
+          "sets": "eighty reels"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "cards cut in"
+        },
+        {
+          "fact": "reader",
+          "shown": "the cards read in order"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a scratched frame restored for reading"
+        },
+        {
+          "fact": "checkit",
+          "shown": "missing cards counted"
+        },
+        {
+          "fact": "contrast",
+          "shown": "grey on grey card"
+        },
+        {
+          "fact": "fix",
+          "shown": "film title set"
+        },
+        {
+          "fact": "batch",
+          "shown": "the whole shelf of reels"
+        },
+        {
+          "fact": "local",
+          "shown": "the cinema stays closed"
+        }
+      ],
+      "turn": "The viewer believes it is complete because it looks full; then the voice asks for one thing and cannot find it.",
+      "rule": "A name is a card.",
+      "breaks": "Cards add frames; tags add none.",
+      "first": "A flickering frame with a timetable.",
+      "limit": "Pictures still need words from a person.",
+      "medium": "print",
+      "odds": 0.04,
+      "materials": [
+        "black card",
+        "white type"
+      ]
+    },
+    {
+      "id": "blueprint",
+      "source": "genre",
+      "sentence": "A tagged PDF is a blueprint with its callouts, because both name each part and leave the part as drawn.",
+      "maps": [
+        {
+          "picture": "drawing",
+          "means": "page"
+        },
+        {
+          "picture": "leader line",
+          "means": "tag"
+        },
+        {
+          "picture": "parts list",
+          "means": "screen reader list"
+        },
+        {
+          "picture": "lines unmoved",
+          "means": "drawing"
+        }
+      ],
+      "data": [
+        {
+          "fact": "same",
+          "sets": "overlay shows no difference"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "leaders drawn to each part, seen on the drawing"
+        },
+        {
+          "fact": "reader",
+          "shown": "parts list fills, seen on the drawing"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a traced copy is read, seen on the drawing"
+        },
+        {
+          "fact": "checkit",
+          "shown": "missing callouts counted, seen on the drawing"
+        },
+        {
+          "fact": "contrast",
+          "shown": "a faint line measured, seen on the drawing"
+        },
+        {
+          "fact": "fix",
+          "shown": "title block filled, seen on the drawing"
+        },
+        {
+          "fact": "batch",
+          "shown": "the set of sheets, seen on the drawing"
+        },
+        {
+          "fact": "local",
+          "shown": "stays on the desk, seen on the drawing"
+        }
+      ],
+      "turn": "The plan looks finished but has no parts list.",
+      "rule": "Blue callouts only, black never changes.",
+      "breaks": "Blueprints are made before the thing.",
+      "first": "A sheet with no callouts.",
+      "limit": "A detail left for a person.",
+      "medium": "print",
+      "odds": 0.1,
+      "materials": [
+        "blue paper",
+        "white line"
+      ]
+    },
+    {
+      "id": "underlayer",
+      "source": "artefact",
+      "sentence": "A tagged page is the same page with a second sheet of names under it, because the names are written beside the drawing commands and no command changes.",
+      "maps": [
+        {
+          "picture": "the page",
+          "means": "PDF"
+        },
+        {
+          "picture": "the sheet underneath",
+          "means": "structure tree"
+        },
+        {
+          "picture": "a name sliding out",
+          "means": "a tag"
+        },
+        {
+          "picture": "laying both on each other",
+          "means": "pixel identity"
+        }
+      ],
+      "data": [
+        {
+          "fact": "same",
+          "sets": "difference picture is empty"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "the sheet under the page fills with names, seen on the page"
+        },
+        {
+          "fact": "reader",
+          "shown": "the voice reads the sheet, seen on the page"
+        },
+        {
+          "fact": "ocr",
+          "shown": "a picture page gets words underneath, seen on the page"
+        },
+        {
+          "fact": "checkit",
+          "shown": "the gaps are counted, seen on the page"
+        },
+        {
+          "fact": "contrast",
+          "shown": "a pale word is marked, seen on the page"
+        },
+        {
+          "fact": "fix",
+          "shown": "title written on the sheet, seen on the page"
+        },
+        {
+          "fact": "batch",
+          "shown": "a pile of pages, seen on the page"
+        },
+        {
+          "fact": "local",
+          "shown": "the desk has no cable out, seen on the page"
+        }
+      ],
+      "turn": "Two pages identical to the eye behave differently by ear.",
+      "rule": "Names only ever go under.",
+      "breaks": "Tags live in the file, not on a second sheet.",
+      "first": "One page that splits into two layers.",
+      "limit": "Picture names left blank.",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "paper",
+        "ink",
+        "interface type"
+      ]
+    },
+    {
+      "id": "stream",
+      "source": "artefact",
+      "sentence": "The file is a column of drawing commands with a name bracket set around each, because ClearTag wraps every drawing operation without changing a byte of it.",
+      "maps": [
+        {
+          "picture": "lines of commands",
+          "means": "content stream"
+        },
+        {
+          "picture": "bracket",
+          "means": "marked content"
+        },
+        {
+          "picture": "the page above",
+          "means": "what they draw"
+        },
+        {
+          "picture": "bytes staying",
+          "means": "unchanged"
+        }
+      ],
+      "data": [
+        {
+          "fact": "nobyte",
+          "sets": "the commands stay letter for letter"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "tags",
+          "shown": "brackets close round commands, seen on the lines of commands"
+        },
+        {
+          "fact": "reader",
+          "shown": "bracket names read down, seen on the lines of commands"
+        },
+        {
+          "fact": "ocr",
+          "shown": "an image command gets words, seen on the lines of commands"
+        },
+        {
+          "fact": "checkit",
+          "shown": "unbracketed lines counted, seen on the lines of commands"
+        },
+        {
+          "fact": "contrast",
+          "shown": "a grey colour command measured, seen on the lines of commands"
+        },
+        {
+          "fact": "fix",
+          "shown": "a title line added, seen on the lines of commands"
+        },
+        {
+          "fact": "batch",
+          "shown": "many files in this picture, seen on the lines of commands"
+        },
+        {
+          "fact": "local",
+          "shown": "runs here in this picture, seen on the lines of commands"
+        }
+      ],
+      "turn": "Lines are added, the page does not stir.",
+      "rule": "Black is old, blue is new.",
+      "breaks": "Real streams are compressed and longer.",
+      "first": "A column of code drawing a timetable.",
+      "limit": "The image command has no words.",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "paper",
+        "ink",
+        "interface type"
+      ]
+    }
+  ],
+  "out": []
+}

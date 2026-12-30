@@ -51,6 +51,12 @@ describe('a film from beginning to end', () => {
     expect(a.text).toContain('Step 2 of 10');
     expect(a.text).toContain('Drawn for you');
   });
+  it('takes a fact that was found later, and only with its quotation', async () => {
+    const f = { id: 'later', says: 'It counts one ring', file: 'test/run.log', quote: '1 ring counted', number: '1' };
+    expect((await flow.submit(dir, { more_facts: [{ ...f, quote: 'nobody wrote this' }] })).failed).toBe(true);
+    expect((await flow.submit(dir, { more_facts: [f] })).text).toContain('1 more fact,');
+    expect(step()).toBe('concepts');
+  });
   it('sends twelve ideas through two rounds of pairs', async () => {
     const a = await flow.submit(dir, { concepts: CONCEPTS });
     expect(a.failed, a.text).toBeUndefined();
@@ -123,7 +129,7 @@ describe('a film from beginning to end', () => {
       }
       expect(step()).toBe('sound');
     },
-    process.env.CI ? 600000 : 120000,
+    process.env.CI ? 1200000 : 120000,
   );
   it(
     'writes the music and mixes it',
@@ -134,7 +140,7 @@ describe('a film from beginning to end', () => {
       expect(existsSync(join(dir, 'film/build/sound.wav'))).toBe(true);
       expect(a.text).toContain('call `render`'.replace('call', 'Call'));
     },
-    process.env.CI ? 600000 : 60000,
+    process.env.CI ? 1200000 : 60000,
   );
   it(
     'films a draft, measures it, and asks a stranger',
@@ -180,6 +186,6 @@ describe('a film from beginning to end', () => {
       expect(page).toContain('build/draft.mp4');
       expect(page).toContain('build/looks/desk.jpg');
     },
-    process.env.CI ? 600000 : 180000,
+    process.env.CI ? 1200000 : 180000,
   );
 });

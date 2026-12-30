@@ -1,0 +1,30 @@
+{
+  "does": "It reads a PDF and writes a name on each thing in it, headline, column head, cell, so a screen reader can read a table row together; the page looks the same.",
+  "does_not": "It does not describe pictures; a person still has to. The film says that only in the voice.",
+  "remember": "The bus notice by ear, one long block of words, and then three cards: Mill Lane, 4, 7:05.",
+  "bored": {
+    "scene": "whole",
+    "why": "the three small copies for a folder are hard to read"
+  },
+  "advert": "Accessible PDFs, on your own computer.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "whole",
+      "why": "folder copies are small",
+      "change": "none further: three whole sheets side by side is what fits"
+    },
+    {
+      "scene": "string",
+      "why": "the right block is read rather than seen",
+      "change": "leave the block of words as it is"
+    },
+    {
+      "scene": "notice",
+      "why": "quiet opening",
+      "change": "leave the quiet opening as it is"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "Every picture is the one made-up notice with ClearTag's real run behind it, it reads with the sound off, and the numbers are the same everywhere."
+}

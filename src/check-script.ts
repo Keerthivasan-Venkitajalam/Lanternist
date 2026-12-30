@@ -1,6 +1,6 @@
 // Holds the script and the timeline against the limits, before a single picture is made.
 import type { Script } from './film.ts';
-import { mainOf, type Facts } from './steps/facts.ts';
+import { mainOf, numbers, spelled, type Facts } from './steps/facts.ts';
 import { NOISES } from './sound.ts';
 import { alike, bag, fault, plain, quantile, shared, speech, sweeping, tone, wordsOf, type Fault } from './words.ts';
 
@@ -9,6 +9,8 @@ export interface Timed {
   start: number;
   seconds: number;
 }
+/** Every number in a text, also those of a time (7:05) and small ones written as words. */
+const figures = (s: string) => [...numbers(s.replace(/(\d):(\d)/g, '$1 $2')), ...spelled(s)];
 export const JOBS = ['open', 'break', 'name', 'whole', 'part', 'proof', 'turn', 'limits', 'return'] as const;
 /** What somebody without sound reads. Code, labels and small print do not count. */
 export const headlines = (s: Script) =>
@@ -50,6 +52,18 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
           ))
       )
         f.push(fault(`${x.id}: "${p.text}"`, 'It has a number and no fact', 'Name the fact it comes from, or leave the number out'));
+      // A number that is said has to stand in what it is said to rest on. One and two are also just words.
+      const rests = (p.fact ?? []).flatMap((id) => [...facts.facts, ...facts.limits].filter((q) => q.id === id)),
+        told = figures(p.text).filter((n) => n > 2),
+        there = rests.flatMap((q) => figures(`${q.quote} ${q.number ?? ''} ${q.says}`));
+      if (rests.length && told.length && !told.some((n) => there.includes(n)))
+        f.push(
+          fault(
+            `${x.id}: "${p.text}"`,
+            `${told.join(', ')} is not in ${rests.map((q) => q.id).join(', ')}`,
+            'Name the fact whose quotation has this number. If there is none, add it: submit { "more_facts": [ … ] }',
+          ),
+        );
       const w = sweeping(p.text);
       if (w && !p.fact?.length)
         f.push(fault(`${x.id}: "${p.text}"`, `"${w}" is a large word without a fact`, 'Name the fact that carries it, or make the claim smaller', false));

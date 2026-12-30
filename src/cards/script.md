@@ -1,5 +1,7 @@
 # Step 6 of 10. The script and the clock
 
+An ability is SHOWN, not listed: its own real input and its own real output, in another picture than the one before. The same page with another headline over it was called a slide show by every judge.
+
 One file holds the picture, the voice, the words on screen and the noises: `film/script.json`. 60 to 90 seconds.
 
 Order of jobs:
@@ -14,7 +16,7 @@ Order of jobs:
 - "return": the first picture again, changed by what happened. The name, large ("display"), with the logo of the project if it has one, one line that says what it is, the address. Nothing else. It has to look like the last page of something expensive.
 Never put the list before the solution: in four comparisons the judges named a list in the middle of the story the worst fault. And the film is about what the project exists for (`whole.main`), not about its cleverest side: a film about a side ability was remembered by everybody and published by nobody.
 
-How it sounds: said across a table to a stranger. Short sentences of four to seven words, and every third or fourth one longer, nine to fourteen words, that joins two thoughts ("so", "but", "because", "until"). Only short ones sound like captions read aloud. Concrete noun, plain verb. "This is the line for a small website." Not "Introducing smart queueing." Dry humour once, at the product's own expense. A sentence with a number or a large word (all, never, every, only, any, nothing, first, best, most) names its fact.
+How it sounds: said across a table to a stranger. Short sentences of four to seven words, and every third or fourth one longer, nine to fourteen words, that joins two thoughts ("so", "but", "because", "until"). Only short ones sound like captions read aloud. Concrete noun, plain verb. "This is the line for a small website." Not "Introducing smart queueing." Dry humour once, at the product's own expense. A sentence with a number or a large word (all, never, every, only, any, nothing, first, best, most) names its fact. Something you found out or ran only now can become a fact at any step: submit { "more_facts": [ { "id", "says", "file", "quote", "number" } ] }.
 
 Leave room. Two thirds of the film at most is spoken. After something surprising: a second or two of nothing but the picture. Some sentences follow at once, others wait.
 

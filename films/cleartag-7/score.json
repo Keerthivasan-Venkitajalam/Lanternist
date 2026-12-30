@@ -1,0 +1,60 @@
+{
+  "chords": [
+    1,
+    4,
+    6,
+    5
+  ],
+  "scenes": {
+    "notice": {
+      "play": [
+        "kalimba"
+      ],
+      "energy": 1
+    },
+    "string": {
+      "play": [
+        "kalimba"
+      ],
+      "energy": 1,
+      "chords": [
+        6,
+        2,
+        6,
+        3
+      ]
+    },
+    "name": {
+      "play": [
+        "rhodes"
+      ],
+      "energy": 2
+    },
+    "row": {
+      "play": [
+        "rhodes",
+        "kalimba"
+      ],
+      "energy": 2
+    },
+    "ink": {
+      "play": [
+        "rhodes"
+      ],
+      "energy": 1
+    },
+    "whole": {
+      "play": [
+        "kalimba",
+        "rhodes"
+      ],
+      "energy": 3
+    },
+    "back": {
+      "play": [
+        "rhodes"
+      ],
+      "energy": 2
+    }
+  }
+}

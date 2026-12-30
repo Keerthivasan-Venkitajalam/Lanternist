@@ -1,0 +1,50 @@
+$ node film/research/run.mjs
+IN: tests/fixtures/untagged-rich.pdf
+BEFORE summary: 2/13checks passeduntagged-rich.pdf3 pages · not tagged10 failed1 warning5 to reviewNo tags yet. ClearTag can add them from the layout, on this computer.Add tags automatically
+BEFORE screen reader tab: This PDF has no tags, so a screen reader has no headings, lists or tables to announce: it reads whatever text it finds, in the order it was drawn. The Export tab can rebuild a readable HTML version from the layout.
+AFTER summary: 15/23checks passeduntagged-rich.pdf3 pages · tagged7 failed1 warning5 to reviewFixed copy: 10 → 7 failed checks. 2 changes applied.
+AFTER screen reader tab, in order:
+  Heading level 1 Annual Report
+  Heading level 2 1. Summary
+  Text The city completed forty projects this year, on time and within budget. Spending on parks rose, while energy costs fell for the second year.
+  Heading level 3 Highlights
+  List, 3 items
+  Item • New library branch opened in March
+  Item • Bus routes extended to the east side
+  Item • Online permits for all building work
+  Graphic No alternative text: a screen reader says only “graphic”, or skips it
+  Text Figure 1: Spending by department, 2026.
+  Text Read the full budget at budget.example.org before the council meeting.
+  Link budget.example.org
+  Heading level 2 2. Projects
+  Text Projects were chosen in three steps:
+  List, 3 items
+  Item 1. Residents proposed ideas online.
+  Item 2. A panel scored each idea for cost and reach.
+  Item 3. The council voted on the final list.
+  Heading level 3 2.1 Parks
+  Text Six parks were renovated, with new play areas and lighting.
+  Table, 4 rows, 3 columns
+  Row
+  Header (column) Park
+  Header (column) Work done
+  Header (column) Cost
+  Row
+  Cell Riverside
+  Cell New play area
+  Cell $120,000
+  Row
+  Cell Hill Street
+  Cell Lighting
+  Cell $45,000
+  Row
+  Cell Oak Grove
+  Cell Paths and benches
+  Cell $80,000
+  Text All work finished before the summer.
+  Heading level 2 3. Feedback
+  Text Tell us what you think of this report.
+  Text field No name: a screen reader says only “text field”
+  Text Your email
+page canvas pixels identical before and after tagging: true
+requests to other hosts: 0

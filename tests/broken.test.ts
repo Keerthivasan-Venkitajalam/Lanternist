@@ -3,13 +3,16 @@ import { existsSync, mkdirSync, mkdtempSync, readFileSync, rmSync, utimesSync, w
 import { tmpdir } from 'node:os';
 import { join } from 'node:path';
 import { afterAll, describe, expect, it } from 'vitest';
-import { Film, folderOf } from '../src/film.ts';
+import { checkScript } from '../src/check-script.ts';
+import { Film, folderOf, type Script } from '../src/film.ts';
 import { next, readJob, start, status, submit, tidy } from '../src/flow.ts';
 import { again, ffmpeg, shaky } from '../src/gauge.ts';
 import { scout, tell } from '../src/scout.ts';
 import { loadState } from '../src/state.ts';
+import type { Facts } from '../src/steps/facts.ts';
 import { pathOf } from '../src/tools.ts';
 import { wordsOf } from '../src/words.ts';
+import { FACTS, SCRIPT } from './sample.ts';
 
 const made: string[] = [];
 const place = (files: Record<string, string> = {}) => {
@@ -37,6 +40,7 @@ describe('the folder', () => {
     expect(start(d).text).toContain('lanternist-film');
     expect(readFileSync(join(d, 'film/.gitignore'), 'utf8')).toBe('mine');
     expect(folderOf(d)).toBe('lanternist-film');
+    expect(scout(d).files).toBe(3);
     expect(existsSync(join(d, 'film/state.json'))).toBe(false);
   });
   it('takes a path the way agents write it', () => {
@@ -44,6 +48,7 @@ describe('the folder', () => {
     expect(pathOf('~/x')).not.toContain('~');
     if (process.platform === 'win32') {
       expect(pathOf('/c/Users/x')).toBe('C:/Users/x');
+      expect(pathOf('/tmp/lanternist-none/x')).toBe(join(tmpdir(), 'lanternist-none/x'));
       expect(pathOf('file:///C:/a%20b')).toBe('C:\\a b');
     }
   });
@@ -91,6 +96,30 @@ describe('files that were damaged', () => {
     expect(() => f.script).toThrow('script-last.json');
     writeFileSync(f.path('script.json'), JSON.stringify({ bpm: 90, scenes: [{ id: 'a', beats: 4 }] }));
     expect(f.script.scenes[0]!.says).toEqual([]);
+  });
+});
+describe('what the judges said', () => {
+  const told = (texts: string[]) => {
+    const s = structuredClone(SCRIPT) as unknown as Script;
+    for (const x of s.scenes) for (const p of x.says) p.text = texts.shift() ?? 'It waits for the bell.';
+    const times = s.scenes.map((x, i) => ({
+      id: x.id,
+      seconds: x.beats * 0.5,
+      start: s.scenes.slice(0, i).reduce((a, q) => a + q.beats * 0.5, 0),
+    }));
+    return checkScript(s, FACTS as unknown as Facts, times).faults.map((f) => f.says);
+  };
+  it('a voice of short pieces goes back, one with two longer sentences does not', () => {
+    expect(told([]).some((x) => x.startsWith('The voice is clipped'))).toBe(true);
+    const long = 'It waits until the metal is still, and then it counts.';
+    expect(told([long, 'Short one.', long]).some((x) => x.startsWith('The voice is clipped'))).toBe(false);
+  });
+  it('an evidence that is too short is told how long it has to be, once', async () => {
+    const d = place();
+    start(d);
+    const t = await said(() => submit(d, { limits: [{ id: 'a', says: 'x', file: 'a.js', quote: 'a' }] }));
+    expect(t).toContain('at least 3 letters');
+    expect(new Set(t.split('\n').filter((x) => x.startsWith('✗'))).size).toBe(t.split('\n').filter((x) => x.startsWith('✗')).length);
   });
 });
 describe('answers', () => {

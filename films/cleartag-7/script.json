@@ -1,0 +1,348 @@
+{
+  "title": "Mill Lane",
+  "bpm": 96,
+  "silent": "A school bus notice looks fine, but by ear it is one long string. ClearTag names what is on the page, so a row is read together. The ink never moves. It reads scans, checks and fixes, handles folders, on your own computer.",
+  "scenes": [
+    {
+      "id": "notice",
+      "beats": 8,
+      "job": "open",
+      "sees": "The school bus notice, a white sheet on school-bus yellow, with its table of stops, buses and times",
+      "changes": "The sheet slides into place and the eye finds the Mill Lane row",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "Monday, the school bus times change."
+        }
+      ],
+      "words": [
+        {
+          "text": "Looks fine to the eye.",
+          "from": 1.6,
+          "to": 5,
+          "at": "left",
+          "role": "title"
+        },
+        {
+          "text": "Made-up notice, redrawn. Tags as in a real ClearTag run.",
+          "from": 1,
+          "to": 5,
+          "at": "bottom",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.2,
+          "sound": "page"
+        }
+      ]
+    },
+    {
+      "id": "string",
+      "beats": 22,
+      "link": "but a parent here listens to the screen instead of looking",
+      "job": "break",
+      "sees": "The same notice; one grey box jumps from word to word in the order it was drawn, and the words pile into one long grey strip below",
+      "changes": "The strip of loose words grows until nobody can tell which number belongs to which stop",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "But one parent listens to it."
+        },
+        {
+          "at": 2.4,
+          "text": "Stop, bus, leaves at, Mill Lane, four,",
+          "fact": [
+            "tags"
+          ]
+        },
+        {
+          "at": 7,
+          "text": "seven oh five, Station Road, seven, seven twenty.",
+          "say": "seven oh five, Station Road, seven, seven twenty.",
+          "fact": [
+            "tags"
+          ]
+        },
+        {
+          "at": 11.7,
+          "text": "Which bus was theirs?"
+        }
+      ],
+      "words": [
+        {
+          "text": "By ear, one long string.",
+          "from": 5,
+          "to": 13.6,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.5,
+          "sound": "tick",
+          "times": 16,
+          "every": 0.55
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "beats": 10,
+      "link": "so something has to write down what each thing is",
+      "job": "name",
+      "sees": "The notice again; blue name tags slide onto the headline, the column heads and the cells, and the ink stays put",
+      "changes": "Grey unnamed boxes turn into blue named ones",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "ClearTag gives each thing a name.",
+          "fact": [
+            "tags"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "ClearTag names what's on the page.",
+          "from": 1,
+          "to": 6,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.2,
+          "sound": "stamp",
+          "times": 4,
+          "every": 0.35
+        }
+      ]
+    },
+    {
+      "id": "row",
+      "beats": 22,
+      "link": "so the same moment comes again, with the names written",
+      "job": "proof",
+      "sees": "The real screenshot of ClearTag showing the notice tagged, then close on the Mill Lane row lit blue and read as one card: Bus 4, Leaves at 7:05",
+      "changes": "The row for Mill Lane lifts out whole and is read with its column heads",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "Now their reader can walk the table."
+        },
+        {
+          "at": 3.8,
+          "text": "Mill Lane. Bus: four. Leaves at: seven oh five.",
+          "fact": [
+            "tags"
+          ]
+        },
+        {
+          "at": 9.6,
+          "text": "Every word knows its column.",
+          "fact": [
+            "tags"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "The row is read together.",
+          "from": 2,
+          "to": 12,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 3.6,
+          "sound": "chime"
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "ink",
+      "beats": 20,
+      "link": "but the page a sighted parent sees must not change",
+      "job": "part",
+      "sees": "The notice before and the notice after laid side by side, then slid onto each other; no dot differs",
+      "changes": "Two sheets become one, with no edge or letter doubled",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "But the school should not have to redo it."
+        },
+        {
+          "at": 4,
+          "text": "It writes the names without changing a byte of the drawing.",
+          "fact": [
+            "nobyte"
+          ]
+        },
+        {
+          "at": 8.4,
+          "text": "Pictures still need a person's words.",
+          "fact": [
+            "alt"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Same page. The ink never moves.",
+          "from": 4,
+          "to": 11,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 3,
+          "sound": "whoosh"
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "whole",
+      "beats": 22,
+      "link": "so the same notice shows what else it takes on",
+      "job": "whole",
+      "sees": "The one notice changes in place: a tilted grey photo of it gets its words; a pale line on it is ringed; its failed checks count down; then a fan of notices gets blue tags, all on one laptop",
+      "changes": "Each ability happens to the notice itself, one after another",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "A scan of it gets read, too.",
+          "fact": [
+            "ocr"
+          ]
+        },
+        {
+          "at": 3.2,
+          "text": "It checks, finds faint text, and fixes what it can.",
+          "fact": [
+            "checkit",
+            "contrast",
+            "fix"
+          ]
+        },
+        {
+          "at": 7.4,
+          "text": "A whole folder goes through at once.",
+          "fact": [
+            "batch"
+          ]
+        },
+        {
+          "at": 10,
+          "text": "And nothing is uploaded.",
+          "fact": [
+            "local"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Reads scans.",
+          "from": 0.4,
+          "to": 3,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "Checks and fixes.",
+          "from": 3.2,
+          "to": 7,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "Whole folders.",
+          "from": 7.4,
+          "to": 9.6,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "On your own computer.",
+          "from": 10,
+          "to": 13.4,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.4,
+          "sound": "page"
+        },
+        {
+          "at": 3.4,
+          "sound": "tick",
+          "times": 4,
+          "every": 0.4
+        },
+        {
+          "at": 7.6,
+          "sound": "page",
+          "times": 6,
+          "every": 0.2
+        }
+      ]
+    },
+    {
+      "id": "back",
+      "beats": 14,
+      "link": "so Monday arrives and the parent knows which bus",
+      "job": "return",
+      "sees": "The first picture again with its blue tags on, then the logo, the name large, one line and the address",
+      "changes": "The notice moves aside and the name stands",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "Mill Lane, bus four, seven oh five.",
+          "fact": [
+            "tags"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "ClearTag",
+          "from": 2.6,
+          "to": 8.7,
+          "at": "left",
+          "role": "display"
+        },
+        {
+          "text": "Accessible PDFs, on your own computer.",
+          "from": 3.2,
+          "to": 8.7,
+          "at": "left",
+          "role": "line"
+        },
+        {
+          "text": "keerthivasan-venkitajalam.github.io/cleartag",
+          "from": 3.8,
+          "to": 8.7,
+          "at": "bottom",
+          "role": "code"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.6,
+          "sound": "thud"
+        }
+      ]
+    }
+  ]
+}
