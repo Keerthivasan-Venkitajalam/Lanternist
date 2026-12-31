@@ -1,0 +1,76 @@
+$ node dist/cli.mjs checks
+type-near            aesthetic      A text size used once or twice, next to one used everywhere. Our own limit, not a standard
+type-count           aesthetic      Many different text sizes. Our own limit, not a standard
+family-count         aesthetic      Many font families. Our own limit, not a standard
+colour-near          aesthetic      Two colours nobody can tell apart. Our own limit, not a standard: CIEDE2000 below 2
+gap-odd              aesthetic      One gap breaks the rhythm of its row. Our own limit, not a standard
+edge-odd             aesthetic      An edge that almost lines up. Our own limit, not a standard
+line-long            aesthetic      Long lines of text. WCAG 2.2, 1.4.8 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation
+lines-tight          aesthetic      Lines of text packed closely. Our own limit, not a standard: 1.3. WCAG 1.4.8 (AAA) asks for 1.5
+text-slow            aesthetic      A block set in a way that is slow to read. WCAG 2.2, 1.4.8 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/visual-presentation
+text-tiny            aesthetic      Very small text. Our own limit, not a standard: 12 px
+actions-compete      flow           Several buttons ask for the same attention. Our own limit, not a standard: within 15% of the strongest
+action-far           flow           Many stops before the main action. Our own limit, not a standard: 20 presses of Tab
+link-dead            flow           A link that goes nowhere. The HTML standard https://html.spec.whatwg.org/multipage/browsing-the-web.html#scroll-to-fragid
+link-script          flow           A link that is really a button. The HTML standard https://html.spec.whatwg.org/multipage/links.html#links-created-by-a-and-area-elements
+same-words           flow           The same words lead to different places. WCAG 2.2, 2.4.4 https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context
+link-vague           flow           Link words that say nothing on their own. WCAG 2.2, 2.4.9 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only
+danger-alike         flow           The button that destroys looks like the one beside it. Our own limit, not a standard
+field-label          flow           A field with no label to see. WCAG 2.2, 3.3.2 https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions
+input-type           flow           The phone shows the wrong keyboard. The HTML standard https://html.spec.whatwg.org/multipage/input.html#states-of-the-type-attribute
+autocomplete         flow           The browser cannot fill this in. WCAG 2.2, 1.3.5 https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose
+new-window           flow           A link opens a new window without saying so. WCAG 2.2, 3.2.5 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/change-on-request
+form-submit          flow           A form with no button to send it. WCAG 2.2, 3.2.2 https://www.w3.org/WAI/WCAG22/Understanding/on-input
+contrast             accessibility  Text too close in colour to what is behind it. WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum
+image-alt            accessibility  An image with nothing said about it. WCAG 2.2, 1.1.1 https://www.w3.org/WAI/WCAG22/Understanding/non-text-content
+alt-words            accessibility  An image description that does not describe. WCAG 2.2, 1.1.1 https://www.w3.org/WAI/WCAG22/Understanding/non-text-content
+image-text           accessibility  Words that exist only inside a picture. WCAG 2.2, 1.4.5 https://www.w3.org/WAI/WCAG22/Understanding/images-of-text
+control-name         accessibility  A control with no name. WCAG 2.2, 4.1.2 https://www.w3.org/WAI/WCAG22/Understanding/name-role-value
+field-name           accessibility  A field with no name. WCAG 2.2, 4.1.2 https://www.w3.org/WAI/WCAG22/Understanding/name-role-value
+frame-title          accessibility  A frame with no title. WCAG 2.2, 4.1.2 https://www.w3.org/WAI/WCAG22/Understanding/name-role-value
+label-in-name        accessibility  The spoken name leaves out the words on the button. WCAG 2.2, 2.5.3 https://www.w3.org/WAI/WCAG22/Understanding/label-in-name
+heading-none         accessibility  No headings. WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships
+heading-first        accessibility  No heading of the first level. WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships
+heading-skip         accessibility  A heading level is skipped. WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships
+heading-empty        accessibility  An empty heading. WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships
+heading-fake         accessibility  Text drawn as a heading that is not one. WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships
+main-missing         accessibility  No main landmark. WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships
+lang-missing         accessibility  The page does not say its language. WCAG 2.2, 3.1.1 https://www.w3.org/WAI/WCAG22/Understanding/language-of-page
+lang-wrong           accessibility  The page names a language it is not written in. WCAG 2.2, 3.1.1 https://www.w3.org/WAI/WCAG22/Understanding/language-of-page
+lang-part            accessibility  A passage in another language is not marked. WCAG 2.2, 3.1.2 https://www.w3.org/WAI/WCAG22/Understanding/language-of-parts
+title-missing        accessibility  The page has no title that tells it apart. WCAG 2.2, 2.4.2 https://www.w3.org/WAI/WCAG22/Understanding/page-titled
+table-heads          accessibility  A data table with no header cells. WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships
+list-shape           accessibility  A list that is not built as one. WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships
+role-unknown         accessibility  A role that does not exist. WCAG 2.2, 4.1.2 https://www.w3.org/WAI/WCAG22/Understanding/name-role-value
+role-state           accessibility  A control that never says its state. WCAG 2.2, 4.1.2 https://www.w3.org/WAI/WCAG22/Understanding/name-role-value
+id-missing           accessibility  A label that points at nothing. WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships
+id-twice             accessibility  Two elements share an id that a label uses. WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships
+hidden-focus         accessibility  A control hidden from screen readers still takes focus. WCAG 2.2, 4.1.2 https://www.w3.org/WAI/WCAG22/Understanding/name-role-value
+group-name           accessibility  A group of choices without its question. WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships
+zoom-blocked         accessibility  The page does not let you zoom. WCAG 2.2, 1.4.4 https://www.w3.org/WAI/WCAG22/Understanding/resize-text
+refresh              accessibility  The page reloads or moves on by itself. WCAG 2.2, 2.2.1 https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable
+autoplay             accessibility  Sound that starts by itself. WCAG 2.2, 1.4.2 https://www.w3.org/WAI/WCAG22/Understanding/audio-control
+captions             accessibility  A video with no caption track. WCAG 2.2, 1.2.2 https://www.w3.org/WAI/WCAG22/Understanding/captions-prerecorded
+css-words            accessibility  Words that exist only in the stylesheet. WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships
+spaced-letters       accessibility  A word taken apart with spaces. WCAG 2.2, 1.3.2 https://www.w3.org/WAI/WCAG22/Understanding/meaningful-sequence
+focus-unseen         accessibility  Focus that cannot be seen. WCAG 2.2, 2.4.7 https://www.w3.org/WAI/WCAG22/Understanding/focus-visible
+keyboard-trap        persona        The keyboard gets stuck. WCAG 2.2, 2.1.2 https://www.w3.org/WAI/WCAG22/Understanding/no-keyboard-trap
+mouse-only           persona        Works with a mouse only. WCAG 2.2, 2.1.1 https://www.w3.org/WAI/WCAG22/Understanding/keyboard
+tab-order            persona        Tab moves in an order you cannot see. WCAG 2.2, 2.4.3 https://www.w3.org/WAI/WCAG22/Understanding/focus-order
+focus-acts           persona        Tab alone sets something off. WCAG 2.2, 3.2.1 https://www.w3.org/WAI/WCAG22/Understanding/on-focus
+focus-covered        persona        The focused control is behind something. WCAG 2.2, 2.4.11 https://www.w3.org/WAI/WCAG22/Understanding/focus-not-obscured-minimum
+dialog-focus         persona        A dialog opens and the keyboard stays behind. WCAG 2.2, 2.4.3 https://www.w3.org/WAI/WCAG22/Understanding/focus-order
+dialog-leak          persona        Tab leaves an open dialog. WCAG 2.2, 2.4.3 https://www.w3.org/WAI/WCAG22/Understanding/focus-order
+dialog-escape        persona        Escape does not close a dialog. Our own limit, not a standard, following the WAI-ARIA dialog pattern https://www.w3.org/WAI/ARIA/apg/patterns/dialog-modal/
+dialog-return        persona        Closing a dialog loses your place. WCAG 2.2, 2.4.3 https://www.w3.org/WAI/WCAG22/Understanding/focus-order
+hover-only           persona        A menu that only a mouse can open. WCAG 2.2, 2.1.1 https://www.w3.org/WAI/WCAG22/Understanding/keyboard
+message-gone         persona        A message that leaves before it can be read. Our own limit, not a standard: 5 seconds. See WCAG 2.2, 2.2.1 https://www.w3.org/WAI/WCAG22/Understanding/timing-adjustable
+error-silent         persona        A form error that is only visible. WCAG 2.2, 3.3.1 https://www.w3.org/WAI/WCAG22/Understanding/error-identification
+sideways-scroll      persona        The page scrolls sideways at 400% zoom. WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow
+cut-at-zoom          persona        Text is cut off at 400% zoom. WCAG 2.2, 1.4.10 https://www.w3.org/WAI/WCAG22/Understanding/reflow
+cut-when-spaced      persona        Text is cut off with wider letter and line spacing. WCAG 2.2, 1.4.12 https://www.w3.org/WAI/WCAG22/Understanding/text-spacing
+target-small         persona        A small target with another one close by. WCAG 2.2, 2.5.8 https://www.w3.org/WAI/WCAG22/Understanding/target-size-minimum
+link-colour-only     persona        A link hard to tell from the text around it. WCAG 2.2, 1.4.1 https://www.w3.org/WAI/WCAG22/Understanding/use-of-color
+status-colour-only   persona        Marks that differ in colour and nothing else. WCAG 2.2, 1.4.1 https://www.w3.org/WAI/WCAG22/Understanding/use-of-color
+sense-words          persona        Instructions that need you to see colour or position. WCAG 2.2, 1.3.3 https://www.w3.org/WAI/WCAG22/Understanding/sensory-characteristics
+motion               persona        Movement that does not stop. WCAG 2.2, 2.2.2 https://www.w3.org/WAI/WCAG22/Understanding/pause-stop-hide

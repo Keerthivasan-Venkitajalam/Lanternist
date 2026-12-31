@@ -100,6 +100,9 @@ export async function filmScenes(film: Film, q: Quality, tell: (share: number, w
             'libx264',
             '-preset',
             'medium',
+            // Drawing is what takes time. With a thread for every core, ffmpeg holds more than a gigabyte and waits.
+            '-threads',
+            '3',
             '-crf',
             String(q.crf),
             '-g',

@@ -1,0 +1,19 @@
+{
+  "picture": "points",
+  "ways": [
+    {
+      "name": "AESTHETIC"
+    },
+    {
+      "name": "UX FLOW"
+    },
+    {
+      "name": "ACCESSIBILITY"
+    },
+    {
+      "name": "PERSONA"
+    }
+  ],
+  "code": "npx critwall https://example.org",
+  "sky": "dawn"
+}

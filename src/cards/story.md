@@ -13,7 +13,7 @@ Write the whole film at once: 9 to 14 scenes, 60 to 110 seconds. For each scene 
 A thing it does not do may be said once, honestly, in passing (`pass`).
 
 ## How it sounds
-A calm person who knows the thing and likes it. Short sentences, and now and then a longer one that joins two thoughts with "so", "but" or "because". The picture acts on the sentence: say "It falls on the word nobody checked", not "The system validates fields". What is on the screen is not read aloud. No advertising, no "we", no exclamation marks. A small joke is welcome if it is true.
+A calm person who knows the thing and likes it. Short sentences, and now and then a longer one that joins two thoughts with "so", "but" or "because". The picture is what the sentence is about: a sentence about a coin has a coin, not a magnet. And it acts on it: say "It falls on the word nobody checked", not "The system validates fields". What is on the screen is not read aloud. No advertising, no "we", no exclamation marks. A small joke is welcome if it is true.
 
 ## Rules the engine checks
 Every number, in the voice and in the pictures, stands in one of your facts. Code and file lines are copied from real files. No picture twice (`giant` counts by its thing). Every scene follows from the one before: "link" begins with "but" or "so".
@@ -22,7 +22,7 @@ Every number, in the voice and in the pictures, stands in one of your facts. Cod
 {{PICTURES}}
 Every picture also takes "sky": night, dawn, noon or dusk. Let it change along the way: dark where it is stopped, light where it gets through.
 
-"title" is the name at the foot of the poster (one to three words, up to 22 letters), "line" stands under it (up to eight words). Both are what somebody without sound reads. `board`, `points`, `checks`, `pass`, `compare` speak for themselves and need them less.
+"title" is the name at the foot of the poster (one to three words, up to 22 letters), "line" stands under it (up to eight words). Both are what somebody without sound reads, so they say what happens there: "NOBODY ASKED", "FOURTEEN", "THE GAP". Never the place in the film: "STOP TWO", "THE PROOF", "WHY BELIEVE IT". `board`, `points`, `checks`, `pass`, `compare` speak for themselves and need them less.
 
 ## One scene, as an example
 { "id": "germany", "job": "part", "picture": "giant", "with": { "thing": "telephone", "note": { "head": "BR-DE-5", "text": "Anna Schmidt" }, "on": 2, "sky": "dusk" }, "title": "GERMANY", "line": "Somebody has to pick up", "says": [ { "text": "Germany wants a name and a number.", "fact": "de-contact" }, "Not a mailbox. A person who picks up." ], "link": "so it stops in Germany first" }

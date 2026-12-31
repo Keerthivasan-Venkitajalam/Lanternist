@@ -995,6 +995,39 @@ export const FILMS = [
     ],
   },
   {
+    id: 'the-0000',
+    url: `${PAGES}eu-einvoice/eu-einvoice.mp4`,
+    from: 'eu-einvoice/promo/film/eu-einvoice-small.mp4',
+    name: 'The 00:00',
+    about: 'eu-einvoice, the night the rules for invoices change',
+    day: '31 Dec',
+    verdict: 'kept',
+    paper: 'blue',
+    source: `${GH}eu-einvoice/tree/main/promo/film`,
+    why: `${GH}eu-einvoice/blob/main/promo/film/WHY.md`,
+    lesson: 'Make every stop a poster. Then the engine can have the press.',
+    slides: [
+      [
+        38,
+        'A country is one object',
+        'Germany wants somebody to call, so Germany is a telephone as high as a house. One thing, far too big, one word under it. Made by hand.',
+        'Posters: the usual kind of film now. The agent chooses the thing, the engine draws and prints it.',
+      ],
+      [
+        72.5,
+        'The city that is a code',
+        'A skyline seen from above is the code on the invoice. It scans, also from the film.',
+        'City: a link the agent gives becomes a town that can be scanned.',
+      ],
+      [
+        88,
+        'One switch, many ways',
+        'The points are set, and every format runs off in its own colour.',
+        'Points: names and one real line of code are all it needs.',
+      ],
+    ],
+  },
+  {
     id: 'plain-invoice',
     name: 'eu-einvoice, without the engine',
     about: 'The same model, the same project, no lanternist',
@@ -1107,18 +1140,18 @@ export const FILMS = [
     ],
   },
 ];
-// The ten steps, and the lesson that put each of them there.
+// The six steps, and the film that put each of them there.
 export const STEPS = [
   ['Facts', 'Reads the code, runs the project and finds the rule that decides. A fact without its sentence in a file is refused.', 'vaultlint-1'],
-  ['Concepts', 'At least twelve ideas from different places. People with a need, objects, trades, the thing itself.', 'invoice-4'],
-  ['Contest', 'The ideas meet in pairs, and a stranger’s questions decide.', 'critwall-1'],
-  ['Final', 'The best two are written out and looked at side by side.', 'critwall'],
-  ['Look', 'Material, light, colour and type, all from the idea. One rule for the eye.', 'hgc-jepa'],
-  ['Script', 'Open, break, name, solve. Then the rest. Words on screen don’t repeat the voice.', 'invoice-4'],
-  ['World', 'The things of the film, built from parts and seen from all sides before the camera runs.', 'wicketgate-1'],
-  ['Shots', 'One scene at a time, measured in pictures: words that touch, faults at the edge, light that never changes.', 'cleartag-1'],
-  ['Sound', 'Music and noises worked out from the same moments as the picture.', 'vaultlint'],
-  ['Review', 'Somebody who has never heard of it watches, and writes down what it is. If that is wrong, the film goes back.', 'cleartag-2'],
+  ['Route', 'Who travels, on what, and in which inks. Something real from the project has to be on board.', 'the-0000'],
+  [
+    'Story',
+    'A ready picture for every stop, filled with real numbers and names. The agent gives no times. The engine sets every second from the sentences.',
+    'the-0000',
+  ],
+  ['Posters', 'Three moments of every stop, looked at and measured: what cannot be read, what is hidden, what is cut off.', 'cleartag-1'],
+  ['Draft', 'Somebody who has never heard of it watches, and writes down what it is. The three weakest stops go back.', 'cleartag-2'],
+  ['Film', 'Music, noises and voice come from the same moments as the picture. It films itself.', 'vaultlint'],
 ];
 // How four judges voted, engine to plain film. From docs/blind-*.
 export const VOTES = [

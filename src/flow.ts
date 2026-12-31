@@ -376,6 +376,11 @@ const dealt = (film: Film, s: State) => {
   return s.dealt;
 };
 const otherWorld = (s: State) => /\b(print|paper|ink|cut-?out|studio|3d|clay|model|miniature)\b/i.test(s.wish ?? '');
+/** Asks for another look, and does not only mention such a thing: "a film about our language model" wants posters. */
+export const asksOther = (wish = '') =>
+  /\bsolid things?\b|\bcut-?outs?\b|\b(?:in|as|like|with|made of|out of) (?:an? |the )?(?:real )?(?:ink|print|studio|clay|cut paper|paper|miniatures?|3d)\b|\b(?:clay|studio|ink|miniature|paper|3d) (?:film|look|style|animation)\b/i.test(
+    wish,
+  );
 export function card(film: Film, s: State): string {
   const wish = s.wish && mine(film, s) ? `\nThe person asked for this, and it comes before anything on the card: ${s.wish}\n` : '',
     left = s.let.length
@@ -523,7 +528,7 @@ export function start(project: string, wish?: string, again = false, how: How = 
     );
   }
   if (again && film.has('state.json')) return refuse(`Move ${film.dir} to another name first, for example film-1. The engine never overwrites a film.`);
-  const form = how.form ?? (/\bposters?\b/i.test(wish ?? '') || !otherWorld({ wish } as State) ? 'posters' : undefined),
+  const form = how.form ?? (/\bposters?\b/i.test(wish ?? '') || !asksOther(wish) ? 'posters' : undefined),
     s = newState(
       clean(scout(project).name),
       form === 'solid' || form === 'print' ? `${wish ?? ''}${wish ? '. ' : ''}(${form === 'solid' ? 'a studio with solid things' : 'ink on paper'})` : wish,
@@ -629,6 +634,9 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
     case 'facts': {
       const p = FactsSchema.safeParse(data);
       if (!p.success) return refuse(shape(p.error));
+      // What it exists for is one of the things it can do. That needs no round of its own.
+      const { main, can } = p.data.whole;
+      if (main && !can.includes(main) && p.data.facts.some((x) => x.id === main)) can.unshift(main);
       const f = checkFacts(film.project, p.data),
         no = gate(film, s, 'facts', f, why);
       if (no) return no;
@@ -1654,7 +1662,7 @@ export async function photograph(project: string, ask: Asked): Promise<Answer> {
       old = (all.pictures ?? []).filter((x) => !got.made.some((q) => basename(q.file) === basename(x.file)));
     film.write('facts.json', { ...all, pictures: [...old, ...got.made.map(({ file, shows }) => ({ file, shows }))] });
   }
-  const text = `${got.wrong ? `It stopped at ${got.wrong}. The last picture shows where.\n` : ''}${got.made.length ? `Saved: ${got.made.map((x) => `${x.file} (${x.size})`).join(', ')}. ${existsSync(film.path('facts.json')) ? 'They are in the pictures of the film now' : 'Name them in "pictures" when you hand in the facts'}: kit.tablet(['${basename(got.made[0]!.file)}'], 1.6).\n` : ''}On the page now: ${got.names.join(', ') || 'nothing that can be used'}`,
+  const text = `${got.wrong ? `It stopped at ${got.wrong}. The last picture shows where.\n` : ''}${got.made.length ? `Saved: ${got.made.map((x) => `${x.file} (${x.size})`).join(', ')}. ${existsSync(film.path('facts.json')) ? 'They are in the pictures of the film now' : 'Name them in "pictures" when you hand in the facts'}${loadState(film).kind === 'poster' ? '. The picture "counter" shows them large' : `: kit.tablet(['${basename(got.made[0]!.file)}'], 1.6)`}.\n` : ''}On the page now: ${got.names.join(', ') || 'nothing that can be used'}`,
     p = keep(film, 'program.jpg', got.jpeg);
   return got.wrong ? refuse(text, [p]) : ok(text, [p]);
 }
@@ -1881,7 +1889,15 @@ export async function status(project: string, wait = 30): Promise<Answer> {
     s = loadState(film);
   if (!j) return ok(`Nothing was filmed yet.\n\n${card(film, s)}`);
   if (j.state === 'working' && !runs(film, j)) return refuse('Filming stopped without a word. Call render again: finished scenes are kept.');
-  if (j.state === 'failed') return refuse(`Filming stopped: ${j.error}${full(film)}`);
+  if (j.state === 'failed') {
+    // What ffmpeg leaves behind when it dies says nothing to anybody.
+    const cut = /EOF|EPIPE|No space left/i.test(j.error ?? '');
+    return refuse(
+      cut
+        ? `Filming was cut off, most often because the disk is full.${full(film) || ' There is room again.'} Call render with quality "${j.quality}" now: finished scenes are kept, and it goes on where it stopped.`
+        : `Filming stopped: ${j.error}${full(film)}`,
+    );
+  }
   if (j.state === 'working') return ok(`${j.what}, ${Math.round(j.share * 100)} %${j.left ? `, about ${j.left} s left` : ''}. Ask again.`);
   if (!j.files?.length || !existsSync(j.files[0]!)) return refuse(`The ${j.quality} is not there any more. Call render with quality "${j.quality}" again.`);
   const file = j.files[0]!,

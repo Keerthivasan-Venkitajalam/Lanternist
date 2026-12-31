@@ -50,6 +50,8 @@ const grown = (o: THREE.Object3D, high: number) => {
   o.position.y -= b.min.y;
   return { thing: group(g), high, wide: (b.max.x - b.min.x) * s };
 };
+/** The things that carry `print` themselves. */
+export const PRINTS = new Set<GiantName>(['cup', 'bell', 'lighthouse', 'padlock', 'bottle', 'book', 'stamp', 'glass', 'coin', 'letter']);
 export function giant(name: GiantName, t: Things, say?: string): Giant {
   const { p } = t,
     metal = 'brass' as const;
@@ -446,15 +448,7 @@ export function giant(name: GiantName, t: Things, say?: string): Giant {
           return o;
         });
       return {
-        thing: group(
-          mesh(arc, t.red(), 0, 7, 0),
-          ...legs,
-          ...bits,
-          !!say &&
-            card(3.6, 1.4, word(t, say, p.paper, 900, 350), { cut: 0, clear: true })
-              .translateY(9.65)
-              .translateZ(1.1),
-        ),
+        thing: group(mesh(arc, t.red(), 0, 7, 0), ...legs, ...bits),
         high: 10.8,
         wide: 7.6,
         play: (s, at) => {
@@ -559,6 +553,12 @@ export function giant(name: GiantName, t: Things, say?: string): Giant {
     case 'letter': {
       const o = made.envelope({ w: 1, colour: '#efe2c4', inside: p.accent, seal: p.accent }),
         g = grown(o, 6.6);
+      if (say)
+        g.thing.add(
+          card(5.4, 1.5, word(t, say, p.ink, 1200, 333), { cut: 0, clear: true })
+            .translateY(1.7)
+            .translateZ(new THREE.Box3().setFromObject(g.thing).max.z + 0.03),
+        );
       return {
         ...g,
         yaw: -0.18,
@@ -633,6 +633,13 @@ export function giant(name: GiantName, t: Things, say?: string): Giant {
     case 'scales': {
       const o = made.scales({ h: 1, metal }),
         g = grown(o, 10);
+      // Something light lies on the left, something heavy on the right. An empty balance weighs nothing.
+      (o.left as THREE.Object3D).add(mesh(box(0.13, 0.012, 0.17), ink(['#c9b48c', '#f7ecd4', '#ffffff'], { span: [0.3, 0.9] }), 0, 0.02, 0));
+      (o.right as THREE.Object3D).add(
+        mesh(tube(0.062, 0.075, 0.13, 40), t.red(), 0, 0.075, 0),
+        mesh(tube(0.018, 0.026, 0.035, 24), t.red(), 0, 0.155, 0),
+        mesh(ball(0.03, 24), t.red(), 0, 0.19, 0),
+      );
       return { ...g, play: (s, at) => (o.tip as (k: number) => void)(ease(s, at, at + 1.2) * 0.9 + Math.sin(s * 2) * 0.03) };
     }
     case 'lever': {

@@ -859,6 +859,25 @@ export function checkStory(film: Film, s: Story, facts: Facts, free: boolean): F
     seen.set(key, x.id);
     if (i && s.scenes[i - 1]!.picture === 'giant' && s.scenes[i - 2]?.picture === 'giant' && s.scenes[i - 3]?.picture === 'giant' && x.picture === 'giant')
       f.push(fault(x.id, 'Four great things in a row', 'Put another kind of picture between them'));
+    if (/^(stop|step|part|scene|chapter|act|reason)\s+(\d+|one|two|three|four|five|six)\b|^the (proof|turn|break|end|real program)$/i.test(x.title ?? ''))
+      f.push(fault(`${x.id}: "${x.title}"`, 'That is a place in the film, and tells a visitor nothing', 'What happens in the picture, in one to three words'));
+    const prev = s.scenes[i - 1];
+    if (prev && prev.picture === 'giant' && x.picture === 'giant' && ((prev.with as Data).sky ?? 'dusk') === (d.sky ?? 'dusk'))
+      f.push(fault(x.id, `Two great things in a row under the same sky ("${d.sky ?? 'dusk'}")`, 'Another sky, or another picture between them'));
+    if (
+      x.picture === 'under' &&
+      !d.from &&
+      String(d.below ?? '')
+        .split('\n')
+        .filter((q) => q.trim()).length < 3
+    )
+      f.push(
+        fault(
+          x.id,
+          'One line alone leaves the picture empty',
+          'Three to twelve real lines that belong together, with \\n between them, or "from": a text file',
+        ),
+      );
     if (x.picture === 'wall' && i < 3) f.push(fault(x.id, 'There are not enough posters yet to fill a wall', 'After four scenes or more'));
     if (x.picture === 'depart' && i !== s.scenes.length - 1) f.push(fault(x.id, '"depart" is the end', 'Put it last'));
     if (x.picture === 'own' && !film.has(`shots/${x.id}.mjs`))
@@ -873,7 +892,14 @@ export function checkStory(film: Film, s: Story, facts: Facts, free: boolean): F
   });
   if (s.scenes.at(-1)!.picture !== 'depart' && !(free && s.scenes.at(-1)!.picture === 'own'))
     f.push(fault('script', 'It has no end', 'The last scene is the picture "depart", with the job "return"'));
-  if ((count.giant ?? 0) > 5) f.push(fault('script', `${count.giant} great things`, 'Five at most'));
+  if ((count.giant ?? 0) > 4)
+    f.push(
+      fault(
+        'script',
+        `${count.giant} great things`,
+        'Four at most. They are the easiest picture and they look alike: a gate, a board, a city, a scale of two numbers, a real window say more',
+      ),
+    );
   const kinds = Object.keys(count).filter((k) => k !== 'depart').length;
   if (kinds < 5) f.push(fault('script', `Only ${kinds} kinds of pictures besides the end`, 'At least five'));
   const shows = s.scenes.filter((x) => ['counter', 'under', 'own'].includes(x.picture) || (x.with as Data).code);

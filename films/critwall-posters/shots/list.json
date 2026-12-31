@@ -1,0 +1,19 @@
+{
+  "picture": "city",
+  "bars": [
+    {
+      "name": "STOPS SOMEONE",
+      "value": 3
+    },
+    {
+      "name": "SLOWS THEM",
+      "value": 6
+    },
+    {
+      "name": "WORTH A LOOK",
+      "value": 7
+    }
+  ],
+  "lit": "STOPS SOMEONE",
+  "sky": "dusk"
+}

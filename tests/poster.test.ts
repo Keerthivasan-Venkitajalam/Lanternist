@@ -185,6 +185,12 @@ describe('the ready pictures', () => {
     const d = loosen({ scenes: [{ id: 'a', picture: 'gate', sign: 'STOP', on: 2 }] }) as { scenes: { with: { sign: string; on: number } }[] };
     expect(d.scenes[0]!.with).toEqual({ sign: 'STOP', on: 2 });
   });
+  it('takes the old ways only for a wish that asks for their look', () => {
+    for (const w of ['a film about our language model', 'show the 3d printer queue', 'for people who print invoices', 'one minute, no voice', ''])
+      expect(flow.asksOther(w), w).toBe(false);
+    for (const w of ['a real studio with solid things', 'in ink on paper', 'as a clay animation', 'cut-outs, please', 'made of cut paper'])
+      expect(flow.asksOther(w), w).toBe(true);
+  });
   it('reads numbers as a voice says them', () => {
     expect(figured('two point eight nine to one')).toBe('2.89 to one');
     expect(figured('four and a half')).toBe('4.5');

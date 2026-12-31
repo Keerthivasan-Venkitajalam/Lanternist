@@ -321,7 +321,7 @@ export function things(p: Palette, journey: Journey, fonts: Fonts) {
         printed(560, 250, (c, W, H) => {
           plate(c, 5, 5, W - 10, H - 10, p.ink, colour, 24);
           text(c, a, W / 2, b ? 122 : 156, b ? 92 : 104, { font: fonts.head, weight: 700, colour: '#fdf0cf', max: W - 60 });
-          if (b) text(c, b, W / 2, 202, 54, { font: fonts.body, colour, gap: 2, max: W - 70 });
+          if (b) text(c, b, W / 2, 202, 54, { font: fonts.body, colour: '#f6d9a4', gap: 2, max: W - 70 });
         }),
         { cut: 0, even: 1, clear: true },
       ),

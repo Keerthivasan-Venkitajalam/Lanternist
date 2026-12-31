@@ -1,0 +1,14 @@
+{
+  "picture": "compare",
+  "says": {
+    "label": "THE WELCOME LINE HAS",
+    "value": "2.89 : 1"
+  },
+  "real": {
+    "label": "READABLE BEGINS AT",
+    "value": "4.5 : 1"
+  },
+  "rule": "WCAG 2.2, 1.4.3",
+  "by": "too dark",
+  "sky": "night"
+}

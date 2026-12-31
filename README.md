@@ -4,7 +4,7 @@
 
 ### Say one sentence, get a film about your project
 
-An MCP server for the coding agent you already use. The agent does the thinking. lanternist gives it a studio, ten steps it cannot skip, and somebody who measures every picture.
+An MCP server for the coding agent you already use. The agent does the thinking. lanternist gives it a printing press for travel posters, six steps it cannot skip, and somebody who measures every picture.
 
 [![A magic lantern in a dark hall throws a picture from one of the films on a sheet.](docs/lantern.jpg)](https://keerthivasan-venkitajalam.github.io/Lanternist/)
 
@@ -16,7 +16,7 @@ An MCP server for the coding agent you already use. The agent does the thinking.
 [![MCP](https://img.shields.io/badge/MCP-server-1f2937?style=for-the-badge&logo=modelcontextprotocol&logoColor=white)](#give-it-to-your-agent)
 [![CI](https://img.shields.io/github/actions/workflow/status/Keerthivasan-Venkitajalam/Lanternist/ci.yml?branch=main&style=for-the-badge&label=CI)](https://github.com/Keerthivasan-Venkitajalam/Lanternist/actions/workflows/ci.yml)
 
-**[Every film, and how it was made](https://keerthivasan-venkitajalam.github.io/Lanternist/)** • [Start](#give-it-to-your-agent) • [What you get](#what-you-get) • [The ten steps](#the-ten-steps) • [Does it work?](#does-it-work) • [Limits](#what-it-does-not-do)
+**[Every film, and how it was made](https://keerthivasan-venkitajalam.github.io/Lanternist/)** • [Start](#give-it-to-your-agent) • [What you get](#what-you-get) • [The six steps](#the-six-steps) • [Does it work?](#does-it-work) • [Limits](#what-it-does-not-do)
 
 </div>
 
@@ -59,23 +59,30 @@ Next to it lies `film/WHY.md`: the idea, where every sentence of the voice is wr
 
 The voice is the one your computer already has. For a better one, read `film/voice.txt` aloud or give it to any voice program, and tell the agent where the recording is. It is laid on the pictures by its pauses.
 
-## The ten steps
+## The six steps
 
 An agent that is asked for a video makes slides. So here it gets one card at a time, and a step that fails its check does not let go.
 
-| | Step | What is checked |
-|---|---|---|
-| 1 | Facts | Each one with a quotation that is really in a file of your project |
-| 2 | Twelve ideas | A person with something to lose, or a world in which the rule can be seen |
-| 3, 4 | Contest | Pairs, each seen from both sides, because the first one shown wins too often |
-| 5 | Look | Not the looks every model falls into, and not the one of your last film |
-| 6 | Script | A story without sound, no advertising words, no sentence without a source |
-| 7 | World | Every thing by itself on a sheet: would a stranger name it? |
-| 8 | Scenes | Six pictures of each: contrast, size of the letters, what overlaps, where the camera stood before |
-| 9 | Sound | Music from the look, noises from the picture, loudness |
-| 10 | Review | A stranger watches the draft. The three weakest scenes go back |
+Your project becomes a journey. Something real from it, a file, a page, a line of code, travels from stop to stop, and every stop is a printed poster: one thing far too big, three inks, one word at the foot.
 
-It draws in three ways: a **studio** with solid things in real light, a **print** with ink and cut paper, and a **page**, real type and tables laid out by the browser and perfectly sharp.
+| | Step | What the agent does | What is checked |
+|---|---|---|---|
+| 1 | Facts | Reads the code, runs the program | Each fact with a quotation that is really in a file of your project |
+| 2 | Route | Chooses who travels, how, and in which inks | Something real stands on the traveller, and the look is not the one of your last film |
+| 3 | Story | Picks a picture for each stop and fills it with real data | No number without a source, no picture twice, no advertising words, the real program on screen |
+| 4 | Posters | Looks at three moments of every stop | What cannot be read, what is hidden, what is cut off |
+| 5 | Draft | A stranger watches it | The three weakest stops go back |
+| 6 | Film | Nothing. It films itself | Loudness, standstill, sharpness |
+
+There are 16 ready pictures (a departure board, a barrier, a city built of numbers or of a code that scans, a page with its source under the water line, a set of points …), 18 things as tall as a house, four ways to travel, seven sets of inks and three presses. The agent writes no times and no code. The engine works out every second from the voice, every noise from the picture, and a tune that each stop plays on its own instrument.
+
+**A small model** fills in data, and that is all it has to be good at.
+
+**A strong model** can say `"hand": "free"`. Then at least three posters have to be its own, drawn in three.js, and the same press prints them. The ready ones are the floor, not the ceiling.
+
+### The older ways
+
+If you ask for it, a film can also be a **studio** with solid things in real light, a **print** with ink and cut paper, or a **page** of real type. These take ten steps, the agent writes every scene as code, and small models have a hard time with them.
 
 ## Does it work?
 
@@ -101,7 +108,7 @@ lanternist is how the films about [critwall, Wicketgate, vaultlint and hgc-jepa]
 The same steps from a terminal, for scripts and for agents without MCP:
 
 ```bash
-lanternist start .            # the first card
+lanternist start .            # the first card (--free for your own posters, --form pages|solid|print)
 lanternist submit . answer.json
 lanternist look . --film      # the whole film on one sheet
 lanternist film . final

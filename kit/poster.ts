@@ -56,6 +56,19 @@ export const paletteOf = (p: PosterLook['palette']): Palette => {
   if (!base) throw new Error(`look.json: there is no palette "${from}". There are: ${Object.keys(PALETTES).join(', ')}`);
   return typeof p === 'string' ? base : { ...base, ...p, skies: { ...base.skies, ...p.skies } };
 };
+/** One long line in several, broken where a reader would: after a space, a comma, a bracket. */
+export const fold = (s: string, cols: number): string[] => {
+  const out: string[] = [];
+  let q = s;
+  while (q.length > cols) {
+    const at = [...q.slice(0, cols + 1).matchAll(/[ ,;(){}/]/g)].map((m) => m.index + (m[0] === ' ' ? 0 : 1)).filter((k) => k <= cols),
+      k = at.length && at.at(-1)! > cols * 0.45 ? at.at(-1)! : cols;
+    out.push(q.slice(0, k).trimEnd());
+    q = `  ${q.slice(k).trimStart()}`;
+    if (q.trim() === '') return out;
+  }
+  return [...out, q];
+};
 export class Posters {
   private scene = new THREE.Scene();
   private camera = new THREE.PerspectiveCamera();
@@ -125,7 +138,12 @@ export class Posters {
     const tex = file ? await this.asset(kit, file) : undefined,
       im = tex?.image as HTMLImageElement | undefined,
       lines = (c: C, w: number, h: number, size: number, colour: string, x = w * 0.08, y0 = h * 0.12) => {
-        const l = (words ?? '').split('\n').slice(0, 22),
+        // Real lines are often very long. They go on in the next line, or nobody can read them.
+        const cols = Math.floor((w * 0.84) / (size * 0.6)),
+          l = (words ?? '')
+            .split('\n')
+            .flatMap((q) => fold(q, cols))
+            .slice(0, 22),
           z = Math.min(size, (w * 0.84) / (Math.max(1, ...l.map((q) => q.length)) * 0.6));
         l.forEach((q, i) => {
           const y = y0 + z + i * z * 1.45;
@@ -324,7 +342,8 @@ export class Posters {
   /** Text over the picture. When the picture is measured, it is remembered where it stands. */
   private write(c: C, s: string, x: number, y: number, size: number, o: TextHow & { back?: string }) {
     const r = text(c, s, x, y, size, o);
-    if (this.boxes && s.trim()) {
+    // What is still fading in is not measured: it is dim because it is on its way.
+    if (this.boxes && s.trim() && c.globalAlpha > 0.97) {
       const m = c.getTransform(),
         k = this.over.height / 1080;
       this.boxes.push({

@@ -1,0 +1,30 @@
+{
+  "does": "It measures a web page with four reviewers and hands back one ranked list of fixes",
+  "does_not": "It does not judge taste",
+  "remember": "The page standing in the sea with its measurements below",
+  "bored": {
+    "scene": "list",
+    "why": "only bars"
+  },
+  "advert": "none",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "list",
+      "why": "bars only",
+      "change": "a darker sky behind it"
+    },
+    {
+      "scene": "harbour",
+      "why": "slow",
+      "change": "another sign on the water"
+    },
+    {
+      "scene": "stopped",
+      "why": "small",
+      "change": "the sky at dusk instead"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "every scene says one thing and can be read"
+}

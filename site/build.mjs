@@ -80,7 +80,7 @@ const run = 'npx -y https://github.com/Keerthivasan-Venkitajalam/Lanternist/rele
     ],
     ['Cursor', 'cursor', 'Goes into ~/.cursor/mcp.json', json],
     ['Kiro', 'kiro', 'Goes into ~/.kiro/settings/mcp.json', json],
-    ['No agent', null, 'The command line shows the same ten steps.', `${run} start path/to/project`],
+    ['No agent', null, 'The command line shows the same steps.', `${run} start path/to/project`],
   ];
 let sum = 0;
 const reel = REEL.map(([id, , s]) => {
@@ -106,7 +106,7 @@ writeFileSync(
 <div class="words"><h1>Point it at a project. Get a film.</h1><div><p>An MCP server for your coding agent. You say one sentence. It reads the code, finds the story, builds the set, films it and scores it.</p><p class="go"><a class="big" href="#use">Add it to your agent</a><a href="#films">Watch the films</a></p></div></div>
 <p class="desk"><span>On screen: <a class="now" href="#${reel[0].id}">${esc(reel[0].title)}</a></span><button type="button" class="stop">Pause the reel</button></p></div></div>
 <main>
-<section class="films" id="films" style="--tone:${tone(FIRST)}"><div class="intro"><h2>${films.length} films. Pull the strip.</h2><p>The first eight were made by hand, and their steps became the server. ${films.filter((f) => f.engine).length} came out of the engine, five rivals were made without it. Flops stay in, because they wrote most of the rules.</p></div>
+<section class="films" id="films" style="--tone:${tone(FIRST)}"><div class="intro"><h2>${films.length} films. Pull the strip.</h2><p>The first eight were made by hand, and their steps became the server. So was “The 00:00”, and it gave the engine its printing press. ${films.filter((f) => f.engine).length} came out of the engine, five rivals were made without it. Flops stay in, because they wrote most of the rules.</p></div>
 <div class="strip"><ol>${films
     .map((f, i) => {
       const { w, h } = SIZES[f.id];
@@ -121,7 +121,7 @@ writeFileSync(
     .join('')}</div>
 <div class="pull"><button type="button" class="back" aria-label="Film before">←</button><div class="ticks">${films.map((f, i) => `<button type="button" class="${f.verdict}" aria-label="Film ${i + 1}, ${esc(f.name)}"></button>`).join('')}</div><button type="button" class="on" aria-label="Next film">→</button></div></div></section>
 
-<section class="how" id="how"><div class="say rise"><p class="me">Make a film about this project with lanternist.</p><p class="then">That was all anybody typed for the film below. Everything after it is the agent and the server talking: ten steps, one at a time, none can be skipped. The server opens the files, looks at every picture, and says no a lot.</p></div>
+<section class="how" id="how"><div class="say rise"><p class="me">Make a film about this project with lanternist.</p><p class="then">That was all anybody typed for the film below. Everything after it is the agent and the server talking: six steps, one at a time, none can be skipped. The server opens the files, looks at every picture, and says no a lot.</p></div>
 <ol class="ten">${STEPS.map(
     ([n, t, id], i) =>
       `<li class="rise"><i>${i + 1}</i><div><h3>${n}</h3><p>${esc(t)}</p>${number(id) ? `<a href="#${id}">Learned from “${esc(by(id).name)}”</a>` : ''}</div>${SENT_BACK[n] ? `<p class="no">${esc(SENT_BACK[n])}</p>` : ''}</li>`,

@@ -1,0 +1,337 @@
+{
+  "title": "Too dark to read",
+  "silent": "A page can look fine and still have a sentence some readers cannot read. critwall measures a web page and hands back one ranked list of fixes.",
+  "scenes": [
+    {
+      "id": "harbour",
+      "job": "open",
+      "picture": "travel",
+      "with": {
+        "signs": [
+          {
+            "name": "ROWERS",
+            "line": "new ones welcome"
+          }
+        ],
+        "sky": "dawn"
+      },
+      "title": "BEFORE DAWN",
+      "line": "A club page looks for new rowers",
+      "says": [
+        {
+          "text": "A rowing club puts out a page before dawn."
+        },
+        {
+          "text": "It says that new rowers are welcome.",
+          "wait": 0.4
+        }
+      ]
+    },
+    {
+      "id": "stopped",
+      "job": "break",
+      "picture": "gate",
+      "with": {
+        "sign": "LOOKS FINE",
+        "on": 2,
+        "sky": "night"
+      },
+      "title": "NOBODY CAME",
+      "line": "One sentence was too dark",
+      "says": [
+        {
+          "text": "Everybody says it looks fine."
+        },
+        {
+          "text": "But some of them could not read the welcome.",
+          "wait": 0.3
+        }
+      ],
+      "link": "but the welcome cannot be read by everyone"
+    },
+    {
+      "id": "glass",
+      "job": "name",
+      "picture": "giant",
+      "with": {
+        "thing": "glass",
+        "print": "critwall",
+        "sky": "dawn"
+      },
+      "title": "CRITWALL",
+      "line": "No measurement, no remark",
+      "says": [
+        {
+          "text": "So critwall looks at it.",
+          "fact": [
+            "rule"
+          ]
+        },
+        {
+          "text": "It measures a web page with four reviewers and hands back one list of fixes.",
+          "fact": [
+            "finding",
+            "four"
+          ]
+        }
+      ],
+      "link": "so somebody has to measure it"
+    },
+    {
+      "id": "wrong",
+      "job": "turn",
+      "picture": "compare",
+      "with": {
+        "says": {
+          "label": "THE WELCOME LINE HAS",
+          "value": "2.89 : 1"
+        },
+        "real": {
+          "label": "READABLE BEGINS AT",
+          "value": "4.5 : 1"
+        },
+        "rule": "WCAG 2.2, 1.4.3",
+        "by": "too dark",
+        "sky": "night"
+      },
+      "says": [
+        {
+          "text": "The welcome stays behind."
+        },
+        {
+          "text": "Its contrast is two point eight nine to one.",
+          "fact": [
+            "lead"
+          ]
+        },
+        {
+          "text": "Four and a half is where reading begins.",
+          "fact": [
+            "limit"
+          ]
+        }
+      ],
+      "fact": [
+        "finding"
+      ],
+      "link": "so the sentence is held back with its number"
+    },
+    {
+      "id": "below",
+      "job": "turn",
+      "picture": "under",
+      "with": {
+        "above": "club.png",
+        "below": "measured  2.89:1",
+        "from": "run.txt",
+        "sky": "noon"
+      },
+      "title": "UNDER THE PAGE",
+      "line": "The element, the number, the limit, the change",
+      "says": [
+        {
+          "text": "Above the water, a page like any other."
+        },
+        {
+          "text": "Below it lies what was measured, and the colour that puts it right.",
+          "fact": [
+            "finding",
+            "fix"
+          ]
+        }
+      ],
+      "link": "so what was measured has to be shown"
+    },
+    {
+      "id": "four",
+      "job": "part",
+      "picture": "points",
+      "with": {
+        "ways": [
+          {
+            "name": "AESTHETIC"
+          },
+          {
+            "name": "UX FLOW"
+          },
+          {
+            "name": "ACCESSIBILITY"
+          },
+          {
+            "name": "PERSONA"
+          }
+        ],
+        "code": "npx critwall https://example.org",
+        "sky": "dawn"
+      },
+      "says": [
+        {
+          "text": "One address goes in.",
+          "fact": [
+            "four"
+          ]
+        },
+        {
+          "text": "Four reviewers set out.",
+          "fact": [
+            "four"
+          ]
+        },
+        {
+          "text": "Each measures on its own, and they check each other.",
+          "fact": [
+            "four",
+            "contradicted",
+            "finding"
+          ]
+        }
+      ],
+      "link": "so four of them go out, each on its own way"
+    },
+    {
+      "id": "list",
+      "job": "part",
+      "picture": "city",
+      "with": {
+        "bars": [
+          {
+            "name": "STOPS SOMEONE",
+            "value": 3
+          },
+          {
+            "name": "SLOWS THEM",
+            "value": 6
+          },
+          {
+            "name": "WORTH A LOOK",
+            "value": 7
+          }
+        ],
+        "lit": "STOPS SOMEONE",
+        "sky": "dusk"
+      },
+      "title": "16 FINDINGS",
+      "line": "The three that stop someone come first",
+      "says": [
+        {
+          "text": "They come back with one list, and what stops people stands first.",
+          "fact": [
+            "list",
+            "count",
+            "finding"
+          ]
+        }
+      ],
+      "link": "so sixteen findings come back in one order"
+    },
+    {
+      "id": "whole",
+      "job": "whole",
+      "picture": "wall",
+      "with": {},
+      "title": "ONE LIST",
+      "line": "In a browser, a terminal or a coding agent",
+      "says": [
+        {
+          "text": "It runs from a terminal, or a coding agent asks it.",
+          "fact": [
+            "agent"
+          ]
+        },
+        {
+          "text": "Nothing leaves your computer.",
+          "fact": [
+            "private"
+          ]
+        }
+      ],
+      "link": "so it fits wherever the work is done"
+    },
+    {
+      "id": "counter",
+      "job": "proof",
+      "picture": "counter",
+      "with": {
+        "sign": "THE REPORT",
+        "screens": [
+          {
+            "file": "report.png"
+          },
+          {
+            "file": "again.png",
+            "on": 2
+          }
+        ]
+      },
+      "says": [
+        {
+          "text": "This is the report, with every place marked."
+        },
+        {
+          "text": "After the repair the next one says what is fixed.",
+          "fact": [
+            "again"
+          ]
+        }
+      ],
+      "link": "so the list can be worked off and checked"
+    },
+    {
+      "id": "checks",
+      "job": "proof",
+      "picture": "checks",
+      "with": {
+        "names": [
+          {
+            "name": "75 CHECKS",
+            "line": "with clean twins"
+          },
+          {
+            "name": "142 FAULTS",
+            "line": "planted on purpose"
+          },
+          {
+            "name": "52 FOUND",
+            "line": "on the first run"
+          },
+          {
+            "name": "35 FOUND",
+            "line": "by axe-core"
+          }
+        ],
+        "sky": "dusk"
+      },
+      "says": [
+        {
+          "text": "Struck like a wheel, on a hundred and forty-two planted faults.",
+          "fact": [
+            "bench"
+          ]
+        },
+        {
+          "text": "It found fifty-two, the usual checker thirty-five.",
+          "fact": [
+            "bench"
+          ]
+        }
+      ],
+      "link": "but why believe it"
+    },
+    {
+      "id": "leave",
+      "job": "return",
+      "picture": "depart",
+      "with": {},
+      "line": "Measures a web page and hands back one list of fixes",
+      "says": [
+        {
+          "text": "The welcome is bright enough now."
+        },
+        {
+          "text": "The boat goes out."
+        }
+      ],
+      "link": "so the page sails after all"
+    }
+  ]
+}

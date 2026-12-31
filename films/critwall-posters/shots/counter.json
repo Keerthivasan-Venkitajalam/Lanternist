@@ -1,0 +1,13 @@
+{
+  "picture": "counter",
+  "sign": "THE REPORT",
+  "screens": [
+    {
+      "file": "report.png"
+    },
+    {
+      "file": "again.png",
+      "at": 3.45
+    }
+  ]
+}

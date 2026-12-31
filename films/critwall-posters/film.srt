@@ -1,0 +1,91 @@
+1
+00:00:00,900 --> 00:00:03,930
+A rowing club puts out a page before dawn.
+
+2
+00:00:04,050 --> 00:00:06,580
+It says that new rowers are welcome.
+
+3
+00:00:07,700 --> 00:00:09,900
+Everybody says it looks fine.
+
+4
+00:00:09,980 --> 00:00:12,570
+But some of them could not read the welcome.
+
+5
+00:00:13,820 --> 00:00:15,420
+So critwall looks at it.
+
+6
+00:00:15,500 --> 00:00:20,280
+It measures a web page with four reviewers and hands back one list of fixes.
+
+7
+00:00:21,170 --> 00:00:22,930
+The welcome stays behind.
+
+8
+00:00:23,010 --> 00:00:25,740
+Its contrast is two point eight nine to one.
+
+9
+00:00:25,820 --> 00:00:28,540
+Four and a half is where reading begins.
+
+10
+00:00:29,740 --> 00:00:32,540
+Above the water, a page like any other.
+
+11
+00:00:32,619 --> 00:00:36,860
+Below it lies what was measured, and the colour that puts it right.
+
+12
+00:00:37,700 --> 00:00:39,180
+One address goes in.
+
+13
+00:00:39,260 --> 00:00:40,780
+Four reviewers set out.
+
+14
+00:00:40,860 --> 00:00:44,340
+Each measures on its own, and they check each other.
+
+15
+00:00:46,270 --> 00:00:50,860
+They come back with one list, and what stops people stands first.
+
+16
+00:00:52,390 --> 00:00:55,870
+It runs from a terminal, or a coding agent asks it.
+
+17
+00:00:55,950 --> 00:00:58,050
+Nothing leaves your computer.
+
+18
+00:00:59,740 --> 00:01:02,760
+This is the report, with every place marked.
+
+19
+00:01:02,840 --> 00:01:06,100
+After the repair the next one says what is fixed.
+
+20
+00:01:07,080 --> 00:01:11,360
+Struck like a wheel, on a hundred and forty-two planted faults.
+
+21
+00:01:11,440 --> 00:01:15,289
+It found fifty-two, the usual checker thirty-five.
+
+22
+00:01:16,270 --> 00:01:18,120
+The welcome is bright enough now.
+
+23
+00:01:18,200 --> 00:01:19,770
+The boat goes out.

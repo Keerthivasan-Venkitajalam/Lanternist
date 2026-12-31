@@ -1,0 +1,173 @@
+{
+  "film": "critwall",
+  "seed": 3587884532,
+  "step": "done",
+  "tries": {
+    "script": 2,
+    "review": 2,
+    "seen-list": 0,
+    "seen-harbour": 0,
+    "seen-stopped": 0
+  },
+  "takes": {
+    "harbour": [
+      {
+        "n": 1,
+        "hash": "72952a95cdc3-u9fvsb",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "stopped": [
+      {
+        "n": 1,
+        "hash": "72952a95cdc3-bena25",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "glass": [
+      {
+        "n": 1,
+        "hash": "72952a95cdc3-4t5cnn",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "wrong": [
+      {
+        "n": 1,
+        "hash": "72952a95cdc3-jizzox",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "72952a95cdc3-jizzox",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "below": [
+      {
+        "n": 1,
+        "hash": "72952a95cdc3-mj0e46",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "72952a95cdc3-mj0e46",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "four": [
+      {
+        "n": 1,
+        "hash": "72952a95cdc3-7zo87k",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "72952a95cdc3-7zo87k",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "list": [
+      {
+        "n": 1,
+        "hash": "72952a95cdc3-1guwv9o",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "72952a95cdc3-1woc3x0",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "72952a95cdc3-1woc3x0",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "counter": [
+      {
+        "n": 1,
+        "hash": "72952a95cdc3-zdzjfu",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "72952a95cdc3-zdzjfu",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "checks": [
+      {
+        "n": 1,
+        "hash": "72952a95cdc3-7vqoqc",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "72952a95cdc3-7vqoqc",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "leave": [
+      {
+        "n": 1,
+        "hash": "72952a95cdc3-303njv",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "72952a95cdc3-303njv",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "glass": "72952a95cdc3-4t5cnn",
+    "wrong": "72952a95cdc3-jizzox",
+    "below": "72952a95cdc3-mj0e46",
+    "four": "72952a95cdc3-7zo87k",
+    "whole": "72952a95cdc3-1woc3x0",
+    "counter": "72952a95cdc3-zdzjfu",
+    "checks": "72952a95cdc3-7vqoqc",
+    "leave": "72952a95cdc3-303njv",
+    "harbour": "72952a95cdc3-u9fvsb",
+    "stopped": "72952a95cdc3-bena25",
+    "list": "72952a95cdc3-1guwv9o"
+  },
+  "results": [],
+  "let": [],
+  "kind": "poster",
+  "concept": "night-boat",
+  "draft": "ad8282aa9860",
+  "weakest": {
+    "list": "bars only → a darker sky behind it",
+    "harbour": "slow → another sign on the water",
+    "stopped": "small → the sky at dusk instead"
+  },
+  "reviewed": "ad8282aa9860",
+  "known": [
+    "list: bars only",
+    "harbour: slow",
+    "stopped: small"
+  ]
+}

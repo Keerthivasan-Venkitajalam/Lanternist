@@ -173,7 +173,7 @@ export async function tell(film: Film, s: State, data: Data, why?: string): Prom
 /** Three moments of a scene: when it has begun, when it happens, and when it is over. */
 const moments = (x: { seconds: number; says: { at: number }[] }) => {
   const turn = x.says[1]?.at ?? x.seconds * 0.4;
-  return [Math.min(1, x.seconds * 0.2), Math.min(x.seconds - 1, turn + 1.3), x.seconds - (x.seconds > 4 ? 0.7 : 0.4)];
+  return [Math.min(1.5, x.seconds * 0.25), Math.min(x.seconds - 1, turn + 1.3), x.seconds - (x.seconds > 4 ? 0.7 : 0.4)];
 };
 export async function stills(film: Film, s: State, data: Data, why?: string): Promise<Answer> {
   const ch = data.change,

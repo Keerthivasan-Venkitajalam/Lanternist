@@ -1,6 +1,6 @@
 {
   "name": "lanternist",
-  "version": "0.1.0",
+  "version": "0.2.0",
   "description": "An MCP server that makes a film about your project. It thinks in steps, checks every picture, and keeps the evidence.",
   "keywords": [
     "mcp",

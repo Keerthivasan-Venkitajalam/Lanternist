@@ -1,0 +1,50 @@
+{
+  "ideas": [
+    {
+      "id": "night-boat",
+      "sentence": "The web page of a rowing club wants to sail by night; the pilot measures its lights and one sentence is too dark to be let out",
+      "best": "Below the waterline of the page lie its real measured colours"
+    },
+    {
+      "id": "customs",
+      "sentence": "A page travels by train to its readers and at the border somebody measures every word before it may pass",
+      "best": "A pair of scales as tall as a tower tips under one grey sentence"
+    },
+    {
+      "id": "tower",
+      "sentence": "Four controllers in a tower watch one page take off and only believe what an instrument shows them",
+      "best": "Four runways light up, one for each controller"
+    }
+  ],
+  "pick": "night-boat",
+  "why": "The page of the case is about rowing on a dark river, and what is measured is light",
+  "stops": [
+    {
+      "picture": "the harbour gate",
+      "means": "a remark without a measurement"
+    },
+    {
+      "picture": "the scales",
+      "means": "the contrast that is measured"
+    },
+    {
+      "picture": "below the water",
+      "means": "the list of findings"
+    },
+    {
+      "picture": "four ways",
+      "means": "the four reviewers"
+    }
+  ],
+  "breaks": "A ship is stopped by its harbour master; critwall stops nobody, it only hands over a list",
+  "aspect": "16:9",
+  "journey": "sea",
+  "palette": "riviera",
+  "press": "stone",
+  "letters": "Big Shoulders",
+  "traveller": {
+    "kind": "paper",
+    "file": "club.png",
+    "is": "the page of the rowing club, as it is in the browser"
+  }
+}

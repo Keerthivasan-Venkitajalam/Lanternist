@@ -1,0 +1,85 @@
+{
+  "chords": [
+    1,
+    1,
+    4,
+    5,
+    6,
+    4,
+    2,
+    5
+  ],
+  "scenes": {
+    "harbour": {
+      "play": [
+        "flute"
+      ],
+      "energy": 1
+    },
+    "stopped": {
+      "play": [
+        "pluck"
+      ],
+      "energy": 1
+    },
+    "glass": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 2
+    },
+    "wrong": {
+      "play": [
+        "reed"
+      ],
+      "energy": 1,
+      "off": true
+    },
+    "below": {
+      "play": [
+        "kalimba"
+      ],
+      "energy": 2
+    },
+    "four": {
+      "play": [
+        "strings"
+      ],
+      "energy": 2
+    },
+    "list": {
+      "play": [
+        "rhodes"
+      ],
+      "energy": 2
+    },
+    "whole": {
+      "play": [
+        "flute",
+        "pluck",
+        "marimba"
+      ],
+      "energy": 3
+    },
+    "counter": {
+      "play": [
+        "pluck"
+      ],
+      "energy": 2
+    },
+    "checks": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 2
+    },
+    "leave": {
+      "play": [
+        "flute",
+        "pluck",
+        "marimba"
+      ],
+      "energy": 3
+    }
+  }
+}

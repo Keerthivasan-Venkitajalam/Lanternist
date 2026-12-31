@@ -2,11 +2,11 @@
 
 Read the CODE, not only the README. Then run the project, or its tests, and save real output under `film/research/`. You can quote those files too, if their first line is the command: `$ npm test`.
 
-Find the one rule that decides. Say it without the name of a category. "A reverse proxy" is wrong. "When the server runs out of time, visitors take a number" is right.
+Find the one rule that decides. Say it without the name of a category. "An event counter" is wrong. "Two signals closer than 80 milliseconds are one press, because the metal still shakes" is right.
 
 Then find the person. Who opens the file, signs the paper, hears the page, gets the blame? If the project can be run, run it on one input that such a person would have, and save what goes in and what comes out: text under `film/research`, pictures under `film/assets`. A film that shows the same thing before and after, for somebody, needs nothing else.
 
-Look for a gift: one real case in the data, the tests or the output that is already a picture and that a stranger can follow in ten seconds. A network that guesses the results of programs was filmed as a cook who imagines a pie, because one of its real test programs shared apples among pies.
+Look for a gift: one real case in the data, the tests or the output that is already a picture and that a stranger can follow in ten seconds. A library that writes invoices was filmed as one invoice on a night train, because one country really asks it for a telephone number and the next one for a product number for coffee.
 
 Look for the reason why somebody should care NOW: a law with a date, a cost, a number of people it happens to. Most projects say it somewhere. It is a fact like the others, with its sentence in a file.
 

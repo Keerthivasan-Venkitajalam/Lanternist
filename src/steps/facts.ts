@@ -184,7 +184,7 @@ export function checkFacts(project: string, f: Facts): Fault[] {
     c &&
     (wordsOf(m.decision).length < 8 || (/^\W*(it|this|an?|the [\w-]+) (is|are)?\b/i.test(m.decision.slice(0, c.index)) && wordsOf(m.decision).length < 12))
   )
-    out.push(fault('mechanism.decision', `"${c[0]}" is the name of a category`, 'Say what happens: "when time runs out, visitors take a number"'));
+    out.push(fault('mechanism.decision', `"${c[0]}" is the name of a category`, 'Say what happens: "two signals closer than 80 ms are one press"'));
   if (f.whole.main && !f.whole.can.includes(f.whole.main))
     out.push(
       fault(

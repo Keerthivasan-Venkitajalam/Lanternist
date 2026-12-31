@@ -1,6 +1,6 @@
 // The ready pictures of a poster film. Each takes data and gives a poster that moves. t counts from the start of its scene.
 import * as THREE from 'three';
-import { giant } from './giants.ts';
+import { PRINTS, giant } from './giants.ts';
 import {
   PAPER,
   TAU,
@@ -175,6 +175,12 @@ const giantPlate: Make<{ thing: GiantName; print?: string; at?: number; note?: {
   if (s.journey === 'sea') {
     // It stands on a raft of planks, not on the water.
     for (let i = 0; i < 5; i++) g.add(mesh(box(2, 0.12, 0.36), s.t.wood(), me.position.x, 0.02, 1.7 + i * 0.4));
+  }
+  if (d.print && !PRINTS.has(d.thing)) {
+    // Nothing can be written on this one. Then the words stand on a sign beside it.
+    const q = s.t.sign(d.print, undefined, s.p.accent, s.tall ? 3.6 : 5.4);
+    q.position.set(s.tall ? side + b.wide * 0.3 + 0.4 : side - b.wide / 2 - 4.4, s.tall ? 2.6 : 3.4, s.tall ? 0.4 : -3);
+    g.add(q);
   }
   const folk = [0, 1].map((i) => {
     const q = s.t.person(i);
@@ -491,7 +497,7 @@ const load: Make<{ things: { thing?: (typeof LOADS)[number]; name: string; value
     place: (t) => {
       const q = ease(t, first - 0.9, first + 0.6),
         z = ease(t, 0, s.len);
-      me.position.set(mix(0.2, s.tall ? 2.6 : 3.7, q), 0.02, mix(1.35, 1.3, q));
+      me.position.set(mix(0.2, s.tall ? 2.05 : 3.7, q), 0.02, mix(1.35, 1.3, q));
       me.rotation.set(0, mix(0.03, -0.32, q), 0);
       for (const i of items) {
         i.o.position.y = i.y + (1 - fall(t, i.at, 0.4)) * 5;
@@ -1025,8 +1031,8 @@ const points: Make<{ ways: { name: string; line?: string }[]; code?: string; at?
       return w;
     }),
     signs = ends.map((e) => {
-      const q = s.t.sign(e.name, e.line, e.colour, n > 5 ? 7.6 : s.tall ? 8 : 9);
-      q.position.set(e.x * 0.98, 5.4, e.z - 2.5);
+      const q = s.t.sign(e.name, e.line, e.colour, s.tall ? (n > 5 ? 7.6 : 8) : n > 5 ? 9 : n > 4 ? 10.4 : 12.5);
+      q.position.set(e.x * 0.98, s.tall ? 5.4 : 5.8, e.z - 2.5);
       return q;
     }),
     small = s.journey === 'sea' ? 0.62 : s.journey === 'air' ? 0.8 : 1,
@@ -1069,7 +1075,7 @@ const points: Make<{ ways: { name: string; line?: string }[]; code?: string; at?
         cam: {
           eye: [mix(-2.2, 0, q), mix(5.2, s.tall ? 19.5 : 15.5, q) + ease(t, go + 2, s.len) * 1.6, mix(30, s.tall ? 22.5 : 19, q)],
           look: [0, mix(1.6, 0.6, q), mix(4, -15.5, q) + (d.name ? 3 : 0)],
-          fov: s.tall ? 47 : 40,
+          fov: (s.tall ? 47 : 40) + (d.name ? 7 * q : 0),
         },
         sun: [-0.2, 0.7, 0.5],
         haze: sky.inks[1],
@@ -1086,7 +1092,8 @@ const points: Make<{ ways: { name: string; line?: string }[]; code?: string; at?
         z = Math.min(s.tall ? 26 : 38, (w - 60) / (Math.max(...L.map((l) => l.length)) * 0.6)),
         h = 44 + L.length * z * 1.55,
         x = s.tall ? (s.W - w) / 2 : 80,
-        y = 1080 - 62 - h;
+        // Above the name of the poster, if it has one.
+        y = 1080 - 62 - h - (d.name ? (s.tall ? 178 : 140) : 0);
       let used = 0;
       const shown = Math.floor((t - 0.5) * 95);
       c.save();
@@ -1233,7 +1240,8 @@ const compare: Make<{ says: { label: string; value: string }; real: { label: str
   v.rotation.y = Math.PI / 2;
   v.position.set(20, s.journey === 'air' ? 2.4 : -0.9, -6.4);
   g.add(me, red, lamp, v);
-  const a = (d.at ?? s.say(Math.min(2, s.lines))) + 0.2,
+  // The empty night before the card lasts four seconds at most, however long the first sentence is.
+  const a = Math.min((d.at ?? s.say(Math.min(2, s.lines))) + 0.2, d.at ? 99 : 4),
     b = s.lines > 2 ? s.say(3) : a + 1.6,
     go = s.lines > 3 ? s.say(4) : Math.max(b + 1.2, s.len - 2.6),
     sky = s.sky(d.sky, 'night', { disc: [0.8, 0.8, 0.045], halo: 0.5 });
@@ -1394,7 +1402,10 @@ const counter: Make<{ screens: { file: string; at?: number }[]; sign?: string }>
     place: (t) => {
       view.redo(t);
       const q = ease(t, 0.1, 2),
-        far = Math.max((H + (d.sign ? 3.6 : 2.6)) / (2 * Math.tan((41 * Math.PI) / 360)), (W + 1) / (2 * Math.tan((41 * Math.PI) / 360) * (s.W / 1080)));
+        far = Math.max(
+          ((H + (d.sign ? 3.6 : 2.6)) * (d.name ? 1.2 : 1)) / (2 * Math.tan((41 * Math.PI) / 360)),
+          (W + 1) / (2 * Math.tan((41 * Math.PI) / 360) * (s.W / 1080)),
+        );
       me.position.set(mix(-W / 2 - 1, -W / 2 + 0.75, q), y0 - 0.89 + hop(t, 1 - q), 1.05);
       return {
         cam: {

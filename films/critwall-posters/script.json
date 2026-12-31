@@ -1,0 +1,629 @@
+{
+  "title": "Too dark to read",
+  "bpm": 98,
+  "silent": "A page can look fine and still have a sentence some readers cannot read. critwall measures a web page and hands back one ranked list of fixes.",
+  "scenes": [
+    {
+      "id": "harbour",
+      "beats": 12,
+      "job": "open",
+      "sees": "It travels through open country past the signs ROWERS",
+      "changes": "Along with it, out in the open; 0 to 3 signs come up and go by",
+      "says": [
+        {
+          "at": 0.9,
+          "text": "A rowing club puts out a page before dawn."
+        },
+        {
+          "at": 4.05,
+          "text": "It says that new rowers are welcome."
+        }
+      ],
+      "words": [
+        {
+          "text": "BEFORE DAWN",
+          "from": 0.3,
+          "to": 7.346938775510204,
+          "role": "title"
+        },
+        {
+          "text": "A club page looks for new rowers",
+          "from": 0.45,
+          "to": 7.346938775510204,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0,
+          "sound": "waves",
+          "loud": 0.8,
+          "long": 6
+        },
+        {
+          "at": 0.2,
+          "sound": "wind",
+          "loud": 0.4,
+          "long": 4
+        }
+      ]
+    },
+    {
+      "id": "stopped",
+      "beats": 10,
+      "job": "break",
+      "link": "but the welcome cannot be read by everyone",
+      "sees": "The way over the border under the sign LOOKS FINE: people pass, then the barrier falls in front of the traveller",
+      "changes": "A border",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Everybody says it looks fine."
+        },
+        {
+          "at": 2.63,
+          "text": "But some of them could not read the welcome."
+        }
+      ],
+      "words": [
+        {
+          "text": "NOBODY CAME",
+          "from": 0.3,
+          "to": 6.122448979591837,
+          "role": "title"
+        },
+        {
+          "text": "One sentence was too dark",
+          "from": 0.45,
+          "to": 6.122448979591837,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.88,
+          "sound": "whoosh",
+          "loud": 0.6,
+          "long": 0.5
+        },
+        {
+          "at": 3.3,
+          "sound": "thud",
+          "loud": 1
+        },
+        {
+          "at": 3.3,
+          "sound": "metal",
+          "loud": 0.8
+        }
+      ]
+    },
+    {
+      "id": "glass",
+      "beats": 12,
+      "job": "name",
+      "link": "so somebody has to measure it",
+      "sees": "A glass as tall as a tower against the sun, on it \"critwall\": a magnifying glass, the words is seen through it",
+      "changes": "One thing as tall as a tower, and something happens to it at sentence 2",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "So critwall looks at it.",
+          "fact": [
+            "rule"
+          ]
+        },
+        {
+          "at": 2.03,
+          "text": "It measures a web page with four reviewers and hands back one list of fixes.",
+          "fact": [
+            "finding",
+            "four"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "CRITWALL",
+          "from": 0.3,
+          "to": 7.346938775510204,
+          "role": "title"
+        },
+        {
+          "text": "No measurement, no remark",
+          "from": 0.45,
+          "to": 7.346938775510204,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.03,
+          "sound": "chime",
+          "loud": 0.5,
+          "pitch": 2
+        }
+      ]
+    },
+    {
+      "id": "wrong",
+      "beats": 14,
+      "job": "turn",
+      "link": "so the sentence is held back with its number",
+      "sees": "The traveller stays behind on the platform; a paper beside it says 2.89 : 1 against 4.5 : 1",
+      "changes": "The wrong one stays behind",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "The welcome stays behind.",
+          "fact": [
+            "finding"
+          ]
+        },
+        {
+          "at": 2.19,
+          "text": "Its contrast is two point eight nine to one.",
+          "fact": [
+            "lead"
+          ]
+        },
+        {
+          "at": 5,
+          "text": "Four and a half is where reading begins.",
+          "fact": [
+            "limit"
+          ]
+        }
+      ],
+      "words": [],
+      "cues": [
+        {
+          "at": 2.39,
+          "sound": "paper",
+          "loud": 0.7
+        },
+        {
+          "at": 5,
+          "sound": "thud",
+          "loud": 0.8
+        },
+        {
+          "at": 5.05,
+          "sound": "wrong",
+          "loud": 0.8
+        },
+        {
+          "at": 6.2,
+          "sound": "horn",
+          "loud": 0.4
+        },
+        {
+          "at": 7,
+          "sound": "waves",
+          "loud": 0.4,
+          "long": 4
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "below",
+      "beats": 13,
+      "job": "turn",
+      "link": "so what was measured has to be shown",
+      "sees": "The page stands in the sea like an iceberg; then the lens dives and the real lines of run.txt lie below the surface",
+      "changes": "Something stands on the water; at sentence 2 the lens dives, and below the line lies what is really in it",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Above the water, a page like any other."
+        },
+        {
+          "at": 3.23,
+          "text": "Below it lies what was measured, and the colour that puts it right.",
+          "fact": [
+            "finding",
+            "fix"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "UNDER THE PAGE",
+          "from": 0.3,
+          "to": 7.959183673469388,
+          "role": "title"
+        },
+        {
+          "text": "The element, the number, the limit, the change",
+          "from": 0.45,
+          "to": 7.959183673469388,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.1,
+          "sound": "waves",
+          "loud": 0.6,
+          "long": 4
+        },
+        {
+          "at": 3.03,
+          "sound": "drop",
+          "loud": 0.8,
+          "times": 4,
+          "every": 0.22
+        },
+        {
+          "at": 3.23,
+          "sound": "whoosh",
+          "loud": 0.8,
+          "long": 1.6,
+          "pitch": 0.6
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "four",
+      "beats": 14,
+      "job": "part",
+      "link": "so four of them go out, each on its own way",
+      "sees": "The way splits: from one line run coloured lines to AESTHETIC, UX FLOW, ACCESSIBILITY, PERSONA, and one departs on each",
+      "changes": "One line becomes many: the points are set at sentence 2 and the lines run on in their colours to 2 to 7 signs; at sentence 3 everything drives off",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "One address goes in.",
+          "fact": [
+            "four"
+          ]
+        },
+        {
+          "at": 1.91,
+          "text": "Four reviewers set out.",
+          "fact": [
+            "four"
+          ]
+        },
+        {
+          "at": 3.51,
+          "text": "Each measures on its own, and they check each other.",
+          "fact": [
+            "four",
+            "contradicted",
+            "finding"
+          ]
+        }
+      ],
+      "words": [],
+      "cues": [
+        {
+          "at": 0.5,
+          "sound": "key",
+          "loud": 0.35,
+          "times": 12,
+          "every": 0.08
+        },
+        {
+          "at": 2.41,
+          "sound": "switch",
+          "loud": 0.9
+        },
+        {
+          "at": 2.71,
+          "sound": "metal",
+          "loud": 0.9,
+          "pitch": 0.6
+        },
+        {
+          "at": 3.01,
+          "sound": "tick",
+          "loud": 0.6,
+          "times": 4,
+          "every": 0.14
+        },
+        {
+          "at": 3.61,
+          "sound": "horn",
+          "loud": 0.7
+        },
+        {
+          "at": 4.41,
+          "sound": "waves",
+          "loud": 0.7,
+          "long": 4
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "list",
+      "beats": 10,
+      "job": "part",
+      "link": "so sixteen findings come back in one order",
+      "sees": "A skyline at dusk whose towers are real numbers: STOPS SOMEONE, SLOWS THEM, WORTH A LOOK",
+      "changes": "A town that grows out of the ground",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "They come back with one list, and what stops people stands first.",
+          "fact": [
+            "list",
+            "count",
+            "finding"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "16 FINDINGS",
+          "from": 0.3,
+          "to": 6.122448979591837,
+          "role": "title"
+        },
+        {
+          "text": "The three that stop someone come first",
+          "from": 0.45,
+          "to": 6.122448979591837,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.3,
+          "sound": "wood",
+          "loud": 0.5,
+          "times": 5,
+          "every": 0.09,
+          "pitch": 0.8
+        },
+        {
+          "at": 1.22,
+          "sound": "wood",
+          "loud": 0.5,
+          "times": 5,
+          "every": 0.09,
+          "pitch": 0.9
+        },
+        {
+          "at": 2.14,
+          "sound": "wood",
+          "loud": 0.5,
+          "times": 5,
+          "every": 0.09,
+          "pitch": 1
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "whole",
+      "beats": 12,
+      "job": "whole",
+      "link": "so it fits wherever the work is done",
+      "sees": "The posters of the film so far hang side by side on a tiled wall, and the traveller walks past them",
+      "changes": "All posters so far hang side by side on the wall, and the traveller walks past",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "It runs from a terminal, or a coding agent asks it.",
+          "fact": [
+            "agent"
+          ]
+        },
+        {
+          "at": 3.91,
+          "text": "Nothing leaves your computer.",
+          "fact": [
+            "private"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "ONE LIST",
+          "from": 0.3,
+          "to": 7.346938775510204,
+          "role": "title"
+        },
+        {
+          "text": "In a browser, a terminal or a coding agent",
+          "from": 0.45,
+          "to": 7.346938775510204,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.3,
+          "sound": "wood",
+          "loud": 0.35,
+          "times": 9,
+          "every": 0.42
+        }
+      ]
+    },
+    {
+      "id": "counter",
+      "beats": 12,
+      "job": "proof",
+      "link": "so the list can be worked off and checked",
+      "sees": "The real program at work behind the brass counter: report.png, again.png",
+      "changes": "The real program behind the glass of a booking office: 1 to 6 pictures from film/assets, one after the other with your sentences",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "This is the report, with every place marked."
+        },
+        {
+          "at": 3.45,
+          "text": "After the repair the next one says what is fixed.",
+          "fact": [
+            "again"
+          ]
+        }
+      ],
+      "words": [],
+      "cues": [
+        {
+          "at": 0.4,
+          "sound": "metal",
+          "loud": 0.4,
+          "pitch": 3
+        },
+        {
+          "at": 3.45,
+          "sound": "clack",
+          "loud": 0.5
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "checks",
+      "beats": 15,
+      "job": "proof",
+      "link": "but why believe it",
+      "sees": "A hammer goes along the wheels and strikes each one: 75 CHECKS, 142 FAULTS, 52 FOUND, 35 FOUND",
+      "changes": "Somebody walks along the wheels and strikes each one with a hammer; it rings",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Struck like a wheel, on a hundred and forty-two planted faults.",
+          "fact": [
+            "bench"
+          ]
+        },
+        {
+          "at": 4.71,
+          "text": "It found fifty-two, the usual checker thirty-five.",
+          "fact": [
+            "bench"
+          ]
+        }
+      ],
+      "words": [],
+      "cues": [
+        {
+          "at": 0.85,
+          "sound": "ring",
+          "loud": 0.8,
+          "pitch": 1
+        },
+        {
+          "at": 2.35,
+          "sound": "ring",
+          "loud": 0.8,
+          "pitch": 1.189207115002721
+        },
+        {
+          "at": 3.85,
+          "sound": "ring",
+          "loud": 0.8,
+          "pitch": 1.4983070768766815
+        },
+        {
+          "at": 5.35,
+          "sound": "ring",
+          "loud": 0.8,
+          "pitch": 1.5874010519681994
+        }
+      ]
+    },
+    {
+      "id": "leave",
+      "beats": 12,
+      "job": "return",
+      "link": "so the page sails after all",
+      "sees": "It leaves along its way into the sun under fireworks, and the name stands large above it",
+      "changes": "The end: it leaves with fireworks, and over it stand the name, one line, how to begin and the address",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "The welcome is bright enough now."
+        },
+        {
+          "at": 2.28,
+          "text": "The boat goes out."
+        }
+      ],
+      "words": [
+        {
+          "text": "critwall",
+          "from": 0.4,
+          "to": 7.346938775510204,
+          "role": "title"
+        },
+        {
+          "text": "Measures a web page and hands back one list of fixes",
+          "from": 0.4,
+          "to": 7.346938775510204,
+          "role": "line"
+        },
+        {
+          "text": "npx critwall https://example.org",
+          "from": 0.4,
+          "to": 7.346938775510204,
+          "role": "code"
+        },
+        {
+          "text": "github.com/Keerthivasan-Venkitajalam/critwall",
+          "from": 0.4,
+          "to": 7.346938775510204,
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.8,
+          "sound": "horn",
+          "loud": 0.8
+        },
+        {
+          "at": 1.6,
+          "sound": "waves",
+          "loud": 0.8,
+          "long": 4
+        },
+        {
+          "at": 1.1,
+          "sound": "burst",
+          "loud": 0.8,
+          "pan": -0.4
+        },
+        {
+          "at": 1.8,
+          "sound": "burst",
+          "loud": 0.7200000000000001,
+          "pan": 0
+        },
+        {
+          "at": 2.7,
+          "sound": "burst",
+          "loud": 0.64,
+          "pan": 0.4
+        },
+        {
+          "at": 3.5,
+          "sound": "burst",
+          "loud": 0.56,
+          "pan": -0.4
+        },
+        {
+          "at": 4.2,
+          "sound": "burst",
+          "loud": 0.48000000000000004,
+          "pan": 0
+        },
+        {
+          "at": 5.1,
+          "sound": "burst",
+          "loud": 0.4,
+          "pan": 0.4
+        }
+      ]
+    }
+  ]
+}

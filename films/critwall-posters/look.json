@@ -1,0 +1,58 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "poster",
+  "poster": {
+    "journey": "sea",
+    "palette": "riviera",
+    "press": "stone",
+    "traveller": {
+      "kind": "paper",
+      "file": "club.png"
+    }
+  },
+  "colours": {
+    "iron": "#1d5a63",
+    "brass": "#eda94c",
+    "red": "#ee6a3c",
+    "wood": "#a8602f",
+    "body": "#1d7f86",
+    "gold": "#ffcf7a"
+  },
+  "ink": "#07404e",
+  "quiet": "#1d5a63",
+  "accent": "#ee6a3c",
+  "ground": "#f7ecd4",
+  "fonts": {
+    "head": "Big Shoulders",
+    "body": "Jost",
+    "code": "Courier Prime"
+  },
+  "light": "studio",
+  "room": {
+    "kind": "none",
+    "colour": "#f7ecd4"
+  },
+  "materials": [
+    "printing ink",
+    "paper"
+  ],
+  "hero": "the page of the rowing club, as it is in the browser, on its way",
+  "rule": "Below the waterline of the page lie its real measured colours",
+  "instruments": [
+    "flute",
+    "pluck",
+    "marimba",
+    "reed",
+    "kalimba",
+    "strings",
+    "rhodes"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "major"
+  },
+  "way": {
+    "music": "theme"
+  }
+}
