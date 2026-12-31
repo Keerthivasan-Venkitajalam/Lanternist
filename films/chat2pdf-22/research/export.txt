@@ -1,0 +1,137 @@
+$ npx vitest run film/research/run.test.ts
+title: Softmax, charts and a quick literature check
+nodes in the chat data: 17; messages in the exported branch: 6
+redacted 2: My key is [hidden secret] and password = "[hidden secret]"
+
+Softmax, charts and a quick literature check
+============================================
+
+ChatGPT · gpt-5 · https://chatgpt.com/c/68ee1d2a-1111-4c2b-9a77-0f0f0f0f0f0f
+
+You:
+
+Explain the softmax function and check my code *please*:
+
+```python
+def softmax(z):
+    return np.exp(z) / np.exp(z).sum()
+```
+
+Is it numerically stable?
+
+
+ChatGPT:
+
+[Thought for 9s]
+**Recalling the definition**
+
+Softmax maps logits to a probability simplex. Overflow happens for large logits.
+
+**Checking stability**
+
+Subtract the max before exponentiating.
+
+## What softmax does
+
+For logits \( z \in \mathbb{R}^n \), softmax returns \( \sigma(z)_i = \frac{e^{z_i}}{\sum_j e^{z_j}} \). The outputs are **positive** and *sum to 1*, so they form a probability distribution. 🎯
+
+\[
+\sigma(z)_i = \frac{e^{z_i - \max_k z_k}}{\sum_{j=1}^{n} e^{z_j - \max_k z_k}}
+\]
+
+### Is your version stable?
+
+No. `np.exp(1000)` overflows to `inf`, so you get `nan`. The fix:
+
+1. Subtract the maximum logit first.
+2. Exponentiate.
+   - this keeps every exponent \( \le 0 \)
+   - so values stay in \( (0, 1] \)
+3. Normalise.
+
+```python
+import numpy as np
+
+def softmax(z: np.ndarray) -> np.ndarray:
+    """Numerically stable softmax."""
+    shifted = z - np.max(z, axis=-1, keepdims=True)
+    e = np.exp(shifted)
+    return e / e.sum(axis=-1, keepdims=True)
+```
+
+| Input | Naive | Stable |
+|:--|:-:|--:|
+| `[1, 2, 3]` | ✅ correct | ✅ correct |
+| `[1000, 1001]` | ❌ `nan` | ✅ `[0.269, 0.731]` |
+| `[-1e9, 0]` | ✅ | ✅ |
+
+> **Tip:** the same trick gives the *log-sum-exp*: \( \log \sum_j e^{z_j} = m + \log \sum_j e^{z_j - m} \).
+
+- [x] Subtract the max
+- [ ] Use `scipy.special.softmax` in production
+
+A boxed result: \[ \boxed{\sum_i \sigma(z)_i = 1} \] and an unusual macro \( \weirdmacro{x} \) that has no Typst equivalent. It costs $5 and $10, which is not math.
+
+See the [NumPy docs](https://numpy.org/doc/stable/) for details. ([numpy.org](https://numpy.org/doc/stable/reference/generated/numpy.exp.html))
+
+---
+
+That's it!
+
+Sources:
+  1. numpy.exp — NumPy Manual (numpy.org) https://numpy.org/doc/stable/reference/generated/numpy.exp.html
+
+
+You:
+
+[Image: loss.png]
+
+Here is my loss curve and the paper I'm following. Plot softmax for logits from -3 to 3, please. Also, a line in Tamil: வணக்கம் உலகம் and Chinese: 你好，世界.
+
+[Attachment: attention-is-all-you-need.pdf, 2.1 MB]
+
+
+ChatGPT:
+
+[Code interpreter]
+```python
+import numpy as np
+import matplotlib.pyplot as plt
+x = np.linspace(-3, 3, 200)
+plt.plot(x, np.exp(x) / (np.exp(x) + 1))
+plt.title('softmax(x, 0)')
+plt.show()
+```
+
+[Output]
+<<ImageDisplayed>>
+
+[Image: Chart]
+
+Here is the curve. It is the logistic function, the two-class case of softmax.
+
+வணக்கம்! Your Tamil greeting reads *“Hello, world”*. 你好，世界 means the same. 🌍
+
+[Softmax cheat sheet]
+# Softmax cheat sheet
+
+- Stable form: subtract the max
+- Gradient: \( \sigma_i (\delta_{ij} - \sigma_j) \)
+- Temperature \( T \): divide logits by \( T \)
+
+
+You:
+
+Who introduced the softmax name?
+Keep it short.
+
+
+ChatGPT:
+
+[Searched the web: softmax function name origin Bridle 1990]
+
+John S. Bridle coined the term *softmax* in 1989–1990. ([Wikipedia](https://en.wikipedia.org/wiki/Softmax_function)) The function itself goes back to Boltzmann.
+
+Sources:
+  1. Softmax function - Wikipedia (en.wikipedia.org) https://en.wikipedia.org/wiki/Softmax_function
+  2. Bridle (1990) Probabilistic interpretation of feedforward classification network outputs (link.springer.com) https://link.springer.com/chapter/10.1007/978-3-642-76153-9_28

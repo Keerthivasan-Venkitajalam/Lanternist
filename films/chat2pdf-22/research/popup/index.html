@@ -1,0 +1,202 @@
+<!doctype html>
+<html lang="en">
+  <head><script>globalThis.browser = globalThis.chrome = {
+  storage: { local: { get: async () => ({ consent: 1 }), set: async () => {} } },
+  tabs: { query: async () => [{ id: 1, title: 'Softmax, charts and a quick literature check', url: 'https://chatgpt.com/c/68ee1d2a-1111-4c2b-9a77-0f0f0f0f0f0f' }], get: async () => ({ id: 1, title: 'Softmax, charts and a quick literature check', url: 'https://chatgpt.com/c/68ee1d2a-1111-4c2b-9a77-0f0f0f0f0f0f' }),
+    sendMessage: async (id, m) => m.type === 'c2p:ping' ? { conversation: true, busy: false } : m.type === 'c2p:outline' ? { ok: true, title: 'Softmax, charts and a quick literature check', messages: [] } : { ok: true } },
+  runtime: { id: 'x', onMessage: { addListener() {} }, sendMessage: async () => ({}), getURL: (p) => p },
+  permissions: { contains: async () => true, request: async () => true }, commands: { getAll: async () => [] }, scripting: { executeScript: async () => [] },
+  i18n: { getUILanguage: () => 'en', getMessage: () => '' },
+};</script>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>Chat2PDF</title>
+    <script defer src="./popup.js"></script>
+  </head>
+  <body>
+    <form id="form">
+      <header>
+        <img src="./icon/48.png" alt="" width="34" height="34" />
+        <div class="title">
+          <h1>Chat2PDF <span id="site" class="badge"></span></h1>
+          <p id="chat">Looking for a conversation…</p>
+        </div>
+      </header>
+
+      <section id="consent" hidden>
+        <h2>Before your first export</h2>
+        <p>When you press Export, Chat2PDF reads the chat in this tab and its images, using the sign-in your browser already has for that site. To export several chats, it also reads the list of your chats.</p>
+        <p>It uses them for one thing: making the file you asked for. <b>This happens on your computer. Nothing is sent to us or to anyone else.</b></p>
+        <button type="button" id="agree">Agree and continue</button>
+        <a href="/privacy.html" target="_blank">Privacy policy</a>
+      </section>
+
+      <fieldset class="segmented two" id="scope" aria-label="What to export" hidden>
+        <label><input type="radio" name="scope" value="this" checked /><span>This chat</span></label>
+        <label><input type="radio" name="scope" value="many" /><span>Several chats</span></label>
+      </fieldset>
+      <div class="group" id="chats" hidden>
+        <input type="search" id="chats-search" placeholder="Search titles" aria-label="Search chat titles" autocomplete="off" spellcheck="false" />
+        <div class="picker">
+          <div class="picker-bar"><span id="chats-count"></span><button type="button" class="link" data-chats="all">Select all</button><button type="button" class="link" data-chats="none">Clear</button></div>
+          <ul id="chats-list" aria-label="Chats to export"></ul>
+          <button type="button" class="link more" id="chats-more" hidden>Load older chats</button>
+        </div>
+      </div>
+      <a id="archive" href="/archive.html" target="_blank" hidden><b>Export your whole history</b><span>Open the data export that ChatGPT or Claude emails you</span></a>
+
+      <div role="radiogroup" aria-label="Format">
+        <fieldset class="segmented four">
+          <label><input type="radio" name="format" value="pdf" checked /><span>PDF</span></label>
+          <label><input type="radio" name="format" value="docx" /><span>Word</span></label>
+          <label><input type="radio" name="format" value="html" /><span>Web page</span></label>
+          <label><input type="radio" name="format" value="markdown" /><span>Markdown</span></label>
+        </fieldset>
+        <fieldset class="chips">
+          <span>Data</span>
+          <label><input type="radio" name="format" value="json" /><span>JSON</span></label>
+          <label><input type="radio" name="format" value="txt" /><span>Plain text</span></label>
+        </fieldset>
+      </div>
+
+      <div class="group" data-formats="pdf docx html">
+        <fieldset class="looks" aria-label="Look">
+          <label><input type="radio" name="look" value="classic" checked /><span>Classic</span></label>
+          <label><input type="radio" name="look" value="studio" /><span>Studio</span></label>
+          <label><input type="radio" name="look" value="academic" /><span>Academic</span></label>
+          <label><input type="radio" name="look" value="editorial" /><span>Editorial</span></label>
+          <label><input type="radio" name="look" value="terminal" /><span>Terminal</span></label>
+        </fieldset>
+        <p id="look-help" class="looks-help" aria-live="polite"></p>
+        <div class="row" data-formats="pdf html">
+          <span>Appearance</span>
+          <fieldset class="segmented mini" aria-label="Appearance">
+            <label><input type="radio" name="theme" value="light" checked /><span>Light</span></label>
+            <label><input type="radio" name="theme" value="dark" /><span>Dark</span></label>
+          </fieldset>
+        </div>
+        <div class="row" data-formats="pdf docx">
+          <span>Paper</span>
+          <fieldset class="segmented mini three" aria-label="Paper size">
+            <label><input type="radio" name="paper" value="a4" checked /><span>A4</span></label>
+            <label><input type="radio" name="paper" value="us-letter" /><span>Letter</span></label>
+            <label title="Small pages that fill a phone screen, with no zooming."><input type="radio" name="paper" value="phone" /><span>Phone</span></label>
+          </fieldset>
+        </div>
+      </div>
+
+      <section data-formats="pdf docx html" aria-labelledby="reading-title">
+        <h2 id="reading-title">Reading comfort</h2>
+        <div class="group">
+          <label class="row">
+            <span>Style</span>
+            <select name="profile">
+              <option value="standard">Standard</option>
+              <option value="dyslexia">Dyslexia-friendly</option>
+              <option value="adhd">ADHD focus</option>
+              <option value="low-vision">Low vision</option>
+              <option value="visual-stress">Visual stress</option>
+              <option value="calm">Calm &amp; minimal</option>
+              <option value="custom">Custom</option>
+            </select>
+          </label>
+
+          <section id="preview" class="preview" aria-label="Preview of the look and the reading settings"></section>
+
+          <details id="adjust">
+            <summary class="row"><span>Customise</span><span class="chev" aria-hidden="true"></span></summary>
+            <label class="row">
+              <span>Font</span>
+              <select name="r.font">
+                <option value="inter">Inter</option>
+                <option value="lexend">Lexend</option>
+                <option value="atkinson">Atkinson Hyperlegible</option>
+                <option value="opendyslexic">OpenDyslexic</option>
+                <option value="libertinus">Libertinus Serif</option>
+              </select>
+            </label>
+            <label class="row">
+              <span>Page colour</span>
+              <select name="r.tint">
+                <option value="none">White</option>
+                <option value="cream">Cream</option>
+                <option value="blue">Soft blue</option>
+                <option value="mint">Mint</option>
+                <option value="peach">Peach</option>
+                <option value="lilac">Lilac</option>
+                <option value="grey">Soft grey</option>
+              </select>
+            </label>
+            <label class="row slider"><span>Text size</span><output data-for="r.size"></output>
+              <input type="range" name="r.size" min="0.8" max="2" step="0.05" /></label>
+            <label class="row slider"><span>Line spacing</span><output data-for="r.lineHeight"></output>
+              <input type="range" name="r.lineHeight" min="1.2" max="2.4" step="0.05" /></label>
+            <label class="row slider"><span>Letter spacing</span><output data-for="r.letterSpacing"></output>
+              <input type="range" name="r.letterSpacing" min="0" max="0.15" step="0.01" /></label>
+            <label class="row slider"><span>Word spacing</span><output data-for="r.wordSpacing"></output>
+              <input type="range" name="r.wordSpacing" min="80" max="200" step="5" /></label>
+            <label class="row"><span>Bold instead of italics</span><input type="checkbox" class="switch" name="r.boldEmphasis" /></label>
+            <label class="row"><span>Shorter lines</span><input type="checkbox" class="switch" name="r.shortLines" /></label>
+            <label class="row"><span>High contrast</span><input type="checkbox" class="switch" name="r.highContrast" /></label>
+            <label class="row"><span>Space between messages</span><input type="checkbox" class="switch" name="r.separateTurns" /></label>
+            <label class="row"><span>Minimal design</span><input type="checkbox" class="switch" name="r.minimal" /></label>
+            <label class="row" title="Some readers find this helps them keep their place; studies have not shown a general speed benefit."><span>Bold word beginnings</span><input type="checkbox" class="switch" name="r.wordAnchors" /></label>
+          </details>
+        </div>
+        <p id="profile-help" class="note"></p>
+      </section>
+
+      <h2>Include</h2>
+      <div class="group">
+        <label class="row one-chat">
+          <span>Messages</span>
+          <select name="messages">
+            <option value="all">All messages</option>
+            <option value="choose">Choose…</option>
+          </select>
+        </label>
+        <div id="picker" class="picker" hidden>
+          <div class="picker-bar"><span id="picker-count"></span><button type="button" class="link" data-pick="all">All</button><button type="button" class="link" data-pick="none">None</button></div>
+          <ul id="picker-list" aria-label="Messages to export"></ul>
+        </div>
+        <label class="row"><span>Your questions</span><input type="checkbox" class="switch" name="includeQuestions" /></label>
+        <label class="row"><span>Reasoning</span><input type="checkbox" class="switch" name="includeReasoning" /></label>
+        <label class="row"><span>Code, searches &amp; tool output</span><input type="checkbox" class="switch" name="includeToolCalls" /></label>
+        <label class="row"><span>Timestamps</span><input type="checkbox" class="switch" name="includeTimestamps" /></label>
+        <label class="row" data-formats="pdf docx html"><span>Draw diagrams</span><input type="checkbox" class="switch" name="renderDiagrams" /></label>
+        <label class="row" data-formats="pdf"><span>Contents page</span><input type="checkbox" class="switch" name="contents" /></label>
+        <label class="row" data-formats="pdf docx"><span>New page for each question</span><input type="checkbox" class="switch" name="pageBreaks" /></label>
+        <label class="row" title="API keys, tokens, private keys and passwords become [hidden secret]."><span>Hide passwords &amp; API keys</span><input type="checkbox" class="switch" name="hideSecrets" /></label>
+        <label class="row" data-formats="pdf"><span>Fonts for other scripts</span><input type="checkbox" class="switch" name="extraFonts" /></label>
+      </div>
+      <p class="note" data-formats="pdf">Fetches only a font file when a chat uses Tamil, Hindi, Chinese, Arabic and similar scripts.</p>
+      <p class="note many-only" data-formats="markdown">Several chats in Markdown make an Obsidian vault: unzip it and open the folder as a vault. Every chat is a note, linked from one home note.</p>
+
+      <div class="dock">
+        <div id="nudge" class="nudge" hidden>
+          <p>Chat2PDF is free and made by one person. If it helped, a rating helps others find it.</p>
+          <div class="nudge-actions">
+            <a id="rate" href="https://github.com/Keerthivasan-Venkitajalam/chat2pdf" target="_blank" rel="noopener">Rate Chat2PDF</a>
+            <a href="https://github.com/Keerthivasan-Venkitajalam/chat2pdf/issues/new" target="_blank" rel="noopener">Report a problem</a>
+            <button type="button" class="link" id="nudge-close" aria-label="Don't show again">Not now</button>
+          </div>
+        </div>
+        <div class="actions">
+          <button id="export" type="submit" disabled>Export PDF</button>
+          <button id="copy" type="button" class="secondary" disabled title="Copy the chat to paste into Google Docs, Notion, Word or an email">Copy</button>
+        </div>
+        <div class="more-actions one-chat" id="more-actions">
+          <button type="button" class="link" id="handoff" disabled title="Copies the chat as one compact message to paste into Claude, ChatGPT, Gemini or any assistant, to carry on there">Continue in another AI</button>
+          <span aria-hidden="true">·</span>
+          <button type="button" class="link" id="cite" disabled aria-expanded="false" aria-controls="cite-menu">Cite this chat</button>
+        </div>
+        <fieldset class="cite-menu" id="cite-menu" hidden aria-label="Copy a reference in this style"></fieldset>
+        <div id="status" class="status" hidden>
+          <div class="track"><div class="bar"></div></div>
+          <p class="msg" aria-live="polite"></p>
+        </div>
+        <footer>Processed on your device. Your chats never leave it.</footer>
+      </div>
+    </form>
+  </body>
+</html>

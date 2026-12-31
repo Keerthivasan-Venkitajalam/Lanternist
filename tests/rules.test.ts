@@ -266,12 +266,13 @@ describe('a script', () => {
     expect(
       says({ ...base, scenes: base.scenes.map((x, i) => (i === 4 ? { ...x, words: [{ ...x.words[0]!, text: 'BE-VAT · seller.vatId' }] } : x)) }),
     ).toContain('reads it as noise');
+    // What was never tested is a doubt nobody in the audience can do anything with.
     expect(
       says({
         ...base,
-        scenes: base.scenes.map((x) => ({ ...x, says: x.says.map((p) => ({ ...p, fact: p.fact?.filter((i) => !['who', 'fast'].includes(i)) ?? [] })) })),
+        scenes: base.scenes.map((x) => ({ ...x, says: x.says.map((p) => (p.fact?.includes('who') ? { ...p, text: 'The live sites are not tested.' } : p)) })),
       }),
-    ).toContain('never says what it does not do');
+    ).toContain('A doubt about the project');
     expect(
       says({
         ...base,

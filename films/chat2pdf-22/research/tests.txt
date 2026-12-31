@@ -1,0 +1,50 @@
+$ npx vitest run tests/parse.test.ts tests/redact.test.ts tests/formats.test.ts
+
+ RUN  v5.0.4 <project>
+
+ ❯ tests/formats.test.ts (23 tests | 4 failed) 329ms
+   ❯ Mermaid diagrams (6)
+     × PDF embeds the diagram, with a contents page 23ms
+     × PDF shows the source when diagrams are off 0ms
+   ❯ Word design (1)
+     × embeds Inter and JetBrains Mono and shows site and language logos 4ms
+   ❯ answers only and a page per question (3)
+     × starts every question after the first on a new page, in PDF and Word 42ms
+
+⎯⎯⎯⎯⎯⎯⎯ Failed Tests 4 ⎯⎯⎯⎯⎯⎯⎯
+
+ FAIL  tests/formats.test.ts > Mermaid diagrams > PDF embeds the diagram, with a contents page
+ FAIL  tests/formats.test.ts > Mermaid diagrams > PDF shows the source when diagrams are off
+ FAIL  tests/formats.test.ts > answers only and a page per question > starts every question after the first on a new page, in PDF and Word
+Error: ENOENT: no such file or directory, scandir '<project>\public\fonts'
+ ❯ make tests/helpers.ts:21:19
+     19|     const wasm = readFileSync(join(ROOT, 'node_modules/@myriaddreamin/…
+     20|     const dir = join(ROOT, 'public', 'fonts');
+     21|     const fonts = readdirSync(dir)
+       |                   ^
+     22|       .filter((f) => /\.(ttf|otf)$/.test(f))
+     23|       .map((f) => new Uint8Array(readFileSync(join(dir, f))));
+ ❯ nodeCompiler tests/helpers.ts:30:16
+ ❯ tests/formats.test.ts:168:63
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[1/4]⎯
+
+ FAIL  tests/formats.test.ts > Word design > embeds Inter and JetBrains Mono and shows site and language logos
+Error: ENOENT: no such file or directory, open '<project>\public\fonts\Inter-Regular.ttf'
+ ❯ font tests/formats.test.ts:202:51
+    200| describe('Word design', () => {
+    201|   it('embeds Inter and JetBrains Mono and shows site and language logo…
+    202|     const font = (name: string) => new Uint8Array(readFileSync(join(RO…
+       |                                                   ^
+    203|     const conv = chatgpt();
+    204|     const { bytes } = await renderDocx(conv, opts(), {
+ ❯ tests/formats.test.ts:205:29
+
+⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯⎯[2/4]⎯
+
+
+ Test Files  1 failed | 2 passed (3)
+      Tests  4 failed | 38 passed (42)
+   Start at  04:45:38
+   Duration  10.00s (import 90%, transform 6%, tests 3%)
+

@@ -1,0 +1,40 @@
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { dirname, join, resolve } from 'node:path';
+import { readFileSync, writeFileSync, readdirSync } from 'node:fs';
+import { chromium } from '../../../kit3/node_modules/playwright-core/index.mjs';
+const lib = dirname(fileURLToPath(import.meta.url)), film = resolve(lib, '..'), root = resolve(film, '..');
+const NM = '<home>/Downloads/Chat2pdf/node_modules';
+const { rolldown } = await import(pathToFileURL(`${NM}/rolldown/dist/index.mjs`).href);
+const consent = { name: 'consent', resolveId: (s) => (s === '@/consent' ? '\0consent' : null), load: (i) => (i === '\0consent' ? 'export const hasConsent=async()=>true; export const giveConsent=async()=>{};' : null) };
+const b = await rolldown({ input: join(root, 'src/entrypoints/popup/main.ts'), platform: 'browser', tsconfig: false, plugins: [consent],
+  resolve: { modules: ['node_modules', NM], alias: { 'wxt/browser': join(lib, 'stub.ts'), '#imports': join(lib, 'stub.ts'), '@': join(root, 'src') } },
+  transform: { define: { 'import.meta.env': '{}' } }, moduleTypes: { '.css': 'empty' }, logLevel: 'warn' });
+const { output } = await b.generate({ format: 'iife', codeSplitting: false });
+const js = output[0].code;
+const css = readFileSync(join(root, 'src/entrypoints/popup/style.css'), 'utf8');
+const looks = readFileSync(join(root, 'src/ui/looks.css'), 'utf8');
+const face = (fam, w, f) => `@font-face{font-family:"${fam}";font-weight:${w};src:url(data:font/ttf;base64,${readFileSync(join(film, 'fonts', f)).toString('base64')})}`;
+const fonts = face('Inter', 400, 'Inter-Regular.ttf') + face('Inter', 500, 'Inter-Medium.ttf') + face('Inter', 600, 'Inter-SemiBold.ttf') + face('Inter', 700, 'Inter-Bold.ttf') + face('JetBrains Mono', 400, 'JetBrainsMono-Regular.ttf') + face('Libertinus Serif', 400, 'LibertinusSerif-Regular.otf') + face('Source Serif 4', 400, 'SourceSerif4-Regular.ttf');
+const icon = 'data:image/png;base64,' + readFileSync(join(root, 'public/icon/128.png')).toString('base64');
+let html = readFileSync(join(root, 'src/entrypoints/popup/index.html'), 'utf8');
+html = html.replace(/<link[^>]*stylesheet[^>]*>/g, '').replace(/<script[\s\S]*?<\/script>/g, '').replace('/icon/48.png', icon);
+html = html.replace('</head>', () => `<style>${fonts}${looks}${css}</style></head>`);
+const br = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome Beta/Application/chrome.exe' });
+const p = await br.newPage({ viewport: { width: 360, height: 600 }, deviceScaleFactor: 4, reducedMotion: 'reduce' });
+p.on('pageerror', (e) => console.log('ERR', e.message));
+await p.route('http://popup.test/**', (r) => r.fulfill({ contentType: 'text/html', body: html }));
+await p.goto('http://popup.test/');
+const stub = readFileSync(join(lib, 'stub.ts'), 'utf8').replace('export const browser: any =', 'window.browser =').replace(': Record<string, unknown>', '').replace('(k: any)', '(k)').replace('(o: any)', '(o)').replace('(k) in store', '(k) in store').replace('(_: number, m: any)', '(_, m)').replace('(p: string)', '(p)').replace('(x) in', '(x) in');
+await p.addScriptTag({ content: stub });
+await p.addScriptTag({ content: js });
+await p.waitForTimeout(1500);
+await p.screenshot({ path: join(film, 'assets/popup.png') });
+const box = await p.evaluate(() => { const bs = [...document.querySelectorAll('button')].find((b) => /Export/.test(b.textContent)); const r = bs.getBoundingClientRect(); return { x: r.x, y: r.y, w: r.width, h: r.height }; });
+writeFileSync(join(film, 'assets/popup.json'), JSON.stringify(box));
+// the exported web page, as a browser shows it
+const w = await br.newPage({ viewport: { width: 1200, height: 800 }, deviceScaleFactor: 2 });
+await w.goto(pathToFileURL(join(film, 'assets/sunset.html')).href);
+await w.waitForTimeout(800);
+await w.screenshot({ path: join(film, 'assets/web.png') });
+console.log('ok', box);
+await br.close();

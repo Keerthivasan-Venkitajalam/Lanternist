@@ -1,0 +1,32 @@
+{"data":{
+"product":"Chat2PDF",
+"address":"github.com/Keerthivasan-Venkitajalam/chat2pdf",
+"mechanism":{"input":"a chat with ChatGPT about a softmax function, open in the browser","decision":"It does not print or screenshot the page: it asks for the conversation itself and sets every message again as a document","at":"src/adapters/chatgpt/capture.ts:96","output":"a typeset PDF of all 6 messages, with real formulas and coloured code","usual":"printing the page, which can lose the start of a long chat","surprise":"the page on screen is never photographed; the document is set anew from the words","verb":"typeset"},
+"whole":{"now":"Printing a long chat can silently lose its beginning, and big exporters limit free PDFs to three a day","does":"Chat2PDF turns a whole AI conversation into a PDF, Word file or web page on your own device","main":"typeset","trust":"tests","can":["typeset","sites","free","secrets","comfort","history","word"]},
+"facts":[
+{"id":"reads","says":"It reads the same data the chat page uses, so long chats are not cut off","file":"README.md","quote":"Chat2PDF reads conversations through the same data the chat page uses, so long chats are never cut off by lazy loading."},
+{"id":"usual","says":"Smaller tools print the page and lose the start of long chats","file":"ROADMAP.md","quote":"Smaller tools print the page (and lose the start of long chats) or need extra permissions."},
+{"id":"typeset","says":"It typesets the conversation with real math and page breaks that respect code","file":"README.md","quote":"It typesets the conversation: real math, page breaks that respect code and images, bookmarks, a contents page, a tagged PDF."},
+{"id":"sites","says":"It exports chats from six assistants","file":"package.json","quote":"Export ChatGPT, Claude, Gemini, Perplexity, Grok and DeepSeek chats to typeset PDF, Word, web pages, Markdown, JSON and text, entirely on your device."},
+{"id":"free","says":"Free with no daily limit, no account, no server sees the chats","file":"README.md","quote":"Every format is free with no daily limit, there is no account, and no server sees your chats."},
+{"id":"secrets","says":"Pasted keys and passwords are hidden before the file is written","file":"README.md","quote":"API keys, tokens, private keys and passwords pasted into a chat are replaced with `[hidden secret]` before the file is written (on by default)."},
+{"id":"comfort","says":"Reading settings for dyslexia, ADHD, low vision and visual stress","file":"README.md","quote":"**Reading comfort** for dyslexia, ADHD, low vision and visual stress, based on published guidance."},
+{"id":"history","says":"A history of 30,000 chats opens in about 5 seconds","number":30000,"file":"README.md","quote":"a test history of 30,000 chats (99 MB of JSON) opens in about 5 seconds"},
+{"id":"word","says":"Word files have editable equations","file":"README.md","quote":"**Editable Word equations** (OMML), not images of formulas."},
+{"id":"tests","says":"231 unit and rendering tests","number":231,"file":"README.md","quote":"**Unit and rendering tests (231):**"},
+{"id":"pdfua","says":"34 test documents pass the accessible PDF check","number":34,"file":"README.md","quote":"All 34 pass with no errors or warnings"}
+],
+"pictures":[
+{"file":"site/img/pdf-1.jpg","shows":"Page 1 of the exported PDF: title, the question with coloured Python, the answer with set formulas"},
+{"file":"site/img/popup.jpg","shows":"The extension's popup: formats, five looks, a blue Export PDF button"},
+{"file":"site/img/history.jpg","shows":"A search for water through a chat history, three chats ticked for export"},
+{"file":"site/img/dyslexia.jpg","shows":"The same page set for dyslexia: cream paper, Lexend, wide spacing"},
+{"file":"site/img/pdf-2.jpg","shows":"Page 2 of the exported PDF"}
+],
+"limits":[
+{"id":"live","says":"Its own tests never run against the live chat sites","file":"README.md","quote":"none has been run against the **live** site in this repository's tests."},
+{"id":"share","says":"Shared links are not supported","file":"README.md","quote":"Shared links (`/share/…`) are not supported; open the conversation itself."},
+{"id":"experimental","says":"Four of the six sites are experimental","file":"README.md","quote":"Gemini, Perplexity, Grok and DeepSeek are experimental for that reason"}
+],
+"scene":"A student has a long chat with ChatGPT about softmax and wants to keep it as a proper document"
+}}

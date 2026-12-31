@@ -1,0 +1,30 @@
+{
+  "does": "Turns a whole AI chat into a typeset PDF or other file on your own computer, starting at the first question.",
+  "does_not": "Its tests never run against the live chat sites.",
+  "remember": "A roll running across the desk and leaving the six messages behind, which become two set pages.",
+  "bored": {
+    "scene": "checked",
+    "why": "The same two pages lie still while squares land on them."
+  },
+  "advert": "One chat, any file you need",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "checked",
+      "why": "The check squares cover part of the title and say little.",
+      "change": "Smaller checks beside the pages."
+    },
+    {
+      "scene": "popup",
+      "why": "The popup and the key slip are small in the last view.",
+      "change": "End with the camera closer to the slip."
+    },
+    {
+      "scene": "name",
+      "why": "The roll hides half of the first message.",
+      "change": "Let the roll travel further before the hold."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The case, the turn and the real PDF read without sound, nothing measurable is wrong, and what is left is polish."
+}

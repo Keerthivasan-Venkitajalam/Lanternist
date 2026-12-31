@@ -1,0 +1,14 @@
+[
+{"id":"a","rate":"0.98","say":"You asked. <break time='250ms'/> It answered. <break time='200ms'/> Brilliantly."},
+{"id":"b","rate":"0.98","say":"Then it scrolled away."},
+{"id":"c","rate":"1.02","say":"Print it, and you get a picture of a web page, cut in half."},
+{"id":"d","rate":"0.96","say":"Chat 2 PDF takes the conversation itself, <break time='250ms'/> and typesets it."},
+{"id":"e","rate":"1.0","say":"Real equations. <break time='350ms'/> Coloured code. <break time='350ms'/> Diagrams, drawn. <break time='350ms'/> Text you can select."},
+{"id":"f","rate":"1.0","say":"Save a PDF. <break time='200ms'/> Or Word, with equations you can still edit. <break time='200ms'/> A web page. <break time='150ms'/> Markdown."},
+{"id":"g","rate":"1.0","say":"Set it like a journal, a magazine, or a terminal."},
+{"id":"h","rate":"1.0","say":"Make it easier to read. <break time='500ms'/> Fit it to a phone."},
+{"id":"i","rate":"1.0","say":"A secret key, pasted into the chat? <break time='300ms'/> Hidden, before the file is written."},
+{"id":"j","rate":"0.98","say":"No account. <break time='200ms'/> No server. <break time='250ms'/> It all happens on your computer."},
+{"id":"k","rate":"1.0","say":"Bring your whole history. <break time='250ms'/> Search it, and keep what matters."},
+{"id":"l","rate":"0.94","say":"Chat 2 PDF. <break time='400ms'/> Every AI chat, typeset as a real document. <break time='400ms'/> Free, and open source."}
+]

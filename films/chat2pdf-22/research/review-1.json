@@ -1,0 +1,30 @@
+{
+  "does": "Turns a whole AI chat into a typeset PDF or other file on your own computer, starting at the first question.",
+  "does_not": "Its tests never run against the live chat sites.",
+  "remember": "A roll running across the desk and leaving the six messages behind, which become two set pages.",
+  "bored": {
+    "scene": "name",
+    "why": "It returns to the opening window and roll, and only a headline arrives."
+  },
+  "advert": "One chat, any file you need",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "whole",
+      "why": "The web page card cuts its title mid word and the near sheets are cut off at the bottom.",
+      "change": "Photograph a narrow web export and give the sheets more table."
+    },
+    {
+      "scene": "name",
+      "why": "Little happens beyond the headline.",
+      "change": "Let the product do a first visible thing."
+    },
+    {
+      "scene": "torn",
+      "why": "The spoken line passes over the sheet as it slides in.",
+      "change": "Hold the sheet higher while it arrives."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The case, the turn and the real PDF read without sound, nothing measurable is wrong, and what is left is polish."
+}

@@ -101,7 +101,7 @@ writeFileSync(
 <div class="words"><h1>Point it at a project. Get a film.</h1><div><p>An MCP server for your coding agent. You say one sentence. It reads the code, finds the story, builds the set, films it and scores it.</p><p class="go"><a class="big" href="#use">Add it to your agent</a><a href="#films">Watch the films</a></p></div></div>
 <p class="desk"><span>On screen: <a class="now" href="#${reel[0].id}">${esc(reel[0].title)}</a></span><button type="button" class="stop">Pause the reel</button></p></div></div>
 <main>
-<section class="films" id="films" style="--tone:${tone(FIRST)}"><div class="intro"><h2>${films.length} films. Pull the strip.</h2><p>The first eight were made by hand, and their steps became the server. ${films.filter((f) => f.engine).length} came out of the engine, two rivals were made without it. Flops stay in, because they wrote most of the rules.</p></div>
+<section class="films" id="films" style="--tone:${tone(FIRST)}"><div class="intro"><h2>${films.length} films. Pull the strip.</h2><p>The first eight were made by hand, and their steps became the server. ${films.filter((f) => f.engine).length} came out of the engine, three rivals were made without it. Flops stay in, because they wrote most of the rules.</p></div>
 <div class="strip"><ol>${films
     .map((f, i) => {
       const { w, h } = SIZES[f.id];
@@ -134,9 +134,19 @@ ${JURY.result ?? ''}</section>
     )
     .join('')}</div>
 <div class="answer" tabindex="-1" hidden><h3 class="you"></h3><p>${JURY.said}</p>
-<dl>${VOTES.map(([q, v]) => `<div><dt>${q}</dt><dd>${dots(v[last])}<b>${v[last]} of 4</b></dd></div>`).join('')}</dl></div></div>
-<details><summary>Every round so far, also the ones it lost</summary><p>Claude Sonnet made each film twice, with the engine and without. Four judges per round, all of them language models, saw pictures and words of both and didn’t know which was which. A dot is a vote for the engine.</p><div class="wide" tabindex="0" role="region" aria-label="Votes in all rounds"><table><thead><tr><th scope="col">Votes for the engine, of four</th>${ROUNDS.map((n) => `<th scope="col">${n}</th>`).join('')}</tr></thead><tbody>${VOTES.map(
-    ([q, v]) => `<tr><th scope="row">${q}</th>${v.map((n) => `<td>${dots(n)}${n}</td>`).join('')}</tr>`,
+<dl>${VOTES.map(([q, v]) => `<div><dt>${q}</dt><dd>${dots(v[JURY.round - 1])}<b>${v[JURY.round - 1]} of 4</b></dd></div>`).join('')}</dl></div></div>
+<p class="after">${JURY.after}</p>
+<details><summary>Every round so far, also the ones it lost</summary><p>Claude Sonnet made each film twice, with the engine and without. Four judges per round, all of them language models, saw pictures and words of both and didn’t know which was which. A dot is a vote for the engine. The newest round comes first.</p><div class="wide" tabindex="0" role="region" aria-label="Votes in all rounds"><table><thead><tr><th scope="col">Votes for the engine, of four</th>${[
+    ...ROUNDS,
+  ]
+    .reverse()
+    .map((n) => `<th scope="col">${n}</th>`)
+    .join('')}</tr></thead><tbody>${VOTES.map(
+    ([q, v]) =>
+      `<tr><th scope="row">${q}</th>${[...v]
+        .reverse()
+        .map((n) => `<td>${dots(n)}${n}</td>`)
+        .join('')}</tr>`,
   ).join('')}</tbody></table></div></details></section>
 
 <section class="posters"><div class="head rise"><h2>And two pictures with every film.</h2><p>One for a link, one for a feed. These six came first and set the bar: the first two list everything a tool can do, the other four say one thing.</p></div>

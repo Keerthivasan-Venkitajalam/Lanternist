@@ -1,0 +1,246 @@
+<!doctype html>
+<html lang="en" data-theme="light">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="Chat2PDF">
+<meta name="color-scheme" content="light dark">
+<title>Softmax, charts and a quick literature check</title>
+<style>
+:root{--font:"Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--display:"Inter Tight", "Inter", system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;--size:16px;--lh:1.45;--ls:0em;--ws:0em;
+--measure:46em;--page:#ffffff;--ink:#1f2328;--muted:#57606a;
+--border:#d0d7de;--subtle:rgba(0,0,0,.04);--user:rgba(47,111,223,.08);--code:rgba(0,0,0,.035);--link:#0a5fd0;
+--accent:#0e9f6e;--user-accent:#2f6fdf}
+[data-theme=dark]{--page:#17181c;--ink:#e6e7eb;--muted:#a0a3ad;
+--border:#30333b;--subtle:rgba(255,255,255,.05);--user:rgba(126,168,255,.12);--code:rgba(255,255,255,.05);--link:#7ea8ff;
+--accent:#19c37d;--user-accent:#7ea8ff}
+*{box-sizing:border-box}
+html{background:var(--page);color:var(--ink);font:var(--size)/var(--lh) var(--font);letter-spacing:var(--ls);word-spacing:var(--ws);-webkit-text-size-adjust:100%;-webkit-font-smoothing:antialiased;text-rendering:optimizeLegibility;font-feature-settings:"cv11","calt"}
+body{margin:0}
+a{color:var(--link)}
+.hc a{text-decoration:underline}
+.skip{position:absolute;top:8px;inset-inline-start:8px;background:var(--page);padding:6px 10px;z-index:9}.skip:not(:focus){width:1px;height:1px;padding:0;overflow:hidden;clip-path:inset(50%)}
+.layout{display:grid;grid-template-columns:minmax(0,15rem) minmax(0,1fr);gap:2.5rem;max-width:calc(var(--measure) + 20rem);margin:0 auto;padding:2rem 1.25rem 4rem}
+.toc{position:sticky;top:1.5rem;align-self:start;max-height:calc(100vh - 3rem);overflow:auto;font-size:.84em;line-height:1.4;letter-spacing:0;word-spacing:0}
+.toc-title{font-weight:700;color:var(--muted);margin:0 0 .5rem;text-transform:uppercase;font-size:.78em;letter-spacing:.06em}
+.toc li{overflow-wrap:anywhere}.toc ol{margin:0;padding-inline-start:1.3em;color:var(--muted)}.toc li{margin:.35em 0}.toc a{color:var(--ink);text-decoration:none}.toc a:hover{text-decoration:underline}
+main{max-width:var(--measure);min-width:0}
+.doc-head{position:relative;border-bottom:2px solid var(--accent);padding-bottom:1rem;margin-bottom:1.5rem}
+.kicker{display:flex;align-items:center;gap:.5em;margin:0;color:var(--accent);font-weight:600;font-size:.78em;text-transform:uppercase;letter-spacing:.1em}
+.kicker .logo{width:1.6em;height:1.6em}
+h1{font-family:var(--display);font-size:2.1em;line-height:1.12;letter-spacing:-.01em;margin-block:.35em;margin-inline:0 2.5rem}
+[data-theme=dark] img[data-mono=true]{filter:invert(1) brightness(1.6)}
+.meta{margin:0;color:var(--muted);font-size:.85em}
+.theme{position:absolute;top:0;inset-inline-end:0;width:2.2rem;height:2.2rem;border-radius:50%;border:1px solid var(--border);background:transparent;color:var(--ink);font-size:1.1rem;cursor:pointer}
+.turn{margin:0 0 1.4rem;scroll-margin-top:1rem}
+.separate .turn{padding-bottom:1.4rem;border-bottom:1px solid var(--border);margin-bottom:1.8rem}
+.who{display:flex;align-items:center;gap:.6rem;font-size:.95em;margin:0 0 .5rem;color:var(--accent);letter-spacing:0}
+.who .name{font-family:var(--display);font-weight:600}
+.avatar{display:grid;place-items:center;width:1.9em;height:1.9em;border-radius:.55em;border:1px solid var(--border);background:var(--page);flex:none}
+.avatar img{width:1.15em;height:1.15em;border-radius:0}
+.user .avatar{border-radius:50%;border:0;background:var(--user)}
+.user .avatar img{width:1em;height:1em}
+.user .who{color:var(--user-accent)}
+.who time,.tag{font-weight:400;color:var(--muted);font-size:.85em}
+.tag{border:1px solid var(--border);border-radius:99px;padding:0 .5em;font-size:.9em}
+.anchor{margin-inline-start:auto;color:var(--muted);text-decoration:none;opacity:0}.turn:hover .anchor,.anchor:focus{opacity:1}
+.user .body{background:var(--user);border-radius:12px;padding:.7rem 1rem}
+.minimal .user .body{background:transparent;border-inline-start:3px solid var(--border);border-radius:0}
+:is(.body,.md,.plain)>*:first-child{margin-top:0}:is(.body,.md,.plain)>*:last-child{margin-bottom:0}
+/* Each paragraph runs in the direction of its own language. */
+p,li,h1,h3,h4,h5,h6,td,th,summary{unicode-bidi:plaintext}.meta,.kicker,.toc-title{unicode-bidi:normal}
+main{overflow-wrap:anywhere}td,th{overflow-wrap:normal}:not(pre)>code{unicode-bidi:isolate}
+h3,h4,h5,h6{font-family:var(--display);line-height:1.25;margin:1.3em 0 .5em}
+.md h3,.md h4{font-family:var(--display);line-height:1.2}
+.md h3{font-size:1.2em}.md h4{font-size:1.08em}.md h5,.md h6{font-size:1em}
+p,ul,ol,blockquote,table,figure,.code,details{margin:.75em 0}
+li>p,li>ul,li>ol{margin:.25em 0}
+.md .contains-task-list{list-style:none;padding-inline-start:0}
+blockquote{border-inline-start:3px solid var(--border);margin-inline:0;padding-inline-start:1em;color:var(--muted)}
+.bold-emph em{font-style:normal;font-weight:700}
+b.wa{font-weight:700}
+code{font-family:"JetBrains Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;font-size:.86em;letter-spacing:0;word-spacing:0}
+:not(pre)>code{background:var(--code);border-radius:4px;padding:.1em .3em}
+.code{border:1px solid var(--border);border-radius:8px;overflow:hidden;background:var(--code);break-inside:avoid}
+.code-head{display:flex;align-items:center;gap:.5em;font-size:.75em;font-weight:600;color:var(--muted);padding:.35rem .5rem .35rem .75rem;border-bottom:1px solid var(--border);background:var(--subtle);letter-spacing:0;word-spacing:0}
+.code-head img.lang{width:1.25em;height:1.25em;border-radius:0}
+.code-head .title{font-weight:400;opacity:.85}
+.code-head .copy{margin-inline-start:auto}
+.copy{font:inherit;color:inherit;background:transparent;border:1px solid var(--border);border-radius:6px;padding:.1em .6em;cursor:pointer}
+pre{margin:0;padding:.75rem;overflow:auto;line-height:1.5;direction:ltr;text-align:left}pre.math-src{white-space:pre-wrap}
+table{border-collapse:collapse;display:block;overflow:auto;max-width:100%;font-size:.92em}
+th,td{border:1px solid var(--border);padding:.35em .7em;text-align:start;vertical-align:top}:is(th,td)[align=center]{text-align:center}:is(th,td)[align=right]{text-align:right}th{background:var(--subtle)}
+img{max-width:100%;height:auto;border-radius:6px}
+figure{margin:1em 0;text-align:center}figcaption{color:var(--muted);font-size:.85em;margin-top:.4em}
+.diagram img{background:#fff;padding:.75rem;border:1px solid var(--border)}
+.diagram details{text-align:start}
+math[display=block]{overflow-x:auto;overflow-y:hidden;margin:.8em 0}
+.reasoning{border:1px solid var(--border);border-radius:8px;padding:.5rem .9rem;background:var(--subtle);color:var(--muted)}
+.reasoning summary,.diagram summary{cursor:pointer;font-weight:600;font-size:.88em}
+.document{border:1px solid var(--border);border-inline-start:3px solid var(--accent);border-radius:8px;padding:.25rem 1rem .75rem}
+.sources{font-size:.88em}.sources h3{font-size:.9em;color:var(--muted);margin:.8em 0 .3em}.sources ol{padding-inline-start:1.4em;margin:0}
+.notice{color:var(--muted);font-style:italic;font-size:.9em}
+.attachment{display:inline-block;border:1px solid var(--border);border-radius:8px;padding:.3em .7em;font-size:.9em}
+.muted{color:var(--muted)}
+.missing{border:1px dashed var(--border);border-radius:6px;padding:.6em;color:var(--muted)}
+.doc-foot{margin-top:3rem;color:var(--muted);font-size:.78em}
+.hljs-comment,.hljs-quote{color:#6a737d;font-style:italic}.hljs-keyword,.hljs-selector-tag,.hljs-built_in,.hljs-doctag{color:#a626a4}
+.hljs-string,.hljs-regexp,.hljs-addition,.hljs-attribute,.hljs-meta .hljs-string{color:#50a14f}.hljs-number,.hljs-literal,.hljs-symbol,.hljs-bullet{color:#986801}
+.hljs-title,.hljs-section,.hljs-title.function_{color:#4078f2}.hljs-type,.hljs-class .hljs-title,.hljs-title.class_{color:#c18401}.hljs-variable,.hljs-template-variable,.hljs-attr,.hljs-property{color:#e45649}
+.hljs-meta,.hljs-selector-id,.hljs-selector-class{color:#0184bc}.hljs-deletion{color:#e45649}
+[data-theme=dark] .hljs-comment,[data-theme=dark] .hljs-quote{color:#7f848e}[data-theme=dark] .hljs-keyword,[data-theme=dark] .hljs-selector-tag,[data-theme=dark] .hljs-built_in{color:#c678dd}
+[data-theme=dark] .hljs-string,[data-theme=dark] .hljs-regexp,[data-theme=dark] .hljs-addition,[data-theme=dark] .hljs-attribute{color:#98c379}[data-theme=dark] .hljs-number,[data-theme=dark] .hljs-literal{color:#d19a66}
+[data-theme=dark] .hljs-title,[data-theme=dark] .hljs-section{color:#61afef}[data-theme=dark] .hljs-type,[data-theme=dark] .hljs-title.class_{color:#e5c07b}[data-theme=dark] .hljs-variable,[data-theme=dark] .hljs-attr,[data-theme=dark] .hljs-property{color:#e06c75}
+.copy{transition:transform 0.25s linear(0, 0.0113, 0.0413, 0.085, 0.1382, 0.1976, 0.2604, 0.3245, 0.3881, 0.4501, 0.5094, 0.5654, 0.6177, 0.666, 0.7102, 0.7503, 0.7864, 0.8186, 0.8472, 0.8725, 0.8945, 0.9137, 0.9302, 0.9444, 0.9564, 0.9666, 0.9751, 0.9822, 0.988, 0.9926, 0.9964, 0.9993, 1.0016, 1.0033, 1.0046, 1.0054, 1.0059, 1.0062, 1.0063, 1.0062, 1)}.copy.done{transform:scale(1.08)}
+@media (prefers-reduced-motion:reduce){.copy{transition:none}}
+@media (max-width:52rem){.layout{grid-template-columns:1fr;gap:0}.toc{display:none}}
+@media print{.toc,.theme,.copy,.anchor,.skip{display:none!important}.layout{display:block;padding:0;max-width:none}
+html{background:var(--page);-webkit-print-color-adjust:exact;print-color-adjust:exact}details{display:block}details>summary{list-style:none}
+details:not([open])>*:not(summary){display:block}.turn{break-inside:auto}.who{break-after:avoid}a{text-decoration:none}}
+</style>
+<link rel="icon" href="data:image/svg+xml,%3Csvg%20fill%3D%22%231f2328%22%20fill-rule%3D%22evenodd%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M9.205%208.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357%201.356-.523%202.117-.523%202.854%200%204.662%202.212%204.662%204.566%200%20.167%200%20.357-.024.547l-4.71-2.759a.797.797%200%2000-.856%200l-5.97%203.473zm10.609%208.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473%201.95-1.118a.433.433%200%2001.476%200l4.543%202.617c1.309.76%202.189%202.378%202.189%203.948%200%201.808-1.07%203.473-2.76%204.163zM7.802%2012.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545%201.95-4.472%204.591-4.472%201%200%201.927.333%202.712.928L8.23%205.067c-.285.166-.428.404-.428.737v6.898zM12%2015.128l-2.795-1.57v-3.33L12%208.658l2.795%201.57v3.33L12%2015.128zm1.796%207.23c-1%200-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974%201.142c.167.095.238.238.238.428v5.233c0%202.545-1.974%204.472-4.614%204.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482%204.482%200%20014.21%206.327v5.423c0%20.333.143.571.428.738l5.947%203.449-1.95%201.118a.432.432%200%2001-.476%200zm-.262%203.9c-2.688%200-4.662-2.021-4.662-4.519%200-.19.024-.38.047-.57l4.686%202.71c.286.167.571.167.856%200l5.97-3.448v2.26c0%20.19-.07.333-.237.428l-4.543%202.616c-.619.357-1.356.523-2.117.523zm5.899%202.83a5.947%205.947%200%20005.827-4.756C22.287%2018.339%2024%2015.84%2024%2013.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498%200-3.401-2.759-5.947-5.946-5.947-.642%200-1.26.095-1.88.31A5.962%205.962%200%200010.205%200a5.947%205.947%200%2000-5.827%204.757C1.713%205.447%200%207.945%200%2010.49c0%201.666.713%203.283%201.998%204.448-.119.5-.19%201-.19%201.499%200%203.401%202.759%205.946%205.946%205.946.642%200%201.26-.095%201.88-.309a5.96%205.96%200%20004.162%201.713z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E">
+</head>
+<body class="">
+<a class="skip" href="#chat">Skip to the conversation</a>
+<div class="layout">
+<nav class="toc" aria-label="Questions in this conversation">
+<p class="toc-title">Questions</p>
+<ol><li><a href="#m1">Explain the softmax function and check my code *please*:</a></li><li><a href="#m3">Here is my loss curve and the paper I&#39;m following. Plot sof…</a></li><li><a href="#m5">Who introduced the softmax name? Keep it short.</a></li></ol>
+</nav>
+<main id="chat">
+<header class="doc-head">
+<p class="kicker"><img class="logo" src="data:image/svg+xml,%3Csvg%20fill%3D%22%231f2328%22%20fill-rule%3D%22evenodd%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M9.205%208.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357%201.356-.523%202.117-.523%202.854%200%204.662%202.212%204.662%204.566%200%20.167%200%20.357-.024.547l-4.71-2.759a.797.797%200%2000-.856%200l-5.97%203.473zm10.609%208.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473%201.95-1.118a.433.433%200%2001.476%200l4.543%202.617c1.309.76%202.189%202.378%202.189%203.948%200%201.808-1.07%203.473-2.76%204.163zM7.802%2012.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545%201.95-4.472%204.591-4.472%201%200%201.927.333%202.712.928L8.23%205.067c-.285.166-.428.404-.428.737v6.898zM12%2015.128l-2.795-1.57v-3.33L12%208.658l2.795%201.57v3.33L12%2015.128zm1.796%207.23c-1%200-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974%201.142c.167.095.238.238.238.428v5.233c0%202.545-1.974%204.472-4.614%204.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482%204.482%200%20014.21%206.327v5.423c0%20.333.143.571.428.738l5.947%203.449-1.95%201.118a.432.432%200%2001-.476%200zm-.262%203.9c-2.688%200-4.662-2.021-4.662-4.519%200-.19.024-.38.047-.57l4.686%202.71c.286.167.571.167.856%200l5.97-3.448v2.26c0%20.19-.07.333-.237.428l-4.543%202.616c-.619.357-1.356.523-2.117.523zm5.899%202.83a5.947%205.947%200%20005.827-4.756C22.287%2018.339%2024%2015.84%2024%2013.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498%200-3.401-2.759-5.947-5.946-5.947-.642%200-1.26.095-1.88.31A5.962%205.962%200%200010.205%200a5.947%205.947%200%2000-5.827%204.757C1.713%205.447%200%207.945%200%2010.49c0%201.666.713%203.283%201.998%204.448-.119.5-.19%201-.19%201.499%200%203.401%202.759%205.946%205.946%205.946.642%200%201.26-.095%201.88-.309a5.96%205.96%200%20004.162%201.713z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="" data-mono="true">ChatGPT</p>
+<h1>Softmax, charts and a quick literature check</h1>
+<p class="meta">ChatGPT · gpt-5 · All 6 messages · Started 14 Oct 2025 · Exported 31 Dec 2026 · <a href="https://chatgpt.com/c/68ee1d2a-1111-4c2b-9a77-0f0f0f0f0f0f">Open original</a></p>
+<button type="button" class="theme" aria-label="Switch between light and dark">◐</button>
+</header>
+<article class="turn user" id="m1" aria-label="You">
+<h2 class="who"><span class="avatar"><img src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20stroke%3D%22%232f6fdf%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%2021v-2a4%204%200%200%200-4-4H9a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3C%2Fsvg%3E" alt=""></span><span class="name">You</span><a class="anchor" href="#m1" aria-label="Link to this message">#</a></h2>
+<div class="body"><div class="plain"><p>Explain the softmax function and check my code *please*:</p></div>
+<div class="code"><div class="code-head"><img class="lang" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill%3D%22%233776AB%22%20d%3D%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02%201.27.05zm-6.3%201.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09%203.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14%201.04.05%201.23-.06%201.23-.16%201.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01%202.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47%2014.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22%2F%3E%3C%2Fsvg%3E" alt=""><span>Python</span><button type="button" class="copy">Copy</button></div><pre><code class="language-python"><span class="hljs-keyword">def</span> <span class="hljs-title function_">softmax</span>(<span class="hljs-params">z</span>):
+    <span class="hljs-keyword">return</span> np.exp(z) / np.exp(z).<span class="hljs-built_in">sum</span>()</code></pre></div>
+<div class="plain"><p>Is it numerically stable?</p></div></div>
+</article>
+<article class="turn assistant" id="m2" aria-label="ChatGPT">
+<h2 class="who"><span class="avatar"><img src="data:image/svg+xml,%3Csvg%20fill%3D%22%231f2328%22%20fill-rule%3D%22evenodd%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M9.205%208.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357%201.356-.523%202.117-.523%202.854%200%204.662%202.212%204.662%204.566%200%20.167%200%20.357-.024.547l-4.71-2.759a.797.797%200%2000-.856%200l-5.97%203.473zm10.609%208.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473%201.95-1.118a.433.433%200%2001.476%200l4.543%202.617c1.309.76%202.189%202.378%202.189%203.948%200%201.808-1.07%203.473-2.76%204.163zM7.802%2012.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545%201.95-4.472%204.591-4.472%201%200%201.927.333%202.712.928L8.23%205.067c-.285.166-.428.404-.428.737v6.898zM12%2015.128l-2.795-1.57v-3.33L12%208.658l2.795%201.57v3.33L12%2015.128zm1.796%207.23c-1%200-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974%201.142c.167.095.238.238.238.428v5.233c0%202.545-1.974%204.472-4.614%204.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482%204.482%200%20014.21%206.327v5.423c0%20.333.143.571.428.738l5.947%203.449-1.95%201.118a.432.432%200%2001-.476%200zm-.262%203.9c-2.688%200-4.662-2.021-4.662-4.519%200-.19.024-.38.047-.57l4.686%202.71c.286.167.571.167.856%200l5.97-3.448v2.26c0%20.19-.07.333-.237.428l-4.543%202.616c-.619.357-1.356.523-2.117.523zm5.899%202.83a5.947%205.947%200%20005.827-4.756C22.287%2018.339%2024%2015.84%2024%2013.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498%200-3.401-2.759-5.947-5.946-5.947-.642%200-1.26.095-1.88.31A5.962%205.962%200%200010.205%200a5.947%205.947%200%2000-5.827%204.757C1.713%205.447%200%207.945%200%2010.49c0%201.666.713%203.283%201.998%204.448-.119.5-.19%201-.19%201.499%200%203.401%202.759%205.946%205.946%205.946.642%200%201.26-.095%201.88-.309a5.96%205.96%200%20004.162%201.713z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="" data-mono="true"></span><span class="name">ChatGPT</span><span class="tag">gpt-5-thinking</span><a class="anchor" href="#m2" aria-label="Link to this message">#</a></h2>
+<div class="body"><details class="reasoning"><summary>Thought for 9s</summary><div class="md"><p><strong>Recalling the definition</strong></p>
+<p>Softmax maps logits to a probability simplex. Overflow happens for large logits.</p>
+<p><strong>Checking stability</strong></p>
+<p>Subtract the max before exponentiating.</p></div></details>
+<div class="md"><h3>What softmax does</h3>
+<p>For logits <math><semantics><mrow><mi>z</mi><mo>∈</mo><msup><mi>ℝ</mi><mi>n</mi></msup></mrow><annotation encoding="application/x-tex">z \in \mathbb{R}^n</annotation></semantics></math>, softmax returns <math><semantics><mrow><mi>σ</mi><msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>i</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><msub class="tml-sml-pad"><mi>z</mi><mi scriptlevel="2">i</mi></msub></msup><mrow><msub><mo movablelimits="false">∑</mo><mi>j</mi></msub><msup><mi>e</mi><msub class="tml-sml-pad"><mi>z</mi><mi scriptlevel="2">j</mi></msub></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sigma(z)_i = \frac{e^{z_i}}{\sum_j e^{z_j}}</annotation></semantics></math>. The outputs are <strong>positive</strong> and <em>sum to 1</em>, so they form a probability distribution. 🎯</p>
+<math display="block" class="tml-display" style="display:block math;"><semantics><mrow><mi>σ</mi><msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>i</mi></msub><mo>=</mo><mfrac><msup><mi>e</mi><mrow class="tml-sml-pad"><msub><mi>z</mi><mi>i</mi></msub><mo>−</mo><msub><mi>max</mi><mi>k</mi></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mi>z</mi><mi>k</mi></msub></mrow></msup><mrow><msubsup><mo movablelimits="false">∑</mo><mrow><mi>j</mi><mo>=</mo><mn>1</mn></mrow><mi>n</mi></msubsup><msup><mi>e</mi><mrow class="tml-sml-pad"><msub><mi>z</mi><mi>j</mi></msub><mo>−</mo><msub><mi>max</mi><mi>k</mi></msub><mo>⁡</mo><mspace width="0.1667em"></mspace><msub><mi>z</mi><mi>k</mi></msub></mrow></msup></mrow></mfrac></mrow><annotation encoding="application/x-tex">\sigma(z)_i = \frac{e^{z_i - \max_k z_k}}{\sum_{j=1}^{n} e^{z_j - \max_k z_k}}</annotation></semantics></math>
+<h4>Is your version stable?</h4>
+<p>No. <code>np.exp(1000)</code> overflows to <code>inf</code>, so you get <code>nan</code>. The fix:</p>
+<ol>
+<li>Subtract the maximum logit first.</li>
+<li>Exponentiate.
+<ul>
+<li>this keeps every exponent <math><semantics><mrow><mo>≤</mo><mn>0</mn></mrow><annotation encoding="application/x-tex">\le 0</annotation></semantics></math></li>
+<li>so values stay in <math><semantics><mrow><mo form="prefix" stretchy="false">(</mo><mn>0</mn><mo separator="true">,</mo><mn>1</mn><mo form="postfix" stretchy="false">]</mo></mrow><annotation encoding="application/x-tex">(0, 1]</annotation></semantics></math></li>
+</ul>
+</li>
+<li>Normalise.</li>
+</ol>
+<div class="code"><div class="code-head"><img class="lang" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill%3D%22%233776AB%22%20d%3D%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02%201.27.05zm-6.3%201.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09%203.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14%201.04.05%201.23-.06%201.23-.16%201.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01%202.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47%2014.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22%2F%3E%3C%2Fsvg%3E" alt=""><span>Python</span><button type="button" class="copy">Copy</button></div><pre><code class="language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+
+<span class="hljs-keyword">def</span> <span class="hljs-title function_">softmax</span>(<span class="hljs-params">z: np.ndarray</span>) -> np.ndarray:
+    <span class="hljs-string">"""Numerically stable softmax."""</span>
+    shifted = z - np.<span class="hljs-built_in">max</span>(z, axis=-<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>)
+    e = np.exp(shifted)
+    <span class="hljs-keyword">return</span> e / e.<span class="hljs-built_in">sum</span>(axis=-<span class="hljs-number">1</span>, keepdims=<span class="hljs-literal">True</span>)</code></pre></div>
+<table>
+<thead>
+<tr>
+<th align="left">Input</th>
+<th align="center">Naive</th>
+<th align="right">Stable</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td align="left"><code>[1, 2, 3]</code></td>
+<td align="center">✅ correct</td>
+<td align="right">✅ correct</td>
+</tr>
+<tr>
+<td align="left"><code>[1000, 1001]</code></td>
+<td align="center">❌ <code>nan</code></td>
+<td align="right">✅ <code>[0.269, 0.731]</code></td>
+</tr>
+<tr>
+<td align="left"><code>[-1e9, 0]</code></td>
+<td align="center">✅</td>
+<td align="right">✅</td>
+</tr>
+</tbody>
+</table>
+<blockquote>
+<p><strong>Tip:</strong> the same trick gives the <em>log-sum-exp</em>: <math><semantics><mrow><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mo movablelimits="false">∑</mo><mi>j</mi></msub><msup><mi>e</mi><msub class="tml-sml-pad"><mi>z</mi><mi>j</mi></msub></msup><mo>=</mo><mi>m</mi><mo>+</mo><mrow><mi>log</mi><mo>⁡</mo><mspace width="0.1667em"></mspace></mrow><msub><mo movablelimits="false">∑</mo><mi>j</mi></msub><msup><mi>e</mi><mrow class="tml-sml-pad"><msub><mi>z</mi><mi>j</mi></msub><mo>−</mo><mi>m</mi></mrow></msup></mrow><annotation encoding="application/x-tex">\log \sum_j e^{z_j} = m + \log \sum_j e^{z_j - m}</annotation></semantics></math>.</p>
+</blockquote>
+<ul class="contains-task-list">
+<li class="task-list-item"><input type="checkbox" checked disabled> Subtract the max</li>
+<li class="task-list-item"><input type="checkbox" disabled> Use <code>scipy.special.softmax</code> in production</li>
+</ul>
+<p>A boxed result:</p>
+<math display="block" class="tml-display" style="display:block math;"><semantics><mrow scriptlevel="0" displaystyle="true" style="padding:3pt;border:1px solid;"><mrow><mrow><munder><mo movablelimits="false">∑</mo><mi>i</mi></munder></mrow><mi>σ</mi><msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><mi>z</mi><mo fence="true" form="postfix" stretchy="false">)</mo></mrow><mi>i</mi></msub><mo>=</mo><mn>1</mn></mrow></mrow><annotation encoding="application/x-tex">\boxed{\sum_i \sigma(z)_i = 1}</annotation></semantics></math>
+<p>and an unusual macro <code>\weirdmacro{x}</code> that has no Typst equivalent. It costs $5 and $10, which is not math.</p>
+<p>See the <a href="https://numpy.org/doc/stable/">NumPy docs</a> for details. (<a href="https://numpy.org/doc/stable/reference/generated/numpy.exp.html">numpy.org</a>)</p>
+<hr>
+<p>That's it!</p></div>
+<section class="sources"><h3>Sources</h3><ol><li><a href="https://numpy.org/doc/stable/reference/generated/numpy.exp.html">numpy.exp — NumPy Manual</a> <span class="muted">numpy.org</span></li></ol></section></div>
+</article>
+<article class="turn user" id="m3" aria-label="You">
+<h2 class="who"><span class="avatar"><img src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20stroke%3D%22%232f6fdf%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%2021v-2a4%204%200%200%200-4-4H9a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3C%2Fsvg%3E" alt=""></span><span class="name">You</span><a class="anchor" href="#m3" aria-label="Link to this message">#</a></h2>
+<div class="body"><p class="missing">Image not available: loss.png</p>
+<div class="plain"><p>Here is my loss curve and the paper I&#39;m following. Plot softmax for logits from -3 to 3, please. Also, a line in Tamil: வணக்கம் உலகம் and Chinese: 你好，世界.</p></div>
+<p class="attachment"><span aria-hidden="true">📎</span> <strong>attention-is-all-you-need.pdf</strong> <span class="muted">2.1 MB</span></p></div>
+</article>
+<article class="turn assistant" id="m4" aria-label="ChatGPT">
+<h2 class="who"><span class="avatar"><img src="data:image/svg+xml,%3Csvg%20fill%3D%22%231f2328%22%20fill-rule%3D%22evenodd%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M9.205%208.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357%201.356-.523%202.117-.523%202.854%200%204.662%202.212%204.662%204.566%200%20.167%200%20.357-.024.547l-4.71-2.759a.797.797%200%2000-.856%200l-5.97%203.473zm10.609%208.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473%201.95-1.118a.433.433%200%2001.476%200l4.543%202.617c1.309.76%202.189%202.378%202.189%203.948%200%201.808-1.07%203.473-2.76%204.163zM7.802%2012.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545%201.95-4.472%204.591-4.472%201%200%201.927.333%202.712.928L8.23%205.067c-.285.166-.428.404-.428.737v6.898zM12%2015.128l-2.795-1.57v-3.33L12%208.658l2.795%201.57v3.33L12%2015.128zm1.796%207.23c-1%200-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974%201.142c.167.095.238.238.238.428v5.233c0%202.545-1.974%204.472-4.614%204.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482%204.482%200%20014.21%206.327v5.423c0%20.333.143.571.428.738l5.947%203.449-1.95%201.118a.432.432%200%2001-.476%200zm-.262%203.9c-2.688%200-4.662-2.021-4.662-4.519%200-.19.024-.38.047-.57l4.686%202.71c.286.167.571.167.856%200l5.97-3.448v2.26c0%20.19-.07.333-.237.428l-4.543%202.616c-.619.357-1.356.523-2.117.523zm5.899%202.83a5.947%205.947%200%20005.827-4.756C22.287%2018.339%2024%2015.84%2024%2013.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498%200-3.401-2.759-5.947-5.946-5.947-.642%200-1.26.095-1.88.31A5.962%205.962%200%200010.205%200a5.947%205.947%200%2000-5.827%204.757C1.713%205.447%200%207.945%200%2010.49c0%201.666.713%203.283%201.998%204.448-.119.5-.19%201-.19%201.499%200%203.401%202.759%205.946%205.946%205.946.642%200%201.26-.095%201.88-.309a5.96%205.96%200%20004.162%201.713z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="" data-mono="true"></span><span class="name">ChatGPT</span><span class="tag">gpt-5-thinking</span><a class="anchor" href="#m4" aria-label="Link to this message">#</a></h2>
+<div class="body"><div class="code"><div class="code-head"><img class="lang" src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20fill%3D%22%233776AB%22%20d%3D%22M14.25.18l.9.2.73.26.59.3.45.32.34.34.25.34.16.33.1.3.04.26.02.2-.01.13V8.5l-.05.63-.13.55-.21.46-.26.38-.3.31-.33.25-.35.19-.35.14-.33.1-.3.07-.26.04-.21.02H8.77l-.69.05-.59.14-.5.22-.41.27-.33.32-.27.35-.2.36-.15.37-.1.35-.07.32-.04.27-.02.21v3.06H3.17l-.21-.03-.28-.07-.32-.12-.35-.18-.36-.26-.36-.36-.35-.46-.32-.59-.28-.73-.21-.88-.14-1.05-.05-1.23.06-1.22.16-1.04.24-.87.32-.71.36-.57.4-.44.42-.33.42-.24.4-.16.36-.1.32-.05.24-.01h.16l.06.01h8.16v-.83H6.18l-.01-2.75-.02-.37.05-.34.11-.31.17-.28.25-.26.31-.23.38-.2.44-.18.51-.15.58-.12.64-.1.71-.06.77-.04.84-.02%201.27.05zm-6.3%201.98l-.23.33-.08.41.08.41.23.34.33.22.41.09.41-.09.33-.22.23-.34.08-.41-.08-.41-.23-.33-.33-.22-.41-.09-.41.09zm13.09%203.95l.28.06.32.12.35.18.36.27.36.35.35.47.32.59.28.73.21.88.14%201.04.05%201.23-.06%201.23-.16%201.04-.24.86-.32.71-.36.57-.4.45-.42.33-.42.24-.4.16-.36.09-.32.05-.24.02-.16-.01h-8.22v.82h5.84l.01%202.76.02.36-.05.34-.11.31-.17.29-.25.25-.31.24-.38.2-.44.17-.51.15-.58.13-.64.09-.71.07-.77.04-.84.01-1.27-.04-1.07-.14-.9-.2-.73-.25-.59-.3-.45-.33-.34-.34-.25-.34-.16-.33-.1-.3-.04-.25-.02-.2.01-.13v-5.34l.05-.64.13-.54.21-.46.26-.38.3-.32.33-.24.35-.2.35-.14.33-.1.3-.06.26-.04.21-.02.13-.01h5.84l.69-.05.59-.14.5-.21.41-.28.33-.32.27-.35.2-.36.15-.36.1-.35.07-.32.04-.28.02-.21V6.07h2.09l.14.01zm-6.47%2014.25l-.23.33-.08.41.08.41.23.33.33.23.41.08.41-.08.33-.23.23-.33.08-.41-.08-.41-.23-.33-.33-.23-.41-.08-.41.08z%22%2F%3E%3C%2Fsvg%3E" alt=""><span>Python</span><span class="title">Code interpreter</span><button type="button" class="copy">Copy</button></div><pre><code class="language-python"><span class="hljs-keyword">import</span> numpy <span class="hljs-keyword">as</span> np
+<span class="hljs-keyword">import</span> matplotlib.pyplot <span class="hljs-keyword">as</span> plt
+x = np.linspace(-<span class="hljs-number">3</span>, <span class="hljs-number">3</span>, <span class="hljs-number">200</span>)
+plt.plot(x, np.exp(x) / (np.exp(x) + <span class="hljs-number">1</span>))
+plt.title(<span class="hljs-string">'softmax(x, 0)'</span>)
+plt.show()</code></pre></div>
+<div class="code"><div class="code-head"><span>Code</span><span class="title">Output</span><button type="button" class="copy">Copy</button></div><pre><code>&lt;&lt;ImageDisplayed&gt;&gt;</code></pre></div>
+<p class="missing">Image not available: Chart</p>
+<div class="md"><p>Here is the curve. It is the logistic function, the two-class case of softmax.</p>
+<p>வணக்கம்! Your Tamil greeting reads <em>“Hello, world”</em>. 你好，世界 means the same. 🌍</p></div>
+<section class="document"><h3>Softmax cheat sheet</h3><div class="md"><ul>
+<li>Stable form: subtract the max</li>
+<li>Gradient: <math><semantics><mrow><msub><mi>σ</mi><mi>i</mi></msub><mrow><mo fence="true" form="prefix" stretchy="false">(</mo><msub><mi>δ</mi><mrow><mi>i</mi><mi>j</mi></mrow></msub><mo>−</mo><msub><mi>σ</mi><mi>j</mi></msub><mo fence="true" form="postfix" stretchy="false">)</mo></mrow></mrow><annotation encoding="application/x-tex">\sigma_i (\delta_{ij} - \sigma_j)</annotation></semantics></math></li>
+<li>Temperature <math><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math>: divide logits by <math><semantics><mi>T</mi><annotation encoding="application/x-tex">T</annotation></semantics></math></li>
+</ul></div></section></div>
+</article>
+<article class="turn user" id="m5" aria-label="You">
+<h2 class="who"><span class="avatar"><img src="data:image/svg+xml,%3Csvg%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%20fill%3D%22none%22%20stroke%3D%22%232f6fdf%22%20stroke-width%3D%222%22%20stroke-linecap%3D%22round%22%20stroke-linejoin%3D%22round%22%3E%3Cpath%20d%3D%22M19%2021v-2a4%204%200%200%200-4-4H9a4%204%200%200%200-4%204v2%22%2F%3E%3Ccircle%20cx%3D%2212%22%20cy%3D%227%22%20r%3D%224%22%2F%3E%3C%2Fsvg%3E" alt=""></span><span class="name">You</span><a class="anchor" href="#m5" aria-label="Link to this message">#</a></h2>
+<div class="body"><div class="plain"><p>Who introduced the softmax name?<br>Keep it short.</p></div></div>
+</article>
+<article class="turn assistant" id="m6" aria-label="ChatGPT">
+<h2 class="who"><span class="avatar"><img src="data:image/svg+xml,%3Csvg%20fill%3D%22%231f2328%22%20fill-rule%3D%22evenodd%22%20viewBox%3D%220%200%2024%2024%22%20xmlns%3D%22http%3A%2F%2Fwww.w3.org%2F2000%2Fsvg%22%3E%3Cpath%20d%3D%22M9.205%208.658v-2.26c0-.19.072-.333.238-.428l4.543-2.616c.619-.357%201.356-.523%202.117-.523%202.854%200%204.662%202.212%204.662%204.566%200%20.167%200%20.357-.024.547l-4.71-2.759a.797.797%200%2000-.856%200l-5.97%203.473zm10.609%208.8V12.06c0-.333-.143-.57-.429-.737l-5.97-3.473%201.95-1.118a.433.433%200%2001.476%200l4.543%202.617c1.309.76%202.189%202.378%202.189%203.948%200%201.808-1.07%203.473-2.76%204.163zM7.802%2012.703l-1.95-1.142c-.167-.095-.239-.238-.239-.428V5.899c0-2.545%201.95-4.472%204.591-4.472%201%200%201.927.333%202.712.928L8.23%205.067c-.285.166-.428.404-.428.737v6.898zM12%2015.128l-2.795-1.57v-3.33L12%208.658l2.795%201.57v3.33L12%2015.128zm1.796%207.23c-1%200-1.927-.332-2.712-.927l4.686-2.712c.285-.166.428-.404.428-.737v-6.898l1.974%201.142c.167.095.238.238.238.428v5.233c0%202.545-1.974%204.472-4.614%204.472zm-5.637-5.303l-4.544-2.617c-1.308-.761-2.188-2.378-2.188-3.948A4.482%204.482%200%20014.21%206.327v5.423c0%20.333.143.571.428.738l5.947%203.449-1.95%201.118a.432.432%200%2001-.476%200zm-.262%203.9c-2.688%200-4.662-2.021-4.662-4.519%200-.19.024-.38.047-.57l4.686%202.71c.286.167.571.167.856%200l5.97-3.448v2.26c0%20.19-.07.333-.237.428l-4.543%202.616c-.619.357-1.356.523-2.117.523zm5.899%202.83a5.947%205.947%200%20005.827-4.756C22.287%2018.339%2024%2015.84%2024%2013.296c0-1.665-.713-3.282-1.998-4.448.119-.5.19-.999.19-1.498%200-3.401-2.759-5.947-5.946-5.947-.642%200-1.26.095-1.88.31A5.962%205.962%200%200010.205%200a5.947%205.947%200%2000-5.827%204.757C1.713%205.447%200%207.945%200%2010.49c0%201.666.713%203.283%201.998%204.448-.119.5-.19%201-.19%201.499%200%203.401%202.759%205.946%205.946%205.946.642%200%201.26-.095%201.88-.309a5.96%205.96%200%20004.162%201.713z%22%3E%3C%2Fpath%3E%3C%2Fsvg%3E" alt="" data-mono="true"></span><span class="name">ChatGPT</span><a class="anchor" href="#m6" aria-label="Link to this message">#</a></h2>
+<div class="body"><p class="notice">Searched the web: softmax function name origin Bridle 1990</p>
+<div class="md"><p>John S. Bridle coined the term <em>softmax</em> in 1989–1990. (<a href="https://en.wikipedia.org/wiki/Softmax_function">Wikipedia</a>) The function itself goes back to Boltzmann.</p></div>
+<section class="sources"><h3>Sources</h3><ol><li><a href="https://en.wikipedia.org/wiki/Softmax_function">Softmax function - Wikipedia</a> <span class="muted">en.wikipedia.org</span></li><li><a href="https://link.springer.com/chapter/10.1007/978-3-642-76153-9_28">Bridle (1990) Probabilistic interpretation of feedforward classification network outputs</a> <span class="muted">link.springer.com</span></li></ol></section></div>
+</article>
+<footer class="doc-foot">Exported with Chat2PDF, entirely on this device.</footer>
+</main>
+</div>
+<script>(function(){var d=document.documentElement;
+document.querySelector('.theme').addEventListener('click',function(){d.dataset.theme=d.dataset.theme==='dark'?'light':'dark'});
+document.addEventListener('click',function(e){var b=e.target.closest&&e.target.closest('.copy');if(!b)return;
+var code=b.closest('.code').querySelector('code').innerText;navigator.clipboard.writeText(code).then(function(){b.textContent="Copied";b.classList.add('done');setTimeout(function(){b.textContent="Copy";b.classList.remove('done')},1500)})});
+var W=15.7080,still=matchMedia('(prefers-reduced-motion: reduce)');
+document.addEventListener('click',function(e){var s=e.target.closest&&e.target.closest('summary');if(!s||still.matches)return;var d=s.parentElement;if(d.tagName!=='DETAILS')return;
+e.preventDefault();var opening=!d.dataset.want?!d.open:d.dataset.want!=='open';d.dataset.want=opening?'open':'closed';
+var from=d.getBoundingClientRect().height;if(opening)d.open=true;d.style.height='';var cs=getComputedStyle(d),edge=parseFloat(cs.borderTopWidth)+parseFloat(cs.borderBottomWidth);
+var to=opening?d.scrollHeight+edge:s.offsetHeight+edge+parseFloat(cs.paddingTop)+parseFloat(cs.paddingBottom);
+d.style.overflow='hidden';d.style.height=from+'px';var t0=null,id=(d._spring||0)+1;d._spring=id;
+requestAnimationFrame(function f(t){if(d._spring!==id)return;if(t0===null)t0=t;var k=W*(t-t0)/1000,x=(1+k)*Math.exp(-k);
+d.style.height=(to+(from-to)*x)+'px';if(x>0.002){requestAnimationFrame(f);return}
+d.style.height='';d.style.overflow='';if(!opening)d.open=false;delete d.dataset.want})});
+window.addEventListener('beforeprint',function(){document.querySelectorAll('details').forEach(function(x){x.dataset.wasOpen=x.open;x.open=true})});
+window.addEventListener('afterprint',function(){document.querySelectorAll('details').forEach(function(x){x.open=x.dataset.wasOpen==='true'})});})();</script>
+</body>
+</html>

@@ -1,0 +1,681 @@
+{
+  "film": "chat2pdf",
+  "seed": 1563852307,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 2,
+    "look": 1,
+    "script": 1,
+    "world": 2,
+    "seen-torn": 1,
+    "seen-tonight": 1,
+    "seen-name": 1,
+    "seen-pour": 1,
+    "seen-page": 1,
+    "seen-popup": 1,
+    "seen-whole": 1,
+    "seen-end": 1,
+    "seen-checked": 1,
+    "review": 2
+  },
+  "takes": {
+    "tonight": [
+      {
+        "n": 1,
+        "hash": "88d92da7ca1a",
+        "hard": 3,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "a1c2114f406c",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "torn": [
+      {
+        "n": 1,
+        "hash": "775cedff05be",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e133b50ea35e",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "475d4ae0f74e",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "6264aff914d5",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "689814e36fd1",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "bbdc5bbe797f",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "689814e36fd1",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "pour": [
+      {
+        "n": 1,
+        "hash": "4e376f7f470f",
+        "hard": 4,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "94192ca1b2fa",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "f7d2aa8a80c0",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "6fe8eeb58a2f",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "ecb33532ba22",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "15eadab37d03",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 7,
+        "hash": "4e591a0f7a09",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "page": [
+      {
+        "n": 1,
+        "hash": "2542d98613a2",
+        "hard": 5,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "d98fd2c73930",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "95be76141dcb",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "02802813afaa",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "popup": [
+      {
+        "n": 1,
+        "hash": "4fe6dc494e20",
+        "hard": 4,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b8b7c68e6d2d",
+        "hard": 5,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "72b8865d123e",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "a21d1c59d959",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "3395142f79bf",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "439f59125e6e",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "c511fe2bacb2",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "62a8b7334544",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "checked": [
+      {
+        "n": 1,
+        "hash": "9102dfd5b0d4",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "5eff1d667ee6",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "00aa3d4a2eed",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "99f504ffb7cb",
+        "hard": 4,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "d71611fe88cb",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "0673cf7d1644",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "bcfc0ee1c0e9",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "fec71033b27b",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "d703b4a7fb72",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "tonight": "a1c2114f406c",
+    "pour": "4e591a0f7a09",
+    "page": "02802813afaa",
+    "popup": "439f59125e6e",
+    "checked": "00aa3d4a2eed",
+    "end": "d703b4a7fb72",
+    "torn": "e133b50ea35e",
+    "name": "689814e36fd1",
+    "whole": "62a8b7334544"
+  },
+  "results": [
+    {
+      "a": "unroll",
+      "b": "keys",
+      "winner": "unroll",
+      "why": "The torn-off printout shows the loss and the strip shows the main ability."
+    },
+    {
+      "a": "oldphone",
+      "b": "keys",
+      "winner": "keys",
+      "why": "A leaked key costs more than squinting and the label peeling is clear."
+    },
+    {
+      "a": "oldphone",
+      "b": "till",
+      "winner": "till",
+      "why": "The roll length shows the hidden rest, the map only shows zoom."
+    },
+    {
+      "a": "egg",
+      "b": "till",
+      "winner": "till",
+      "why": "A receipt roll is closer to a scrolling chat than an egg."
+    },
+    {
+      "a": "egg",
+      "b": "baker",
+      "winner": "egg",
+      "why": "The candler at least reveals the inside; bread has no tie to text."
+    },
+    {
+      "a": "painting",
+      "b": "baker",
+      "winner": "painting",
+      "why": "Peeling varnish keeps the words, baking is pure analogy."
+    },
+    {
+      "a": "painting",
+      "b": "mill",
+      "winner": "mill",
+      "why": "A mould lifting a printed page is a picture of typesetting."
+    },
+    {
+      "a": "lock",
+      "b": "mill",
+      "winner": "mill",
+      "why": "The mill makes pages; boats are only boats."
+    },
+    {
+      "a": "lock",
+      "b": "cards",
+      "winner": "cards",
+      "why": "A reel that starts mid sentence shows the lost beginning."
+    },
+    {
+      "a": "leaf",
+      "b": "cards",
+      "winner": "leaf",
+      "why": "The real exported page coming apart is truer than film cards."
+    },
+    {
+      "a": "leaf",
+      "b": "birds",
+      "winner": "leaf",
+      "why": "It uses the real output, birds are a prop."
+    },
+    {
+      "a": "source",
+      "b": "birds",
+      "winner": "source",
+      "why": "Real files of the project instead of birds."
+    },
+    {
+      "a": "source",
+      "b": "unroll",
+      "winner": "unroll",
+      "why": "The strip shows the lost beginning; markdown symbols lose nobody anything."
+    },
+    {
+      "a": "till",
+      "b": "unroll",
+      "winner": "unroll",
+      "why": "Same roll, but with a student, a deadline and a printout that fails."
+    },
+    {
+      "a": "keys",
+      "b": "egg",
+      "winner": "keys",
+      "why": "A real key in a real message against an egg."
+    },
+    {
+      "a": "baker",
+      "b": "oldphone",
+      "winner": "oldphone",
+      "why": "A real person with a real phone."
+    },
+    {
+      "a": "till",
+      "b": "painting",
+      "winner": "till",
+      "why": "The length of the roll is the fact itself."
+    },
+    {
+      "a": "mill",
+      "b": "egg",
+      "winner": "mill",
+      "why": "The mould makes a page."
+    },
+    {
+      "a": "baker",
+      "b": "lock",
+      "winner": "lock",
+      "why": "Six sources levelled is a little more true."
+    },
+    {
+      "a": "cards",
+      "b": "painting",
+      "winner": "cards",
+      "why": "The missing start is shown directly."
+    }
+  ],
+  "let": [],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "unroll",
+  "dealt": [
+    {
+      "row": "words",
+      "not": "set",
+      "but": "fade"
+    },
+    {
+      "row": "music",
+      "not": "song",
+      "but": "pulse"
+    }
+  ],
+  "worldShown": "84f3befceaa0",
+  "numbers": {
+    "tonight": [],
+    "torn": [],
+    "name": [
+      "Chat2PDF typesets the chat",
+      "But Chat2PDF never photographs it."
+    ],
+    "pour": [],
+    "page": [],
+    "popup": [],
+    "whole": [],
+    "checked": [
+      "231 tests",
+      "But 231 tests check the rest."
+    ],
+    "end": [
+      "Chat2PDF",
+      "github.com/Keerthivasan-Venkitajalam/chat2pdf"
+    ]
+  },
+  "away": [],
+  "grounds": {
+    "tonight": "rgb(15, 26, 35)",
+    "torn": "rgb(15, 26, 35)",
+    "name": "rgb(15, 26, 35)",
+    "pour": "rgb(15, 26, 35)",
+    "page": "rgb(15, 26, 35)",
+    "popup": "rgb(15, 26, 35)",
+    "whole": "rgb(15, 26, 35)",
+    "checked": "rgb(15, 26, 35)",
+    "end": "rgb(15, 26, 35)"
+  },
+  "deep": {
+    "tonight": false,
+    "torn": false,
+    "name": false,
+    "pour": false,
+    "page": false,
+    "popup": false,
+    "whole": false,
+    "checked": false,
+    "end": false
+  },
+  "frames": {},
+  "lit": {
+    "tonight": false,
+    "torn": false,
+    "name": false,
+    "pour": false,
+    "page": false,
+    "popup": false,
+    "whole": false,
+    "checked": false,
+    "end": false
+  },
+  "did": {
+    "tonight": [
+      "room",
+      "object"
+    ],
+    "torn": [
+      "room",
+      "object"
+    ],
+    "name": [
+      "room",
+      "object"
+    ],
+    "pour": [
+      "room",
+      "object"
+    ],
+    "page": [
+      "room"
+    ],
+    "popup": [
+      "room"
+    ],
+    "whole": [
+      "room"
+    ],
+    "checked": [
+      "room"
+    ],
+    "end": [
+      "room",
+      "object"
+    ]
+  },
+  "shapes": {},
+  "plans": {
+    "tonight": false,
+    "checked": false,
+    "torn": false,
+    "name": false,
+    "whole": false,
+    "pour": false,
+    "page": false,
+    "popup": false,
+    "end": false
+  },
+  "product": {
+    "tonight": 0,
+    "torn": 0,
+    "name": 0,
+    "pour": 0.37713185841800423,
+    "page": 0.4577581898101208,
+    "popup": 0.5265822939858729,
+    "whole": 0.2772953282250722,
+    "checked": 0.39428007497748246,
+    "end": 0.3776862602028764
+  },
+  "bright": {
+    "tonight": [
+      0.4049407339324856,
+      0.45298952659769176,
+      0.5093912150508709
+    ],
+    "checked": [
+      0.43953651506892255,
+      0.5074081222766647,
+      0.5626745869643502
+    ],
+    "torn": [
+      0.28067760530136465,
+      0.3553139751271012,
+      0.4436591094771183
+    ],
+    "name": [
+      0.27010549428103975,
+      0.36137635030863713,
+      0.4653133850762561
+    ],
+    "whole": [
+      0.41840637481841253,
+      0.478487847222207,
+      0.5400824028685257
+    ],
+    "pour": [
+      0.3488875158859362,
+      0.4172769267429195,
+      0.49650416439722783
+    ],
+    "page": [
+      0.43612785947711247,
+      0.49048620188819675,
+      0.5551575435729871
+    ],
+    "popup": [
+      0.3596449936455937,
+      0.42791101579521545,
+      0.5128238698257174
+    ],
+    "end": [
+      0.43184775553737914,
+      0.4967794685003735,
+      0.5723357048838109
+    ]
+  },
+  "views": {
+    "tonight": {
+      "yaw": -3.7046774214321423,
+      "pitch": 19.50349391129736,
+      "wide": 4.024989734808299,
+      "at": [
+        -1.4829706482976583,
+        0.5850000050663948,
+        -0.631496686201318
+      ],
+      "set": "desk"
+    },
+    "checked": {
+      "yaw": 0.8159432021324482,
+      "pitch": 75.96459744586664,
+      "wide": 2.3366258068628047,
+      "at": [
+        0.3,
+        0,
+        0.75
+      ],
+      "set": "desk"
+    },
+    "torn": {
+      "yaw": -0.2610179253385656,
+      "pitch": 67.6905076729693,
+      "wide": 3.1,
+      "at": [
+        -1.3,
+        0,
+        0.85
+      ],
+      "set": "desk"
+    },
+    "name": {
+      "yaw": 0.17197403269819728,
+      "pitch": 70.05049056574597,
+      "wide": 2.6,
+      "at": [
+        -1.2,
+        0,
+        0.75
+      ],
+      "set": "desk"
+    },
+    "whole": {
+      "yaw": -0.3509271612794675,
+      "pitch": 79.60418162425871,
+      "wide": 2.9164274024611703,
+      "at": [
+        0.8924769024010439,
+        0,
+        1.2020897493330434
+      ],
+      "set": "desk"
+    },
+    "pour": {
+      "yaw": -0.3509271612794675,
+      "pitch": 77.6597380810653,
+      "wide": 4.402742360536381,
+      "at": [
+        0.35,
+        0,
+        0.95
+      ],
+      "set": "desk"
+    },
+    "page": {
+      "yaw": -0.2610179253385656,
+      "pitch": 81.6905076729693,
+      "wide": 2.85,
+      "at": [
+        0.3,
+        0,
+        0.45
+      ],
+      "set": "desk"
+    },
+    "popup": {
+      "yaw": -10.837200103933377,
+      "pitch": 54.983727473926244,
+      "wide": 3.136418758741278,
+      "at": [
+        0.7421253465575421,
+        0,
+        0.8478233663258625
+      ],
+      "set": "desk"
+    },
+    "end": {
+      "yaw": -5.085455401723302,
+      "pitch": 35.43836409751928,
+      "wide": 4.2092379635849895,
+      "at": [
+        -1.2399968672371995,
+        0.28368363343843145,
+        0.22315896647148437
+      ],
+      "set": "desk"
+    }
+  },
+  "draft": "6b08b5ea0f88",
+  "weakest": {},
+  "reviewed": "6b08b5ea0f88",
+  "known": [
+    "checked: The check squares cover part of the title and say little.",
+    "popup: The popup and the key slip are small in the last view.",
+    "name: The roll hides half of the first message."
+  ]
+}

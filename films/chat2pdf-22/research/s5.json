@@ -1,0 +1,11 @@
+{"data":{"aspect":"16:9","fps":30,"medium":"page",
+"colours":{"blotter":"#0f1a23","sheet":"#f6f7f4","graphite":"#1d262d","marker":"#ffb020","chat":"#dfe7ee","done":"#3fb68b"},
+"ink":"#f6f7f4","quiet":"#b9cbd8","accent":"#ffb020","ground":"#0f1a23",
+"fonts":{"head":"Bricolage Grotesque","body":"Hanken Grotesk","code":"JetBrains Mono"},"weights":{"head":700,"body":450},
+"light":{"from":"lamp","key":{"yaw":-40,"pitch":50,"size":0.45,"power":1.3,"colour":"#fff2dd"},"sky":{"power":0.55},"exposure":1},
+"room":{"kind":"table","colour":"#0f1a23","surface":"cloth","wall":"#0b141b"},
+"way":{"picture":"film","lens":"long","clock":"smooth","camera":"still","words":"fade","music":"pulse","size":"real"},
+"materials":["white printer paper that curls at its free end","a blue cloth desk at night","a thin glass window frame"],
+"hero":"A long narrow strip of white paper, the whole conversation printed on it, slightly curled at the end, with faint cut marks between messages",
+"rule":"What is inside the window frame is all that printing gets; what is outside it is still paper",
+"instruments":["felt","marimba","glass"],"key":{"root":"D","mode":"dorian"}}}

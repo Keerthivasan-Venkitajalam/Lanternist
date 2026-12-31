@@ -1,0 +1,14 @@
+import { pathToFileURL, fileURLToPath } from 'node:url';
+import { dirname, join, resolve } from 'node:path';
+const lib = dirname(fileURLToPath(import.meta.url)), film = resolve(lib, '..'), root = resolve(film, '..');
+const NM = '<home>/Downloads/Chat2pdf/node_modules';
+const { rolldown } = await import(pathToFileURL(`${NM}/rolldown/dist/index.mjs`).href);
+const b = await rolldown({ input: join(lib, 'entry.ts'), platform: 'node', tsconfig: false, resolve: { modules: ['node_modules', NM], alias: { '@': join(root, 'src') } }, logLevel: 'warn' });
+await b.write({ dir: join(film, 'assets', 'bundle'), format: 'esm', entryFileNames: 'entry.mjs' });
+const { main } = await import(pathToFileURL(join(film, 'assets/bundle/entry.mjs')).href);
+const { chromium } = await import('../../../kit3/node_modules/playwright-core/index.mjs');
+const br = await chromium.launch({ executablePath: 'C:/Program Files/Google/Chrome Beta/Application/chrome.exe' });
+const pg = await br.newPage();
+const raster = async (svg, px) => { const w = +/viewBox="\S+ \S+ (\S+) (\S+)"/.exec(svg)[1], h = +/viewBox="\S+ \S+ (\S+) (\S+)"/.exec(svg)[2]; const W = px, H = Math.round(px * h / w); await pg.setViewportSize({ width: W, height: H }); await pg.setContent('<style>body{margin:0}img{display:block;width:100vw;height:100vh}</style><img src="data:image/svg+xml;base64,' + Buffer.from(svg).toString('base64') + '">'); return new Uint8Array(await pg.screenshot({ omitBackground: true })); };
+await main(film.replaceAll('\\', '/'), NM, raster);
+await br.close();

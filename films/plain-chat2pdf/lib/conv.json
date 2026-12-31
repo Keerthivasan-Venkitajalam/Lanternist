@@ -1,0 +1,9 @@
+{
+ "id":"sunset","title":"Why sunsets turn red","source":"chatgpt","model":"gpt-5","url":"https://chatgpt.com/c/sunset","createdAt":"2026-12-30T17:42:00Z","assets":{},
+ "messages":[
+  {"id":"q1","role":"user","blocks":[{"type":"text","text":"Why is the sunset red? Show me the maths, and something I can run."}]},
+  {"id":"a1","role":"assistant","blocks":[{"type":"markdown","text":"## Blue light gets lost first\n\nAir scatters short waves far more than long ones. Rayleigh found that the strength of scattering grows with the **fourth power** of frequency:\n\n$$ I(\\lambda) = I_0 \\, \\frac{8\\pi^4 \\alpha^2}{\\lambda^4 R^2} \\left(1 + \\cos^2\\theta\\right) $$\n\nSo compare blue with red:\n\n| Colour | Wavelength | Scattered |\n|:--|--:|--:|\n| Blue | 450 nm | 4.4× |\n| Green | 530 nm | 2.3× |\n| Red | 650 nm | 1× |\n\n```python\ndef scattering(nm, red=650):\n    \"\"\"How much more than red light.\"\"\"\n    return (red / nm) ** 4\n\nprint(round(scattering(450), 1))  # 4.4\n```\n\n```mermaid\nflowchart LR\n  S([Sunlight]) --> P[Long path through air]\n  P --> B[Blue scatters away]\n  P --> R([Red reaches you])\n```\n\nAt sunset the light crosses about **38 times** more air than at noon, so the blue is gone before it arrives."}]},
+  {"id":"q2","role":"user","blocks":[{"type":"text","text":"Then why is the sky blue at noon?"}]},
+  {"id":"a2","role":"assistant","blocks":[{"type":"markdown","text":"Same physics, seen from the side. The blue that leaves the sunbeam is *scattered into the sky*, and reaches your eyes from every direction.\n\n> The sunset is what is left over. The blue sky is what was taken out."}]}
+ ]
+}

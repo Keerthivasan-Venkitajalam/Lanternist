@@ -168,8 +168,15 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
     );
   const own = new Set(facts.limits.map((x) => x.id)),
     admits = s.scenes.flatMap((x) => x.says.filter((p) => p.fact?.some((i) => own.has(i))));
-  if (!admits.length)
-    f.push(fault('script', 'The voice never says what it does not do', 'One plain sentence with the id of a limit as its fact. It needs no scene of its own'));
+  const doubt = admits.find((p) => /\b(tests?|tested|untested|untried|checked|verified)\b/i.test(p.text));
+  if (doubt)
+    f.push(
+      fault(
+        `"${doubt.text}"`,
+        'A doubt about the project that no viewer can do anything with',
+        'All four judges of a film named such a sentence its worst fault. What was never tested stands in WHY.md. The voice says a limit only when it changes what the viewer can do: which browser, which country, what it costs',
+      ),
+    );
   for (const x of s.scenes)
     if (x.job === 'limits')
       f.push(

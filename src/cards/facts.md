@@ -16,7 +16,7 @@ Open the pictures of the project at work: its page, its window, its result. Name
 
 Then step back. `whole` is what a visitor has to know when the film is over: what goes in, what comes out, for whom, and everything it is good for. The rule makes a film memorable; the whole makes somebody use the project. Name in `main` the one ability the project exists for; the film is about that one, and the others come after it. A film that showed only its clever rule was remembered by every judge, and not one would have published it.
 
-Write down what it does NOT do. At least two limits, with evidence. One or two will be said aloud. They are what makes the rest believable.
+Write down what it does NOT do. At least two limits, with evidence. They stand in WHY.md, and they hold the script back from saying too much. One that changes what the viewer can do with it may be said in the film.
 
 Every fact carries a quotation, copied word for word from a file. The engine opens the file and looks. Facts that cannot be found are refused.
 

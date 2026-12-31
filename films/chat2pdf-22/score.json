@@ -1,0 +1,76 @@
+{
+  "chords": [
+    1,
+    4,
+    6,
+    5
+  ],
+  "scenes": {
+    "tonight": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "torn": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1,
+      "chords": [
+        6,
+        6,
+        4,
+        4
+      ]
+    },
+    "name": {
+      "play": [
+        "glass"
+      ],
+      "energy": 1
+    },
+    "pour": {
+      "play": [
+        "marimba",
+        "felt",
+        "glass"
+      ],
+      "energy": 3
+    },
+    "page": {
+      "play": [
+        "glass",
+        "felt"
+      ],
+      "energy": 2
+    },
+    "popup": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 2
+    },
+    "whole": {
+      "play": [
+        "marimba",
+        "glass",
+        "felt"
+      ],
+      "energy": 3
+    },
+    "checked": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "end": {
+      "play": [
+        "felt",
+        "glass"
+      ],
+      "energy": 2
+    }
+  }
+}

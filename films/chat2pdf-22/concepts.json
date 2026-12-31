@@ -1,0 +1,1047 @@
+{
+  "concepts": [
+    {
+      "id": "unroll",
+      "source": "case",
+      "person": "a student with a deadline tonight",
+      "needs": "the whole chat about softmax as a clean document",
+      "without": "a printout that starts in the middle",
+      "cost": "the start of the work is missing from what they hand in",
+      "with": "a set PDF with all 6 messages",
+      "sentence": "A student who must hand in a long chat tonight gets the whole of it typeset, because the chat is asked for as words and set again instead of printed off the screen.",
+      "maps": [
+        {
+          "picture": "the browser window",
+          "means": "the chat page as the student sees it"
+        },
+        {
+          "picture": "the printed sheet that begins mid-answer",
+          "means": "printing the page can lose the start"
+        },
+        {
+          "picture": "the long strip that comes out of the window",
+          "means": "the conversation data the page itself uses"
+        },
+        {
+          "picture": "pages cut from the strip between blocks",
+          "means": "typesetting with page breaks that respect code"
+        },
+        {
+          "picture": "the folder on the desk",
+          "means": "the file in Downloads"
+        }
+      ],
+      "data": [
+        {
+          "fact": "typeset",
+          "sets": "6 messages set the number of blocks on the strip"
+        },
+        {
+          "fact": "history",
+          "sets": "30000 sets the count in the drawer"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "typeset",
+          "shown": "the strip is cut into set pages, never through a block of code"
+        },
+        {
+          "fact": "sites",
+          "shown": "six assistant names are tried on the head of the strip"
+        },
+        {
+          "fact": "free",
+          "shown": "the same page stays in the student's hand: no counter, no account field"
+        },
+        {
+          "fact": "secrets",
+          "shown": "a key pasted in one message turns into [hidden secret] as it passes"
+        },
+        {
+          "fact": "comfort",
+          "shown": "the page turns cream with wide Lexend lines"
+        },
+        {
+          "fact": "history",
+          "shown": "a whole drawer of strips is searched for one word"
+        },
+        {
+          "fact": "word",
+          "shown": "the formula on the page is picked up and retyped in Word"
+        }
+      ],
+      "turn": "The print button seems to have worked, a sheet comes out; then we see it starts in the middle of an answer.",
+      "wonder": "A long strip of the whole conversation pours out of the small window and falls into finished pages.",
+      "object": {
+        "what": "the chat as one long strip of paper, like a till roll",
+        "is": "every one of the six messages of the chat, in order, with its real words",
+        "known": "anyone who has seen a receipt unroll",
+        "does": "the strip unrolls out of the window and is cut into pages; printed from the screen only a torn-off piece comes",
+        "why": "paper keeps going past what a window shows, and it can be cut where it should be"
+      },
+      "rule": "What is inside the window frame is only what printing gets; what is outside it is paper.",
+      "breaks": "A real chat is data, not paper.",
+      "first": "A chat window with the end of a long answer and a sheet starting mid-sentence.",
+      "limit": "A shared-link slip stays blank at the window: open the chat itself.",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "white paper",
+        "dark desk",
+        "glass window frame"
+      ]
+    },
+    {
+      "id": "keys",
+      "source": "case",
+      "person": "a developer",
+      "needs": "to show a colleague the chat",
+      "without": "the pasted key travels along with the file",
+      "cost": "a leaked key and a bill",
+      "with": "the file arrives with the key hidden",
+      "sentence": "A developer who sends a debugging chat to a colleague hands over no key, because every message is read as words and keys are replaced before the file is written.",
+      "maps": [
+        {
+          "picture": "the chat on screen",
+          "means": "the conversation"
+        },
+        {
+          "picture": "the key in a message",
+          "means": "a pasted credential"
+        },
+        {
+          "picture": "the black label sliding over it",
+          "means": "[hidden secret]"
+        },
+        {
+          "picture": "the finished PDF",
+          "means": "the file that is sent"
+        }
+      ],
+      "data": [
+        {
+          "fact": "secrets",
+          "sets": "2 keys covered"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "typeset",
+          "shown": "the message is set as a page with its code coloured"
+        },
+        {
+          "fact": "sites",
+          "shown": "a Claude chat gets the same label"
+        },
+        {
+          "fact": "free",
+          "shown": "the label costs nothing: no account slip appears"
+        },
+        {
+          "fact": "secrets",
+          "shown": "the key shrinks into the words [hidden secret]"
+        },
+        {
+          "fact": "comfort",
+          "shown": "the page is enlarged for a tired colleague"
+        },
+        {
+          "fact": "history",
+          "shown": "old chats are searched for the one with the bug"
+        },
+        {
+          "fact": "word",
+          "shown": "the error formula stays editable in Word"
+        }
+      ],
+      "turn": "The file looks like a copy of the screen, but the key is not in it.",
+      "wonder": "The key in the message falls away and leaves two plain words.",
+      "object": {
+        "what": "the chat message printed as a luggage label",
+        "is": "the pasted line with the key on it",
+        "known": "luggage at an airport",
+        "does": "the key part of the label peels off before it travels",
+        "why": "a label travels to strangers"
+      },
+      "rule": "Nothing secret crosses the edge of the file.",
+      "breaks": "Only known key shapes are matched.",
+      "first": "A key on a bright screen.",
+      "limit": "An odd key shape stays: a note says so.",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "card",
+        "desk"
+      ]
+    },
+    {
+      "id": "oldphone",
+      "source": "case",
+      "person": "somebody who reads it on an old phone",
+      "needs": "to read the answer on the bus",
+      "without": "the text is tiny and runs off the side",
+      "cost": "the whole evening goes into squinting at it",
+      "with": "every line fits and can be read",
+      "sentence": "Somebody who reads on an old phone gets text they can read, because the answer is set again for the phone page rather than shrunk from the screen.",
+      "maps": [
+        {
+          "picture": "the old phone",
+          "means": "the reader of the project"
+        },
+        {
+          "picture": "tiny printed page",
+          "means": "a printout shrunk to fit"
+        },
+        {
+          "picture": "the narrow page",
+          "means": "the Phone page"
+        },
+        {
+          "picture": "the cream colour",
+          "means": "reading comfort"
+        }
+      ],
+      "data": [
+        {
+          "fact": "typeset",
+          "sets": "the page is 90 by 180 mm"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "typeset",
+          "shown": "the words reflow into the narrow page"
+        },
+        {
+          "fact": "sites",
+          "shown": "six assistant marks on one phone"
+        },
+        {
+          "fact": "free",
+          "shown": "no pop-up asks for money"
+        },
+        {
+          "fact": "secrets",
+          "shown": "a password in the chat shows as hidden"
+        },
+        {
+          "fact": "comfort",
+          "shown": "the letters spread and the paper turns cream"
+        },
+        {
+          "fact": "history",
+          "shown": "a list of old chats scrolls on the phone"
+        },
+        {
+          "fact": "word",
+          "shown": "the Word file opens with its equation"
+        }
+      ],
+      "turn": "Pinching helps, until the line runs off the side.",
+      "wonder": "The wide page pours into a narrow one and every line fits.",
+      "object": {
+        "what": "the chat page as a folded map",
+        "is": "the answer with its table",
+        "known": "road maps, as everybody knows it",
+        "does": "a shrunk map is unreadable; unfolded panel by panel it fits the hand",
+        "why": "a map is read small on the road"
+      },
+      "rule": "No sideways movement. This is what the viewer sees.",
+      "breaks": "A map keeps layout, Chat2PDF resets it.",
+      "first": "A hand holding a phone with unreadably small text.",
+      "limit": "Gemini page reading marked experimental.",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "paper",
+        "phone glass"
+      ]
+    },
+    {
+      "id": "till",
+      "source": "object",
+      "sentence": "The chat is a till roll, because its end shows while the rest stays wound, and it is read from the core, not from what hangs out. It asks for the conversation itself and sets every message again as a document.",
+      "maps": [
+        {
+          "picture": "the roll in the scene",
+          "means": "the conversation"
+        },
+        {
+          "picture": "the hanging end",
+          "means": "what is on screen"
+        },
+        {
+          "picture": "the core in the scene",
+          "means": "the conversation data"
+        },
+        {
+          "picture": "the perforations",
+          "means": "page breaks of the project"
+        }
+      ],
+      "data": [
+        {
+          "fact": "typeset",
+          "sets": "6 printed sections"
+        },
+        {
+          "fact": "history",
+          "sets": "30000 rolls in the picture"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "typeset",
+          "shown": "perforations appear between blocks and pages tear off"
+        },
+        {
+          "fact": "sites",
+          "shown": "six cores with six marks"
+        },
+        {
+          "fact": "free",
+          "shown": "no coin slot on the holder"
+        },
+        {
+          "fact": "secrets",
+          "shown": "a stripe blacks out a key on the roll"
+        },
+        {
+          "fact": "comfort",
+          "shown": "the roll paper turns cream and print grows"
+        },
+        {
+          "fact": "history",
+          "shown": "a shelf of rolls, one found by a word"
+        },
+        {
+          "fact": "word",
+          "shown": "one formula lifts off as movable type"
+        }
+      ],
+      "turn": "The viewer believes the hanging end is the whole chat; then the roll runs out and we see how much more there was.",
+      "wonder": "The wound roll runs out to its full length at once.",
+      "object": {
+        "what": "the chat printed on a till roll",
+        "is": "the six messages on the roll",
+        "known": "receipts, as everybody knows it",
+        "does": "it unwinds completely and tears into pages",
+        "why": "only a roll hides its length"
+      },
+      "rule": "Wound means unseen. This is what the viewer sees.",
+      "breaks": "Till paper is narrow. This is what the viewer sees.",
+      "first": "A roll with a short end hanging.",
+      "limit": "The fourth core is stamped experimental.",
+      "medium": "page",
+      "odds": 0.25,
+      "materials": [
+        "thermal paper",
+        "steel"
+      ]
+    },
+    {
+      "id": "egg",
+      "source": "object",
+      "sentence": "The page is an egg under a candler, because the screen shows a shell and the light shows what is inside, the data the chat is made from.",
+      "maps": [
+        {
+          "picture": "the shell in the scene",
+          "means": "the rendered page"
+        },
+        {
+          "picture": "the candler light",
+          "means": "the read of the conversation"
+        },
+        {
+          "picture": "shadow shapes",
+          "means": "messages, code, formulas"
+        },
+        {
+          "picture": "the carton in the scene",
+          "means": "the exported files"
+        }
+      ],
+      "data": [
+        {
+          "fact": "typeset",
+          "sets": "6 shapes in the picture"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "typeset",
+          "shown": "the shapes settle into a set page"
+        },
+        {
+          "fact": "sites",
+          "shown": "six eggs, six marks"
+        },
+        {
+          "fact": "free",
+          "shown": "no price on the carton"
+        },
+        {
+          "fact": "secrets",
+          "shown": "one dark spot, the key, is removed"
+        },
+        {
+          "fact": "comfort",
+          "shown": "the light turns warm cream"
+        },
+        {
+          "fact": "history",
+          "shown": "a tray of eggs searched"
+        },
+        {
+          "fact": "word",
+          "shown": "the formula floats free to Word"
+        }
+      ],
+      "turn": "The viewer believes the shell of the page is all there is; then the light shows the messages inside it.",
+      "wonder": "Light goes through and the whole inside stands out.",
+      "object": {
+        "what": "an egg in a candler",
+        "is": "a chat, as everybody knows it",
+        "known": "farm shops, as everybody knows it",
+        "does": "the light reveals the inside",
+        "why": "a shell hides, as everybody knows it"
+      },
+      "rule": "Light reveals. This is what the viewer sees.",
+      "breaks": "Data is not alive. This is what the viewer sees.",
+      "first": "An egg held to light. This is what the viewer sees.",
+      "limit": "Cracked egg: live sites not tested.",
+      "medium": "page",
+      "odds": 0.03,
+      "materials": [
+        "eggshell",
+        "wood"
+      ]
+    },
+    {
+      "id": "baker",
+      "source": "trade",
+      "sentence": "Chat2PDF is a baker at four in the morning who does not photograph yesterday's loaf but mixes it again from the recipe, because it starts from the words. It asks for the conversation itself and sets every message again as a document.",
+      "maps": [
+        {
+          "picture": "recipe card in the scene",
+          "means": "the conversation data"
+        },
+        {
+          "picture": "photo of a loaf",
+          "means": "a screenshot"
+        },
+        {
+          "picture": "the dough in the scene",
+          "means": "the messages"
+        },
+        {
+          "picture": "the loaf in the scene",
+          "means": "the PDF of the project"
+        }
+      ],
+      "data": [
+        {
+          "fact": "history",
+          "sets": "30000 cards in the picture"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "typeset",
+          "shown": "dough proves into a set page"
+        },
+        {
+          "fact": "sites",
+          "shown": "six recipe cards"
+        },
+        {
+          "fact": "free",
+          "shown": "flour sacks without price tags"
+        },
+        {
+          "fact": "secrets",
+          "shown": "a pip, the key, is picked out"
+        },
+        {
+          "fact": "comfort",
+          "shown": "a softer crumb setting, cream"
+        },
+        {
+          "fact": "history",
+          "shown": "a shelf of cards searched"
+        },
+        {
+          "fact": "word",
+          "shown": "one slice, the formula, can be reshaped"
+        }
+      ],
+      "turn": "The viewer believes a photo of the loaf is bread; then the baker starts again from the recipe and a real loaf rises.",
+      "wonder": "Loose flour and words rise into a solid page.",
+      "object": {
+        "what": "a loaf, printed with the chat",
+        "is": "the document, as everybody knows it",
+        "known": "every breakfast",
+        "does": "rises from ingredients",
+        "why": "made anew, as everybody knows it"
+      },
+      "rule": "Photos are flat, baked things are solid.",
+      "breaks": "Text is not dough. This is what the viewer sees.",
+      "first": "A photo of a loaf. This is what the viewer sees.",
+      "limit": "A tin labelled experimental.",
+      "medium": "page",
+      "odds": 0.02,
+      "materials": [
+        "flour",
+        "oven light"
+      ]
+    },
+    {
+      "id": "painting",
+      "source": "trade",
+      "sentence": "Chat2PDF is a restorer, because it lifts the varnish of the website off a conversation, takes the words and sets them again, free of any ticket, with secrets retouched, in comfort light, and keeps a history in its store room.",
+      "maps": [
+        {
+          "picture": "varnish in the scene",
+          "means": "the site chrome"
+        },
+        {
+          "picture": "the painting",
+          "means": "the conversation"
+        },
+        {
+          "picture": "the cleaned picture",
+          "means": "the set document"
+        },
+        {
+          "picture": "a catalogue in the scene",
+          "means": "the history of the project"
+        }
+      ],
+      "data": [
+        {
+          "fact": "typeset",
+          "sets": "6 panels in the picture"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "typeset",
+          "shown": "the cleaned layer is framed with margins, on the varnish painting"
+        },
+        {
+          "fact": "sites",
+          "shown": "six frames in the scene, on the varnish painting"
+        },
+        {
+          "fact": "free",
+          "shown": "no gallery ticket, on the varnish painting"
+        },
+        {
+          "fact": "secrets",
+          "shown": "an inscription of a password is retouched, on the varnish painting"
+        },
+        {
+          "fact": "comfort",
+          "shown": "warmer light for tired eyes, on the varnish painting"
+        },
+        {
+          "fact": "history",
+          "shown": "a store room searched, on the varnish painting"
+        },
+        {
+          "fact": "word",
+          "shown": "a detail is lifted to be repainted, on the varnish painting"
+        }
+      ],
+      "turn": "The viewer believes the varnished picture is complete; then the varnish lifts and a clear conversation is underneath.",
+      "wonder": "The grime of buttons peels off and clear text shows.",
+      "object": {
+        "what": "a varnished panel",
+        "is": "the chat page, as everybody knows it",
+        "known": "museums, as everybody knows it",
+        "does": "varnish peels, as everybody knows it",
+        "why": "restoring reveals"
+      },
+      "rule": "Peeled is export. This is what the viewer sees.",
+      "breaks": "Nothing was damaged. This is what the viewer sees.",
+      "first": "A yellowed panel. This is what the viewer sees.",
+      "limit": "Panel edge stays unrestored: shared links.",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "wood",
+        "varnish"
+      ]
+    },
+    {
+      "id": "mill",
+      "source": "place",
+      "sentence": "Chat2PDF is a paper mill where a chat goes in as loose words and comes out as sheets, because it sets the page from words and not from a picture.",
+      "maps": [
+        {
+          "picture": "the vat in the scene",
+          "means": "the conversation data"
+        },
+        {
+          "picture": "the mould in the scene",
+          "means": "the look of the project"
+        },
+        {
+          "picture": "the sheet in the scene",
+          "means": "a page of the project"
+        },
+        {
+          "picture": "the stack in the scene",
+          "means": "the PDF of the project"
+        }
+      ],
+      "data": [
+        {
+          "fact": "typeset",
+          "sets": "4 sheets in the picture"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "typeset",
+          "shown": "words settle on a mould into a set sheet"
+        },
+        {
+          "fact": "sites",
+          "shown": "six sluices in the scene"
+        },
+        {
+          "fact": "free",
+          "shown": "water runs free"
+        },
+        {
+          "fact": "secrets",
+          "shown": "a stone, the key, is caught by a sieve"
+        },
+        {
+          "fact": "comfort",
+          "shown": "a cream vat in the scene"
+        },
+        {
+          "fact": "history",
+          "shown": "racks of sheets searched"
+        },
+        {
+          "fact": "word",
+          "shown": "one wet letter stays loose for Word"
+        }
+      ],
+      "turn": "The viewer believes the pulp of loose words is waste; then the mould lifts and a finished set page comes up.",
+      "wonder": "A mould lifts out of the vat and a finished printed page comes up.",
+      "object": {
+        "what": "a papermaker's mould",
+        "is": "the typesetter, as everybody knows it",
+        "known": "craft fairs, as everybody knows it",
+        "does": "lifted from water with a page on it",
+        "why": "one dip one sheet"
+      },
+      "rule": "Order comes out of the vat.",
+      "breaks": "Typst is not water. This is what the viewer sees.",
+      "first": "Words floating in a vat.",
+      "limit": "One sluice closed: experimental.",
+      "medium": "page",
+      "odds": 0.04,
+      "materials": [
+        "water",
+        "wood"
+      ]
+    },
+    {
+      "id": "lock",
+      "source": "place",
+      "sentence": "The export is a canal lock, because it asks for the conversation itself and sets every message to one level: free of toll, secrets flags taken down, comfort water, a history marina, a Word crate.",
+      "maps": [
+        {
+          "picture": "six channels",
+          "means": "six assistants"
+        },
+        {
+          "picture": "the lock in the scene",
+          "means": "the site-neutral model"
+        },
+        {
+          "picture": "the boat in the scene",
+          "means": "a conversation"
+        },
+        {
+          "picture": "the far side",
+          "means": "the file of the project"
+        }
+      ],
+      "data": [
+        {
+          "fact": "sites",
+          "sets": "6 channels in the picture"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "typeset",
+          "shown": "the boat leaves repainted and set, on the lock boat"
+        },
+        {
+          "fact": "sites",
+          "shown": "six channels, on the lock boat"
+        },
+        {
+          "fact": "free",
+          "shown": "gates without toll, on the lock boat"
+        },
+        {
+          "fact": "secrets",
+          "shown": "a flag with a key is taken down, on the lock boat"
+        },
+        {
+          "fact": "comfort",
+          "shown": "calm water setting, on the lock boat"
+        },
+        {
+          "fact": "history",
+          "shown": "a marina searched, on the lock boat"
+        },
+        {
+          "fact": "word",
+          "shown": "a crate unloads editable, on the lock boat"
+        }
+      ],
+      "turn": "The viewer believes six different boats stay different; then all leave the lock in the same set shape.",
+      "wonder": "Six different boats come out as one shape.",
+      "object": {
+        "what": "a lock, printed with the chat",
+        "is": "the converter, as everybody knows it",
+        "known": "holidays, as everybody knows it",
+        "does": "water levels, as everybody knows it",
+        "why": "levelling, as everybody knows it"
+      },
+      "rule": "One level. This is what the viewer sees.",
+      "breaks": "Chats are not boats. This is what the viewer sees.",
+      "first": "Six channels from above.",
+      "limit": "A shut channel: shared links.",
+      "medium": "page",
+      "odds": 0.04,
+      "materials": [
+        "stone",
+        "water"
+      ]
+    },
+    {
+      "id": "cards",
+      "source": "genre",
+      "sentence": "The product told as a silent film with title cards, because the chat speaks in turns and each turn gets set as a card.",
+      "maps": [
+        {
+          "picture": "title card in the scene",
+          "means": "a message of the project"
+        },
+        {
+          "picture": "projector in the scene",
+          "means": "the export of the project"
+        },
+        {
+          "picture": "jump in the reel",
+          "means": "the lost beginning"
+        },
+        {
+          "picture": "the programme",
+          "means": "the PDF of the project"
+        }
+      ],
+      "data": [
+        {
+          "fact": "typeset",
+          "sets": "6 cards in the picture"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "typeset",
+          "shown": "cards are reset in fine type"
+        },
+        {
+          "fact": "sites",
+          "shown": "six studios in the scene"
+        },
+        {
+          "fact": "free",
+          "shown": "free admission"
+        },
+        {
+          "fact": "secrets",
+          "shown": "a key is censored"
+        },
+        {
+          "fact": "comfort",
+          "shown": "larger cards"
+        },
+        {
+          "fact": "history",
+          "shown": "a film library searched"
+        },
+        {
+          "fact": "word",
+          "shown": "a card is re-lettered"
+        }
+      ],
+      "turn": "The viewer believes the reel shows the whole story; then we see it began in the middle and is wound back.",
+      "wonder": "The missing reel is threaded and the story runs from the start.",
+      "object": {
+        "what": "title cards, printed with the chat",
+        "is": "messages, as everybody knows it",
+        "known": "old films, as everybody knows it",
+        "does": "the reel is rewound to the start",
+        "why": "order matters, as everybody knows it"
+      },
+      "rule": "Black cards are turns. This is what the viewer sees.",
+      "breaks": "Chats are not films. This is what the viewer sees.",
+      "first": "A card that begins mid sentence.",
+      "limit": "A scratched frame: untested live.",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "black card",
+        "light"
+      ]
+    },
+    {
+      "id": "leaf",
+      "source": "artefact",
+      "sentence": "The exported page is taken apart into title, code and formula, because each was set from the conversation itself, from six sites, free, with secrets hidden, out of a whole history.",
+      "maps": [
+        {
+          "picture": "page 1 of the PDF",
+          "means": "the output of the project"
+        },
+        {
+          "picture": "the floating formula",
+          "means": "vector math of the project"
+        },
+        {
+          "picture": "the floating code",
+          "means": "coloured code"
+        },
+        {
+          "picture": "the floating title",
+          "means": "the chat title"
+        }
+      ],
+      "data": [
+        {
+          "fact": "typeset",
+          "sets": "6 messages set 6 blocks"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "typeset",
+          "shown": "parts fly in and lock into a page, on the page of the PDF"
+        },
+        {
+          "fact": "sites",
+          "shown": "logos swap over six marks, on the page of the PDF"
+        },
+        {
+          "fact": "free",
+          "shown": "nothing hangs on a price, on the page of the PDF"
+        },
+        {
+          "fact": "secrets",
+          "shown": "the key block turns into its label, on the page of the PDF"
+        },
+        {
+          "fact": "comfort",
+          "shown": "the whole page turns cream, on the page of the PDF"
+        },
+        {
+          "fact": "history",
+          "shown": "a stack of pages searched, on the page of the PDF"
+        },
+        {
+          "fact": "word",
+          "shown": "the formula flies into Word, on the page of the PDF"
+        }
+      ],
+      "turn": "It looks like a screenshot until a letter is selected.",
+      "wonder": "The flat page comes apart into real letters and reassembles.",
+      "object": {
+        "what": "the exported page",
+        "is": "the PDF, as everybody knows it",
+        "known": "school handouts",
+        "does": "comes apart into type",
+        "why": "set type can, as everybody knows it"
+      },
+      "rule": "Selectable things float; pictures do not.",
+      "breaks": "A PDF does not open like this.",
+      "first": "The finished page, flat.",
+      "limit": "One part kept as source.",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "paper",
+        "light"
+      ]
+    },
+    {
+      "id": "birds",
+      "source": "genre",
+      "sentence": "A field guide to the chat, because every kind of thing in an answer, code, formula, table, is recognised and set in its own way.",
+      "maps": [
+        {
+          "picture": "a plate in the scene",
+          "means": "a block type"
+        },
+        {
+          "picture": "the label in the scene",
+          "means": "how it is set"
+        },
+        {
+          "picture": "the guide in the scene",
+          "means": "the PDF of the project"
+        },
+        {
+          "picture": "the index in the scene",
+          "means": "the history of the project"
+        }
+      ],
+      "data": [
+        {
+          "fact": "pdfua",
+          "sets": "34 plates in the picture"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "typeset",
+          "shown": "each specimen is set on its plate"
+        },
+        {
+          "fact": "sites",
+          "shown": "six habitats"
+        },
+        {
+          "fact": "free",
+          "shown": "a free guide"
+        },
+        {
+          "fact": "secrets",
+          "shown": "a rare key is not drawn, only named hidden"
+        },
+        {
+          "fact": "comfort",
+          "shown": "a large-print plate"
+        },
+        {
+          "fact": "history",
+          "shown": "the index finds one"
+        },
+        {
+          "fact": "word",
+          "shown": "a feather, the equation, comes loose"
+        }
+      ],
+      "turn": "The viewer believes every block of an answer looks alike; then each gets its own plate and setting.",
+      "wonder": "A messy flock sorts into a page of labelled plates.",
+      "object": {
+        "what": "a field guide plate",
+        "is": "a page, as everybody knows it",
+        "known": "hikers, as everybody knows it",
+        "does": "pages flip to the right plate",
+        "why": "sorting, as everybody knows it"
+      },
+      "rule": "Each kind has a place. This is what the viewer sees.",
+      "breaks": "Text is not birds. This is what the viewer sees.",
+      "first": "A plate with a formula as a bird.",
+      "limit": "An empty plate: shared links.",
+      "medium": "page",
+      "odds": 0.03,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    },
+    {
+      "id": "source",
+      "source": "artefact",
+      "sentence": "The Markdown of the export is the page seen from behind, because the same words that were asked for are set again in any form, from six sites, free, with secrets hidden, in comfort, from history, into Word.",
+      "maps": [
+        {
+          "picture": "the text file behind the page",
+          "means": "the conversation as words"
+        },
+        {
+          "picture": "the front of the leaf",
+          "means": "the typeset PDF"
+        },
+        {
+          "picture": "the back of the leaf",
+          "means": "the Markdown source"
+        },
+        {
+          "picture": "the hole of a window",
+          "means": "the screen view that is not photographed"
+        }
+      ],
+      "data": [
+        {
+          "fact": "typeset",
+          "sets": "6 messages on the leaf"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "typeset",
+          "shown": "the leaf turns from raw words to set page"
+        },
+        {
+          "fact": "sites",
+          "shown": "six sites print on the back"
+        },
+        {
+          "fact": "free",
+          "shown": "free leaf with no price on it"
+        },
+        {
+          "fact": "secrets",
+          "shown": "secrets are blank words on the back"
+        },
+        {
+          "fact": "comfort",
+          "shown": "comfort turns the front cream"
+        },
+        {
+          "fact": "history",
+          "shown": "history is a pile of leaves"
+        },
+        {
+          "fact": "word",
+          "shown": "Word lifts the formula off the front"
+        }
+      ],
+      "turn": "The viewer believes the raw symbols are a fault; then the leaf turns over and they are a perfect page.",
+      "wonder": "A leaf turns over and raw symbols become typeset formulas.",
+      "object": {
+        "what": "a double sided leaf with the export",
+        "is": "the two real export files of one chat",
+        "known": "every school book page",
+        "does": "it turns over and the symbols become set type",
+        "why": "both sides hold the same words"
+      },
+      "rule": "Front and back hold the same words.",
+      "breaks": "Files are not leaves.",
+      "first": "A page full of raw symbols and backslashes.",
+      "limit": "One corner is stamped experimental.",
+      "medium": "page",
+      "odds": 0.06,
+      "materials": [
+        "paper",
+        "light"
+      ]
+    }
+  ],
+  "out": []
+}

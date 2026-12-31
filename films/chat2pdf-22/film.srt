@@ -1,0 +1,71 @@
+1
+00:00:00,600 --> 00:00:02,719
+Meera studies data science.
+
+2
+00:00:02,800 --> 00:00:06,810
+Her whole chat is due tonight, so it has to be complete.
+
+3
+00:00:08,000 --> 00:00:10,100
+So she thinks of printing it.
+
+4
+00:00:10,500 --> 00:00:14,719
+Some tools do just that, and long chats lose their start.
+
+5
+00:00:17,900 --> 00:00:20,910
+But Chat2PDF never photographs it.
+
+6
+00:00:22,900 --> 00:00:27,150
+It asks for the conversation itself and sets every message again.
+
+7
+00:00:32,000 --> 00:00:35,070
+Its page breaks respect code and pictures.
+
+8
+00:00:35,600 --> 00:00:38,130
+This is page one of her PDF.
+
+9
+00:00:38,600 --> 00:00:43,290
+It starts with her own question, and the formulas are real formulas.
+
+10
+00:00:45,500 --> 00:00:48,330
+She picked PDF and pressed Export.
+
+11
+00:00:49,200 --> 00:00:52,770
+A pasted key would be hidden before any file is written.
+
+12
+00:00:55,500 --> 00:00:58,320
+Word, web page or Markdown work too.
+
+13
+00:00:58,400 --> 00:01:00,320
+Chats from six assistants,
+
+14
+00:01:00,400 --> 00:01:02,930
+with easier reading for dyslexia.
+
+15
+00:01:03,600 --> 00:01:06,570
+Free, and it stays on her computer.
+
+16
+00:01:07,900 --> 00:01:10,820
+The live sites are not tested, though.
+
+17
+00:01:10,900 --> 00:01:13,899
+But 231 tests check the rest.
+
+18
+00:01:19,400 --> 00:01:21,539
+Keep the whole conversation.
