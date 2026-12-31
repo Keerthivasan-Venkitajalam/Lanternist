@@ -1,0 +1,83 @@
+1
+00:00:00,200 --> 00:00:02,520
+Sam's rowing club wants new members.
+
+2
+00:00:02,600 --> 00:00:04,989
+Some of them cannot read the welcome.
+
+3
+00:00:05,400 --> 00:00:08,340
+Sam looked, and said it was fine.
+
+4
+00:00:08,800 --> 00:00:11,260
+But looking fine is not a measurement.
+
+5
+00:00:12,900 --> 00:00:19,640
+So critwall opens the page in your browser, measures it with four reviewers, and lists what to fix.
+
+6
+00:00:20,400 --> 00:00:23,020
+A remark with no number falls off.
+
+7
+00:00:27,200 --> 00:00:29,700
+Another reviewer tries to check it.
+
+8
+00:00:29,800 --> 00:00:32,630
+If they disagree, it comes down.
+
+9
+00:00:32,900 --> 00:00:36,200
+The welcome line measures 2.89 to 1.
+
+10
+00:00:36,500 --> 00:00:38,820
+It needs 4.5 to 1.
+
+11
+00:00:38,900 --> 00:00:41,740
+And the slip names the colour that gets there.
+
+12
+00:00:42,900 --> 00:00:45,040
+Sam changes one colour.
+
+13
+00:00:45,700 --> 00:00:48,120
+Now the welcome passes the limit.
+
+14
+00:00:49,700 --> 00:00:53,030
+Run it again, and it says what got fixed.
+
+15
+00:00:55,400 --> 00:00:58,120
+The first list had sixteen findings.
+
+16
+00:00:58,200 --> 00:01:03,120
+Three stop someone, six slow someone down, seven are worth a look.
+
+17
+00:01:03,200 --> 00:01:05,660
+A coding agent can read them too.
+
+18
+00:01:06,200 --> 00:01:09,800
+No key, no account, nothing uploaded.
+
+19
+00:01:10,400 --> 00:01:14,920
+On a hundred and forty-two planted faults, it found fifty-two.
+
+20
+00:01:15,000 --> 00:01:18,860
+The tool axe found thirty-five. Use both.
+
+21
+00:01:20,600 --> 00:01:23,070
+Now new rowers get a fair welcome.

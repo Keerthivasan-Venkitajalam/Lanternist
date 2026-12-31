@@ -4,13 +4,20 @@
 
 - A new kind of film, and the usual one from now on: a journey through printed travel posters. It was learnt from a film made by hand, [The 00:00](https://github.com/Keerthivasan-Venkitajalam/eu-einvoice/tree/main/promo/film).
 - Six steps instead of ten. The agent chooses pictures and gives real data. It writes no times, no noises and no code; the engine works them out from the sentences.
-- 16 ready pictures, 18 things as tall as a house, four ways to travel, seven sets of inks, three presses, five tunes.
+- 17 ready pictures, 18 things as tall as a house, four ways to travel, seven sets of inks, three presses, five tunes.
 - `"hand": "free"` for strong models: posters of their own in three.js, printed by the same press. `guide own` shows how.
 - The voice comes first and the pictures follow it. A recording can be handed in at any time with `{ "voice": "path" }`.
 - The draft and the finished film are filmed by themselves. A draft takes about a minute.
 - The older ways are still there: `"form": "pages"`, `"solid"` or `"print"`.
 - "Two point eight nine" is read as 2.89 when the voice is checked against the facts.
 - Letters are not called too weak while they are still fading in.
+- A test films every ready picture, wide and tall, and measures it the way an agent's film is measured. None may have a fault of its own.
+- The cards say how many letters fit into each field. `change` says what stayed as it was. A wish or `"hand": "free"` that comes after `start` still counts.
+- The world of a film of posters has the same tools as its scenes, and every picture of one's own counts as a kind of its own.
+- `photograph` takes `index.html#/a-place`.
+- `queue`: a row of real things, each as long as its real number, that jams, is read, and is sorted. It comes from the film that beat ours in [round 27](docs/blind-27/README.md).
+- What stopped because the disk was full goes on by itself when there is room. `render` needs no quality any more.
+- Filming takes about a third of the memory for the encoder. When the disk is full, the message says so and what to do.
 
 ## 0.1.0
 

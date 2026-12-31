@@ -249,12 +249,14 @@ async function load(f: Film) {
         await new Promise((ok) => setTimeout(ok, 200 * (n + 1)));
       }
   };
-  world = (f.world === false ? {} : ((await (await bring('world.mjs')).default(kit)) ?? {})) as World;
-  if (look.poster) {
+  const press = look.poster ? new Posters(studio.renderer, f, look.poster, look.inks) : undefined,
+    table = press ? Object.assign(Object.create(kit), press.bench()) : kit;
+  world = (f.world === false ? {} : ((await (await bring('world.mjs')).default(table)) ?? {})) as World;
+  if (press) {
     shots = new Map();
     pages = new Map();
     views = new Map();
-    const p = new Posters(studio.renderer, f, look.poster, look.inks),
+    const p = press,
       data = new Set(f.scenes.filter((s) => s.data).map((s) => s.id));
     await p.load(kit, bring, (id) => data.has(id), world);
     posters = p;

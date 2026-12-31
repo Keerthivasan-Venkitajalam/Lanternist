@@ -51,6 +51,24 @@ export const PLATES: Record<string, object> = {
     rule: 'BR-CO-16',
     by: '18.00 too much',
   },
+  ...Object.fromEntries(
+    ['jam', 'read', 'sort'].map((state) => [
+      `q-${state}`,
+      {
+        picture: 'queue',
+        state,
+        things: [
+          n('BIG WARDROBES', undefined, { value: 90, show: '90 kg' }),
+          n('SUITCASES', undefined, { value: 20, show: '20 kg' }),
+          n('SHOE BOXES', undefined, { value: 2, show: '2 kg' }),
+        ],
+        me: n('A POSTCARD', undefined, { show: '4 g' }),
+        door: 'THE COUNTER',
+        ...(state === 'jam' ? { wait: '2 days' } : {}),
+        ...(state === 'sort' ? { side: 'ONE AT A TIME' } : {}),
+      },
+    ]),
+  ),
   checks: { picture: 'checks', names: [n('CEN', 'the standard'), n('KOSIT', 'Germany'), n('MUSTANG', 'Factur-X'), n('ANAF', 'Romania')] },
   pass: { picture: 'pass', stops: [n('ITALIA', 'not yet'), n('ESPANA', 'not yet')] },
   travel: { picture: 'travel', signs: [n('VIENNA', '12 km'), n('BUDAPEST', '240 km')] },

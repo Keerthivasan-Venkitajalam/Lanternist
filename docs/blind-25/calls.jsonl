@@ -1,0 +1,303 @@
+{"name":"start","ms":242,"error":false,"letters":5725,"first":"A new film, in <project>\\film\nThe person can follow it in a browser: <home>\\AppData"}
+{"name":"photograph","ms":3372,"error":false,"letters":596,"first":"Saved: film/assets/club.png (3840 x 2400), film/assets/lead@5x.png (2880 x 390). Name them in \"pictures\" when you hand in the facts: kit.tablet(['club.png'], 1."}
+{"name":"photograph","ms":2616,"error":false,"letters":534,"first":"Saved: film/assets/report.png (3840 x 2400), film/assets/finding.png (3840 x 2400). Name them in \"pictures\" when you hand in the facts: kit.tablet(['report.png'"}
+{"name":"photograph","ms":5266,"error":false,"letters":617,"first":"Saved: film/assets/report.png (3840 x 2700), film/assets/finding.png (3840 x 2700), film/assets/measured@6x.png (2625 x 1038). Name them in \"pictures\" when you "}
+{"name":"photograph","ms":2386,"error":false,"letters":509,"first":"Saved: film/assets/again.png (3840 x 2700). Name them in \"pictures\" when you hand in the facts: kit.tablet(['again.png'], 1.6).\nOn the page now: link \"http://lo"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":34,"error":true,"letters":260,"first":"[error]\nNot yet. 2 things to change:\n✗ list: \"16\" is not in the quotation. → Quote the words around the number\n✗ whole.does: 28 words. → 6 to 24. \"Turns one inv"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":27,"error":false,"letters":8518,"first":"Every quotation was found. 13 facts, 4 limits.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanter"}
+{"name":"submit","step":["concepts"],"ms":7,"error":true,"letters":1325,"first":"[error]\n✗ concepts.3.carries.2.shown: too short, it needs at least 12 letters. Say it so that a stranger understands it\n✗ concepts.3.object.is: too short, it ne"}
+{"name":"submit","step":["concepts"],"ms":24,"error":true,"letters":2240,"first":"[error]\nNot yet. 6 things to change:\n✗ concepts: Only 0 from \"artefact\". → At least 2 from each: object, trade, place, genre, artefact\n✗ quarry: The turn has 6 "}
+{"name":"submit","step":["concepts"],"ms":13,"error":true,"letters":1552,"first":"[error]\nNot yet. 1 thing to change:\n✗ line: agent, again, checks, private: no word of these is in the sentence, first, maps or materials. → Use the things of \"m"}
+{"name":"submit","step":["concepts"],"ms":15,"error":false,"letters":16233,"first":"9 concepts go into the contest. Out, or doubtful:\n· fan: What stands after \"because\" shares no word with the decision. → Use its words. The decision is: a remar"}
+{"name":"submit","step":["results","pick"],"ms":15,"error":false,"letters":8088,"first":"Chosen by hand: The review is a studio crit wall, because both only keep a remark that somebody can point at and measure\n\n\nThe person asked for this, and it com"}
+{"name":"submit","step":["aspect","fps","medium","colours"],"ms":15,"error":true,"letters":177,"first":"[error]\nNot yet. 2 things to change:\n✗ look: ink: 6.9 : 1 on the ground. → At least 7 : 1\n✗ look: accent: 2.8 : 1 on the ground. → At least 3 : 1\n\nChange these "}
+{"name":"submit","step":["aspect","fps","medium","colours"],"ms":14,"error":false,"letters":18140,"first":"The look is written.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 6 of 10. The "}
+{"name":"submit","step":["title","bpm","silent","scenes"],"ms":18,"error":true,"letters":1173,"first":"[error]\nNot yet. 6 things to change:\n✗ measured: \"The welcome line measures two point eight nine.\": 8, 9 is not in lead. → Name the fact whose quotation has thi"}
+{"name":"submit","step":["more_facts"],"ms":24,"error":false,"letters":60,"first":"1 more fact, every quotation was found. Go on with \"script\"."}
+{"name":"submit","step":["title","bpm","silent","scenes"],"ms":26,"error":false,"letters":8524,"first":"The script holds: seconds 87.5, scenes 9, words 164, wordsPerSecond 1.87, talking 55 %, medianSentence 7, longPauses 12.\nThe words to be read aloud are in film/"}
+{"name":"guide","ms":1,"error":false,"letters":22388,"first":"# The kit\n\nOne unit is one metre. The floor is y = 0. x is right, y is up, z comes towards the camera.\n\n## World\nkit.add(thing, …)              put things in th"}
+{"name":"guide","ms":1,"error":false,"letters":2961,"first":"# Recipes. Each one runs. Take the idea, change the thing.\n\n## A stack that is as high as a number\nconst sheets = many(box(0.5, 0.008, 0.35, surface('paper'), 0"}
+{"name":"submit","ms":2454,"error":true,"letters":191,"first":"[error]\nError: There is no surface \"cork\". Use one of: paper, card, wood, steel, brass, copper, gold, iron, plastic, rubber, ceramic, glass, cloth, felt, stone,"}
+{"name":"submit","step":["back"],"ms":11,"error":false,"letters":7983,"first":"Back to \"look\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 5 of 10. The look\n"}
+{"name":"submit","step":["aspect","fps","medium","colours"],"ms":11,"error":false,"letters":18235,"first":"The look is written.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 6 of 10. The "}
+{"name":"submit","step":["title","bpm","silent","scenes"],"ms":18,"error":false,"letters":8524,"first":"The script holds: seconds 87.5, scenes 9, words 164, wordsPerSecond 1.87, talking 55 %, medianSentence 7, longPauses 12.\nThe words to be read aloud are in film/"}
+{"name":"submit","ms":3560,"error":false,"letters":1100,"first":"First the place from far and from near, without any words. The things, from left to right, row by row:\n1. hero: 40 parts, 1.83 m\n2. tag: 2 parts, 0.56 m\n3. penc"}
+{"name":"submit","ms":1248,"error":false,"letters":1100,"first":"First the place from far and from near, without any words. The things, from left to right, row by row:\n1. hero: 43 parts, 1.84 m\n2. tag: 2 parts, 0.56 m\n3. penc"}
+{"name":"submit","step":["seen"],"ms":1337,"error":false,"letters":8336,"first":"First the place from far and from near, without any words. The things, from left to right, row by row:\n1. hero: 43 parts, 1.84 m\n2. tag: 2 parts, 0.56 m\n3. penc"}
+{"name":"submit","step":["scenes"],"ms":13673,"error":false,"letters":12620,"first":"NOT YET. ## pinned\nTake 1 of \"pinned\", at 0.1 s, 1.1 s, 2.0 s, 3.0 s, 3.9 s, 4.9 s. Measured:\n✗ pinned at 2.0 s, \"New rowers cannot read this\": Its contrast is "}
+{"name":"photograph","ms":1668,"error":false,"letters":561,"first":"Saved: film/assets/club-fixed.png (3840 x 2400). They are in the pictures of the film now: kit.tablet(['club-fixed.png'], 1.6).\nOn the page now: link \"Boats\", l"}
+{"name":"submit","step":["scenes"],"ms":8567,"error":false,"letters":8913,"first":"NOT YET. ## pinned\nTake 2 of \"pinned\", at 0.1 s, 1.1 s, 2.0 s, 3.0 s, 3.9 s, 4.9 s. Measured:\n✗ pinned at 2.0 s, \"New rowers cannot read this\": Its contrast is "}
+{"name":"submit","step":["scenes"],"ms":8875,"error":false,"letters":6825,"first":"NOT YET. ## pinned\nTake 3 of \"pinned\", at 0.1 s, 1.1 s, 2.0 s, 3.0 s, 3.9 s, 4.9 s. Measured:\n✗ pinned at 0.1 s, \"An example club page\": Its contrast is 2.17 : "}
+{"name":"submit","step":["scenes"],"ms":8220,"error":false,"letters":6825,"first":"NOT YET. ## pinned\nTake 4 of \"pinned\", at 0.1 s, 1.1 s, 2.0 s, 3.0 s, 3.9 s, 4.9 s. Measured:\n✗ pinned at 1.1 s, \"An example club page\": Its contrast is 2.19 : "}
+{"name":"look","ms":891,"error":false,"letters":467,"first":"looksfine 1.6 s, row by row.\n· looksfine at 1.6 s: 48 % of it is full of small detail, most of it bottom centre. → Allowed here, but the usual picture of the wh"}
+{"name":"submit","step":["scenes"],"ms":8210,"error":false,"letters":6829,"first":"NOT YET. ## pinned\nTake 5 of \"pinned\", at 0.1 s, 1.1 s, 2.0 s, 3.0 s, 3.9 s, 4.9 s. Measured:\n· pinned at 2.0 s: 47 % of it is full of small detail, most of it "}
+{"name":"submit","step":["scenes","because"],"ms":9405,"error":false,"letters":4541,"first":"NOT YET. ## pinned\nNOT KEPT YET: the file has changed, so these pictures are new. Look at them now, then say what they show.\nTake 6 of \"pinned\", at 0.1 s, 1.1 s"}
+{"name":"submit","step":["scenes","because"],"ms":9988,"error":false,"letters":7433,"first":"NOT YET. ## pinned\n\"pinned\" is kept.\n\n## name\nA reason (\"because\") counts together with \"seen\": say what these pictures show in the same call.\nTake 7 of \"name\","}
+{"name":"submit","step":["scenes","because"],"ms":10451,"error":false,"letters":8755,"first":"NOT YET. ## name\nNOT KEPT YET: the file has changed, so these pictures are new. Look at them now, then say what they show.\nTake 8 of \"name\", at 0.1 s, 1.6 s, 3."}
+{"name":"submit","step":["scenes","because"],"ms":8469,"error":false,"letters":6829,"first":"NOT YET. ## pinned\nTake 7 of \"pinned\", at 0.1 s, 1.1 s, 2.0 s, 3.0 s, 3.9 s, 4.9 s. Measured:\n· pinned at 2.0 s: 48 % of it is full of small detail, most of it "}
+{"name":"submit","step":["scenes","because"],"ms":7813,"error":false,"letters":1259,"first":"## pinned\n\"pinned\" is kept.\n\n## looksfine\n\"looksfine\" is kept.\n\n## name\n\"name\" is kept.\n\n## pinfall\n\"pinfall\" is kept.\n\nStill open: measured, fixed, all, trust,"}
+{"name":"submit","step":["scenes"],"ms":12978,"error":false,"letters":7565,"first":"NOT YET. ## measured\nTake 3 of \"measured\", at 0.1 s, 2.1 s, 4.0 s, 6.0 s, 7.9 s, 9.9 s. Measured:\n✗ measured, \"The welcome line is too faint\": At 2.1 s these wo"}
+{"name":"submit","step":["scenes"],"ms":10008,"error":false,"letters":7567,"first":"NOT YET. ## measured\nTake 3 of \"measured\", at 0.1 s, 2.1 s, 4.0 s, 6.0 s, 7.9 s, 9.9 s. Measured:\n✗ measured, \"The welcome line is too faint\": At 2.1 s these wo"}
+{"name":"submit","step":["scenes","because"],"ms":10015,"error":false,"letters":4976,"first":"NOT YET. ## measured\n\"measured\" is kept.\n\n## fixed\n\"fixed\" is kept.\n\n## all\nNOT KEPT YET: the file has changed, so these pictures are new. Look at them now, the"}
+{"name":"submit","step":["scenes","because"],"ms":10840,"error":false,"letters":4966,"first":"NOT YET. ## measured\n\"measured\" is kept.\n\n## fixed\n\"fixed\" is kept.\n\n## all\nNOT KEPT YET: the file has changed, so these pictures are new. Look at them now, the"}
+{"name":"submit","step":["scenes","because"],"ms":11595,"error":false,"letters":1215,"first":"## measured\n\"measured\" is kept.\n\n## fixed\n\"fixed\" is kept.\n\n## all\n\"all\" is kept.\n\n## trust\n\"trust\" is kept.\n\nStill open: end. Hand in what you changed together"}
+{"name":"submit","step":["scenes"],"ms":2206,"error":false,"letters":2013,"first":"NOT YET. ## end\nTake 1 of \"end\", at 0.1 s, 1.6 s, 3.0 s, 4.5 s, 5.9 s, 7.4 s. Measured:\n✗ end at 4.5 s, \"npx critwall https://example.org\": Its contrast is 3.87"}
+{"name":"submit","step":["scenes"],"ms":5474,"error":false,"letters":4454,"first":"NOT YET. ## all\nTake 6 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n✗ all at 3.1 s: 70 % of it is full of small detail, most of it top cen"}
+{"name":"submit","step":["scenes"],"ms":6089,"error":false,"letters":4453,"first":"NOT YET. ## all\nTake 7 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n✗ all at 3.1 s: 70 % of it is full of small detail, most of it top cen"}
+{"name":"submit","step":["scenes","because"],"ms":5571,"error":false,"letters":3261,"first":"## all\n\"all\" is kept.\n\n## end\n\"end\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this "}
+{"name":"submit","step":["score","voice"],"ms":13091,"error":false,"letters":1949,"first":"The voice is the voice of this computer, for timing only. 21 phrases, the last ends at 82.2 s of 87.5 s.\nThe mix: -15 LUFS, peak -1.6 dB, in film/build/sound.wa"}
+{"name":"status","ms":30430,"error":false,"letters":51,"first":"filming measured, 34 %, about 62 s left. Ask again."}
+{"name":"status","ms":30425,"error":false,"letters":48,"first":"filming trust, 72 %, about 24 s left. Ask again."}
+{"name":"status","ms":30363,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":6604,"error":false,"letters":3960,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 31 %, 2 families of colour, longe"}
+{"name":"status","ms":4518,"error":false,"letters":3960,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 31 %, 2 families of colour, longe"}
+{"name":"status","ms":4475,"error":false,"letters":3960,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 31 %, 2 families of colour, longe"}
+{"name":"status","ms":4506,"error":false,"letters":3960,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 31 %, 2 families of colour, longe"}
+{"name":"status","ms":4494,"error":false,"letters":3960,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 31 %, 2 families of colour, longe"}
+{"name":"status","ms":4482,"error":false,"letters":3960,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 31 %, 2 families of colour, longe"}
+{"name":"status","ms":4491,"error":false,"letters":3960,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 31 %, 2 families of colour, longe"}
+{"name":"status","ms":4502,"error":false,"letters":3960,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 31 %, 2 families of colour, longe"}
+{"name":"status","ms":4500,"error":false,"letters":3960,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 31 %, 2 families of colour, longe"}
+{"name":"status","ms":4491,"error":false,"letters":3960,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 31 %, 2 families of colour, longe"}
+{"name":"status","ms":4548,"error":false,"letters":3960,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 31 %, 2 families of colour, longe"}
+{"name":"status","ms":4469,"error":false,"letters":3961,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 31 %, 2 families of colour, longe"}
+{"name":"status","ms":4504,"error":false,"letters":3962,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 31 %, 2 families of colour, longe"}
+{"name":"look","ms":1296,"error":true,"letters":194,"first":"[error]\nError: screen(…, { frame }): frame is a surface, for example surface(\"wood\"). Leave it out for a dark one\nat printed (film/world.mjs:23:39)\nat async Mod"}
+{"name":"look","ms":1223,"error":false,"letters":479,"first":"fixed 0.5 s, fixed 2.8 s, fixed 6.0 s, row by row.\n· fixed at 0.5 s: 46 % of it is full of small detail, most of it top centre. → Allowed here, but the usual pi"}
+{"name":"submit","step":["more_facts"],"ms":1529,"error":false,"letters":367,"first":"1 more fact, every quotation was found. Go on with \"review\".\n\nThe draft is being filmed now, you do not have to call render. Filming began, 88 s of film.There a"}
+{"name":"submit","step":["back"],"ms":13,"error":false,"letters":19857,"first":"Back to \"script\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 6 of 10. The scr"}
+{"name":"submit","step":["title","bpm","silent","scenes"],"ms":28,"error":false,"letters":9938,"first":"The script holds: seconds 87.5, scenes 9, words 164, wordsPerSecond 1.87, talking 56 %, medianSentence 7, longPauses 11.\nThe words to be read aloud are in film/"}
+{"name":"status","ms":30395,"error":false,"letters":48,"first":"filming fixed, 44 %, about 46 s left. Ask again."}
+{"name":"submit","ms":6146,"error":false,"letters":1102,"first":"First the place from far and from near, without any words. The things, from left to right, row by row:\n1. hero: 41 parts, 1.84 m\n2. tag: 2 parts, 0.56 m\n3. penc"}
+{"name":"submit","step":["seen"],"ms":1633,"error":false,"letters":5394,"first":"First the place from far and from near, without any words. The things, from left to right, row by row:\n1. hero: 41 parts, 1.84 m\n2. tag: 2 parts, 0.56 m\n3. penc"}
+{"name":"submit","step":["scenes"],"ms":13715,"error":false,"letters":4170,"first":"NOT YET. ## fixed\nTake 4 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n· fixed at 0.1 s: 49 % of it is full of small detail, most of it to"}
+{"name":"submit","step":["scenes","because"],"ms":8520,"error":false,"letters":2385,"first":"NOT YET. ## fixed\n\"fixed\" is kept.\n\n## end\nNOT KEPT YET: the file has changed, so these pictures are new. Look at them now, then say what they show.\nTake 5 of \""}
+{"name":"submit","step":["scenes","because"],"ms":11052,"error":false,"letters":2545,"first":"## fixed\n\"fixed\" is kept.\n\n## end\n\"end\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about t"}
+{"name":"submit","step":["finished"],"ms":51,"error":true,"letters":1701,"first":"[error]\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 10 of 10. The draft\n\nCall `"}
+{"name":"render","ms":1,"error":false,"letters":60,"first":"It is filming already: opening the browser, 0 %. Ask status."}
+{"name":"status","ms":30451,"error":false,"letters":45,"first":"filming end, 84 %, about 6 s left. Ask again."}
+{"name":"status","ms":24700,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":4502,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":4521,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":4534,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":4544,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":5428,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":7396,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":6730,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":6708,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":6877,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":7045,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":7289,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":14476,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":4711,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"status","ms":4553,"error":false,"letters":4201,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 45 %, calm 32 %, 2 families of colour, longe"}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":47,"error":false,"letters":6154,"first":"Measured on the draft, and to be put right first:\n✗ film: 45 % of the usual picture is full of small detail, most of all at 56 s, 64 s, 51.3 s. → At most 44 %. "}
+{"name":"submit","step":["scenes"],"ms":9677,"error":false,"letters":4666,"first":"NOT YET. ## all\nTake 1 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n✗ all at 3.1 s: 70 % of it is full of small detail, most of it top cen"}
+{"name":"submit","step":["scenes"],"ms":14123,"error":false,"letters":6256,"first":"NOT YET. ## all\nTake 2 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n✗ all at 3.1 s: 70 % of it is full of small detail, most of it top cen"}
+{"name":"submit","step":["scenes"],"ms":12196,"error":false,"letters":6255,"first":"NOT YET. ## all\nTake 3 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n✗ all at 3.1 s: 70 % of it is full of small detail, most of it top cen"}
+{"name":"submit","step":["scenes"],"ms":14004,"error":false,"letters":6255,"first":"NOT YET. ## all\nTake 4 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n✗ all at 3.1 s: 70 % of it is full of small detail, most of it top cen"}
+{"name":"submit","step":["scenes"],"ms":20258,"error":false,"letters":5089,"first":"NOT YET. ## all\nTake 5 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 6.0 s: 50 % of it is full of small detail, most of it middle "}
+{"name":"submit","step":["scenes"],"ms":22704,"error":false,"letters":5089,"first":"NOT YET. ## all\nTake 5 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 6.0 s: 50 % of it is full of small detail, most of it middle "}
+{"name":"submit","step":["scenes"],"ms":22747,"error":false,"letters":5440,"first":"NOT YET. ## all\nTake 6 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 6.0 s: 50 % of it is full of small detail, most of it middle "}
+{"name":"submit","step":["scenes"],"ms":19041,"error":false,"letters":6006,"first":"NOT YET. ## all\nTake 7 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 6.0 s: 50 % of it is full of small detail, most of it middle "}
+{"name":"submit","step":["scenes"],"ms":24633,"error":false,"letters":6173,"first":"NOT YET. ## all\nTake 8 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n✗ all at 0.1 s, \"One list, worst first\": It lies on \"critwall mcp\". → "}
+{"name":"submit","step":["scenes"],"ms":20012,"error":false,"letters":5436,"first":"NOT YET. ## all\nTake 9 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n✗ all at 0.1 s, \"One list, worst first\": It lies on \"critwall mcp\". → "}
+{"name":"submit","step":["scenes"],"ms":22334,"error":false,"letters":4913,"first":"## all\nTake 10 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 6.0 s: 52 % of it is full of small detail, most of it middle centre. "}
+{"name":"submit","step":["scenes"],"ms":21649,"error":false,"letters":5082,"first":"NOT YET. ## all\nTake 11 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 6.0 s: 52 % of it is full of small detail, most of it middle"}
+{"name":"submit","step":["scenes"],"ms":26239,"error":false,"letters":4634,"first":"NOT YET. ## all\nTake 11 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 6.0 s: 52 % of it is full of small detail, most of it middle"}
+{"name":"submit","step":["scenes"],"ms":19232,"error":false,"letters":4732,"first":"## all\nTake 11 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 6.0 s: 52 % of it is full of small detail, most of it middle centre. "}
+{"name":"submit","step":["scenes"],"ms":23371,"error":false,"letters":2136,"first":"## all\n\"all\" is kept.\n\n## pinfall\n\"pinfall\" is kept.\n\n## fixed\n\"fixed\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything o"}
+{"name":"submit","step":["finished"],"ms":37,"error":true,"letters":1026,"first":"[error]\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 10 of 10. The draft\n\nCall `"}
+{"name":"submit","step":["scenes"],"ms":57,"error":true,"letters":1026,"first":"[error]\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 10 of 10. The draft\n\nCall `"}
+{"name":"submit","step":["scenes"],"ms":54,"error":true,"letters":1026,"first":"[error]\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 10 of 10. The draft\n\nCall `"}
+{"name":"submit","step":["scenes"],"ms":63,"error":true,"letters":1026,"first":"[error]\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 10 of 10. The draft\n\nCall `"}
+{"name":"submit","step":["back"],"ms":20,"error":false,"letters":3969,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":23712,"error":false,"letters":6185,"first":"NOT YET. ## pinned\nTake 7 of \"pinned\", at 0.1 s, 1.1 s, 2.0 s, 3.0 s, 3.9 s, 4.9 s. Measured:\n· pinned at 2.0 s: 49 % of it is full of small detail, most of it "}
+{"name":"submit","step":["scenes"],"ms":14769,"error":false,"letters":2754,"first":"## looksfine\nTake 6 of \"looksfine\", at 0.1 s, 1.6 s, 3.0 s, 4.5 s, 5.9 s, 7.4 s. Measured:\n· looksfine at 1.6 s: 50 % of it is full of small detail, most of it "}
+{"name":"submit","step":["scenes"],"ms":23529,"error":false,"letters":1493,"first":"## looksfine\n\"looksfine\" is kept.\n\n## measured\n\"measured\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: M"}
+{"name":"submit","step":["scenes"],"ms":59,"error":true,"letters":809,"first":"[error]\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 10 of 10. The draft\n\nCall `"}
+{"name":"submit","step":["back"],"ms":15,"error":false,"letters":3752,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":13132,"error":false,"letters":3222,"first":"NOT YET. ## trust\nTake 3 of \"trust\", at 0.1 s, 2.1 s, 4.0 s, 6.0 s, 7.9 s, 9.9 s. Measured:\n· trust at 6.0 s: 54 % of it is full of small detail, most of it mid"}
+{"name":"submit","step":["scenes"],"ms":13964,"error":false,"letters":3069,"first":"NOT YET. ## trust\nTake 4 of \"trust\", at 0.1 s, 2.1 s, 4.0 s, 6.0 s, 7.9 s, 9.9 s. Measured:\n· trust at 6.0 s: 45 % of it is full of small detail, most of it mid"}
+{"name":"submit","step":["scenes"],"ms":13715,"error":false,"letters":2762,"first":"NOT YET. ## trust\nTake 4 of \"trust\", at 0.1 s, 2.1 s, 4.0 s, 6.0 s, 7.9 s, 9.9 s. Measured:\n· trust at 6.0 s: 45 % of it is full of small detail, most of it mid"}
+{"name":"submit","step":["scenes"],"ms":10055,"error":false,"letters":1668,"first":"## trust\n\"trust\" is kept.\n\n## end\nTake 8 of \"end\", at 0.1 s, 1.6 s, 3.0 s, 4.5 s, 5.9 s, 7.4 s. Measured:\n· end at 4.5 s: 49 % of it is full of small detail, mo"}
+{"name":"submit","step":["scenes"],"ms":7902,"error":false,"letters":1118,"first":"## end\n\"end\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist"}
+{"name":"render","ms":2,"error":false,"letters":49,"first":"It is filming already: starting, 0 %. Ask status."}
+{"name":"status","ms":30447,"error":false,"letters":48,"first":"filming fixed, 43 %, about 38 s left. Ask again."}
+{"name":"status","ms":30449,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":17165,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4490,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4496,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4566,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4894,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4598,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4503,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4506,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4466,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4456,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4508,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4514,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4780,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4620,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"submit","step":["back"],"ms":30,"error":false,"letters":4348,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":10029,"error":false,"letters":1348,"first":"## trust\nTake 5 of \"trust\", at 0.1 s, 2.1 s, 4.0 s, 6.0 s, 7.9 s, 9.9 s. Measured:\n· trust at 6.0 s: 45 % of it is full of small detail, most of it middle centr"}
+{"name":"submit","step":["scenes"],"ms":27105,"error":false,"letters":1896,"first":"## trust\n\"trust\" is kept.\n\n## all\nTake 12 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 6.0 s: 52 % of it is full of small detail,"}
+{"name":"submit","step":["scenes"],"ms":16929,"error":false,"letters":1118,"first":"## all\n\"all\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist"}
+{"name":"render","ms":5,"error":false,"letters":49,"first":"It is filming already: starting, 0 %. Ask status."}
+{"name":"status","ms":30449,"error":false,"letters":48,"first":"filming trust, 52 %, about 26 s left. Ask again."}
+{"name":"status","ms":30729,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":35030,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":12005,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":14462,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":6490,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4555,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4540,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4482,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4485,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4440,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":5078,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":13029,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":5327,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4657,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"status","ms":4551,"error":false,"letters":2737,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":76,"error":false,"letters":4733,"first":"Measured on the draft, and to be put right first:\n✗ film: The picture changes too fast: the camera whips, most of all at 69.8 s. → Longer moves, shorter ways. L"}
+{"name":"look","ms":2080,"error":false,"letters":489,"first":"all 14.4 s, all 14.8 s, trust 0.0 s, trust 0.5 s, row by row.\n· film at 14.4 s: 51 % of it is full of small detail, most of it top left. → Allowed here, but the"}
+{"name":"submit","step":["scenes"],"ms":29729,"error":false,"letters":6407,"first":"## name\nNOT KEPT YET: the file has changed, so these pictures are new. Look at them now, then say what they show.\nTake 1 of \"name\", at 0.1 s, 1.6 s, 3.0 s, 4.5 "}
+{"name":"submit","step":["scenes"],"ms":30386,"error":false,"letters":2120,"first":"## name\n\"name\" is kept.\n\n## fixed\n\"fixed\" is kept.\n\n## all\n\"all\" is kept.\n\n## trust\nTake 6 of \"trust\", at 0.1 s, 2.1 s, 4.0 s, 6.0 s, 7.9 s, 9.9 s. Measured:\n· "}
+{"name":"render","ms":2474,"error":false,"letters":242,"first":"Filming began, 88 s of film.There are only 1.0 GB free on this disk. The draft fits; the final film will need about 0.7 GB. Go on, and say so in your last messa"}
+{"name":"status","ms":30426,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":15941,"error":false,"letters":5264,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"submit","step":["scenes"],"ms":6385,"error":false,"letters":1348,"first":"## trust\nTake 6 of \"trust\", at 0.1 s, 2.1 s, 4.0 s, 6.0 s, 7.9 s, 9.9 s. Measured:\n· trust at 6.0 s: 45 % of it is full of small detail, most of it middle centr"}
+{"name":"look","ms":2276,"error":false,"letters":893,"first":"all 8.9 s, all 9.2 s, all 9.5 s, all 9.8 s, row by row.\n✗ film at 9.5 s: 56 % of it is full of small detail, most of it top left. → At most 55 % in one picture."}
+{"name":"submit","step":["scenes"],"ms":6610,"error":false,"letters":1889,"first":"## trust\n\"trust\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanter"}
+{"name":"guide","ms":4,"error":true,"letters":173,"first":"[error]\nMCP error -32602: Input validation error: Invalid arguments for tool guide: Invalid option: expected one of \"kit\"|\"made\"|\"recipes\"|\"fonts\"|\"sounds\"|\"lig"}
+{"name":"guide","ms":2,"error":false,"letters":22388,"first":"# The kit\n\nOne unit is one metre. The floor is y = 0. x is right, y is up, z comes towards the camera.\n\n## World\nkit.add(thing, …)              put things in th"}
+{"name":"submit","step":["back"],"ms":22,"error":false,"letters":4588,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":9191,"error":false,"letters":1634,"first":"## all\nTake 2 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 6.0 s: 52 % of it is full of small detail, most of it middle centre. →"}
+{"name":"submit","step":["scenes"],"ms":17740,"error":false,"letters":2301,"first":"NOT YET. ## all\n\"all\" is kept.\n\n## fixed\nTake 2 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n· fixed at 0.1 s: 48 % of it is full of smal"}
+{"name":"submit","step":["scenes"],"ms":9329,"error":false,"letters":2414,"first":"NOT YET. ## fixed\nTake 3 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n· fixed at 0.1 s: 48 % of it is full of small detail, most of it to"}
+{"name":"submit","step":["scenes"],"ms":8645,"error":false,"letters":1961,"first":"## fixed\nTake 4 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n· fixed at 0.1 s: 48 % of it is full of small detail, most of it top centre."}
+{"name":"submit","step":["scenes"],"ms":10653,"error":false,"letters":1022,"first":"## fixed\n\"fixed\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanter"}
+{"name":"render","ms":2,"error":false,"letters":49,"first":"It is filming already: starting, 0 %. Ask status."}
+{"name":"status","ms":30399,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":20730,"error":false,"letters":2635,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"look","ms":2274,"error":false,"letters":806,"first":"all 9.1 s, all 9.3 s, all 9.4 s, all 9.5 s, row by row.\n· film at 9.1 s: 47 % of it is full of small detail, most of it middle centre. → Allowed here, but the u"}
+{"name":"submit","step":["back"],"ms":22,"error":false,"letters":4588,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":8581,"error":false,"letters":2092,"first":"NOT YET. ## all\nTake 3 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 3.1 s: 51 % of it is full of small detail, most of it middle "}
+{"name":"submit","step":["scenes"],"ms":8677,"error":false,"letters":3079,"first":"NOT YET. ## all\nTake 4 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 3.1 s: 45 % of it is full of small detail, most of it middle "}
+{"name":"submit","step":["scenes"],"ms":9543,"error":false,"letters":2620,"first":"NOT YET. ## all\nTake 5 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 3.1 s: 49 % of it is full of small detail, most of it middle "}
+{"name":"submit","step":["scenes"],"ms":6572,"error":false,"letters":1634,"first":"## all\nTake 6 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 6.0 s: 52 % of it is full of small detail, most of it middle centre. →"}
+{"name":"submit","step":["scenes"],"ms":10941,"error":false,"letters":1016,"first":"## all\n\"all\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist"}
+{"name":"render","ms":2,"error":false,"letters":49,"first":"It is filming already: starting, 0 %. Ask status."}
+{"name":"status","ms":30458,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":20921,"error":false,"letters":2635,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"submit","step":["back"],"ms":23,"error":false,"letters":4588,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":9302,"error":false,"letters":1634,"first":"## all\nTake 7 of \"all\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Measured:\n· all at 6.0 s: 52 % of it is full of small detail, most of it middle centre. →"}
+{"name":"submit","step":["scenes"],"ms":11707,"error":false,"letters":1016,"first":"## all\n\"all\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist"}
+{"name":"render","ms":2,"error":false,"letters":49,"first":"It is filming already: starting, 0 %. Ask status."}
+{"name":"status","ms":30439,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":20182,"error":false,"letters":2635,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"submit","step":["back"],"ms":20,"error":false,"letters":4372,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":8939,"error":false,"letters":1962,"first":"## fixed\nTake 5 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n· fixed at 0.1 s: 48 % of it is full of small detail, most of it top centre."}
+{"name":"submit","step":["scenes"],"ms":10701,"error":false,"letters":1022,"first":"## fixed\n\"fixed\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanter"}
+{"name":"render","ms":2,"error":false,"letters":49,"first":"It is filming already: starting, 0 %. Ask status."}
+{"name":"status","ms":30432,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":22769,"error":false,"letters":2635,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"look","ms":2530,"error":false,"letters":779,"first":"measured 9.9 s, fixed 0.3 s, fixed 0.7 s, fixed 1.1 s, row by row.\n· film at 0.3 s: 50 % of it is full of small detail, most of it top centre. → Allowed here, b"}
+{"name":"submit","step":["back"],"ms":18,"error":false,"letters":4372,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":8471,"error":false,"letters":2400,"first":"NOT YET. ## fixed\nTake 6 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n✗ fixed at 0.1 s: The picture is empty. → Is the thing in front of "}
+{"name":"submit","step":["scenes"],"ms":10895,"error":false,"letters":1244,"first":"## fixed\n\"fixed\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanter"}
+{"name":"submit","step":["back"],"ms":47,"error":false,"letters":4425,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":13092,"error":false,"letters":3266,"first":"NOT YET. ## fixed\nTake 7 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n✗ fixed at 0.1 s, \"#54647a → #768395\": Its contrast is 4.47 : 1. → "}
+{"name":"submit","step":["scenes"],"ms":14464,"error":false,"letters":3266,"first":"NOT YET. ## fixed\nTake 8 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n✗ fixed at 0.1 s, \"#54647a → #768395\": Its contrast is 4.47 : 1. → "}
+{"name":"submit","step":["scenes"],"ms":15077,"error":false,"letters":2992,"first":"## fixed\nTake 9 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n· fixed at 9.9 s: 53 % of it is full of small detail, most of it bottom left"}
+{"name":"submit","step":["scenes"],"ms":17089,"error":false,"letters":1292,"first":"## fixed\n\"fixed\" is kept.\n\n## measured\n\"measured\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a fi"}
+{"name":"render","ms":2,"error":false,"letters":49,"first":"It is filming already: starting, 0 %. Ask status."}
+{"name":"status","ms":30482,"error":false,"letters":46,"first":"filming all, 64 %, about 15 s left. Ask again."}
+{"name":"status","ms":31368,"error":false,"letters":2635,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"submit","step":["back"],"ms":20,"error":false,"letters":4372,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":8622,"error":false,"letters":1866,"first":"NOT YET. ## fixed\nTake 10 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n✗ fixed at 9.9 s: 56 % of it is full of small detail, most of it t"}
+{"name":"submit","step":["scenes"],"ms":8623,"error":false,"letters":1866,"first":"NOT YET. ## fixed\nTake 11 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n✗ fixed at 9.9 s: 56 % of it is full of small detail, most of it t"}
+{"name":"submit","step":["scenes"],"ms":8279,"error":false,"letters":1868,"first":"NOT YET. ## fixed\nTake 12 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n✗ fixed at 9.9 s: 56 % of it is full of small detail, most of it b"}
+{"name":"submit","step":["scenes"],"ms":8473,"error":false,"letters":1781,"first":"## fixed\nTake 13 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n· fixed at 9.9 s: 53 % of it is full of small detail, most of it bottom lef"}
+{"name":"submit","step":["scenes"],"ms":10513,"error":false,"letters":1022,"first":"## fixed\n\"fixed\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanter"}
+{"name":"render","ms":2,"error":false,"letters":49,"first":"It is filming already: starting, 0 %. Ask status."}
+{"name":"status","ms":30383,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":22734,"error":false,"letters":2634,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"submit","step":["back"],"ms":36,"error":false,"letters":4260,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":12228,"error":false,"letters":2786,"first":"## pinned\nTake 8 of \"pinned\", at 0.1 s, 1.1 s, 2.0 s, 3.0 s, 3.9 s, 4.9 s. Measured:\n· pinned at 2.0 s: 49 % of it is full of small detail, most of it top centr"}
+{"name":"submit","step":["scenes"],"ms":14153,"error":false,"letters":1147,"first":"## pinned\n\"pinned\" is kept.\n\n## looksfine\n\"looksfine\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make "}
+{"name":"render","ms":2,"error":false,"letters":49,"first":"It is filming already: starting, 0 %. Ask status."}
+{"name":"status","ms":30422,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":18071,"error":false,"letters":2484,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"submit","step":["back"],"ms":23,"error":false,"letters":4052,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":27674,"error":false,"letters":3240,"first":"## fixed\nTake 14 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n· fixed at 9.9 s: 53 % of it is full of small detail, most of it bottom lef"}
+{"name":"submit","step":["scenes"],"ms":55757,"error":false,"letters":1141,"first":"## fixed\n\"fixed\" is kept.\n\n## measured\n\"measured\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a fi"}
+{"name":"render","ms":11,"error":false,"letters":49,"first":"It is filming already: starting, 0 %. Ask status."}
+{"name":"status","ms":30710,"error":false,"letters":51,"first":"filming measured, 3 %, about 838 s left. Ask again."}
+{"name":"status","ms":30750,"error":false,"letters":49,"first":"filming fixed, 27 %, about 161 s left. Ask again."}
+{"name":"status","ms":30785,"error":false,"letters":46,"first":"filming all, 59 %, about 62 s left. Ask again."}
+{"name":"status","ms":16800,"error":true,"letters":111,"first":"[error]\nFilming stopped: cdpSession.send: Protocol error (Page.captureScreenshot): Unable to capture screenshot"}
+{"name":"status","ms":3,"error":true,"letters":111,"first":"[error]\nFilming stopped: cdpSession.send: Protocol error (Page.captureScreenshot): Unable to capture screenshot"}
+{"name":"status","ms":2,"error":true,"letters":111,"first":"[error]\nFilming stopped: cdpSession.send: Protocol error (Page.captureScreenshot): Unable to capture screenshot"}
+{"name":"render","ms":2460,"error":false,"letters":242,"first":"Filming began, 88 s of film.There are only 0.9 GB free on this disk. The draft fits; the final film will need about 0.7 GB. Go on, and say so in your last messa"}
+{"name":"status","ms":30636,"error":false,"letters":46,"first":"filming all, 30 %, about 64 s left. Ask again."}
+{"name":"status","ms":30694,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":30532,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":23207,"error":false,"letters":2484,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"submit","step":["back"],"ms":152,"error":false,"letters":4052,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":60898,"error":false,"letters":3240,"first":"## fixed\nTake 15 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n· fixed at 9.9 s: 53 % of it is full of small detail, most of it bottom lef"}
+{"name":"submit","step":["scenes"],"ms":57059,"error":false,"letters":1141,"first":"## fixed\n\"fixed\" is kept.\n\n## measured\n\"measured\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a fi"}
+{"name":"render","ms":17,"error":false,"letters":49,"first":"It is filming already: starting, 0 %. Ask status."}
+{"name":"status","ms":30591,"error":false,"letters":51,"first":"filming measured, 2 %, about 473 s left. Ask again."}
+{"name":"status","ms":30737,"error":false,"letters":49,"first":"filming fixed, 25 %, about 129 s left. Ask again."}
+{"name":"status","ms":30724,"error":false,"letters":48,"first":"filming fixed, 43 %, about 99 s left. Ask again."}
+{"name":"status","ms":30824,"error":false,"letters":46,"first":"filming all, 66 %, about 55 s left. Ask again."}
+{"name":"status","ms":30805,"error":false,"letters":46,"first":"filming all, 90 %, about 16 s left. Ask again."}
+{"name":"status","ms":30607,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":30602,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":17405,"error":false,"letters":2484,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 36 %, 1 families of colour, longe"}
+{"name":"submit","step":["back"],"ms":19,"error":false,"letters":4052,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":56983,"error":false,"letters":3240,"first":"## fixed\nTake 16 of \"fixed\", at 0.1 s, 2.6 s, 5.0 s, 7.5 s, 9.9 s, 12.4 s. Measured:\n· fixed at 9.9 s: 53 % of it is full of small detail, most of it bottom lef"}
+{"name":"submit","step":["scenes"],"ms":40656,"error":false,"letters":1141,"first":"## fixed\n\"fixed\" is kept.\n\n## measured\n\"measured\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a fi"}
+{"name":"render","ms":2,"error":false,"letters":49,"first":"It is filming already: starting, 0 %. Ask status."}
+{"name":"status","ms":30609,"error":false,"letters":36,"first":"opening the browser, 0 %. Ask again."}
+{"name":"status","ms":30601,"error":false,"letters":49,"first":"filming fixed, 32 %, about 112 s left. Ask again."}
+{"name":"status","ms":30727,"error":false,"letters":48,"first":"filming fixed, 54 %, about 74 s left. Ask again."}
+{"name":"status","ms":30620,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":30547,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":13407,"error":false,"letters":2483,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 43 %, calm 37 %, 1 families of colour, longe"}
+{"name":"submit","step":["back"],"ms":108,"error":false,"letters":4109,"first":"Back to \"shots\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scen"}
+{"name":"submit","step":["scenes"],"ms":24111,"error":false,"letters":3318,"first":"## pinned\nTake 9 of \"pinned\", at 0.1 s, 1.1 s, 2.0 s, 3.0 s, 3.9 s, 4.9 s. Measured:\n· pinned at 2.0 s: 49 % of it is full of small detail, most of it top centr"}
+{"name":"submit","step":["scenes"],"ms":51040,"error":false,"letters":1147,"first":"## pinned\n\"pinned\" is kept.\n\n## looksfine\n\"looksfine\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make "}
+{"name":"render","ms":2,"error":false,"letters":49,"first":"It is filming already: starting, 0 %. Ask status."}
+{"name":"status","ms":30573,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":13147,"error":false,"letters":2363,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 42 %, calm 37 %, 1 families of colour, longe"}
+{"name":"status","ms":9892,"error":false,"letters":2363,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 42 %, calm 37 %, 1 families of colour, longe"}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":957,"error":false,"letters":610,"first":"This is the film. The weak places that are left will stand in film/WHY.md.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film ab"}
+{"name":"status","ms":30739,"error":false,"letters":50,"first":"filming pinned, 3 %, about 1102 s left. Ask again."}
+{"name":"status","ms":31206,"error":false,"letters":50,"first":"filming pinned, 5 %, about 1214 s left. Ask again."}
+{"name":"status","ms":31965,"error":false,"letters":53,"first":"filming looksfine, 8 %, about 1367 s left. Ask again."}
+{"name":"status","ms":33047,"error":false,"letters":54,"first":"filming looksfine, 11 %, about 1451 s left. Ask again."}
+{"name":"status","ms":33280,"error":false,"letters":49,"first":"filming name, 14 %, about 1558 s left. Ask again."}
+{"name":"status","ms":32822,"error":false,"letters":49,"first":"filming name, 16 %, about 1573 s left. Ask again."}
+{"name":"status","ms":32215,"error":false,"letters":49,"first":"filming name, 20 %, about 1501 s left. Ask again."}
+{"name":"status","ms":30694,"error":false,"letters":52,"first":"filming pinfall, 22 %, about 1485 s left. Ask again."}
+{"name":"status","ms":31075,"error":false,"letters":52,"first":"filming pinfall, 26 %, about 1367 s left. Ask again."}
+{"name":"status","ms":32920,"error":false,"letters":52,"first":"filming pinfall, 29 %, about 1291 s left. Ask again."}
+{"name":"status","ms":30766,"error":false,"letters":52,"first":"filming pinfall, 33 %, about 1199 s left. Ask again."}
+{"name":"status","ms":30585,"error":false,"letters":53,"first":"filming measured, 37 %, about 1111 s left. Ask again."}
+{"name":"status","ms":33364,"error":false,"letters":53,"first":"filming measured, 40 %, about 1042 s left. Ask again."}
+{"name":"status","ms":32929,"error":false,"letters":52,"first":"filming measured, 44 %, about 978 s left. Ask again."}
+{"name":"status","ms":33890,"error":false,"letters":49,"first":"filming fixed, 46 %, about 957 s left. Ask again."}
+{"name":"status","ms":33029,"error":false,"letters":49,"first":"filming fixed, 50 %, about 905 s left. Ask again."}
+{"name":"status","ms":33960,"error":false,"letters":49,"first":"filming fixed, 53 %, about 846 s left. Ask again."}
+{"name":"status","ms":30836,"error":false,"letters":49,"first":"filming fixed, 57 %, about 778 s left. Ask again."}
+{"name":"status","ms":30965,"error":false,"letters":49,"first":"filming fixed, 57 %, about 778 s left. Ask again."}
+{"name":"status","ms":30856,"error":false,"letters":47,"first":"filming all, 59 %, about 739 s left. Ask again."}
+{"name":"status","ms":31292,"error":false,"letters":47,"first":"filming all, 62 %, about 683 s left. Ask again."}
+{"name":"status","ms":32591,"error":false,"letters":47,"first":"filming all, 65 %, about 632 s left. Ask again."}
+{"name":"status","ms":32145,"error":false,"letters":47,"first":"filming all, 69 %, about 562 s left. Ask again."}
+{"name":"status","ms":31571,"error":false,"letters":47,"first":"filming all, 69 %, about 552 s left. Ask again."}
+{"name":"status","ms":33095,"error":false,"letters":47,"first":"filming all, 72 %, about 515 s left. Ask again."}
+{"name":"status","ms":33570,"error":false,"letters":49,"first":"filming trust, 74 %, about 480 s left. Ask again."}

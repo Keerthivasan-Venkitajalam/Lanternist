@@ -241,6 +241,17 @@ export class Posters {
       return group(g);
     };
   }
+  /** What a scene has on its table, also for the world they share. */
+  bench() {
+    return {
+      THREE,
+      make: { ...journey },
+      press: { ...spray },
+      p: this.palette,
+      fonts: this.inks.fonts,
+      t: things(this.palette, this.look.journey, this.inks.fonts),
+    };
+  }
   async load(kit: Kit, bring: (p: string) => Promise<unknown>, data: (id: string) => boolean, world: Record<string, unknown>) {
     paperIs(this.palette.paper);
     all.how.value = HOW[this.look.press ?? 'spray'] ?? 0;

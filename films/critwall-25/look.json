@@ -1,0 +1,58 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "page",
+  "colours": {
+    "cork": "#d3b088",
+    "slip": "#f1f2ee",
+    "navy": "#111a28",
+    "pencil": "#c92a1b",
+    "tape": "#f2d24b",
+    "fixed": "#1c6b43"
+  },
+  "ink": "#16181c",
+  "quiet": "#3a2d22",
+  "accent": "#a81f12",
+  "ground": "#d3b088",
+  "fonts": {
+    "head": "Bricolage Grotesque",
+    "body": "Atkinson Hyperlegible Next",
+    "code": "Atkinson Hyperlegible Mono"
+  },
+  "weights": {
+    "head": 700,
+    "body": 450
+  },
+  "light": "studio",
+  "room": {
+    "kind": "table",
+    "colour": "#d3b088",
+    "surface": "paper",
+    "wall": "#d3b088"
+  },
+  "materials": [
+    "cork board",
+    "matte paper",
+    "red grease pencil",
+    "brass push pins"
+  ],
+  "hero": "The rowing club's page printed on a stiff matte sheet, pinned at its four corners to a cork wall with brass pins, one corner slightly lifting",
+  "rule": "Only what carries a number stays pinned; an opinion falls",
+  "instruments": [
+    "marimba",
+    "felt"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "dorian"
+  },
+  "way": {
+    "picture": "film",
+    "lens": "long",
+    "clock": "smooth",
+    "camera": "still",
+    "words": "stamped",
+    "music": "machine",
+    "size": "real"
+  }
+}

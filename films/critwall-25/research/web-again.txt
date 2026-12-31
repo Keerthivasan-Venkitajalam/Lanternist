@@ -1,0 +1,131 @@
+$ node dist/cli.mjs http://localhost:3000/club.html   (again, after changing #54647a to #768395)
+
+Weir Lane Rowing Club  http://localhost:3000/club.html
+2 stop someone, 6 slow someone down, 7 worth a look. 3.1 s
+
+Since 2026-12-31 11:47: 1 fixed, 0 new, 15 still there
+     fixed     Text too close in colour to what is behind it  “Six in the morning, flat water, eight people breathing in time. New rowers are welcome al…”
+
+  1  Text too close in colour to what is behind it
+     stops someone: people with low vision, anyone in sunlight. Seen by Accessibility and Persona. contrast-0y4ui
+     at        body > div:nth-of-type(1) > a:nth-of-type(1)  “Boats”
+               and 3 more: body > div:nth-of-type(1) > a:nth-of-type(2), div:nth-of-type(1) > a:nth-of-type(3), div:nth-of-type(1) > a:nth-of-type(4)
+     measured  2.52:1, #4c5b70 on #111a28, 15 px
+     limit     4.5:1  (WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum)
+     fix       #7b8695 on the same background gives 4.72:1.
+     confirmed Persona read the pixels behind the words: 2.52:1 (and 3 more)
+
+  2  An image with nothing said about it
+     stops someone: people who listen to the page. Seen by Accessibility. image-alt-0loyu
+     at        div:nth-of-type(2) > img
+     measured  no alt text
+     limit     alt text, or alt="" if it is decoration  (WCAG 2.2, 1.1.1 https://www.w3.org/WAI/WCAG22/Understanding/non-text-content)
+     fix       Add alt text that says what the picture tells you. If it tells nothing, use alt="".
+     confirmed Persona asked the browser for the name it gives a screen reader: image, no name
+
+  3  Text too close in colour to what is behind it
+     slows someone down: people with low vision, anyone in sunlight. Seen by Accessibility and Persona. contrast-0y4lx
+     at        div:nth-of-type(2) > div > a:nth-of-type(1)  “Join the club”
+               and 2 more: div:nth-of-type(2) > div > a:nth-of-type(2), form > button
+     measured  3.68:1, #ffffff on #e4572e, 17 px
+     limit     4.5:1  (WCAG 2.2, 1.4.3 https://www.w3.org/WAI/WCAG22/Understanding/contrast-minimum)
+     fix       #1a1a1a on the same background gives 4.72:1.
+     confirmed Persona read the pixels behind the words: 3.68:1 (and 2 more)
+
+  4  A link that goes nowhere
+     slows someone down: everyone. Seen by UX flow. link-dead-08zuq
+     at        div:nth-of-type(2) > div > a:nth-of-type(2)  “Book a trial”
+     measured  nothing on the page has the id “trial”
+     limit     an address that exists  (The HTML standard https://html.spec.whatwg.org/multipage/browsing-the-web.html#scroll-to-fragid)
+     fix       Add id="trial" to the place this link means, or change the link.
+     confirmed Persona asked the browser for its handlers: no click handler, here or around it
+
+  5  The browser cannot fill this in
+     slows someone down: people who find typing or remembering hard. Seen by UX flow. autocomplete-17i6g
+     at        form > input  “Your email”
+     measured  no autocomplete
+     limit     autocomplete="email"  (WCAG 2.2, 1.3.5 https://www.w3.org/WAI/WCAG22/Understanding/identify-input-purpose)
+     fix       Add autocomplete="email" to “Your email”.
+
+  6  A field with no label to see
+     slows someone down: everyone. Seen by UX flow. field-label-0wffz
+     at        form > input  “Your email”
+     measured  only the placeholder “Your email”, which goes when you type
+     limit     a label that stays in view  (WCAG 2.2, 3.3.2 https://www.w3.org/WAI/WCAG22/Understanding/labels-or-instructions)
+     fix       Add a <label> above the field that says “Your email”.
+
+  7  The same words lead to different places
+     slows someone down: people who listen to the page, anyone scanning. Seen by UX flow. same-words-0pf57
+     at        div:nth-of-type(3) > div > div:nth-of-type(1) > a  “Read more”
+     measured  3 links read “read more” and go to 3 addresses
+     limit     one name for one place  (WCAG 2.2, 2.4.4 https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-in-context)
+     fix       Add what each one is about to its words.
+
+  8  A data table with no header cells
+     slows someone down: people who listen to the page. Seen by Accessibility. table-heads-073em
+     at        div:nth-of-type(3) > table  “Day Learn to row Masters crew Open water Tuesday 18:00 06:00 19:30 Saturday 09:00 07:00 1…”
+     measured  3 rows, 4 columns, no <th>
+     limit     a <th> for each column or row  (WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships)
+     fix       Turn the first row into <th scope="col">.
+
+  9  Very small text
+     worth a look: people with low vision, anyone in sunlight. Seen by Aesthetic. text-tiny-1iuks
+     at        div:nth-of-type(4) > a:nth-of-type(1)  “IG”
+               and 2 more: div:nth-of-type(4) > a:nth-of-type(2), div:nth-of-type(4) > a:nth-of-type(3)
+     measured  11 px
+     limit     12 px  (Our own limit, not a standard: 12 px)
+     fix       Set this text to 12 px or more.
+
+ 10  Link words that say nothing on their own
+     worth a look: people who listen to the page, anyone scanning. Seen by UX flow. link-vague-12ff4
+     at        div:nth-of-type(2) > a  “Read more”
+               and 1 more: div:nth-of-type(3) > a
+     measured  the link reads “Read more”
+     limit     words that name the destination  (WCAG 2.2, 2.4.9 (AAA) https://www.w3.org/WAI/WCAG22/Understanding/link-purpose-link-only)
+     fix       Say what is behind the link, for example “Read the 2026 report”.
+
+ 11  Two colours nobody can tell apart
+     worth a look: everyone. Seen by Aesthetic. colour-near-0qmmr
+     at        div:nth-of-type(2) > div > a:nth-of-type(2)  “Book a trial”
+     measured  background #e2562c (1×) and #e4572e (2×), difference 0.6
+     limit     a difference of 2 or more  (Our own limit, not a standard: CIEDE2000 below 2)
+     fix       Use #e4572e in both places.
+
+ 12  A heading level is skipped
+     worth a look: people who listen to the page. Seen by Accessibility. heading-skip-1nj7v
+     at        div:nth-of-type(1) > h4  “Learn to row”
+     measured  level 4 straight after level 1
+     limit     level 2  (WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships)
+     fix       Make this an <h2> and set its size in CSS.
+
+ 13  The phone shows the wrong keyboard
+     worth a look: people on a phone. Seen by UX flow. input-type-0zpsd
+     at        form > input  “Your email”
+     measured  type="text" on “Your email”
+     limit     type="email"  (The HTML standard https://html.spec.whatwg.org/multipage/input.html#states-of-the-type-attribute)
+     fix       Set type="email", so a phone shows the right keys.
+
+ 14  No main landmark
+     worth a look: people who listen to the page. Seen by Accessibility. main-missing-1yxhk
+     at        html > body  “Weir Lane Boats Times Crew Contact Row before the city wakes up Six in the morning, flat …”
+     measured  no <main>
+     limit     one  (WCAG 2.2, 1.3.1 https://www.w3.org/WAI/WCAG22/Understanding/info-and-relationships)
+     fix       Put the content of the page in <main>, so people can jump to it.
+
+ 15  Several buttons ask for the same attention
+     worth a look: everyone. Seen by UX flow. actions-compete-0y8qc
+     at        div:nth-of-type(2) > div > a:nth-of-type(1)  “Join the club”
+               and 1 more: div:nth-of-type(2) > div > a:nth-of-type(2)
+     measured  “Join the club” 100%, “Book a trial” 96%
+     limit     the second at 85% of the strongest or less  (Our own limit, not a standard: within 15% of the strongest)
+     fix       Keep one filled button here. Draw the other as an outline or a link.
+     confirmed Aesthetic weighed them again at phone width: “Join the club” 100%, “Book a trial” 96% (and 1 more)
+
+Nobody here could judge
+     Whether it looks good. That is taste. This reviewer reports counts and outliers.
+     What happens after a click. Nothing was clicked or typed, and no form was sent, because that could change something on the site.
+     Links to other pages. They are not opened. Only links inside this page are followed.
+     Whether descriptions and labels are true. It can tell that alt text exists and is not a file name. To ask whether it fits, run it with --model.
+     What buttons and menus open: dialogs, mouse menus, messages. Nothing is pressed unless you ask. Run it with --interact.
+
+Report: www/again.html

@@ -163,7 +163,7 @@ export function build(): McpServer {
     {
       title: 'Read about the kit',
       description:
-        'kit: every function for worlds and shots. made: things that are already built, such as scales, a cabinet, a clock. recipes: short pieces of code that run. own: how to draw a poster of your own. fonts, sounds, lights: what is in the box.',
+        'kit: every function for worlds and shots. made: things that are already built, such as scales, a cabinet, a clock. recipes: short pieces of code that run. own: how to draw a poster of your own. fonts, sounds, lights: what is in the box. A film of posters needs only own and sounds; the rest is for the older ways.',
       inputSchema: { topic: z.enum(flow.TOPICS as [string, ...string[]]) },
       annotations: { readOnlyHint: true },
     },
@@ -174,7 +174,7 @@ export function build(): McpServer {
     {
       title: 'Film it',
       description: 'Starts filming and returns at once. draft: small, with sound, for the review. final: full size, after the review.',
-      inputSchema: { project, quality: z.enum(['draft', 'final']) },
+      inputSchema: { project, quality: z.enum(['draft', 'final']).optional().describe('Leave it out: the engine knows which one is next') },
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },
     (a) => say(() => inTurn(async () => flow.render(await folder(server, a.project), a.quality))),

@@ -1,0 +1,29 @@
+{
+  "does": "critwall opens a web page, four reviewers measure it, and gives one ranked list with the fix for each finding; after a change it says what got fixed.",
+  "does_not": "It does not promise to find everything: most planted faults are missed, as with axe-core.",
+  "remember": "The grey welcome line on a dark club page pinned on cork, and the opinion slips falling off the wall around it.",
+  "bored": {
+    "scene": "all",
+    "why": "The same report and slips stay for fifteen seconds with a camera that jumps at the end."
+  },
+  "advert": "Four reviewers. One measured list.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "all",
+      "why": "Busiest pictures of the film and a fast zoom.",
+      "change": "one slower, shorter move to the list"
+    },
+    {
+      "scene": "pinfall",
+      "why": "At the end the headline runs into a slip.",
+      "change": "keep the camera wider"
+    },
+    {
+      "scene": "fixed",
+      "why": "The long move from the page to the tablet passes through nothing worth reading.",
+      "change": "keep as is if the calm improves"
+    }
+  ],
+  "by": "myself"
+}

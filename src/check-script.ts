@@ -35,7 +35,9 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[], poster = f
       fault(
         'script',
         `The film is ${total.toFixed(0)} s long`,
-        poster ? '60 to 110 s, at most 140. Fewer stops, or fewer sentences' : '45 to 90 s. Take away the scene nobody would miss',
+        poster
+          ? '60 to 120 s. This is reckoned from the words, a real voice is often a little quicker, so up to 140 goes through. Fewer stops, or fewer sentences'
+          : '45 to 90 s. Take away the scene nobody would miss',
       ),
     );
   // "Some findings come with a patch" tells nobody what the project is. Somewhere one sentence has to say it all: what goes in, what is done with it, what comes out.
@@ -100,7 +102,8 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[], poster = f
     for (const [j, w] of x.words.entries()) {
       const n = wordsOf(w.text).length;
       f.push(...tone(`${x.id}, on screen: "${w.text}"`, w.text, name));
-      if (n > 11) f.push(fault(`${x.id}, on screen: "${w.text}"`, `${n} words on screen`, 'At most 11, better 5'));
+      if (n > 11)
+        f.push(fault(`${x.id}, on screen: "${w.text}"`, `${n} words on screen`, 'At most 11, better 5, and at most 52 letters. "line" of the scene sets it'));
       const stay = w.to - w.from;
       if (stay < Math.max(1.6, n * 0.33))
         f.push(fault(`${x.id}, on screen: "${w.text}"`, `It stays ${stay.toFixed(1)} s`, `Nobody can read it. Give it ${Math.max(2, n * 0.4).toFixed(1)} s`));
@@ -323,7 +326,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[], poster = f
         long < 0.25
           ? `What the project exists for ("${main}") is told in ${Math.floor(long * 100)} % of the film`
           : `What the project exists for ("${main}") is told only in side scenes, and in none with the job turn, proof or part`,
-        'At least 25 %, and in the scene that solves the case. A film about a clever side ability was remembered and not published. Name this fact at the sentences that show it',
+        `At least 25 %, and in the scene that solves the case. Counted are whole scenes in which a sentence has "fact": "${main}", now ${shows.map(({ x }) => x.id).join(', ') || 'none'}. Show it in one more scene, or give it longer sentences. Do not hang the fact on a sentence that is about something else. A film about a clever side ability was remembered and not published`,
       ),
     );
   const end = s.scenes.at(-1)!.words.map((w) => w.text);

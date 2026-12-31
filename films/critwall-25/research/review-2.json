@@ -1,0 +1,30 @@
+{
+  "does": "critwall opens a web page, four reviewers measure it, and it gives one ranked list with the fix for each finding; after a change it says what got fixed.",
+  "does_not": "It does not find everything: most planted faults are missed, as with axe-core.",
+  "remember": "The club page pinned on a wall while the opinion slips fall away and the numbered ones stay.",
+  "bored": {
+    "scene": "all",
+    "why": "Sixteen small slips hold for several seconds before the list comes close."
+  },
+  "advert": "Four reviewers. One measured list.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "all",
+      "why": "The slips are small and the move to the list is fast.",
+      "change": "larger slips in a later cut"
+    },
+    {
+      "scene": "fixed",
+      "why": "The camera crosses bare wall on the way to the second report.",
+      "change": "a shorter way to the tablet"
+    },
+    {
+      "scene": "name",
+      "why": "The four reviewers are only small words under the headline and four pencils.",
+      "change": "name each pencil"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The story reads without sound, every number on screen comes from a real run, and every scene passes its checks or says in WHY.md what was let through; the one whip left is the change from the list to the test sheets."
+}

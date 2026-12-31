@@ -1,0 +1,511 @@
+{
+  "title": "No measurement, no remark",
+  "bpm": 96,
+  "silent": "Sam's new rowers cannot read the welcome. Looks fine proves nothing. critwall measures the page. No measurement, no remark. The welcome line is too faint. One colour changed, one fault fixed. One list, worst first. It was tested on planted faults. It is called critwall and starts with one command.",
+  "scenes": [
+    {
+      "id": "pinned",
+      "beats": 8,
+      "job": "open",
+      "sees": "The cork wall from the front. The club page, printed large, pinned by four brass pins; its grey welcome sentence is faint. A paper tag below says Sam, rowing club.",
+      "changes": "The camera moves from the whole page to the faint sentence",
+      "says": [
+        {
+          "at": 0.2,
+          "text": "Sam's rowing club wants new members."
+        },
+        {
+          "at": 2.6,
+          "text": "Some of them cannot read the welcome.",
+          "fact": [
+            "lead",
+            "limit"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "New rowers cannot read this",
+          "from": 0.4,
+          "to": 4.8,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "An example club page",
+          "from": 1,
+          "to": 4.8,
+          "at": "bottom-left",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.3,
+          "sound": "paper"
+        },
+        {
+          "at": 2.6,
+          "sound": "tick"
+        }
+      ]
+    },
+    {
+      "id": "looksfine",
+      "beats": 12,
+      "link": "but Sam looked at it and saw nothing wrong",
+      "job": "break",
+      "sees": "Same wall. A yellow slip saying Looks fine to me is held against the page under the faint sentence.",
+      "changes": "The slip loses its grip and slides off the wall",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "Sam looked, and said it was fine."
+        },
+        {
+          "at": 3.8,
+          "text": "But looking fine is not a measurement.",
+          "fact": [
+            "rule"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "“Looks fine” proves nothing",
+          "from": 0.4,
+          "to": 7.4,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.8,
+          "sound": "paper"
+        },
+        {
+          "at": 5.2,
+          "sound": "whoosh"
+        },
+        {
+          "at": 6.2,
+          "sound": "thud"
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "beats": 12,
+      "link": "so the page gets something that measures it",
+      "job": "name",
+      "sees": "The same page, whole. Four short grease pencils, blue, black, red and green, lie in a tray on the wall beneath it.",
+      "changes": "The four pencils rise to the page",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "So critwall opens the page in your browser, measures it with four reviewers, and lists what to fix.",
+          "fact": [
+            "four",
+            "finding"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "critwall measures the page",
+          "from": 0.3,
+          "to": 7.3,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "aesthetic · UX flow · accessibility · persona",
+          "from": 2,
+          "to": 7.3,
+          "at": "bottom",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.5,
+          "sound": "scratch"
+        },
+        {
+          "at": 2.5,
+          "sound": "scratch"
+        },
+        {
+          "at": 3.5,
+          "sound": "wood"
+        }
+      ]
+    },
+    {
+      "id": "pinfall",
+      "beats": 20,
+      "link": "but a remark only stays up if it carries a number",
+      "job": "turn",
+      "sees": "The wall beside the page. Many small slips are stuck around it: some with opinions only, some with a measured number and a pin. A red pencil circle is drawn around the welcome sentence.",
+      "changes": "One after another the opinion slips fall off the wall, and only slips with numbers stay",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "A remark with no number falls off.",
+          "fact": [
+            "rule",
+            "finding"
+          ]
+        },
+        {
+          "at": 7.2,
+          "text": "Another reviewer tries to check it.",
+          "fact": [
+            "contradicted",
+            "finding"
+          ]
+        },
+        {
+          "at": 9.8,
+          "text": "If they disagree, it comes down.",
+          "fact": [
+            "contradicted"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "No measurement, no remark",
+          "from": 0.4,
+          "to": 12,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.4,
+          "sound": "whoosh"
+        },
+        {
+          "at": 3,
+          "sound": "thud",
+          "times": 4,
+          "every": 0.7
+        },
+        {
+          "at": 7.6,
+          "sound": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "measured",
+      "beats": 16,
+      "link": "so the slip for the welcome line says exactly what is wrong",
+      "job": "part",
+      "sees": "The surviving slip fills the picture: the real printed block with Measured 2.89:1, Limit 4.5:1 and the colour to use, pinned on the cork.",
+      "changes": "The camera closes on the number 2.89 and then on the fix",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "The welcome line measures 2.89 to 1.",
+          "fact": [
+            "lead",
+            "finding"
+          ]
+        },
+        {
+          "at": 4,
+          "text": "It needs 4.5 to 1.",
+          "fact": [
+            "limit",
+            "finding"
+          ]
+        },
+        {
+          "at": 6.4,
+          "text": "And the slip names the colour that gets there.",
+          "fact": [
+            "fix",
+            "finding"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "The welcome line is too faint",
+          "from": 0.4,
+          "to": 9.8,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.5,
+          "sound": "stamp"
+        },
+        {
+          "at": 6.4,
+          "sound": "tick"
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "fixed",
+      "beats": 20,
+      "link": "so Sam changes that one colour and runs it again",
+      "job": "part",
+      "sees": "On the wall, the printed page: the faint sentence, a strip showing the old colour struck through and the new one. Then a tablet leaning on the wall shows the real second review.",
+      "changes": "The sentence turns readable, its red circle goes, and the tablet shows 1 fixed",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "Sam changes one colour.",
+          "fact": [
+            "fix"
+          ]
+        },
+        {
+          "at": 3.2,
+          "text": "Now the welcome passes the limit.",
+          "fact": [
+            "fix",
+            "limit"
+          ]
+        },
+        {
+          "at": 7.2,
+          "text": "Run it again, and it says what got fixed.",
+          "fact": [
+            "again"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "One colour changed, one fault fixed",
+          "from": 0.4,
+          "to": 12,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "#54647a → #768395",
+          "from": 1,
+          "to": 6,
+          "at": "bottom",
+          "role": "code",
+          "on": true
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.6,
+          "sound": "scratch"
+        },
+        {
+          "at": 3,
+          "sound": "chime"
+        },
+        {
+          "at": 7,
+          "sound": "switch"
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "all",
+      "beats": 24,
+      "link": "but the welcome line was only one slip of the whole list",
+      "job": "whole",
+      "sees": "The same wall with the real report large on the tablet, and around it sixteen small numbered slips pinned in three rows, three red, the welcome one already taken down and ticked.",
+      "changes": "The slips are counted up in three groups, then a slip is handed across to a small terminal card",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "The first list had sixteen findings.",
+          "fact": [
+            "count",
+            "finding"
+          ]
+        },
+        {
+          "at": 3.2,
+          "text": "Three stop someone, six slow someone down, seven are worth a look.",
+          "fact": [
+            "list",
+            "finding"
+          ]
+        },
+        {
+          "at": 8.2,
+          "text": "A coding agent can read them too.",
+          "fact": [
+            "agent"
+          ]
+        },
+        {
+          "at": 11.2,
+          "text": "No key, no account, nothing uploaded.",
+          "fact": [
+            "private"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "One list, worst first",
+          "from": 0.4,
+          "to": 14.4,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "critwall mcp",
+          "from": 8.4,
+          "to": 11,
+          "at": "bottom-right",
+          "role": "code",
+          "wash": true
+        },
+        {
+          "text": "Each of 75 checks has a test",
+          "from": 12,
+          "to": 14.6,
+          "at": "bottom-left",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.5,
+          "sound": "paper"
+        },
+        {
+          "at": 3.4,
+          "sound": "tick",
+          "times": 3,
+          "every": 1.2
+        },
+        {
+          "at": 8.4,
+          "sound": "key"
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "trust",
+      "beats": 16,
+      "link": "so is it worth believing, when it was put to a test",
+      "job": "proof",
+      "sees": "Two paper tally strips pinned on the cork side by side, one of 52 marks and one of 35 marks, both out of 142.",
+      "changes": "The two tallies are stamped, the longer one first",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "On a hundred and forty-two planted faults, it found fifty-two.",
+          "fact": [
+            "bench"
+          ]
+        },
+        {
+          "at": 5,
+          "text": "The tool axe found thirty-five. Use both.",
+          "fact": [
+            "bench"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Tested on planted faults",
+          "from": 0.4,
+          "to": 9.6,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "first run · both miss most · axe: no false alarms",
+          "from": 2,
+          "to": 9.6,
+          "at": "bottom",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.8,
+          "sound": "stamp"
+        },
+        {
+          "at": 5.2,
+          "sound": "stamp"
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "beats": 12,
+      "link": "so the page goes back up, with its welcome readable",
+      "job": "return",
+      "sees": "The first picture again: the club page on the cork wall, now with the welcome sentence readable and no red circle. The logo, the name, the command and the address stand beside it.",
+      "changes": "The last pin is pressed in and the name is stamped",
+      "says": [
+        {
+          "at": 0.6,
+          "text": "Now new rowers get a fair welcome.",
+          "fact": [
+            "fix",
+            "limit"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "critwall",
+          "from": 1,
+          "to": 7.4,
+          "at": "top",
+          "role": "display"
+        },
+        {
+          "text": "Four reviewers. One measured list.",
+          "from": 2,
+          "to": 7.4,
+          "at": "top",
+          "role": "line"
+        },
+        {
+          "text": "npx critwall https://example.org",
+          "from": 3,
+          "to": 7.4,
+          "at": "bottom",
+          "role": "code"
+        },
+        {
+          "text": "github.com/Keerthivasan-Venkitajalam/critwall",
+          "from": 3.5,
+          "to": 7.4,
+          "at": "bottom",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.4,
+          "sound": "metal"
+        },
+        {
+          "at": 1,
+          "sound": "stamp"
+        }
+      ]
+    }
+  ]
+}

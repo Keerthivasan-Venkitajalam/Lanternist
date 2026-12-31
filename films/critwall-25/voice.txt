@@ -1,0 +1,29 @@
+Sam's rowing club wants new members.
+Some of them cannot read the welcome.
+
+Sam looked, and said it was fine.
+But looking fine is not a measurement.
+
+So critwall opens the page in your browser, measures it with four reviewers, and lists what to fix.
+
+A remark with no number falls off.
+Another reviewer tries to check it.
+If they disagree, it comes down.
+
+The welcome line measures 2.89 to 1.
+It needs 4.5 to 1.
+And the slip names the colour that gets there.
+
+Sam changes one colour.
+Now the welcome passes the limit.
+Run it again, and it says what got fixed.
+
+The first list had sixteen findings.
+Three stop someone, six slow someone down, seven are worth a look.
+A coding agent can read them too.
+No key, no account, nothing uploaded.
+
+On a hundred and forty-two planted faults, it found fifty-two.
+The tool axe found thirty-five. Use both.
+
+Now new rowers get a fair welcome.

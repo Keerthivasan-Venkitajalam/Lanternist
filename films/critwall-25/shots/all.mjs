@@ -1,0 +1,12 @@
+export default { enter: 'dissolve', page: {
+  html: '<h2 class="t fixed" data-word="0"></h2><h2 class="t fixed" style="top:190px" data-word="1"></h2><p class="s fixed" data-word="2"></p><div class="dip"></div>', css: `.l{} .dip{position:absolute;inset:0;background:#8d7153;opacity:0;pointer-events:none} .t{position:absolute;left:100px;top:58px;width:1720px;margin:0;font-size:92px;line-height:1.05;color:var(--ink)} .v{position:absolute;left:300px;right:300px;bottom:40px;margin:0;text-align:center;font-size:38px;color:var(--ink)} .s{position:absolute;left:100px;top:640px;margin:0;width:560px;font-size:36px;color:#0b0c0e;font-weight:700} h2.t.l{top:230px;width:600px;font-size:104px;line-height:1.08} .c{position:absolute;right:100px;top:80px;bottom:auto !important;bottom:120px;margin:0;font-size:40px;color:var(--ink)}`,
+  views: (w, kit) => [[0, kit.see([2.7, 0.66, 0], { wide: 4.4, yaw: -5, pitch: 3, lift: -0.08 })], [7.4, kit.see([2.7, 0.66, 0], { wide: 3.9, yaw: 4, pitch: 6, lift: -0.08 })], [9.39, kit.see([2.7, 0.66, 0], { wide: 3.7, yaw: 5, pitch: 6, lift: -0.08 })], [9.4, kit.see([3.17, 1.86, 0], { wide: 0.8, yaw: -2, pitch: 1 })], [14, kit.see([3.17, 1.86, 0], { wide: 0.76, yaw: -2, pitch: 1 })]],
+  play(t, p, w, kit) {
+    w.opinions.forEach((o) => { o.visible = false; }); w.measured.forEach((o) => { o.visible = false; }); w.ring.forEach((r) => { r.visible = false; }); w.swatch.visible = false; w.done.visible = false; w.pad.visible = false; w.slips.forEach((o) => { o.visible = false; });
+    const screen = t > 9.4; w.pad.visible = screen; w.pad.show(0); w.hero.visible = false; w.tag.visible = false; w.tray.visible = false; w.pencils.forEach((c) => { c.visible = false; });
+    w.slips.forEach((s, i) => { s.visible = !screen; const at = i < 3 ? 3.4 : i < 9 ? 4.8 : 6.2; const k = kit.arrive(t, 0.3 + i * 0.07, 0.9 + i * 0.07), [x, y] = s.userData.home, up = kit.pulse(t, at, at + 1.1);
+      s.position.set(kit.mix(2.7, x, k), kit.mix(1.4, y, k) + 0.03 * up, 0.04 + 0.16 * up); s.scale.setScalar(0.4 + 0.6 * k); });
+    p.all('.t')[0].style.opacity = 1 - kit.ease(t, 8.0, 8.6); p.$('.s').style.opacity = 0; if (p.all('.t')[1]) p.all('.t')[1].style.opacity = 1 - kit.ease(t, 9.1, 9.5);
+    p.$('.dip').style.opacity = t < 9.4 ? kit.ease(t, 8.7, 9.4) : 1 - kit.ease(t, 9.4, 10.1);
+    w.done.visible = !screen && t > 1.6; w.done.position.set(w.slips[1].userData.home[0] + 0.15, w.slips[1].userData.home[1] + 0.09, 0.075);
+  } } };

@@ -58,7 +58,7 @@ const page = (f) => {
 <ol class="slides">${f.slides
     .map(
       ([at, title, text, engine], n) =>
-        `<li><img src="slides/${f.id}-${n + 1}.webp" alt="" loading="lazy" width="1280" height="800"><h3>${typeof at === 'number' ? `<span>${clock(at)}</span> ` : ''}${esc(title)}</h3><p>${esc(text)}</p>${engine ? `<p class="engine">Now a rule: ${esc(engine)}</p>` : ''}</li>`,
+        `<li><img src="slides/${f.id}-${n + 1}.webp" alt="" loading="lazy" width="1280" height="800"><h3>${typeof at === 'number' ? `<span>${clock(at)}</span> ` : ''}${esc(title)}</h3><p>${esc(text)}</p>${engine ? `<p class="engine">${['lost', 'won', 'rival', 'redrawn'].includes(f.verdict) ? 'What came of it' : 'Now a rule'}: ${esc(engine)}</p>` : ''}</li>`,
     )
     .join('')}</ol></dialog>`;
 };

@@ -1037,7 +1037,9 @@ const points: Make<{ ways: { name: string; line?: string }[]; code?: string; at?
     }),
     small = s.journey === 'sea' ? 0.62 : s.journey === 'air' ? 0.8 : 1,
     one = s.t.vehicleOf(9 * small),
-    many = ends.map(() => s.t.vehicleOf(7 * small));
+    many = ends.map(() => s.t.vehicleOf((n > 4 ? 4.4 : 5.4) * small)),
+    // The outermost first: whoever leaves next already has the way to itself.
+    turn = ends.map((_, i) => i).sort((a, b) => Math.abs(b - (n - 1) / 2) - Math.abs(a - (n - 1) / 2) || a - b);
   g.add(s.t.land(), ...lines, ...bright, ...signs, one, ...many);
   const lever = group(mesh(box(1.1, 0.3, 1.4), s.t.iron(), 0, 0.15, 0)),
     arm = group(mesh(tube(0.09, 0.09, 3.2), s.t.brass(), 0, 1.6, 0), mesh(ball(0.3, 24), s.t.red(), 0, 3.2, 0));
@@ -1056,8 +1058,9 @@ const points: Make<{ ways: { name: string; line?: string }[]; code?: string; at?
       (lines[0] as Way).put(one, mix(s.journey === 'rail' || s.journey === 'road' ? 0.05 : 0.17, split, ramp(t, 0, off)), 0.12);
       one.visible = t < off;
       many.forEach((m, i) => {
-        m.visible = t >= off;
-        lines[i]!.put(m, t < off ? 0 : split + 0.62 * smooth(ramp(t, off, off + 4.4 + (i % 3) * 0.35)), 0.12);
+        const a = off + turn.indexOf(i) * (n > 4 ? 0.62 : 0.8);
+        m.visible = t >= a;
+        lines[i]!.put(m, t < a ? 0 : split + 0.62 * Math.sin((ramp(t, a, a + 3.6) * Math.PI) / 2), 0.12);
         for (const l of m.lights) l.k.value = 0.6;
       });
       arm.rotation.z = mix(-0.5, 0.5, fall(t, sw, 0.35));
@@ -1107,6 +1110,214 @@ const points: Make<{ ways: { name: string; line?: string }[]; code?: string; at?
         used += l.length;
       });
       c.restore();
+    },
+  };
+};
+
+const KINDS = 4;
+/** The row of a queue, from the front to the back: every thing as long as its number, and the traveller among them. */
+export const rowOf = (values: number[], tall: boolean) => {
+  const most = Math.max(...values, 1e-9),
+    longest = tall ? 4 : 5.6,
+    // Long and short take turns, so that something short always stands behind something long.
+    order = values.map((v, i) => ({ v, i })).sort((a, b) => b.v - a.v),
+    row: { kind: number; long: number; x: number }[] = [],
+    end = tall ? -13 : -21;
+  let x = 0,
+    n = 0,
+    put = false;
+  while (x > end) {
+    const me = !put && x < (tall ? -4.4 : -6.5),
+      o = order[n % order.length]!,
+      long = me ? 1.3 : Math.max(0.35, (o.v / most) * longest);
+    row.push({ kind: me ? -1 : o.i, long, x: x - long / 2 });
+    x -= long + 0.28;
+    if (me) put = true;
+    else n++;
+  }
+  return row;
+};
+const queue: Make<{
+  state: 'jam' | 'read' | 'sort';
+  things: { name: string; value: number; show?: string; goes?: 'through' | 'waits' | 'back' }[];
+  me?: { name: string; show?: string };
+  wait?: string;
+  door?: string;
+  side?: string;
+  at?: number;
+}> = async (s, d) => {
+  // A row of real things, each as long as its real number. It is the same row wherever it comes back in the film.
+  const things = d.things.slice(0, KINDS),
+    row = rowOf(
+      things.map((x) => x.value),
+      s.tall,
+    ),
+    G = s.tall ? 3.1 : 6.2,
+    high = 1.55,
+    back = -6.4,
+    inks = [s.t.red(), s.t.brass(), s.t.body(), s.t.iron()],
+    hues = [s.p.red[1], s.p.brass[1], s.p.body[1], s.p.iron[1]],
+    g = group(
+      s.t.land(),
+      s.t.way([
+        [-60, 0],
+        [60, 0],
+      ]),
+      s.t.way([
+        [-60, back],
+        [60, back],
+      ]),
+    ),
+    me = s.traveller(s.tall ? 1.7 : 1.9),
+    at = d.at ?? s.say(Math.min(2, Math.max(1, s.lines))),
+    cars = row.map((r) => {
+      if (r.kind < 0) return me;
+      const o = group(
+        mesh(box(r.long, high, 1.7), inks[r.kind]!, 0, 0.42 + high / 2, 0),
+        mesh(box(Math.max(0.1, r.long - 0.12), 0.09, 1.78), s.t.iron(), 0, 0.42 + high, 0),
+        ...(r.long > 0.8 ? [-1, 1] : [0]).map((a) => mesh(tube(0.3, 0.3, 1.5, 24), s.t.iron(), a * (r.long / 2 - 0.45), 0.32, 0, Math.PI / 2)),
+      );
+      if (r.long > 2.4) {
+        const w = r.long - 0.5,
+          f = card(
+            w,
+            0.86,
+            printed(Math.round(w * 200), 172, (c, W, H) => {
+              text(c, things[r.kind]!.name, W / 2, H * 0.74, 128, { font: s.fonts.head, weight: 700, colour: '#fff3d6', max: W - 20 });
+            }),
+            { cut: 0, even: 1, clear: true },
+          );
+        f.position.set(0, 0.42 + high / 2, 0.87);
+        o.add(f);
+      }
+      return o;
+    }),
+    door = (z: number, name?: string) => {
+      const l = glow('#ff4a28', 2.4, 1),
+        o = group(...[-1.35, 1.35].map((a) => mesh(box(0.42, 3.5, 0.42), s.t.iron(), 0, 1.75, a)), mesh(box(0.62, 0.4, 3.4), s.t.brass(), 0, 3.6, 0), l);
+      l.position.set(0, 3.6, 1.9);
+      o.position.set(G, 0, z);
+      if (name) {
+        const q = s.t.sign(name, undefined, s.p.accent, s.tall ? 3.2 : 4);
+        q.position.set(0, z ? 5.4 : 4.9, z ? 0 : 0.3);
+        o.add(q);
+      }
+      g.add(o);
+      return l;
+    },
+    lamp = door(0, d.door),
+    second = d.state === 'sort' ? door(back, d.side) : undefined,
+    // One label for every kind, over the one that stands best in the picture.
+    wide = s.tall ? 3 : 3.9,
+    labels: { o: THREE.Object3D; x: number; car: number }[] = [],
+    label = (car: number, name: string, line: string | undefined, colour: string) => {
+      const o = s.t.sign(name, line, colour, wide),
+        x = row[car]!.x + G,
+        near = labels.filter((l) => Math.abs(l.x - x) < wide + 0.15).length;
+      o.position.set(x, high + 1.9 + near * (wide * 0.446 + 0.12), 0.2);
+      labels.push({ o, x, car });
+      g.add(o);
+    },
+    mine = row.findIndex((r) => r.kind < 0);
+  g.add(...cars);
+  if (d.state === 'read') {
+    things.forEach((q, k) => {
+      const free = row
+        .map((r, i) => ({ r, i }))
+        .filter(({ r }) => r.kind === k && r.x > (s.tall ? -9 : -15))
+        .sort((a, b) => {
+          const far = (x: number) => Math.min(9, ...labels.map((l) => Math.abs(l.x - G - x)), Math.abs(x - row[mine]!.x));
+          return far(b.r.x) - far(a.r.x);
+        })[0];
+      if (free) label(free.i, q.name, q.show ?? String(q.value), hues[k]!);
+    });
+    label(mine, d.me?.name ?? '?', d.me?.show, s.p.accent);
+  } else if (d.state === 'jam' && d.wait) label(mine, d.wait, d.me?.name, s.p.accent);
+  const beam = glow('#fff0b8', [1.5, 6], 0.8, 'cone');
+  beam.position.set(0, 2.6, 1.2);
+  if (d.state === 'read') g.add(beam);
+  const mineX = row[mine]!.x + G,
+    span = s.tall ? 14.5 : 23,
+    fov = 38,
+    far = span / (2 * Math.tan((fov * Math.PI) / 360) * (s.W / 1080)),
+    mid = G - span / 2 + (s.tall ? 2.6 : 3.6),
+    goes = (k: number) => (k < 0 ? 'through' : (things[k]!.goes ?? (things[k]!.value * 4 > Math.max(...things.map((x) => x.value)) ? 'waits' : 'through'))),
+    held = row.map((r, i) => row.slice(0, i).filter((q) => goes(q.kind) === goes(r.kind)).length),
+    // Who goes the same way closes up behind the one in front.
+    closed = row.map(
+      (r, i) =>
+        -row
+          .slice(0, i)
+          .filter((q) => goes(q.kind) === goes(r.kind))
+          .reduce((a, q) => a + q.long + 0.6, 0) -
+        r.long / 2,
+    );
+  return {
+    root: g,
+    place: (t) => {
+      const stop = Math.max(1.6, Math.min(at, 3.4));
+      row.forEach((r, i) => {
+        const o = cars[i]!,
+          own = r.kind < 0 ? 0.1 : 0;
+        let x = r.x + G,
+          z = 0,
+          run = 0;
+        if (d.state === 'jam') {
+          const k = ramp(t, i * 0.05, stop + i * 0.09);
+          run = 1 - k;
+          x -= (1 - ease(k, 0, 1)) * 17;
+          // The jolt goes through the row from the front to the back.
+          x += 0.12 * Math.sin((t - stop - i * 0.09) * 16) * Math.exp(-Math.max(0, t - stop - i * 0.09) * 6) * (t > stop + i * 0.09 ? 1 : 0);
+        } else if (d.state === 'sort') {
+          const way = goes(r.kind),
+            a = at + 0.1 + held[i]! * 0.16,
+            k = ease(t, a, a + 0.9),
+            on = Math.max(0, t - at - 1.1);
+          if (way === 'through') {
+            x = mix(x, closed[i]! + G, ease(t, at + 0.7, at + 1.7)) + on * on * 0.5 * (on < 3 ? 1 : 0) + (on < 3 ? 0 : 4.5 + (on - 3) * 3);
+            run = Math.min(1, on);
+          } else if (way === 'waits') {
+            z = back * k;
+            x = mix(x, closed[i]! + G - 0.4, ease(t, a + 0.2, a + 1.8)) + on * 0.42;
+            run = k < 1 ? 1 : 0.2;
+          } else {
+            z = 4.2 * k;
+            x -= Math.max(0, t - a - 0.5) * 5;
+            run = 1;
+          }
+        }
+        o.position.set(x, own + (r.kind < 0 ? hop(t, run) : 0), z);
+        // It gets restless when nothing moves.
+        o.rotation.z = r.kind < 0 && d.state !== 'sort' && !run ? 0.05 * Math.sin(t * 7) * Math.max(0, Math.sin(t * 1.3)) : 0;
+      });
+      const pass = d.state === 'read' ? at + 0.1 : at,
+        over = mix(G + 1, mid - span / 2, ramp(t, pass, pass + 2.6));
+      beam.position.x = over;
+      beam.k.value = d.state === 'read' ? 0.8 * ease(t, pass - 0.2, pass) * (1 - ease(t, pass + 2.4, pass + 2.8)) : 0;
+      labels.forEach((l) => {
+        const a = d.state === 'read' ? pass + (2.6 * (G + 1 - l.x)) / (G + 1 - mid + span / 2) : Math.max(at, stop) + 0.35,
+          k = fall(t, a, 0.32);
+        l.o.visible = t > a;
+        l.o.scale.setScalar(Math.max(0.001, k));
+        if (d.state === 'jam') l.o.position.x = l.x;
+      });
+      lamp.k.value = d.state === 'sort' ? 1 - 0.8 * ease(t, at, at + 0.3) : 0.75 + 0.25 * Math.sin(t * 5);
+      if (second) second.k.value = 0.8;
+      // The jam begins at the one that is stuck and shows how long the row is.
+      const q = d.state === 'jam' ? ease(t, stop * 0.7, stop + 2.2) : 1,
+        sky = s.sky(d.sky, d.state === 'jam' ? 'dusk' : d.state === 'read' ? 'night' : 'dawn', { disc: [0.5, 0.62, 0.08], halo: 0.6 }),
+        rise = d.state === 'sort' ? 0.34 : 0.2;
+      return {
+        cam: {
+          eye: [mix(mineX, mid, q), mix(2.3, far * rise + 1.4, q), mix(far * 0.42, far, q) - ease(t, 0, s.len) * 0.5],
+          look: [mix(mineX, mid, q), mix(1.3, d.state === 'sort' ? 1.5 : 2.3, q) - (d.name ? 1.1 * q : 0), d.state === 'sort' ? -2 : 0],
+          fov,
+        },
+        sun: [-0.35, 0.7, 0.6],
+        haze: sky.inks[1],
+        reach: [far + 12, far + 120],
+        sky,
+      };
     },
   };
 };
@@ -1334,8 +1545,13 @@ const counter: Make<{ screens: { file: string; at?: number }[]; sign?: string }>
       let i = 0;
       while (i < images.length - 1 && t >= when[i + 1]!) i++;
       const put = (im: HTMLImageElement) => {
-        const k = Math.max(w / im.width, h / im.height);
-        c.drawImage(im, (w - im.width * k) / 2, 0, im.width * k, im.height * k);
+        // A screen of another shape is shown whole, on its own colour, and not cut off.
+        const same = Math.abs(im.width / im.height / ar - 1) < 0.04,
+          k = (same ? Math.max : Math.min)(w / im.width, h / im.height);
+        if (!same) {
+          c.drawImage(im, 0, 0, 1, 1, 0, 0, w, h);
+        }
+        c.drawImage(im, (w - im.width * k) / 2, same ? 0 : (h - im.height * k) / 2, im.width * k, im.height * k);
       };
       put(images[i]!);
       const k = i + 1 < images.length ? ramp(t, when[i + 1]! - 0.18, when[i + 1]!) : 0;
@@ -1657,8 +1873,10 @@ const travel: Make<{ signs?: { name: string; line?: string; at?: number }[] }> =
   g.add(v);
   v.rotation.y = Math.PI;
   me.rotation.y = Math.PI;
-  me.position.set(...v.seat);
-  if (s.journey === 'sea' || s.journey === 'air') v.add(me);
+  // On a ship or a plane it has its place. On a car or an engine it hangs at the back, where we see it.
+  const seat: V3 = s.journey === 'sea' || s.journey === 'air' ? v.seat : [0, 1, -v.long - 0.12];
+  me.position.set(...seat);
+  v.add(me);
   const land = g.children[0]!,
     sky = s.sky(d.sky, 'dawn', { disc: [0.5, 0.47, 0.1], halo: 0.7 });
   return {
@@ -1857,6 +2075,7 @@ const depart: Make<{ title: string; tagline: string; address?: string; start?: s
 };
 
 export const PLATES = {
+  queue,
   giant: giantPlate,
   board,
   gate,

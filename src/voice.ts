@@ -127,7 +127,7 @@ export function align(texts: string[], p: { list: Pause[]; start: number; end: n
   }
   return texts.map((_, i) => ({ from: i ? p.list[cuts[i - 1]!]!.to : p.start, to: i < n - 1 ? p.list[cuts[i]!]!.from : p.end }));
 }
-/** The voice this computer has. It is only for timing: nobody should have to listen to it in a finished film. */
+/** The voice this computer has. Every film is timed with it. It stays in the finished one if nobody hands in a better one. */
 async function speak(lines: string[], dir: string): Promise<string[]> {
   mkdirSync(dir, { recursive: true });
   const files = lines.map((_, i) => join(dir, `${i}.wav`)),
@@ -245,7 +245,11 @@ export async function layVoice(film: Film, file?: string, follow?: (seconds: num
     show = placed.map((p, i) => ({ ...p, end: Math.min(p.end + 0.6, (placed[i + 1]?.at ?? long) - 0.08) }));
   film.write('film.vtt', `WEBVTT\n${show.map((c) => `\n${clock(c.at)} --> ${clock(c.end)}\n${c.text}\n`).join('')}`);
   film.write('film.srt', show.map((c, i) => `${i + 1}\n${clock(c.at, ',')} --> ${clock(c.end, ',')}\n${c.text}\n`).join('\n'));
-  return { phrases: placed, faults, how: file ? 'a recording' : 'the voice of this computer, for timing only' };
+  return {
+    phrases: placed,
+    faults,
+    how: file ? 'a recording' : 'the voice of this computer. It is heard in the finished film unless a recording is handed in',
+  };
 }
 void readFileSync;
 /** What a scene says, for the picture: with the times of the real voice when there is one, or as long as a person needs. */

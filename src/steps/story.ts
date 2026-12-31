@@ -343,6 +343,46 @@ export const PICTURES: Record<string, Ready> = {
     sees: (d) => `The page stands in the sea like an iceberg; then the lens dives and the real lines ${d.from ? `of ${d.from} ` : ''}lie below the surface`,
     real: () => true,
   },
+  queue: {
+    says: 'THE PROBLEM AND THE CURE, SEEN. A row of real things in front of one door, each exactly as long as its real number (time, size, price, lines), and the traveller stuck among them. The same row may come back: "state" is "jam" (it arrives and stands still, at sentence 2 "wait" says for how long), "read" (at sentence 2 a light goes along the row and every kind gets its name and number), "sort" (at sentence 2 the long ones go to a side way, or back, and the traveller goes through). Give things and me once, the later scenes take them over. For everything that has many of something and treats them differently: requests, files, findings, jobs, messages, bills.',
+    like: '{ "state": "jam|read|sort", "things": [{ "name": "WARDROBES", "value": 90, "show": "90 kg", "goes": "waits|through|back" }, { "name": "SUITCASES", "value": 20, "show": "20 kg" }], "me": { "name": "A POSTCARD", "show": "4 g" }, "wait": "2 days", "door": "THE COUNTER", "side": "FREIGHT", "on": 2 }',
+    data: z.object({
+      state: z.enum(['jam', 'read', 'sort']),
+      things: z
+        .array(
+          z.object({
+            name: line(16),
+            value: z.coerce.number().positive(),
+            show: maybe(z.preprocess((v) => (typeof v === 'number' ? String(v) : v), line(14))),
+            goes: maybe(z.enum(['through', 'waits', 'back'])),
+          }),
+        )
+        .min(1)
+        .max(4),
+      me: maybe(z.preprocess((v) => (typeof v === 'string' ? { name: v } : v), z.object({ name: line(16), show: maybe(line(14)) }))),
+      wait: maybe(line(14)),
+      door: maybe(line(14)),
+      side: maybe(line(16)),
+      ...on,
+      sky,
+    }),
+    needs: (d, b) => Math.max(num(d.at, b.say(2)) + (d.state === 'sort' ? 5 : 3.6), b.said(b.n) + 1),
+    sounds: (d, b) => {
+      const t = num(d.at, b.say(Math.min(2, Math.max(1, b.n))));
+      if (d.state === 'jam') {
+        const stop = Math.max(1.6, Math.min(t, 3.4));
+        return [
+          ...[0, 1, 2, 3, 4].map((i) => cue(stop + i * 0.1, 'thud', 0.8 - i * 0.12)),
+          cue(stop + 0.05, 'metal', 0.5),
+          ...(d.wait ? [cue(Math.max(t, stop) + 0.35, 'clack', 0.8)] : []),
+        ];
+      }
+      if (d.state === 'read') return [cue(t, 'whoosh', 0.4, { long: 2.4 }), ...list(d, 'things').map((_, i) => cue(t + 0.5 + i * 0.6, 'clack', 0.6))];
+      return [cue(t, 'metal', 0.6), cue(t + 0.15, 'whoosh', 0.6, { long: 0.9 }), cue(t + 0.95, 'thud', 0.6), cue(t + 1.8, 'chime', 0.7)];
+    },
+    sees: (d) =>
+      `A row in front of a door, every thing as long as its number (${names(d, 'things')}), the traveller among them: ${d.state === 'jam' ? 'it comes to a halt' : d.state === 'read' ? 'a light goes along it and each gets its name and number' : 'the long ones go aside and the traveller goes through'}`,
+  },
   city: {
     says: 'A town that grows out of the ground. With "bars" it is a chart: every tower is as high as its real number (2 to 6). With "link" the town is seen from above at sentence 2 and is a code that a telephone can read.',
     like: '{ "bars": [{ "name": "GERMANY", "value": 128, "show": "128 rules" }, …], "lit": "GERMANY" }  or  { "link": "https://…" }',
@@ -612,14 +652,28 @@ export function loosen(d: Data): Data {
         s.with = { ...Object.fromEntries(more), ...((s.with as Data) ?? {}) };
         for (const [k] of more) delete s[k];
       }
+      // The words at the foot are not data of a picture, wherever they were put.
+      const w = s.with as Data | undefined;
+      if (w && typeof w === 'object' && !Array.isArray(w))
+        for (const k of ['title', 'line'] as const)
+          if (typeof w[k] === 'string') {
+            const { [k]: put, ...rest } = w;
+            s.with = { ...(s.with as Data), ...rest };
+            delete (s.with as Data)[k];
+            s[k] ??= put;
+          }
       return s;
     }),
   };
 }
 /** Zod's words for a picture's data, with the place they belong to. */
 export function readData(s: Story): { story: Story; faults: Fault[] } {
+  // The row of a queue is given once. Where it comes back it is the same one.
+  const row = s.scenes.map((x) => (x.picture === 'queue' ? (x.with as Data | undefined) : undefined)).find((d) => d?.things),
+    again = row && Object.fromEntries((['things', 'me', 'door'] as const).filter((k) => row[k] !== undefined).map((k) => [k, row[k]]));
   const faults: Fault[] = [],
-    scenes = s.scenes.map((x) => {
+    scenes = s.scenes.map((y) => {
+      const x = y.picture === 'queue' && again ? { ...y, with: { ...again, ...(y.with as Data) } } : y;
       const p = PICTURES[x.picture]!,
         r = p.data.safeParse(x.with ?? {});
       if (r.success) return { ...x, with: r.data as Data };
@@ -809,7 +863,15 @@ export function checkStory(film: Film, s: Story, facts: Facts, free: boolean): F
     count[x.picture] = (count[x.picture] ?? 0) + 1;
     // Every number in a picture is a claim, like one that is said.
     for (const q of [...strings(d, SKIP), x.title ?? '', ...[x.line ?? ''].flat()]) {
-      const odd = (q.replace(/(\d),(?=\d{3})/g, '$1').match(/(?<![\w.])\d+(?:\.\d+)?/g) ?? []).map(Number).filter((n) => n > 2 && !known.has(n));
+      // An address or a path is no claim about a number.
+      const odd = (
+        q
+          .replace(/(?:https?:\/\/|\/)\S*|\S+\/\S+\/\S*/g, ' ')
+          .replace(/(\d),(?=\d{3})/g, '$1')
+          .match(/(?<![\w.])\d+(?:\.\d+)?/g) ?? []
+      )
+        .map(Number)
+        .filter((n) => n > 2 && !known.has(n));
       if (odd.length)
         f.push(
           fault(
@@ -853,7 +915,14 @@ export function checkStory(film: Film, s: Story, facts: Facts, free: boolean): F
           ),
         );
     }
-    const key = x.picture === 'giant' ? `giant ${d.thing}` : x.picture === 'city' ? `city ${d.link ? 'link' : 'bars'}` : x.picture;
+    const key =
+      x.picture === 'giant'
+        ? `giant ${d.thing}`
+        : x.picture === 'city'
+          ? `city ${d.link ? 'link' : 'bars'}`
+          : x.picture === 'queue'
+            ? `queue ${d.state}`
+            : x.picture;
     if (seen.has(key) && x.picture !== 'own')
       f.push(fault(x.id, `"${key}" is in the film twice, also in "${seen.get(key)}"`, 'Every stop is a new picture. Another one, or put the two together'));
     seen.set(key, x.id);
@@ -878,6 +947,16 @@ export function checkStory(film: Film, s: Story, facts: Facts, free: boolean): F
           'Three to twelve real lines that belong together, with \\n between them, or "from": a text file',
         ),
       );
+    if (x.picture === 'queue') {
+      const v = list(d, 'things').map((q) => Number(q.value)),
+        first = s.scenes.find((q) => q.picture === 'queue')!;
+      if (Math.max(...v) > 16 * Math.min(...v) && v.length > 1 && Math.min(...v) > 0 && !list(d, 'things').some((q) => q.show))
+        f.push(
+          fault(x.id, 'The shortest is too short to be drawn in its true length', 'Give every thing a "show" with its number, so that nobody has to measure'),
+        );
+      if (first.id !== x.id && JSON.stringify((first.with as Data).things) !== JSON.stringify(d.things))
+        f.push(fault(x.id, 'It is another row than the first time', 'Leave out "things" and "me" here: the row is taken over from the first scene'));
+    }
     if (x.picture === 'wall' && i < 3) f.push(fault(x.id, 'There are not enough posters yet to fill a wall', 'After four scenes or more'));
     if (x.picture === 'depart' && i !== s.scenes.length - 1) f.push(fault(x.id, '"depart" is the end', 'Put it last'));
     if (x.picture === 'own' && !film.has(`shots/${x.id}.mjs`))
@@ -900,7 +979,8 @@ export function checkStory(film: Film, s: Story, facts: Facts, free: boolean): F
         'Four at most. They are the easiest picture and they look alike: a gate, a board, a city, a scale of two numbers, a real window say more',
       ),
     );
-  const kinds = Object.keys(count).filter((k) => k !== 'depart').length;
+  // Every picture of one's own is a kind of its own.
+  const kinds = Object.keys(count).filter((k) => k !== 'depart' && k !== 'own').length + (count.own ?? 0);
   if (kinds < 5) f.push(fault('script', `Only ${kinds} kinds of pictures besides the end`, 'At least five'));
   const shows = s.scenes.filter((x) => ['counter', 'under', 'own'].includes(x.picture) || (x.with as Data).code);
   if (!shows.length)
@@ -986,11 +1066,27 @@ export function change(s: Story, id: string, d: Data): Data {
     }),
   };
 }
+/** How much fits into a picture, read from its own schema: "names 3 to 7 (name 13, line 18)". */
+type Json = { type?: string; maxLength?: number; minItems?: number; maxItems?: number; items?: Json; properties?: Record<string, Json>; anyOf?: Json[] };
+const fits = (j: Json): string =>
+  Object.entries(j.properties ?? {})
+    .flatMap(([k, raw]) => {
+      const v = raw.anyOf?.find((x) => x.type !== 'null') ?? raw;
+      if (v.maxLength) return [`${k} ${v.maxLength}`];
+      if (v.items) {
+        const inner = v.items.maxLength ? `${v.items.maxLength} each` : fits(v.items);
+        return v.maxItems || inner ? [`${k}${v.maxItems ? ` ${v.minItems ?? 0} to ${v.maxItems}` : ''}${inner ? ` (${inner})` : ''}`] : [];
+      }
+      const inner = fits(v);
+      return inner ? [`${k} (${inner})`] : [];
+    })
+    .join(', ');
+const room = (d: z.ZodType) => fits(z.toJSONSchema(d, { io: 'input', unrepresentable: 'any' }) as Json);
 /** The pictures, as the card shows them. */
 export const pictureList = () =>
   Object.entries(PICTURES)
     .filter(([k]) => k !== 'own')
-    .map(([k, v]) => `**${k}**: ${v.says}\n   with: ${v.like}`)
+    .map(([k, v]) => `**${k}**: ${v.says}\n   with: ${v.like}${room(v.data) ? `\n   letters: ${room(v.data)}` : ''}`)
     .join('\n');
 export const lettersThere = () => Object.keys(HEADS).every((h) => (FONTS as { name: string }[]).some((f) => f.name === h));
 export type { Told };

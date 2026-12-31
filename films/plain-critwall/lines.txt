@@ -1,0 +1,23 @@
+a|0.96|Everyone has an opinion about your page.
+b|0.92|This has none. Only measurements.
+c|0.9|No measurement,<break time='180ms'/> no remark.
+d|1.0|critwall opens your page in the browser you already have, and pins it up.
+e|1.0|Then four reviewers go to work.
+f|1.02|Aesthetic measures type, colour and spacing.
+g|1.02|<sub alias="You ex">UX</sub> flow finds the main action, and what gets in its way.
+h|1.02|Accessibility reads contrast, names and structure.
+i|1.02|And Persona actually uses it.
+j|1.02|Real presses of the Tab key.
+u|1.02|Four hundred percent zoom.
+v|1.02|One thumb, on a phone.
+w|1.02|Colour blindness.
+k|0.96|Then they check each other.
+l|1.0|One says this text is too faint. Another reads the pixels behind the words,<break time='120ms'/> and agrees.
+m|1.0|If the second measurement disagrees, the finding leaves the list, and the report says why.
+n|1.02|What is left is one list. Whatever stops people comes first. Each line has the element, the number, the limit, and the fix.
+o|0.98|Fix them, and run it again. It remembers.
+p|0.9|Fifteen fixed.<break time='500ms'/> And one new.
+q|1.0|The new outline button had swallowed the keyboard focus. Persona pressed Tab, compared the pictures, and not one pixel had changed.
+r|0.94|Fix that too.<break time='350ms'/> Nothing left.
+s|0.94|Does it look good?<break time='350ms'/> It will not say. That is taste, and it tells you so.
+t|0.9|critwall.<break time='300ms'/> Pin up your page.

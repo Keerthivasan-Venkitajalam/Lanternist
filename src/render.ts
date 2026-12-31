@@ -283,7 +283,11 @@ export async function finish(film: Film, scenes: string[], q: Quality, name: str
     files.push(small);
   }
   const s = film.scenes(),
-    best = s.find((x) => x.job === 'turn') ?? s.find((x) => x.job === 'break') ?? s[0]!,
+    // What it does not do, a real window and the last page are no picture to show the film by.
+    dull = new Set(['pass', 'counter', 'depart', 'under']),
+    kind = (id: string) => (film.has(`shots/${id}.json`) ? (film.read<{ picture?: string; state?: string }>(`shots/${id}.json`) ?? {}) : {}),
+    fine = s.filter((x) => !dull.has(kind(x.id).picture ?? '')),
+    best = fine.find((x) => kind(x.id).state === 'sort') ?? fine.find((x) => x.job === 'turn') ?? fine.find((x) => x.job === 'break') ?? fine[0] ?? s[0]!,
     poster = film.path('out', `${name}.jpg`);
   await ffmpeg(['-ss', String(best.start + best.seconds * 0.6), '-i', master, '-frames:v', '1', '-q:v', '2', '-update', '1', poster]);
   // It is the scenes once more, and large. They are still there.

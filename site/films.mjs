@@ -1028,6 +1028,83 @@ export const FILMS = [
     ],
   },
   {
+    id: 'critwall-25',
+    engine: 25,
+    name: 'critwall, no measurement, no remark',
+    about: 'Measures a web page and lists what stops people. Made by Claude Sonnet with the engine, from one sentence',
+    day: '31 Dec',
+    verdict: 'lost',
+    paper: 'red',
+    blind: 25,
+    lesson: '2 votes of 24, after 303 calls. The last film built scene by scene unless somebody asks for one.',
+    slides: [
+      [
+        10,
+        'Sam says it looks fine',
+        'A rowing club, a welcome line nobody can read, and a yellow note that says otherwise.',
+        'Two of four understood it better without sound. Nobody found it more original.',
+      ],
+      [
+        36,
+        'The proof runs off the edge',
+        'The slip with the measurement is the point of the film, and its right side is not in the picture.',
+        'All four judges named it. In the new way the engine sets the words itself, and a test measures every ready picture.',
+      ],
+    ],
+  },
+  {
+    id: 'wicketgate-27',
+    engine: 27,
+    name: 'Wicketgate, the night road',
+    about: 'Makes crawlers wait their turn. Printed posters by Claude Sonnet with the engine, from one sentence',
+    day: '31 Dec',
+    verdict: 'lost',
+    paper: 'pink',
+    blind: 27,
+    lesson: '6 votes of 24. Eight fine comparisons explain less than one picture that stays.',
+    slides: [
+      [
+        5.5,
+        'One letter, late at night',
+        'Somebody wants to read one commit. From here a request travels by road, poster after poster.',
+        'All four judges said that this film tells more. None would publish it.',
+      ],
+      [
+        17,
+        'The crowd is a sack',
+        '745,104 requests in one day, and what is seen is luggage on a cart.',
+        'Four of four: it never shows the problem. Now there is a picture of a row that jams, and it comes back until it is sorted.',
+      ],
+    ],
+  },
+  {
+    id: 'plain-critwall',
+    name: 'critwall, without the engine',
+    about: 'The same model, the same project, no lanternist',
+    day: '31 Dec',
+    verdict: 'rival',
+    paper: 'red',
+    lesson: 'Its fix broke something new, and it showed that. Nobody forgets a twist.',
+    slides: [[5, 'Opinions fall off the wall', 'Make it pop. Trust the vibe. Then the notes let go, and only what was measured is left.', '22 votes of 24.']],
+  },
+  {
+    id: 'critwall-posters',
+    name: 'critwall, by road',
+    about: 'The first film off the printing press, written by hand while the press was being built',
+    day: '31 Dec',
+    verdict: 'early',
+    paper: 'red',
+    lesson: 'No code, no times, only names and numbers. Then small models can do it too.',
+    slides: [
+      [
+        20,
+        'Data in, poster out',
+        'Every stop is a few lines of data. The engine draws it, prints it and sets its seconds.',
+        'It was a test of the press. It was never judged.',
+      ],
+    ],
+  },
+  {
     id: 'plain-invoice',
     name: 'eu-einvoice, without the engine',
     about: 'The same model, the same project, no lanternist',
@@ -1155,12 +1232,12 @@ export const STEPS = [
 ];
 // How four judges voted, engine to plain film. From docs/blind-*.
 export const VOTES = [
-  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4, 4, 0, 0, 3]],
-  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4, 4, 4, 4, 4]],
-  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]],
-  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4, 4, 3, 1, 2]],
-  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1, 1, 0, 0, 0]],
-  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0, 1]],
+  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4, 4, 0, 0, 3, 2, 0]],
+  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4, 4, 4, 4, 4, 0, 1]],
+  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]],
+  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4, 4, 3, 1, 2, 0, 1]],
+  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1, 1, 0, 0, 0, 0, 4]],
+  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0, 1, 0, 0]],
 ];
 // The pictures that went with the films and the posts: file, repository, what is on it.
 export const STILLS = [
@@ -1197,15 +1274,15 @@ export const ROUNDS = [
   'Chat2PDF 1',
   'Wicketgate 1',
   'vaultlint 1',
+  'critwall 1',
+  'Wicketgate 2',
 ];
 // The film that stands in the gate first.
 export const FIRST = 'invoice-21';
 // What the server really answered on the way to the newest film, word for word.
 export const SENT_BACK = {
-  Facts: 'deadline: It says 2.1, and the quotation does not.',
-  Concepts: 'Only 1 from "object". At least 2 from each: object, trade, place, genre, artefact',
-  Script: 'What the project exists for ("tags") is told in 0 % of the film. At least 25 %',
-  Shots: 'why at 0.1 s: 49 % of it is full of small detail, most of it top left.',
+  Facts: 'formats: "7" is not in the quotation. Quote the words around the number',
+  Story: 'typical: 10000 stands in no quotation. Use a number from your facts, or add the fact',
 };
 // The two films of the vote on the page.
 export const JURY = {

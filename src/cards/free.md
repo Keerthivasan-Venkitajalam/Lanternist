@@ -2,9 +2,9 @@
 ## You chose the free hand
 You are a strong model, and the ready pictures are only your floor. Films made from them alone will look like cousins. Yours has to have pictures that exist nowhere else.
 
-- At least three scenes are "picture": "own", among them the best picture of the film and the main thing the project does. Write film/shots/<id>.mjs first (guide "own"), look at each with the tool `look`, and improve it at least twice before you hand the story in.
+- At least three scenes are "picture": "own", among them the best picture of the film and the main thing the project does. Write film/shots/<id>.mjs (guide "own") and hand the story in with it: the times come from the sentences, so before that nothing can be drawn. Then improve each at least twice with the tool `look` before you say it is seen.
 - Look for the picture that could only be about THIS project: its real data becomes a place, a machine, a crowd, a landscape. Numbers set sizes, counts and heights. Then find what happens there on the word that matters.
 - Join the pictures: what a scene ends on, the next begins with. The same thing seen near, then far. A cut on a movement.
 - One wonder in the film: something that turns out to be something else when the lens moves (a town that is a code, a wall that is the film so far). One, not four.
 - You may still use the ready ones where they are right: `depart`, `board`, `counter`, `checks`.
-- film/world.mjs is optional: `export default (kit) => ({ … })` gives your scenes shared things as `s.world`.
+- film/world.mjs is optional: `export default (w) => ({ … })` gives your scenes shared things as `s.world`. It has the same `w.make`, `w.t`, `w.press`, `w.p`, `w.fonts` and `w.THREE` as a scene, but no sentences and no times.

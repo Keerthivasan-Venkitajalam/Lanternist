@@ -1,0 +1,833 @@
+{
+  "film": "critwall",
+  "seed": 2789753681,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 2,
+    "look": 0,
+    "script": 0,
+    "world": 3,
+    "review": 3,
+    "seen-all": 1,
+    "seen-pinfall": 1,
+    "seen-fixed": 1,
+    "shots": 0,
+    "seen-pinned": 1,
+    "seen-name": 0,
+    "seen-looksfine": 1,
+    "seen-measured": 1,
+    "seen-trust": 1,
+    "seen-end": 1
+  },
+  "takes": {
+    "pinned": [
+      {
+        "n": 1,
+        "hash": "d8fe11cfd99e",
+        "hard": 5,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "cbca25fd9a85",
+        "hard": 4,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "88b790a01049",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "a5a7a19adf02",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "53aa1fea8afd",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "ae95dd66b45e",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 7,
+        "hash": "8f52046e6443",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 8,
+        "hash": "151bfc633c55",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 9,
+        "hash": "0fbc267cf967",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "looksfine": [
+      {
+        "n": 1,
+        "hash": "443e6bdd3211",
+        "hard": 6,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "d62332c06114",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "a2a515958c46",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "1bf60067f82f",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "9b193f903554",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "b04576a1d475",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 7,
+        "hash": "3ab5bdae0ec7",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 8,
+        "hash": "e41f1c9be08f",
+        "hard": 0,
+        "soft": 3
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "ca08f9e8381b",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "pinfall": [
+      {
+        "n": 1,
+        "hash": "37eafdaf44ed",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "a1423bcfdaef",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "33f5c07390ac",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "a0b33233e308",
+        "hard": 1,
+        "soft": 1
+      }
+    ],
+    "measured": [
+      {
+        "n": 1,
+        "hash": "0a64a93c5a2e",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "65b31fda2f56",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "f4edc2d522f0",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "1de833c3bffe",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "417167e97e4d",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "9b2858ad9bdf",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 7,
+        "hash": "b197d18d41dd",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 8,
+        "hash": "285211ca0aa9",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "fixed": [
+      {
+        "n": 1,
+        "hash": "81f49b458f05",
+        "hard": 0,
+        "soft": 3
+      },
+      {
+        "n": 2,
+        "hash": "9f8e7b989545",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 3,
+        "hash": "ef16fd5f7dca",
+        "hard": 1,
+        "soft": 3
+      },
+      {
+        "n": 4,
+        "hash": "81f49b458f05",
+        "hard": 0,
+        "soft": 3
+      },
+      {
+        "n": 5,
+        "hash": "3fbb29258192",
+        "hard": 0,
+        "soft": 3
+      },
+      {
+        "n": 6,
+        "hash": "e809126c78cc",
+        "hard": 4,
+        "soft": 2
+      },
+      {
+        "n": 7,
+        "hash": "3f41e4c9be66",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 8,
+        "hash": "8fd14dc76c5f",
+        "hard": 1,
+        "soft": 2
+      },
+      {
+        "n": 9,
+        "hash": "79781bd6c91e",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 10,
+        "hash": "804ae99250be",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 11,
+        "hash": "d627c1289c7e",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 12,
+        "hash": "3623da34c777",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 13,
+        "hash": "f6609f757663",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 14,
+        "hash": "a7914e6fcbfb",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 15,
+        "hash": "f670f184541f",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 16,
+        "hash": "b37cf3faa402",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "all": [
+      {
+        "n": 1,
+        "hash": "cef4eb669bd6",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "e792c6736bc6",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 3,
+        "hash": "d4caaed7fb43",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "9f5af52c5a3f",
+        "hard": 4,
+        "soft": 2
+      },
+      {
+        "n": 5,
+        "hash": "565fab5b9c00",
+        "hard": 4,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "6df077ec70df",
+        "hard": 0,
+        "soft": 2
+      },
+      {
+        "n": 7,
+        "hash": "398a3a8d27ba",
+        "hard": 0,
+        "soft": 2
+      }
+    ],
+    "trust": [
+      {
+        "n": 1,
+        "hash": "29334fe0d176",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "054dbb7f58a1",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "f1a22b196c3a",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "6006f0570c2d",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "01a82fd7cc22",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "37956d3aa1c4",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "7333451e2e44",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "cae57f19fac0",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "32eac600c9ed",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "aa8a918c363c",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "99539fbf6307",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "8248356220b5",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 7,
+        "hash": "4ae925f34430",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 8,
+        "hash": "743affe4acab",
+        "hard": 0,
+        "soft": 1
+      }
+    ]
+  },
+  "kept": {
+    "looksfine": "e41f1c9be08f",
+    "pinned": "0fbc267cf967",
+    "measured": "285211ca0aa9",
+    "trust": "37956d3aa1c4",
+    "end": "743affe4acab",
+    "pinfall": "a0b33233e308",
+    "name": "ca08f9e8381b",
+    "fixed": "b37cf3faa402",
+    "all": "398a3a8d27ba"
+  },
+  "results": [
+    {
+      "a": "wall",
+      "b": "quarry",
+      "winner": "wall",
+      "why": "The pinned page and its slips are the mechanism; a quarry is only a mood."
+    },
+    {
+      "a": "volunteer",
+      "b": "quarry",
+      "winner": "volunteer",
+      "why": "A person loses a member; stone loses nothing."
+    },
+    {
+      "a": "volunteer",
+      "b": "pharmacy",
+      "winner": "volunteer",
+      "why": "The fading welcome line is the main ability and can be seen with the sound off."
+    },
+    {
+      "a": "kiosk",
+      "b": "pharmacy",
+      "winner": "pharmacy",
+      "why": "A dead button is understood without knowing what a header cell is."
+    },
+    {
+      "a": "kiosk",
+      "b": "popup",
+      "winner": "popup",
+      "why": "The pop-up shows the whole list appearing, the flaps only one fault."
+    },
+    {
+      "a": "lock",
+      "b": "popup",
+      "winner": "popup",
+      "why": "The lock explains a threshold, the book shows the findings themselves."
+    },
+    {
+      "a": "lock",
+      "b": "cut",
+      "winner": "cut",
+      "why": "Cut uses the real report, the lock is a borrowed prop."
+    },
+    {
+      "a": "line",
+      "b": "cut",
+      "winner": "line",
+      "why": "One value changing and a sentence appearing is drawable from memory."
+    },
+    {
+      "a": "line",
+      "b": "wall",
+      "winner": "wall",
+      "why": "The wall holds every ability on one surface."
+    },
+    {
+      "a": "pharmacy",
+      "b": "wall",
+      "winner": "wall",
+      "why": "The wall shows the whole product, not one link."
+    },
+    {
+      "a": "quarry",
+      "b": "kiosk",
+      "winner": "kiosk",
+      "why": "A person and a timetable are clearer than stone."
+    },
+    {
+      "a": "popup",
+      "b": "volunteer",
+      "winner": "volunteer",
+      "why": "The volunteer has a cost and a real repair."
+    },
+    {
+      "a": "pharmacy",
+      "b": "lock",
+      "winner": "pharmacy",
+      "why": "The button is on the real page."
+    },
+    {
+      "a": "cut",
+      "b": "kiosk",
+      "winner": "cut",
+      "why": "The layers are the real four reviewers."
+    }
+  ],
+  "let": [],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "wall",
+  "dealt": [
+    {
+      "row": "music",
+      "not": "song",
+      "but": "machine"
+    },
+    {
+      "row": "words",
+      "not": "set",
+      "but": "stamped"
+    }
+  ],
+  "worldShown": "2522b4d3f2e4",
+  "numbers": {
+    "pinned": [],
+    "looksfine": [],
+    "name": [],
+    "pinfall": [],
+    "measured": [],
+    "fixed": [
+      "#54647a → #768395"
+    ],
+    "all": [
+      "Each of 75 checks has a test"
+    ],
+    "trust": [],
+    "end": []
+  },
+  "away": [],
+  "grounds": {
+    "pinned": "rgb(211, 176, 136)",
+    "looksfine": "rgb(211, 176, 136)",
+    "name": "rgb(211, 176, 136)",
+    "pinfall": "rgb(211, 176, 136)",
+    "measured": "rgb(211, 176, 136)",
+    "fixed": "rgb(211, 176, 136)",
+    "all": "rgb(211, 176, 136)",
+    "trust": "rgb(211, 176, 136)",
+    "end": "rgb(211, 176, 136)"
+  },
+  "deep": {
+    "pinned": false,
+    "looksfine": false,
+    "name": false,
+    "pinfall": false,
+    "measured": false,
+    "fixed": false,
+    "all": false,
+    "trust": false,
+    "end": false
+  },
+  "frames": {},
+  "lit": {
+    "pinned": false,
+    "looksfine": false,
+    "name": false,
+    "pinfall": false,
+    "measured": false,
+    "fixed": false,
+    "all": false,
+    "trust": false,
+    "end": false
+  },
+  "did": {
+    "pinned": [
+      "room",
+      "object"
+    ],
+    "looksfine": [
+      "room",
+      "object"
+    ],
+    "name": [
+      "room",
+      "object"
+    ],
+    "pinfall": [
+      "room",
+      "object"
+    ],
+    "measured": [
+      "room"
+    ],
+    "fixed": [
+      "room",
+      "object"
+    ],
+    "all": [
+      "room"
+    ],
+    "trust": [
+      "room"
+    ],
+    "end": [
+      "room",
+      "object"
+    ]
+  },
+  "shapes": {},
+  "plans": {
+    "pinfall": false,
+    "end": false,
+    "name": false,
+    "trust": false,
+    "all": false,
+    "fixed": false,
+    "measured": false,
+    "pinned": false,
+    "looksfine": false
+  },
+  "product": {
+    "pinned": 0,
+    "looksfine": 0,
+    "name": 0,
+    "pinfall": 0,
+    "measured": 1.2136830672910977,
+    "fixed": 2.1150778393894862,
+    "all": 0,
+    "trust": 0,
+    "end": 0
+  },
+  "close": {
+    "pinned": 0,
+    "looksfine": 0,
+    "name": 0,
+    "pinfall": 0,
+    "measured": 74.56868765436505,
+    "fixed": 44.416634627179214,
+    "all": 0,
+    "trust": 0,
+    "end": 0
+  },
+  "bright": {
+    "pinfall": [
+      0.4475954407226406,
+      0.37776029184818777,
+      0.3018664329157267
+    ],
+    "end": [
+      0.46682460738928727,
+      0.40332347267609797,
+      0.3303756808278719
+    ],
+    "name": [
+      0.4461878177197147,
+      0.3873045683551128,
+      0.3254361269970925
+    ],
+    "trust": [
+      0.5436563407770758,
+      0.47278143155407276,
+      0.3837867760530067
+    ],
+    "all": [
+      0.6119914669572067,
+      0.5566149350944599,
+      0.49447109885625745
+    ],
+    "fixed": [
+      0.47616011937185215,
+      0.43827141203711895,
+      0.39930519244742096
+    ],
+    "measured": [
+      0.6874545433914109,
+      0.6450251452432684,
+      0.5972302219498882
+    ],
+    "pinned": [
+      0.3424122299382684,
+      0.30112739424469115,
+      0.2663118418663975
+    ],
+    "looksfine": [
+      0.4327597585330762,
+      0.37015618191721517,
+      0.3033029003268235
+    ]
+  },
+  "views": {
+    "pinfall": {
+      "yaw": -1.803934557433699,
+      "pitch": 0.9991303253277801,
+      "wide": 4.778844665199034,
+      "at": [
+        0.01037862425824451,
+        1.7344320636126334,
+        0
+      ],
+      "set": "wall"
+    },
+    "end": {
+      "yaw": 0.019791267946167146,
+      "pitch": 2.96459744586664,
+      "wide": 4.1,
+      "at": [
+        0,
+        1.7,
+        0
+      ],
+      "set": "wall"
+    },
+    "name": {
+      "yaw": -16.07797541973773,
+      "pitch": 21.98415078340342,
+      "wide": 3.7062731867880205,
+      "at": [
+        0,
+        1.6183379663093738,
+        0
+      ],
+      "set": "wall"
+    },
+    "trust": {
+      "yaw": -5.261009019012539,
+      "pitch": 3.690508945301595,
+      "wide": 4.600000244004967,
+      "at": [
+        -9,
+        1.7,
+        0
+      ],
+      "set": "wall"
+    },
+    "all": {
+      "yaw": 4.427260724668124,
+      "pitch": 5.853212493572522,
+      "wide": 3.7125420221720775,
+      "at": [
+        2.7,
+        0.66,
+        0
+      ],
+      "set": "wall"
+    },
+    "fixed": {
+      "yaw": -2.2058077383345016,
+      "pitch": 1.8297238284024586,
+      "wide": 1.0617953602287629,
+      "at": [
+        1.370025957774121,
+        1.7971926273047893,
+        0
+      ],
+      "set": "wall"
+    },
+    "measured": {
+      "yaw": 2.6147272782818716,
+      "pitch": 1.6905076729693058,
+      "wide": 1.6171834760906627,
+      "at": [
+        13.36689363009051,
+        1.8098297774321168,
+        0
+      ],
+      "set": "wall"
+    },
+    "pinned": {
+      "yaw": 0.7370955259706242,
+      "pitch": 2.659210192427871,
+      "wide": 1.6275711472098542,
+      "at": [
+        -0.2921688783968024,
+        1.8060844391984012,
+        0
+      ],
+      "set": "wall"
+    },
+    "looksfine": {
+      "yaw": 24.01978524823965,
+      "pitch": 17.964574871967198,
+      "wide": 3.399999186105735,
+      "at": [
+        0,
+        1.4500003762316573,
+        0
+      ],
+      "set": "wall"
+    }
+  },
+  "draft": "a6ed4b33c05e",
+  "weakest": {},
+  "reviewed": "a6ed4b33c05e",
+  "known": [
+    "all: The sixteen slips are small.",
+    "fixed: The way to the second report passes bare wall.",
+    "name: The four reviewers are only small words and four pencils."
+  ]
+}

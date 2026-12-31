@@ -187,10 +187,19 @@ export async function stills(film: Film, s: State, data: Data, why?: string): Pr
         `There is no scene "${odd[0]}". There are: ${ids.join(', ')}. To add or remove scenes, submit { "back": "script" } and then the whole story.`,
       );
     let next = story(film) as unknown as Data;
+    // What was not named stays. Said aloud, or a sign nobody wants any more hangs there and nobody knows why.
+    const stays = list.flatMap(([id, d]) => {
+      const x = story(film).scenes.find((y) => y.id === id)!,
+        w = d.with as Data | undefined,
+        old = Object.keys(x.with).filter((k) => w && !(k in w));
+      return w && old.length && (!d.picture || d.picture === x.picture) ? [`${id}: ${old.join(', ')}`] : [];
+    });
     for (const [id, d] of list) next = change(next as unknown as Story, id, d);
     const r = take(film, s, next, why);
     if (r.no) return r.no;
-    said.push(`Changed: ${list.map(([k]) => k).join(', ')}. ${r.numbers}`);
+    said.push(
+      `Changed: ${list.map(([k]) => k).join(', ')}. ${r.numbers}${stays.length ? `\nStayed in "with" as it was: ${stays.join('; ')}. null takes a field away.` : ''}`,
+    );
   } else if (Array.isArray(data.scenes)) {
     const r = take(film, s, data, why);
     if (r.no) return r.no;

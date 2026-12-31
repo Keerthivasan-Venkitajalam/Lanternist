@@ -125,7 +125,9 @@ export async function photograph(film: Film, raw: Asked) {
     at = new URL(ask.page);
     if (!local(at)) throw new Error('Only a page on this computer: a file of the project, or http://localhost:<port>');
   } else {
-    const file = within(film.project, ask.page),
+    // index.html#/settings is a file and the place in it.
+    const [, name, place] = /^(.*?)((?:[?#].*)?)$/s.exec(ask.page)!,
+      file = within(film.project, name!),
       root = dirname(file),
       server = createServer((q, r) => {
         try {
@@ -144,7 +146,7 @@ export async function photograph(film: Film, raw: Asked) {
       server.closeAllConnections();
       server.close();
     };
-    at = new URL(`http://127.0.0.1:${(server.address() as { port: number }).port}/${encodeURIComponent(basename(file))}`);
+    at = new URL(`http://127.0.0.1:${(server.address() as { port: number }).port}/${encodeURIComponent(basename(file))}${place}`);
   }
   const th = new Theatre(film);
   try {

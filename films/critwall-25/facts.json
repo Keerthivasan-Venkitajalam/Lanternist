@@ -1,0 +1,181 @@
+{
+  "product": "critwall",
+  "address": "github.com/Keerthivasan-Venkitajalam/critwall",
+  "mechanism": {
+    "input": "one web page, opened in the Chrome or Edge you already have",
+    "decision": "a remark gets on the list only with a measurement, and one that a second measurement contradicts leaves it",
+    "at": "src/coordinator.ts:101",
+    "output": "one ranked list: element, measurement, limit, and the change to make",
+    "usual": "an opinion that the page looks fine",
+    "surprise": "the sentence that welcomes new rowers is one some of them cannot read",
+    "verb": "measure"
+  },
+  "whole": {
+    "now": "an opinion without evidence costs more time than it saves",
+    "does": "Measures a web page with four reviewers and hands back one list of fixes.",
+    "main": "finding",
+    "trust": "bench",
+    "start": "npx critwall https://example.org",
+    "can": [
+      "finding",
+      "fix",
+      "four",
+      "agent",
+      "again",
+      "checks",
+      "private"
+    ]
+  },
+  "facts": [
+    {
+      "id": "rule",
+      "says": "No measurement, no remark.",
+      "file": "README.md",
+      "quote": "No measurement, no remark."
+    },
+    {
+      "id": "finding",
+      "says": "Every finding names the element, the measurement, the limit and the change",
+      "file": "README.md",
+      "quote": "Every finding names the element, the measurement, the limit with its source, and the change to make."
+    },
+    {
+      "id": "lead",
+      "says": "The welcome line measures 2.89:1",
+      "number": "2.89",
+      "file": "film/research/run.txt",
+      "quote": "measured  2.89:1, #54647a on #111a28, 20 px"
+    },
+    {
+      "id": "limit",
+      "says": "The limit is 4.5:1",
+      "number": "4.5",
+      "file": "film/research/run.txt",
+      "quote": "limit     4.5:1  (WCAG 2.2, 1.4.3"
+    },
+    {
+      "id": "fix",
+      "says": "The fix #768395 gives 4.53:1",
+      "number": "4.53",
+      "file": "film/research/run.txt",
+      "quote": "fix       #768395 on the same background gives 4.53:1."
+    },
+    {
+      "id": "agreed",
+      "says": "A second reviewer read the pixels and agreed",
+      "file": "film/research/run.txt",
+      "quote": "confirmed Persona read the pixels behind the words: 2.89:1"
+    },
+    {
+      "id": "list",
+      "says": "3 stop someone, 6 slow someone down, 7 worth a look",
+      "file": "film/research/run.txt",
+      "quote": "3 stop someone, 6 slow someone down, 7 worth a look."
+    },
+    {
+      "id": "again",
+      "says": "The next review says what is fixed",
+      "number": "1",
+      "file": "film/research/web-again.txt",
+      "quote": "1 fixed, 0 new, 15 still there"
+    },
+    {
+      "id": "four",
+      "says": "Four reviewers: aesthetic, UX flow, accessibility, persona",
+      "number": "4",
+      "file": "README.md",
+      "quote": "Four reviewers measure what is behind it, check each other and agree on one list."
+    },
+    {
+      "id": "agent",
+      "says": "It is also an MCP server for coding agents",
+      "file": "README.md",
+      "quote": "`critwall mcp` is an MCP server"
+    },
+    {
+      "id": "checks",
+      "says": "75 checks, each with a flawed page and a clean twin",
+      "number": "75",
+      "file": "README.md",
+      "quote": "Each of the 75 has a page with that one flaw and a clean twin."
+    },
+    {
+      "id": "private",
+      "says": "No key, no account, nothing uploaded",
+      "file": "README.md",
+      "quote": "No key, no account, nothing uploaded."
+    },
+    {
+      "id": "bench",
+      "says": "On 142 planted faults: 52 found on the first run, axe-core 35",
+      "number": "52",
+      "file": "README.md",
+      "quote": "| Planted faults found, first run                       |        52 of 142 |           35 of 142 |"
+    },
+    {
+      "id": "count",
+      "says": "The first review listed 16 findings",
+      "file": "film/research/run.txt",
+      "quote": " 16  Several buttons ask for the same attention"
+    },
+    {
+      "id": "contradicted",
+      "says": "A second measurement confirms a finding or takes it off the list",
+      "file": "README.md",
+      "quote": "A second measurement confirms the finding, or it contradicts it. Contradicted findings leave the list, and the report says why."
+    }
+  ],
+  "pictures": [
+    {
+      "file": "film/assets/lead@5x.png",
+      "shows": "The welcome sentence, grey on dark blue, hard to read"
+    },
+    {
+      "file": "film/assets/club.png",
+      "shows": "The rowing club's page"
+    },
+    {
+      "file": "film/assets/report.png",
+      "shows": "The report: marked page beside one ranked list"
+    },
+    {
+      "file": "film/assets/measured@6x.png",
+      "shows": "Measured, limit and fix for the welcome sentence"
+    },
+    {
+      "file": "film/assets/again.png",
+      "shows": "The second review: 1 fixed, 0 new, 15 still there"
+    },
+    {
+      "file": "film/assets/club-fixed.png",
+      "shows": "The club page with the welcome sentence in the new colour"
+    }
+  ],
+  "limits": [
+    {
+      "id": "most",
+      "says": "It misses most planted faults, as does axe-core",
+      "file": "README.md",
+      "quote": "Both miss most of it: 86 of the 142 planted faults were found by neither."
+    },
+    {
+      "id": "false",
+      "says": "It raised false alarms on good pages; axe-core raised none",
+      "file": "README.md",
+      "quote": "axe-core raised no false alarm at all."
+    },
+    {
+      "id": "taste",
+      "says": "It does not judge taste",
+      "file": "README.md",
+      "quote": "Judge taste, or whether a page fits its brand."
+    },
+    {
+      "id": "people",
+      "says": "It does not replace tests with real people",
+      "file": "README.md",
+      "quote": "Replace people who use a screen reader, or any test with real people."
+    }
+  ],
+  "scene": "A rowing club on a river before dawn: the club's page is pinned on a wall, and the sentence that welcomes new rowers fades into the dark blue"
+}

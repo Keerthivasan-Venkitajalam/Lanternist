@@ -55,6 +55,10 @@ export const BEST = {
   'plain-wicketgate': 25,
   'vaultlint-24': 33,
   'plain-vaultlint': 14,
+  'the-0000': 38,
+  'critwall-25': 14,
+  'plain-critwall': 4,
+  'critwall-posters': 20,
   'plain-invoice': 20,
   'plain-cleartag': 30,
 };

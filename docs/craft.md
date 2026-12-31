@@ -561,3 +561,22 @@ Limits that also appear in part B come from measured values. The others here (ar
 4. **But not a template.** Presets make films alike, and "completely unlike the others" is the user's first rule. Keep the registry, forbid a material, palette or format used before, and require one newly built hero object per film.
 5. **Judge with another call than the one that made it,** with the stills and without the reasons.
 6. **Three things still need a strong model or a person:** choosing among the final three concepts, judging whether the subject is beautiful, and hearing whether the reading is right. Metrics here cannot replace them.
+
+## Added on 31 December 2026: what the printing press comes from
+
+"The 00:00", the film about [eu-einvoice](https://github.com/Keerthivasan-Venkitajalam/eu-einvoice/tree/main/promo/film), was made by hand, in code, by a strong model, in one long session. No jury has seen it, but beside the films of the engine it looked finished and they did not. So its way of working was taken apart and built into the engine, and it is now the usual way:
+
+| In the film made by hand | In the engine |
+|---|---|
+| Every country is one object as high as a house | `giant`: 18 things, each with one movement that means something |
+| An invoice travels by night train | `route`: one real thing from the project travels by rail, sea, road or air |
+| Three inks, grain, a paper edge, one word at the foot | `kit/spray.ts`: three presses, seven sets of inks |
+| A town that is a code and scans | `city` with a link |
+| Points that send each format down its own line | `points` |
+| The page above the water, its source below | `under` |
+| A wall of all the posters so far | `wall` |
+| Everything happens on the word that names it | `"on": 2`: when the second sentence begins. The engine works out the second |
+
+What was not taken: its story, its words, its thirteen countries. Films from the ready pictures are cousins of that film, and look like it. That is why a strong model is asked to draw at least three pictures of its own.
+
+One ready picture has another source. `queue`, a row of things as long as their real numbers with somebody stuck among them, comes from [round 27](blind-27/README.md): the film that Claude Sonnet made of Wicketgate without the engine drew the time a page takes as its length, and all four judges said that this was what the engine's film lacked. Any later film about Wicketgate would be tried with a picture taken from its rival, so it would prove nothing.

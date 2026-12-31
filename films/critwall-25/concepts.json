@@ -1,0 +1,1253 @@
+{
+  "concepts": [
+    {
+      "id": "wall",
+      "source": "name",
+      "sentence": "The review is a studio crit wall, because both only keep a remark that somebody can point at and measure",
+      "maps": [
+        {
+          "picture": "the club page printed and pinned up",
+          "means": "the page as the browser draws it"
+        },
+        {
+          "picture": "four pens: blue, black, red, green",
+          "means": "the four reviewers"
+        },
+        {
+          "picture": "a slip that names a number, held by a pin",
+          "means": "a finding"
+        },
+        {
+          "picture": "a slip with only an opinion sliding off the wall",
+          "means": "a remark without measurement"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "a slip with element, measured, limit and fix"
+        },
+        {
+          "fact": "fix",
+          "shown": "the fix line is written on the slip and the print changes"
+        },
+        {
+          "fact": "four",
+          "shown": "four pens draw their own shapes on the print"
+        },
+        {
+          "fact": "agent",
+          "shown": "the slip is handed to a coding agent as the next instruction"
+        },
+        {
+          "fact": "again",
+          "shown": "the same print pinned again with one mark gone"
+        },
+        {
+          "fact": "checks",
+          "shown": "a drawer of 75 small test cards, each with a twin"
+        },
+        {
+          "fact": "private",
+          "shown": "the wall is in a room with the door shut"
+        }
+      ],
+      "turn": "The page looks lovely from across the room; up close the welcome sentence is barely there, and the slip saying looks fine slides off the wall",
+      "wonder": "Opinion slips lose their grip and fall off the wall one after another, and only the slips with a number stay pinned",
+      "object": {
+        "what": "the club page, printed large and pinned on a cork wall",
+        "is": "the page critwall opens, with its real words and colours",
+        "known": "a school noticeboard or a studio crit wall",
+        "does": "pens circle the faults on it; slips without numbers cannot be pinned and fall; with the fix the faint line turns readable and its red circle goes",
+        "why": "a print on a wall is the one thing four people can mark at once"
+      },
+      "rule": "Only what carries a number stays on the wall",
+      "breaks": "Real reviewers are programs, not hands",
+      "first": "The pinned page with the faint welcome line",
+      "limit": "A card at the edge stays blank: taste, nobody here can judge",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "cork",
+        "paper",
+        "red pencil"
+      ]
+    },
+    {
+      "id": "quarry",
+      "source": "place",
+      "sentence": "A review is a quarry blast, because both bring down only what has a crack",
+      "maps": [
+        {
+          "picture": "a rock face",
+          "means": "the page"
+        },
+        {
+          "picture": "chalk marks",
+          "means": "findings"
+        },
+        {
+          "picture": "falling loose stone",
+          "means": "contradicted remarks"
+        },
+        {
+          "picture": "four surveyors poles",
+          "means": "four reviewers"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "a painted number on each block"
+        },
+        {
+          "fact": "fix",
+          "shown": "a block is recut"
+        },
+        {
+          "fact": "four",
+          "shown": "four poles in the same scene"
+        },
+        {
+          "fact": "agent",
+          "shown": "a crane takes the list to an agent"
+        },
+        {
+          "fact": "again",
+          "shown": "the face measured again"
+        },
+        {
+          "fact": "checks",
+          "shown": "75 wedges in the same scene"
+        },
+        {
+          "fact": "private",
+          "shown": "a fenced pit in the same scene"
+        }
+      ],
+      "turn": "The wall of stone looks solid until it is tapped, and loose pieces fall away",
+      "wonder": "Loose stone drops away and leaves only the marked blocks standing",
+      "object": {
+        "what": "a stone block with the page carved in it",
+        "is": "the page as it is made",
+        "known": "a quarry visit as it is made",
+        "does": "tapped, the unsound parts fall",
+        "why": "stone shows what holds"
+      },
+      "rule": "Only sound claims stay",
+      "breaks": "Pages do not crack",
+      "first": "A smooth block",
+      "limit": "An untouched side: taste",
+      "medium": "page",
+      "odds": 0.02,
+      "materials": [
+        "stone",
+        "chalk"
+      ]
+    },
+    {
+      "id": "volunteer",
+      "source": "case",
+      "person": "Sam, who looks after the rowing club page",
+      "needs": "new rowers to read that they are welcome",
+      "without": "the welcome line stays near invisible and nobody says so",
+      "cost": "a newcomer who never reads it never comes, and the club loses a member",
+      "with": "the line is measured, the colour given, and it can be read",
+      "sentence": "Sam needs new rowers to feel welcome, and the one sentence that says so cannot be read by some of them",
+      "maps": [
+        {
+          "picture": "the club page",
+          "means": "the input"
+        },
+        {
+          "picture": "the faint welcome line",
+          "means": "the fault"
+        },
+        {
+          "picture": "the report",
+          "means": "the output"
+        },
+        {
+          "picture": "the one changed colour",
+          "means": "the fix"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "the finding names the line, 2.89, 4.5 and #768395"
+        },
+        {
+          "fact": "fix",
+          "shown": "Sam changes one value"
+        },
+        {
+          "fact": "four",
+          "shown": "four marks around the line"
+        },
+        {
+          "fact": "agent",
+          "shown": "the agent changes it"
+        },
+        {
+          "fact": "again",
+          "shown": "the next review says 1 fixed"
+        },
+        {
+          "fact": "checks",
+          "shown": "75 checks listed"
+        },
+        {
+          "fact": "private",
+          "shown": "Sam signs up to nothing"
+        }
+      ],
+      "turn": "Sam says it looks fine; the measurement says 2.89 of 4.5",
+      "wonder": "A grey sentence that was almost gone lights up as one value changes",
+      "object": {
+        "what": "the club page printed large and pinned on the club noticeboard",
+        "is": "the page with its real words and colours",
+        "known": "a club noticeboard",
+        "does": "red pencil rings the line, the colour number is struck and rewritten, the words surface",
+        "why": "the noticeboard is where newcomers look first"
+      },
+      "rule": "Ringed is wrong, readable is right",
+      "breaks": "Sam is made up",
+      "first": "The club page at dawn",
+      "limit": "A second faint link is left ringed",
+      "medium": "page",
+      "odds": 0.35,
+      "materials": [
+        "cork",
+        "paper"
+      ]
+    },
+    {
+      "id": "pharmacy",
+      "source": "case",
+      "person": "Noor, a club secretary",
+      "needs": "people to book a trial",
+      "without": "the trial button does nothing and nobody knows",
+      "cost": "every trial booking is lost until somebody complains",
+      "with": "it is named and fixed",
+      "sentence": "Noor needs to send a sign-up page tonight, and a link to book a trial goes nowhere",
+      "maps": [
+        {
+          "picture": "the club page",
+          "means": "the input"
+        },
+        {
+          "picture": "the Book a trial button",
+          "means": "the dead link"
+        },
+        {
+          "picture": "the list",
+          "means": "the output"
+        },
+        {
+          "picture": "the added id",
+          "means": "the fix"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "nothing has the id trial, add it"
+        },
+        {
+          "fact": "fix",
+          "shown": "one attribute added"
+        },
+        {
+          "fact": "four",
+          "shown": "four reviewers around one button"
+        },
+        {
+          "fact": "agent",
+          "shown": "the agent adds it"
+        },
+        {
+          "fact": "again",
+          "shown": "review says fixed"
+        },
+        {
+          "fact": "checks",
+          "shown": "75 checks in the same scene"
+        },
+        {
+          "fact": "private",
+          "shown": "nothing uploaded"
+        }
+      ],
+      "turn": "The orange button looks perfect to the eye, and pressing it leads nowhere at all",
+      "wonder": "A button is pressed and nothing is behind it, then a door appears where the finger was",
+      "object": {
+        "what": "an orange button printed on the pinned page",
+        "is": "the link to #trial",
+        "known": "any doorbell as it is made",
+        "does": "pressed, nothing rings; fixed, the page slides to the place",
+        "why": "a button promises something behind it"
+      },
+      "rule": "A press must arrive",
+      "breaks": "Nothing is really pressed on a print",
+      "first": "A hand near the button",
+      "limit": "Links to other pages stay shut",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "paper",
+        "cork"
+      ]
+    },
+    {
+      "id": "kiosk",
+      "source": "case",
+      "person": "Ravi, who listens to pages",
+      "needs": "to know when the club trains",
+      "without": "he hears 18:00 06:00 19:30 with no names",
+      "cost": "he turns up on the wrong morning",
+      "with": "each time has its crew",
+      "sentence": "Ravi needs a timetable read aloud, because both the flaps and the list only keep a name a measurement can find",
+      "maps": [
+        {
+          "picture": "the times table",
+          "means": "the fault"
+        },
+        {
+          "picture": "a loudspeaker",
+          "means": "a screen reader"
+        },
+        {
+          "picture": "numbers without names",
+          "means": "missing th"
+        },
+        {
+          "picture": "column names lighting",
+          "means": "the fix"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "3 rows, 4 columns, no th"
+        },
+        {
+          "fact": "fix",
+          "shown": "the first row becomes th"
+        },
+        {
+          "fact": "four",
+          "shown": "four reviewers"
+        },
+        {
+          "fact": "agent",
+          "shown": "the agent edits"
+        },
+        {
+          "fact": "again",
+          "shown": "1 fixed in the same scene"
+        },
+        {
+          "fact": "checks",
+          "shown": "75 checks in the same scene"
+        },
+        {
+          "fact": "private",
+          "shown": "local browser in the same scene"
+        }
+      ],
+      "turn": "The table is clear to the eye and a jumble to the ear",
+      "wonder": "Loose times snap under their column names",
+      "object": {
+        "what": "a wooden split-flap timetable",
+        "is": "the times table as it is made",
+        "known": "a railway station as it is made",
+        "does": "flaps turn; without headers they show times with no names",
+        "why": "a board of times is a table you hear"
+      },
+      "rule": "Every number needs its name",
+      "breaks": "Flaps are not speech",
+      "first": "The flap board of the table, each finding, fix and review line of the list, four reviewers, an agent, 75 checks, again in a local browser",
+      "limit": "Real screen reader users are not replaced",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "wood",
+        "flaps"
+      ]
+    },
+    {
+      "id": "popup",
+      "source": "genre",
+      "sentence": "The hidden faults are a pop-up book, because both make the flat stand up",
+      "maps": [
+        {
+          "picture": "flat page",
+          "means": "the screenshot"
+        },
+        {
+          "picture": "flags standing up",
+          "means": "findings"
+        },
+        {
+          "picture": "four ribbons",
+          "means": "reviewers"
+        },
+        {
+          "picture": "flag folding down",
+          "means": "fixed"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "each flag says element, measured, limit, fix"
+        },
+        {
+          "fact": "fix",
+          "shown": "pull tab changes colour"
+        },
+        {
+          "fact": "four",
+          "shown": "four ribbons in the same scene"
+        },
+        {
+          "fact": "agent",
+          "shown": "a tab pulled by an agent"
+        },
+        {
+          "fact": "again",
+          "shown": "one flag stays down"
+        },
+        {
+          "fact": "checks",
+          "shown": "75 folded flags"
+        },
+        {
+          "fact": "private",
+          "shown": "a book at home"
+        }
+      ],
+      "turn": "A flat page stands up with sixteen flags",
+      "wonder": "A flat page is opened and sixteen flags spring up out of it",
+      "object": {
+        "what": "a pop-up book whose spread is the club page",
+        "is": "the report over the page",
+        "known": "any childhood bookshelf",
+        "does": "flags rise; pull the tab and one folds flat for good",
+        "why": "the hidden comes out of paper"
+      },
+      "rule": "What stands up is wrong",
+      "breaks": "Faults are not paper",
+      "first": "A closed book",
+      "limit": "One fold stays closed: taste",
+      "medium": "page",
+      "odds": 0.06,
+      "materials": [
+        "card",
+        "ink"
+      ]
+    },
+    {
+      "id": "lock",
+      "source": "place",
+      "sentence": "Fixing is a canal lock, because both let you through only when the level is reached",
+      "maps": [
+        {
+          "picture": "water level",
+          "means": "contrast"
+        },
+        {
+          "picture": "the gate mark",
+          "means": "the limit 4.5"
+        },
+        {
+          "picture": "the boat",
+          "means": "the welcome line"
+        },
+        {
+          "picture": "the lock keeper",
+          "means": "the reviewer"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "a plate on the gate: measured and limit"
+        },
+        {
+          "fact": "fix",
+          "shown": "water let in in the same scene"
+        },
+        {
+          "fact": "four",
+          "shown": "four sluices in the same scene"
+        },
+        {
+          "fact": "agent",
+          "shown": "the gates are worked by an agent"
+        },
+        {
+          "fact": "again",
+          "shown": "the next boat in the same scene"
+        },
+        {
+          "fact": "checks",
+          "shown": "75 lock numbers"
+        },
+        {
+          "fact": "private",
+          "shown": "no boat leaves the lock unseen"
+        }
+      ],
+      "turn": "The boat looks ready but the water is 1.6 short",
+      "wonder": "Water rises and the gate that would not move swings open",
+      "object": {
+        "what": "a tabletop lock model with a paper boat carrying the sentence",
+        "is": "the contrast rising to the limit",
+        "known": "a canal holiday as it is made",
+        "does": "water stops at 2.89; at 4.53 the gate opens",
+        "why": "a level is a threshold"
+      },
+      "rule": "No passing below the line",
+      "breaks": "Colour is not water",
+      "first": "A boat before a shut gate",
+      "limit": "A second shut gate: faults neither tool finds",
+      "medium": "page",
+      "odds": 0.03,
+      "materials": [
+        "water",
+        "wood"
+      ]
+    },
+    {
+      "id": "cut",
+      "source": "artefact",
+      "sentence": "The page is its own report cut into layers, because both show only a remark with a measurement",
+      "maps": [
+        {
+          "picture": "the screenshot of the page",
+          "means": "the input"
+        },
+        {
+          "picture": "a clear sheet with marks",
+          "means": "one reviewer"
+        },
+        {
+          "picture": "numbers on the marks",
+          "means": "measurements"
+        },
+        {
+          "picture": "the list beside it",
+          "means": "the output"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "each mark unfolds into its four lines"
+        },
+        {
+          "fact": "fix",
+          "shown": "the hex code in the page source changes"
+        },
+        {
+          "fact": "four",
+          "shown": "four clear sheets lift apart"
+        },
+        {
+          "fact": "agent",
+          "shown": "the sheets are read by an agent"
+        },
+        {
+          "fact": "again",
+          "shown": "the sheets close with one mark gone"
+        },
+        {
+          "fact": "checks",
+          "shown": "75 mark shapes"
+        },
+        {
+          "fact": "private",
+          "shown": "the sheets never leave the table"
+        }
+      ],
+      "turn": "The page looks whole and finished until four clear sheets lift off it full of marks",
+      "wonder": "One flat page splits into four layers in the air",
+      "object": {
+        "what": "the report page printed on four clear sheets",
+        "is": "the report.png marks",
+        "known": "an overhead projector",
+        "does": "sheets lift and part; a mark with no number fades",
+        "why": "the report already is layers"
+      },
+      "rule": "Each layer is one reviewer",
+      "breaks": "Screens have no layers",
+      "first": "A single page",
+      "limit": "An empty sheet: taste",
+      "medium": "page",
+      "odds": 0.09,
+      "materials": [
+        "glass",
+        "paper"
+      ]
+    },
+    {
+      "id": "line",
+      "source": "artefact",
+      "sentence": "The one line of the stylesheet is the whole fault, because both a measurement decides it",
+      "maps": [
+        {
+          "picture": "the CSS line .lead",
+          "means": "the cause"
+        },
+        {
+          "picture": "the welcome sentence",
+          "means": "the effect"
+        },
+        {
+          "picture": "the hex code",
+          "means": "the value"
+        },
+        {
+          "picture": "the report ticket",
+          "means": "the finding"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "element, measured, limit, fix printed under the line"
+        },
+        {
+          "fact": "fix",
+          "shown": "the hex digits roll to 768395"
+        },
+        {
+          "fact": "four",
+          "shown": "four reviewers point at the line"
+        },
+        {
+          "fact": "agent",
+          "shown": "the agent rewrites it"
+        },
+        {
+          "fact": "again",
+          "shown": "the next review says 1 fixed"
+        },
+        {
+          "fact": "checks",
+          "shown": "75 checks in a column"
+        },
+        {
+          "fact": "private",
+          "shown": "the file stays on the desk"
+        }
+      ],
+      "turn": "The stylesheet looks harmless, one colour value hides a whole sentence from readers",
+      "wonder": "Six hex digits roll over like a counter and the sentence appears",
+      "object": {
+        "what": "the stylesheet line on an enlarged printout",
+        "is": "line 14 of club-1.html",
+        "known": "a school exercise sheet",
+        "does": "the digits turn; the sentence brightens",
+        "why": "the fault is literally one line"
+      },
+      "rule": "One value, one sentence",
+      "breaks": "Digits do not roll on paper",
+      "first": "The agent rewrites it, the next review again reads the checks in the local browser",
+      "limit": "The other findings remain",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    }
+  ],
+  "out": [
+    {
+      "id": "fan",
+      "source": "object",
+      "sentence": "The fix is a paint swatch fan, because both move one colour step by step until it is readable",
+      "maps": [
+        {
+          "picture": "a fan of paper colour strips",
+          "means": "candidate colours"
+        },
+        {
+          "picture": "the sentence printed on each strip",
+          "means": "the text on its background"
+        },
+        {
+          "picture": "the number on each strip",
+          "means": "contrast ratio"
+        },
+        {
+          "picture": "the strip that reaches 4.5",
+          "means": "the suggested fix"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "each strip carries element, measured, limit and fix"
+        },
+        {
+          "fact": "fix",
+          "shown": "the fan stops at the strip #768395"
+        },
+        {
+          "fact": "four",
+          "shown": "four fans on one rivet, one per reviewer"
+        },
+        {
+          "fact": "agent",
+          "shown": "an agent turns the fan by itself"
+        },
+        {
+          "fact": "again",
+          "shown": "the fan is closed and opened again, one strip gone"
+        },
+        {
+          "fact": "checks",
+          "shown": "the fan has 75 blades"
+        },
+        {
+          "fact": "private",
+          "shown": "the fan never leaves the hand"
+        }
+      ],
+      "turn": "Every strip looks dark blue alike, until one more step and the sentence jumps out",
+      "wonder": "A closed fan spreads open and the invisible sentence appears, strip by strip, out of the dark",
+      "object": {
+        "what": "a paint shop swatch fan of dark blue cards",
+        "is": "the colours from #54647a to #768395 with the welcome line",
+        "known": "a paint shop counter",
+        "does": "it opens; at 4.53 it clicks and the words are readable; below the limit they sink into the card",
+        "why": "a fan holds one colour beside the next"
+      },
+      "rule": "Readable only from 4.5 on",
+      "breaks": "A fan does not measure",
+      "first": "The closed fan on a table",
+      "limit": "The last blade is blank: taste",
+      "medium": "page",
+      "odds": 0.06,
+      "materials": [
+        "card",
+        "brass rivet"
+      ]
+    },
+    {
+      "id": "plumb",
+      "source": "object",
+      "sentence": "A finding is a plumb line, because both show by weight and not by eye what is off",
+      "maps": [
+        {
+          "picture": "a plumb line",
+          "means": "a measurement"
+        },
+        {
+          "picture": "a picture frame that looks straight",
+          "means": "the page"
+        },
+        {
+          "picture": "the gap between line and frame",
+          "means": "the shortfall"
+        },
+        {
+          "picture": "four lines from four beams",
+          "means": "four reviewers"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "a tag on the string names element, number and limit"
+        },
+        {
+          "fact": "fix",
+          "shown": "the frame is nudged until the line agrees"
+        },
+        {
+          "fact": "four",
+          "shown": "four strings in the same scene"
+        },
+        {
+          "fact": "agent",
+          "shown": "a hand-less winder lowers them for an agent"
+        },
+        {
+          "fact": "again",
+          "shown": "hung again, one gap closed"
+        },
+        {
+          "fact": "checks",
+          "shown": "a rack of 75 brass weights"
+        },
+        {
+          "fact": "private",
+          "shown": "all done in one shut room"
+        }
+      ],
+      "turn": "The frame looks straight until the string drops beside it",
+      "wonder": "A string drops and a frame everybody thought straight is visibly crooked",
+      "object": {
+        "what": "a brass plumb bob on a red string",
+        "is": "the measurement, its tag reads 2.89 of 4.5",
+        "known": "a builder putting up a wall",
+        "does": "swings, settles, shows the gap; on a fixed frame it lies flush",
+        "why": "a plumb line has no opinion"
+      },
+      "rule": "The string is the only judge",
+      "breaks": "Colour is not geometry",
+      "first": "A crooked frame",
+      "limit": "One string hangs beside nothing: taste",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "brass",
+        "string",
+        "wood"
+      ]
+    },
+    {
+      "id": "index",
+      "source": "object",
+      "sentence": "The list is a card index, because both put what matters in front",
+      "maps": [
+        {
+          "picture": "cards",
+          "means": "findings"
+        },
+        {
+          "picture": "red tab cards",
+          "means": "stops someone"
+        },
+        {
+          "picture": "the box",
+          "means": "one list"
+        },
+        {
+          "picture": "four coloured stamps",
+          "means": "four reviewers"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "one card, four lines"
+        },
+        {
+          "fact": "fix",
+          "shown": "a card is restamped with the new colour"
+        },
+        {
+          "fact": "four",
+          "shown": "four stamps in the same scene"
+        },
+        {
+          "fact": "agent",
+          "shown": "the box is passed to an agent"
+        },
+        {
+          "fact": "again",
+          "shown": "one card moves to the done end"
+        },
+        {
+          "fact": "checks",
+          "shown": "75 printed guide cards"
+        },
+        {
+          "fact": "private",
+          "shown": "the box has a lid and no post"
+        }
+      ],
+      "turn": "A thick pile of complaints turns out to be sixteen, three red",
+      "wonder": "Loose cards jump into one row and the red tabs march to the front",
+      "object": {
+        "what": "an oak library card box with 16 cards",
+        "is": "the ranked list as it is made",
+        "known": "an old library as it is made",
+        "does": "cards sort themselves; a card with no number is thrown out of the box",
+        "why": "a card index is a ranking you can hold"
+      },
+      "rule": "Red tabs first",
+      "breaks": "Cards do not measure",
+      "first": "A heap of cards",
+      "limit": "A divider marked nobody could judge",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "oak",
+        "card stock"
+      ]
+    },
+    {
+      "id": "clerk",
+      "source": "trade",
+      "sentence": "critwall is a customs officer, because both wave through nothing on a promise and weigh it",
+      "maps": [
+        {
+          "picture": "the page on the counter",
+          "means": "the page"
+        },
+        {
+          "picture": "a scale",
+          "means": "a measurement"
+        },
+        {
+          "picture": "a second officer weighing again",
+          "means": "confirmation"
+        },
+        {
+          "picture": "a stamp",
+          "means": "a finding"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "a declaration slip with number and limit"
+        },
+        {
+          "fact": "fix",
+          "shown": "the parcel is repacked to weight"
+        },
+        {
+          "fact": "four",
+          "shown": "four officers in the same scene"
+        },
+        {
+          "fact": "agent",
+          "shown": "a conveyor feeds it to an agent"
+        },
+        {
+          "fact": "again",
+          "shown": "the parcel comes back, one stamp less"
+        },
+        {
+          "fact": "checks",
+          "shown": "a shelf of 75 weights"
+        },
+        {
+          "fact": "private",
+          "shown": "nothing leaves the counter"
+        }
+      ],
+      "turn": "The label says fine and the scale says no",
+      "wonder": "Two scales settle on the same figure and the stamp comes down by itself",
+      "object": {
+        "what": "a parcel on a brass counter scale, wrapped in the printed page",
+        "is": "the page and its measurements",
+        "known": "a post office counter",
+        "does": "the needle stops short of 4.5; a second scale agrees; repacked it passes",
+        "why": "a scale cannot be argued with"
+      },
+      "rule": "Stamp only after two scales",
+      "breaks": "A page has no weight",
+      "first": "A parcel on a scale",
+      "limit": "A drawer labelled cannot weigh: taste",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "brass",
+        "brown paper"
+      ]
+    },
+    {
+      "id": "catalogue",
+      "source": "genre",
+      "sentence": "The report is an auction catalogue, because both describe each lot by what was verified",
+      "maps": [
+        {
+          "picture": "lots",
+          "means": "findings"
+        },
+        {
+          "picture": "lot numbers",
+          "means": "rank"
+        },
+        {
+          "picture": "condition notes",
+          "means": "measurement"
+        },
+        {
+          "picture": "withdrawn lot",
+          "means": "contradicted remark"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "each lot: element, measured, limit, fix"
+        },
+        {
+          "fact": "fix",
+          "shown": "a lot is restored"
+        },
+        {
+          "fact": "four",
+          "shown": "four experts initial"
+        },
+        {
+          "fact": "agent",
+          "shown": "a bidder agent reads it"
+        },
+        {
+          "fact": "again",
+          "shown": "next sale catalogue one lot fewer"
+        },
+        {
+          "fact": "checks",
+          "shown": "75 lot types in the same scene"
+        },
+        {
+          "fact": "private",
+          "shown": "a private viewing"
+        }
+      ],
+      "turn": "The catalogue praises every lot, and the condition note under it shows a measured flaw",
+      "wonder": "Pages turn and every boast is struck through and replaced by a figure",
+      "object": {
+        "what": "a thick saleroom catalogue",
+        "is": "the report as it is made",
+        "known": "a saleroom as it is made",
+        "does": "pages turn, a lot with no proof is withdrawn",
+        "why": "a condition report is a measurement"
+      },
+      "rule": "Every lot has a figure",
+      "breaks": "Nothing is sold",
+      "first": "Closed catalogue",
+      "limit": "Lot unjudged: taste",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "ink",
+        "paper"
+      ]
+    },
+    {
+      "id": "beekeeper",
+      "source": "trade",
+      "sentence": "The list is a beekeeper sorting frames, because both look at each cell and not at the hive",
+      "maps": [
+        {
+          "picture": "hive",
+          "means": "page"
+        },
+        {
+          "picture": "frames",
+          "means": "reviewers"
+        },
+        {
+          "picture": "cells",
+          "means": "elements"
+        },
+        {
+          "picture": "marked cells",
+          "means": "findings"
+        }
+      ],
+      "data": [
+        {
+          "fact": "lead",
+          "sets": "the needle or length stands at 2.89 of the 4.5 it has to reach"
+        },
+        {
+          "fact": "list",
+          "sets": "16 marks or pieces, 3 of them red"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "finding",
+          "shown": "a tag per cell"
+        },
+        {
+          "fact": "fix",
+          "shown": "a cell repaired"
+        },
+        {
+          "fact": "four",
+          "shown": "four frames in the same scene"
+        },
+        {
+          "fact": "agent",
+          "shown": "an assistant keeper"
+        },
+        {
+          "fact": "again",
+          "shown": "inspection again"
+        },
+        {
+          "fact": "checks",
+          "shown": "75 cell kinds in the same scene"
+        },
+        {
+          "fact": "private",
+          "shown": "the keeper own hive"
+        }
+      ],
+      "turn": "The hive looks busy and healthy until a frame is lifted",
+      "wonder": "A frame is lifted and dark cells show in a golden comb",
+      "object": {
+        "what": "a honey frame",
+        "is": "the page cut into elements",
+        "known": "a market honey stall",
+        "does": "lifted to light, sick cells show",
+        "why": "inspection is by looking closely"
+      },
+      "rule": "Dark cells are faults",
+      "breaks": "Bees do not read",
+      "first": "A closed hive",
+      "limit": "Some cells capped: unjudged",
+      "medium": "page",
+      "odds": 0.03,
+      "materials": [
+        "wax",
+        "wood"
+      ]
+    }
+  ]
+}
