@@ -1,0 +1,57 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "poster",
+  "poster": {
+    "journey": "road",
+    "palette": "garden",
+    "press": "stone",
+    "traveller": {
+      "kind": "own"
+    }
+  },
+  "colours": {
+    "iron": "#3f5f43",
+    "brass": "#dfb445",
+    "red": "#d8476a",
+    "wood": "#8c5b34",
+    "body": "#357a46",
+    "gold": "#ffd667"
+  },
+  "ink": "#17331f",
+  "quiet": "#3f5f43",
+  "accent": "#d8476a",
+  "ground": "#f7f1dc",
+  "fonts": {
+    "head": "Fraunces",
+    "body": "Jost",
+    "code": "Courier Prime"
+  },
+  "light": "studio",
+  "room": {
+    "kind": "none",
+    "colour": "#f7f1dc"
+  },
+  "materials": [
+    "printing ink",
+    "paper"
+  ],
+  "hero": "The eleventh guard: the number 11 that the wrong program really gives for ten trees, on the back of a coat, on its way",
+  "rule": "A long row of ten great apple trees with a guard under each, and one more guard with an 11 on his back standing where the row has ended, with no tree over him.",
+  "instruments": [
+    "pluck",
+    "rhodes",
+    "marimba",
+    "reed",
+    "kalimba",
+    "organ",
+    "flute"
+  ],
+  "key": {
+    "root": "F",
+    "mode": "major"
+  },
+  "way": {
+    "music": "theme"
+  }
+}

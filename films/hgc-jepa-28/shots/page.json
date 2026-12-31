@@ -1,0 +1,18 @@
+{
+  "picture": "counter",
+  "sign": "TRY IT YOURSELF",
+  "screens": [
+    {
+      "file": "lamps@5x.png"
+    },
+    {
+      "file": "board@5x.png",
+      "at": 4.03
+    },
+    {
+      "file": "verdict@5x.png",
+      "at": 7.95
+    }
+  ],
+  "sky": "dusk"
+}

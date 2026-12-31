@@ -1032,7 +1032,7 @@ const points: Make<{ ways: { name: string; line?: string }[]; code?: string; at?
       return w;
     }),
     signs = ends.map((e) => {
-      const q = s.t.sign(e.name, e.line, e.colour, s.tall ? (n > 5 ? 7.6 : 8) : n > 5 ? 9 : n > 4 ? 10.4 : 12.5);
+      const q = s.t.sign(e.name, e.line, e.colour, s.tall ? (n > 5 ? 7.6 : 8) : n > 5 ? 10.4 : n > 4 ? 11.8 : 12.5);
       // Where there are many, the near ones hang lower and the far ones higher, so that no line hides behind another.
       const near = e.z > -40;
       q.position.set(e.x * 0.98, (s.tall ? 5.4 : 5.8) + (n > 3 ? (near ? -1.6 : 1.9) : 0), e.z - 2.5);
@@ -1056,7 +1056,8 @@ const points: Make<{ ways: { name: string; line?: string }[]; code?: string; at?
   return {
     root: g,
     place: (t) => {
-      const q = ease(t, 0.6, go + 2.2),
+      // The signs stand there from the beginning, and one looks down on the whole fork early. An empty road says nothing.
+      const q = ease(t, 0.2, Math.min(3.4, go + 2.2)),
         off = go + 0.9;
       (lines[0] as Way).put(one, mix(s.journey === 'rail' || s.journey === 'road' ? 0.05 : 0.17, split, ramp(t, 0, off)), 0.12);
       one.visible = t < off;
@@ -1073,7 +1074,7 @@ const points: Make<{ ways: { name: string; line?: string }[]; code?: string; at?
         w.grow(mix(0.26, 1, ease(t, a, a + 1.5)));
       });
       signs.forEach((o, i) => {
-        const a = sw + 1.2 + i * 0.16;
+        const a = 0.25 + i * 0.14;
         o.visible = t > a;
         o.scale.y = Math.max(0.001, fall(t, a, 0.3));
       });
@@ -1736,8 +1737,8 @@ const counter: Make<{ screens: { file: string; at?: number }[]; sign?: string }>
   const g = new THREE.Group(),
     pics = await Promise.all(d.screens.map((q) => s.asset(q.file))),
     images = pics.map((q) => q.image as HTMLImageElement),
-    ar = images[0]!.width / images[0]!.height,
-    // The window takes the shape of the screen.
+    // The window takes the shape of the screen. A page that is higher than that is shown as wide as the window and scrolls.
+    ar = Math.max(images[0]!.width / images[0]!.height, s.tall ? 0.85 : 1.4),
     H = Math.min(s.tall ? 7.4 : 6.6, (s.tall ? 6.9 : 11.4) / ar),
     W = H * ar,
     px = Math.min(2000, images[0]!.width),
@@ -1745,7 +1746,16 @@ const counter: Make<{ screens: { file: string; at?: number }[]; sign?: string }>
     view = drawn<[number]>(px, px / ar, (c, w, h, t = 0) => {
       let i = 0;
       while (i < images.length - 1 && t >= when[i + 1]!) i++;
-      const put = (im: HTMLImageElement) => {
+      const put = (im: HTMLImageElement, n: number) => {
+        const long = (im.height / im.width) * w;
+        if (long > h * 1.2) {
+          const from = when[n]!,
+            to = when[n + 1] ?? s.len,
+            // Not faster than one can read.
+            way = Math.min(long - h, h * 0.24 * Math.max(0, to - from - 1.4));
+          c.drawImage(im, 0, -way * ease(t, from + 0.9, to - 0.3), w, long);
+          return;
+        }
         // A screen of another shape is shown whole, on its own colour, and not cut off.
         const same = Math.abs(im.width / im.height / ar - 1) < 0.04,
           k = (same ? Math.max : Math.min)(w / im.width, h / im.height);
@@ -1754,11 +1764,11 @@ const counter: Make<{ screens: { file: string; at?: number }[]; sign?: string }>
         }
         c.drawImage(im, (w - im.width * k) / 2, same ? 0 : (h - im.height * k) / 2, im.width * k, im.height * k);
       };
-      put(images[i]!);
+      put(images[i]!, i);
       const k = i + 1 < images.length ? ramp(t, when[i + 1]! - 0.18, when[i + 1]!) : 0;
       if (k > 0) {
         c.globalAlpha = k;
-        put(images[i + 1]!);
+        put(images[i + 1]!, i + 1);
       }
     }),
     y0 = 1.55,

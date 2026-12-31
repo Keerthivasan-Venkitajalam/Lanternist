@@ -1,0 +1,95 @@
+{"name":"start","ms":13417,"error":false,"letters":5740,"first":"A new film, in <project>\\film\nThe person can follow it in a browser: <home>\\AppData"}
+{"name":"start","ms":2031,"error":false,"letters":5715,"first":"There is a film in <project>\\film already, at the step \"facts\". It goes on from there. (To "}
+{"name":"start","ms":2171,"error":false,"letters":5740,"first":"A new film, in <project>\\film\nThe person can follow it in a browser: <home>\\AppData"}
+{"name":"guide","ms":52,"error":false,"letters":22388,"first":"# The kit\n\nOne unit is one metre. The floor is y = 0. x is right, y is up, z comes towards the camera.\n\n## World\nkit.add(thing, …)              put things in th"}
+{"name":"guide","ms":100,"error":false,"letters":1597,"first":"## Already built: kit.made\nFrom many parts, standing on y = 0, about as large as you say. Colours, print and wear are yours. What can move has a name. Take them"}
+{"name":"guide","ms":57,"error":false,"letters":2961,"first":"# Recipes. Each one runs. Take the idea, change the thing.\n\n## A stack that is as high as a number\nconst sheets = many(box(0.5, 0.008, 0.35, surface('paper'), 0"}
+{"name":"guide","ms":18,"error":false,"letters":3855,"first":"# A picture of your own\n\nA scene with \"picture\": \"own\" is drawn by film/shots/<id>.mjs. It is a poster like the others: three.js, printed by the same press in t"}
+{"name":"guide","ms":154,"error":false,"letters":1626,"first":"# Fonts in the box\nFraunces: old-style soft serif, warm, a little eccentric; books, food, craft\nNewsreader: quiet newspaper serif; essays, evidence\nLiterata: st"}
+{"name":"guide","ms":126,"error":false,"letters":708,"first":"# Instruments\nglass: clear, exact, cold\nfelt: soft piano, human, thoughtful\npluck: plucked string, curious, on its way\nreed: low reed, dry, a little stubborn\nma"}
+{"name":"guide","ms":21,"error":false,"letters":214,"first":"# Lights\nwindow, noon, studio, overcast, evening, night, lamp, stage\nEach has key { yaw, pitch, size, power, colour }, rim, sky { power, colour }, exposure. Val"}
+{"name":"photograph","ms":298,"error":true,"letters":67,"first":"[error]\nfilm/research/live.html#774971 is not a file in the project"}
+{"name":"photograph","ms":43580,"error":false,"letters":2234,"first":"Saved: film/assets/wrong.png (3840 x 2580), film/assets/code@5x.png (2936 x 1321), film/assets/line@5x.png (2760 x 235), film/assets/calls@5x.png (2687 x 964), "}
+{"name":"photograph","ms":201228,"error":false,"letters":1739,"first":"Saved: film/assets/race@3x.png (3866 x 1934), film/assets/race-table@4x.png (2788 x 737). Name them in \"pictures\" when you hand in the facts. The picture \"count"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":154274,"error":true,"letters":228,"first":"[error]\n✗ scene: Invalid input: expected string, received undefined\n\nThe film is at the step \"facts\". You sent: product, address, mechanism, whole, facts, pictu"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":590,"error":true,"letters":829,"first":"[error]\nNot yet. 2 things to change:\n✗ ten: It says 0.433, 0.296, and the quotation does not. → Say only what the quotation says, or quote the place where the n"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":35,"error":true,"letters":61,"first":"[error]\n✗ pictures: Too big: expected array to have <=8 items"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":591,"error":false,"letters":5190,"first":"Every quotation was found. 19 facts, 4 limits.\n· ten: \"Within ten tries both together repair 0.535 of the real mistakes\" shares no word with \"| **Ochiai + model"}
+{"name":"submit","step":["ideas","pick","why","stops"],"ms":159,"error":true,"letters":205,"first":"[error]\nNot yet. 1 thing to change:\n✗ traveller: kind \"own\" needs film/world.mjs. → export default (kit) => ({ traveller: (high) => a thing }). Or use one of th"}
+{"name":"submit","step":["ideas","pick","why","stops"],"ms":166,"error":false,"letters":16374,"first":"The route is set.\n\n# Step 3 of 6. The film, stop by stop\n\nWrite the whole film at once: 9 to 14 scenes, 60 to 110 seconds. For each scene you choose a ready pic"}
+{"name":"look","ms":10433,"error":true,"letters":41,"first":"[error]\nfilm/script.json is not there yet"}
+{"name":"submit","step":["title","silent","scenes"],"ms":807,"error":true,"letters":3431,"first":"[error]\nNot yet. 16 things to change:\n✗ script: Only 2 kinds of pictures besides the end. → At least five\n✗ script: None of the real pictures is used: found.png"}
+{"name":"submit","step":["title","silent","scenes"],"ms":97,"error":true,"letters":706,"first":"[error]\nNot yet. The data of these pictures:\n✗ checks, checks: names.0.line: at most 18 letters fit there, this has 25. → \"with\" of checks: { \"names\": [{ \"name\""}
+{"name":"submit","step":["title","silent","scenes"],"ms":557,"error":true,"letters":242,"first":"[error]\nNot yet. 1 thing to change:\n✗ end, on screen: \"Give it a small wrong program: it imagines how every possible change would run, and tries the best guess "}
+{"name":"submit","step":["title","silent","scenes"],"ms":66,"error":true,"letters":73,"first":"[error]\n✗ end (scenes.11).line: at most 52 letters fit there, this has 62"}
+{"name":"submit","step":["title","silent","scenes"],"ms":29247,"error":true,"letters":275,"first":"[error]\nThe story holds: seconds 127.9, scenes 12, words 342, wordsPerSecond 2.67, talking 73 %, medianSentence 10, longPauses 11.\n\n\nA picture cannot be built:\n"}
+{"name":"submit","step":["title","silent","scenes"],"ms":19856,"error":true,"letters":517,"first":"[error]\nThe story was changed. seconds 127.9, scenes 12, words 342, wordsPerSecond 2.67, talking 73 %, medianSentence 10, longPauses 11\nA picture cannot be buil"}
+{"name":"submit","step":["title","silent","scenes"],"ms":20433,"error":true,"letters":1832,"first":"[error]\nThe story was changed. seconds 127.9, scenes 12, words 342, wordsPerSecond 2.67, talking 73 %, medianSentence 10, longPauses 11\nA picture cannot be buil"}
+{"name":"submit","step":["title","silent","scenes"],"ms":42220,"error":true,"letters":3051,"first":"[error]\nThe story was changed. seconds 127.9, scenes 12, words 342, wordsPerSecond 2.67, talking 73 %, medianSentence 10, longPauses 11\nA picture cannot be buil"}
+{"name":"status","ms":81,"error":false,"letters":1264,"first":"Nothing was filmed yet.\n\n# Step 4 of 6. Look at the posters\n\nYou get three moments of every scene, in the order of the film. Look at each one as somebody who se"}
+{"name":"next","ms":26,"error":false,"letters":1239,"first":"# Step 4 of 6. Look at the posters\n\nYou get three moments of every scene, in the order of the film. Look at each one as somebody who sees it for the first time."}
+{"name":"submit","step":["back"],"ms":13,"error":true,"letters":53,"first":"[error]\nFrom \"shots\" you can go back to: look, script"}
+{"name":"look","ms":4115,"error":false,"letters":419,"first":"row 1.0 s, row 5.0 s, row 9.0 s, row 11.5 s, row by row.\n✗ row: Nothing moves for 4.0 s. → A slow move of the camera is enough, or a shorter scene (\"beats\" in f"}
+{"name":"submit","step":["back"],"ms":37,"error":false,"letters":20399,"first":"Back to \"script\".\n\n# Step 3 of 6. The film, stop by stop\n\nWrite the whole film at once: 9 to 14 scenes, 60 to 120 seconds. For each scene you choose a ready pic"}
+{"name":"submit","step":["title","silent","scenes"],"ms":28890,"error":false,"letters":2646,"first":"NOT YET. The story holds: seconds 122, scenes 12, words 317, wordsPerSecond 2.6, talking 72 %, medianSentence 10, longPauses 11.\n\nrow, sign, hill, order, second"}
+{"name":"submit","step":["title","silent","scenes"],"ms":11,"error":true,"letters":46,"first":"[error]\nENOSPC: no space left on device, write"}
+{"name":"submit","step":["title","silent","scenes"],"ms":9470,"error":false,"letters":1982,"first":"The story was changed. seconds 122, scenes 12, words 317, wordsPerSecond 2.6, talking 72 %, medianSentence 10, longPauses 11\nrow, sign, hill, order, second, pag"}
+{"name":"look","ms":2362,"error":false,"letters":313,"first":"second 6.0 s, second 8.0 s, second 9.3 s, second 9.3 s, row by row.\n\nPicture: <project>\\fil"}
+{"name":"look","ms":1391,"error":false,"letters":313,"first":"repair 1.0 s, repair 2.6 s, repair 5.0 s, repair 7.4 s, row by row.\n\nPicture: <project>\\fil"}
+{"name":"look","ms":1120,"error":false,"letters":325,"first":"mountain 2.0 s, mountain 7.0 s, mountain 12.0 s, mountain 16.2 s, row by row.\n\nPicture: <exam>\\"}
+{"name":"look","ms":1822,"error":false,"letters":314,"first":"repair 4.4 s, repair 5.6 s, repair 6.6 s, repair 7.4 s, row by row.\n\nPicture: <project>\\fil"}
+{"name":"look","ms":2152,"error":false,"letters":310,"first":"order 1.0 s, order 4.0 s, order 8.0 s, order 12.0 s, row by row.\n\nPicture: <project>\\film\\b"}
+{"name":"submit","step":["seen"],"ms":13337,"error":false,"letters":1820,"first":"row, sign, hill, order, second, repair, mountain: three moments each, one scene a row, in this order.\nNothing measurable is wrong.\n\n# Step 4 of 6. Look at the p"}
+{"name":"status","ms":13,"error":false,"letters":1231,"first":"Nothing was filmed yet.\n\n# Step 4 of 6. Look at the posters\n\nYou get three moments of every scene, in the order of the film. Look at each one as somebody who se"}
+{"name":"submit","step":["seen"],"ms":1447,"error":false,"letters":1499,"first":"repair: three moments each, one scene a row, in this order.\nNothing measurable is wrong.\n\n# Step 4 of 6. Look at the posters\n\nYou get three moments of every sce"}
+{"name":"look","ms":1492,"error":false,"letters":314,"first":"repair 3.0 s, repair 4.0 s, repair 5.5 s, repair 7.4 s, row by row.\n\nPicture: <project>\\fil"}
+{"name":"submit","step":["seen"],"ms":41591,"error":false,"letters":702,"first":"Every scene is kept. The voice is the voice of this computer. It is heard in the finished film unless a recording is handed in. All pictures follow it, and the "}
+{"name":"status","ms":107,"error":false,"letters":170,"first":"The draft is being filmed now, you do not have to call render. Filming began, 130 s of film. Ask status. A draft takes a minute or two on a computer with a grap"}
+{"name":"status","ms":30518,"error":false,"letters":48,"first":"filming order, 24 %, about 98 s left. Ask again."}
+{"name":"status","ms":30461,"error":false,"letters":51,"first":"filming mountain, 54 %, about 55 s left. Ask again."}
+{"name":"status","ms":30431,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":30219,"error":false,"letters":2139,"first":"The draft: <project>\\film\\build\\draft.mp4\nlongest standstill 1.5 s, -15 LUFS, peak -1.5 dB."}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":41,"error":true,"letters":380,"first":"[error]\nSomething untrue must go before anything else: The page takes your own program as the right one and then breaks it, so 'your own wrong program' is not t"}
+{"name":"submit","step":["back"],"ms":22,"error":false,"letters":20399,"first":"Back to \"script\".\n\n# Step 3 of 6. The film, stop by stop\n\nWrite the whole film at once: 9 to 14 scenes, 60 to 120 seconds. For each scene you choose a ready pic"}
+{"name":"submit","step":["title","silent","scenes"],"ms":5697,"error":false,"letters":1667,"first":"The story holds: seconds 125.4, scenes 12, words 331, wordsPerSecond 2.64, talking 73 %, medianSentence 11, longPauses 11.\n\nsign, mountain, whole, limit: three "}
+{"name":"look","ms":1149,"error":false,"letters":304,"first":"sign 2.0 s, sign 4.5 s, sign 6.5 s, sign 8.0 s, row by row.\n\nPicture: <project>\\film\\build\\"}
+{"name":"look","ms":1048,"error":false,"letters":307,"first":"sign 9.0 s, sign 10.0 s, sign 10.8 s, sign 10.8 s, row by row.\n\nPicture: <project>\\film\\bui"}
+{"name":"look","ms":1720,"error":false,"letters":304,"first":"sign 5.0 s, sign 5.4 s, sign 5.8 s, sign 6.2 s, row by row.\n\nPicture: <project>\\film\\build\\"}
+{"name":"look","ms":1079,"error":false,"letters":300,"first":"row 2.0 s, row 6.0 s, row 8.5 s, row 10.0 s, row by row.\n\nPicture: <project>\\film\\build\\loo"}
+{"name":"look","ms":720,"error":false,"letters":304,"first":"sign 3.0 s, sign 5.6 s, sign 6.4 s, sign 9.5 s, row by row.\n\nPicture: <project>\\film\\build\\"}
+{"name":"look","ms":961,"error":false,"letters":314,"first":"second 2.0 s, second 4.5 s, second 7.0 s, second 9.3 s, row by row.\n\nPicture: <project>\\fil"}
+{"name":"look","ms":773,"error":false,"letters":326,"first":"mountain 5.0 s, mountain 9.0 s, mountain 13.0 s, mountain 16.2 s, row by row.\n\nPicture: <exam>\\"}
+{"name":"look","ms":803,"error":false,"letters":314,"first":"repair 1.5 s, repair 3.5 s, repair 5.5 s, repair 7.2 s, row by row.\n\nPicture: <project>\\fil"}
+{"name":"submit","step":["seen"],"ms":4892,"error":false,"letters":1820,"first":"row, sign, hill, order, second, repair, mountain: three moments each, one scene a row, in this order.\nNothing measurable is wrong.\n\n# Step 4 of 6. Look at the p"}
+{"name":"look","ms":1186,"error":false,"letters":326,"first":"mountain 4.0 s, mountain 8.0 s, mountain 13.6 s, mountain 16.2 s, row by row.\n\nPicture: <exam>\\"}
+{"name":"submit","step":["seen"],"ms":1628,"error":false,"letters":1493,"first":"row: three moments each, one scene a row, in this order.\nNothing measurable is wrong.\n\n# Step 4 of 6. Look at the posters\n\nYou get three moments of every scene,"}
+{"name":"submit","step":["seen"],"ms":19739,"error":false,"letters":750,"first":"Every scene is kept. The voice is the voice of this computer. It is heard in the finished film unless a recording is handed in. All pictures follow it, and the "}
+{"name":"status","ms":30402,"error":false,"letters":49,"first":"filming second, 32 %, about 74 s left. Ask again."}
+{"name":"status","ms":30422,"error":false,"letters":48,"first":"filming limit, 80 %, about 17 s left. Ask again."}
+{"name":"status","ms":30429,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":22353,"error":false,"letters":2146,"first":"The draft: <project>\\film\\build\\draft.mp4\nlongest standstill 1.8 s, -15 LUFS, peak -1.5 dB."}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":61,"error":false,"letters":1559,"first":"Three scenes go back to the bench.\n\n# Step 4 of 6. Look at the posters\n\nYou get three moments of every scene, in the order of the film. Look at each one as some"}
+{"name":"status","ms":8362,"error":false,"letters":2727,"first":"The draft: <project>\\film\\build\\draft.mp4\nlongest standstill 1.8 s, -15 LUFS, peak -1.5 dB."}
+{"name":"submit","step":["seen"],"ms":2173,"error":false,"letters":1875,"first":"second, mountain, whole: three moments each, one scene a row, in this order.\nNothing measurable is wrong.\n\n# Step 4 of 6. Look at the posters\n\nYou get three mom"}
+{"name":"submit","step":["seen"],"ms":24211,"error":false,"letters":750,"first":"Every scene is kept. The voice is the voice of this computer. It is heard in the finished film unless a recording is handed in. All pictures follow it, and the "}
+{"name":"status","ms":30578,"error":false,"letters":47,"first":"filming page, 36 %, about 50 s left. Ask again."}
+{"name":"status","ms":30508,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":30392,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":27709,"error":false,"letters":2146,"first":"The draft: <project>\\film\\build\\draft.mp4\nlongest standstill 1.5 s, -15 LUFS, peak -1.5 dB."}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":155,"error":false,"letters":510,"first":"This is the film. The weak places that are left will stand in film/WHY.md.\n\n# Step 6 of 6. Everything is approved\n\nThe final film is being made by itself. Call "}
+{"name":"status","ms":30737,"error":false,"letters":47,"first":"filming row, 2 %, about 1617 s left. Ask again."}
+{"name":"status","ms":30533,"error":false,"letters":47,"first":"filming row, 5 %, about 1333 s left. Ask again."}
+{"name":"status","ms":31014,"error":false,"letters":47,"first":"filming row, 7 %, about 1665 s left. Ask again."}
+{"name":"status","ms":30704,"error":false,"letters":49,"first":"filming sign, 10 %, about 1601 s left. Ask again."}
+{"name":"status","ms":30585,"error":false,"letters":49,"first":"filming sign, 14 %, about 1496 s left. Ask again."}
+{"name":"status","ms":30497,"error":false,"letters":49,"first":"filming hill, 19 %, about 1272 s left. Ask again."}
+{"name":"status","ms":30544,"error":false,"letters":50,"first":"filming order, 24 %, about 1150 s left. Ask again."}
+{"name":"status","ms":30715,"error":false,"letters":50,"first":"filming order, 28 %, about 1059 s left. Ask again."}
+{"name":"status","ms":30701,"error":false,"letters":51,"first":"filming second, 32 %, about 1014 s left. Ask again."}
+{"name":"status","ms":30585,"error":false,"letters":50,"first":"filming second, 38 %, about 857 s left. Ask again."}
+{"name":"status","ms":78,"error":false,"letters":297,"first":"There is room on the disk again, so it goes on.\n\nThe finished film is being filmed now, you do not have to call render. Filming began, 135 s of film. Ask status"}
+{"name":"status","ms":30451,"error":false,"letters":48,"first":"filming whole, 35 %, about 71 s left. Ask again."}
+{"name":"status","ms":30910,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30658,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30416,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":11309,"error":false,"letters":1933,"first":"Finished:\n<project>\\film\\out\\hgcjepa.mp4\n<home>\\AppData\\Local\\Temp\\claude\\s\\0981557"}

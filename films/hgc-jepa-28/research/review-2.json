@@ -1,0 +1,30 @@
+{
+  "does": "It takes a small wrong program, guesses how every possible one-step change would run, puts them in order and tries the likeliest first",
+  "does_not": "It does not handle big projects, text or lists, needs to see how the right program runs, and alone it is worse than looking at the failing lines",
+  "remember": "The seventy-five signposts that turn into the lamps of the real page when seen from above",
+  "bored": {
+    "scene": "whole",
+    "why": "The road stands empty while the first sentence is spoken"
+  },
+  "advert": "The guard goes home, and the next wrong program can be yours.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "mountain",
+      "why": "The first hill stands still for a whole sentence",
+      "change": "Let it grow through the sentence"
+    },
+    {
+      "scene": "second",
+      "why": "The board of lamps is seen too short before the real page comes",
+      "change": "Arrive earlier and hold it"
+    },
+    {
+      "scene": "whole",
+      "why": "The signs are small and the road is empty at first",
+      "change": "Leave it, it is the only scene that shows the five uses together"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The fault, the search, the repair and the proof are seen and not only told, every number is real, and what is left are small signs in one scene"
+}

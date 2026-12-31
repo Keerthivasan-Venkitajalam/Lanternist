@@ -1,7 +1,7 @@
 // The row of a queue and the wall of planks: true to their data, and the same wherever they come back.
 import { describe, expect, it } from 'vitest';
 import { planksOf, rowOf } from '../kit/plates.ts';
-import { PICTURES, readData, type Story } from '../src/steps/story.ts';
+import { checkHome, PICTURES, readData, type Story } from '../src/steps/story.ts';
 
 const THINGS = [
   { name: 'WARDROBES', value: 90, show: '90 kg' },
@@ -78,5 +78,27 @@ describe('the wall', () => {
   });
   it('stays the same wall', () => {
     expect(read(wall('a', { state: 'wrong', code: CODE, line: 2 }), wall('b', { state: 'found', code: `${CODE}\nmore: 1` })).faults).toHaveLength(1);
+  });
+});
+
+describe('the picture that stays', () => {
+  const story = (...p: (string | [string, object])[]) =>
+      ({
+        title: 'x',
+        scenes: p.map((q, i) => ({ ...scene(`s${i}`, typeof q === 'string' ? {} : q[1]), picture: typeof q === 'string' ? q : q[0] })),
+      }) as unknown as Story,
+    says = (s: Story) =>
+      checkHome(s)
+        .map((f) => f.says)
+        .join(' | ');
+  it('lets a film through that stays in one place', () => {
+    expect(says(story('travel', 'queue', 'giant', 'queue', 'counter', 'queue', 'depart'))).toBe('');
+    const at = (place: string): [string, object] => ['own', { place }];
+    expect(says(story(at('shop'), at('shop'), 'giant', at('shop'), 'counter', 'depart'))).toBe('');
+  });
+  it('sends back a row of comparisons, two lists and a long goodbye', () => {
+    expect(says(story('travel', 'gate', 'giant', 'under', 'city', 'counter', 'board', 'depart'))).toMatch(/another picture.*other pictures/);
+    expect(says(story('queue', 'queue', 'queue', 'points', 'checks', 'depart'))).toContain('2 lists');
+    expect(says(story('queue', 'giant', 'queue', 'queue', 'counter', 'giant', 'city', 'depart'))).toContain('3 more scenes');
   });
 });

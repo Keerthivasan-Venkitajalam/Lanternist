@@ -34,7 +34,7 @@ What there is:
 - `s.p`: the palette: iron, brass, red, wood, body, ground (three inks each, dark to light), paper, gold, accent, ink, skies.
 - `press.ink([dark, middle, light], how)`, `press.flat(colour)`, `press.glow(colour, size, strength, 'round' | 'cone')` for light. how: { span, ramp: [x, y, z, w] shade by place, spray, rim, even (0 lit, 1 flat), map, clear }.
 - `make`: box, tube, ball, lathe, mesh, group, shape, printed (still sheet), drawn (a sheet that is drawn again: m.redo(t)), card, text, plate, fall(t, at, seconds) for something heavy, lot(i, n) for a fixed chance.
-- `s.say(i)`, `s.said(i)`: when sentence i begins and ends. `s.len`: the length. `s.ease(t, a, b)`, `s.mix(a, b, k)`, `s.ramp`, `s.arrive`. `s.tall`: higher than wide.
+- `s.say(i)`, `s.said(i)`: when sentence i begins and ends. The first sentence is `s.say(1)`, not 0. `s.len`: the length. `s.ease(t, a, b)`, `s.mix(a, b, k)`, `s.ramp`, `s.arrive`. `s.tall`: higher than wide.
 - `await s.asset('file.png')` a texture, `await s.text('file.xml')`, `s.giant('key').thing` a ready great thing, `await s.picture({ picture: 'board', … })` a whole ready picture to build on: change its root, wrap its place. `build` may be async.
 - `s.shoot(id, second, width)` inside `s.later(() => …)`: another scene of the film as a canvas.
 

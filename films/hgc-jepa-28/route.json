@@ -1,0 +1,57 @@
+{
+  "ideas": [
+    {
+      "id": "eleventh",
+      "sentence": "Ten apple trees need ten guards, but one wrong sign in a program sends eleven, and the eleventh walks through the country looking for a tree until the sign is found.",
+      "best": "A long row of ten great apple trees with a guard under each, and one more guard with an 11 on his back standing where the row has ended, with no tree over him."
+    },
+    {
+      "id": "balloon",
+      "sentence": "A walker stands where 75 roads begin and every wrong one costs a day, until somebody goes up in a balloon and sees from above where each road ends.",
+      "best": "A balloon over a hill from which 75 white roads run out, and only one of them ends in a village."
+    },
+    {
+      "id": "lamplighter",
+      "sentence": "A town has 75 dark street lamps and only one of them still works; a lamplighter who dreams of the lit street every night goes straight to the second post.",
+      "best": "A black street with 75 lamps and one of them shines green."
+    }
+  ],
+  "pick": "eleventh",
+  "why": "It is no comparison but the real case: the program was handed in to count exactly these guards, it says 11 where 10 is right, and one sign repairs it. What the wrong sign does to a person can be seen without knowing any code. The other two show only the search.",
+  "stops": [
+    {
+      "picture": "The row of ten trees ends and the eleventh guard finds no tree",
+      "means": "f(10, 0) should give 10 and gives 11"
+    },
+    {
+      "picture": "A gate made of the line while b <= x, that lets one more through when the count is already full",
+      "means": "The sign <= is true once more when b is equal to x"
+    },
+    {
+      "picture": "A hill full of signposts, one for each of the 75 possible changes",
+      "means": "Today every change has to be made and run to see whether it is right, 25 times on average"
+    },
+    {
+      "picture": "The signposts grow as high as the network guesses they are wrong, and stand in order, the lowest in front",
+      "means": "The guessed run nearest to the wanted run is tried first"
+    },
+    {
+      "picture": "The real page as a giant board: the first lamp stays dark, the second is green",
+      "means": "Only what really gives 10, 0, 1 and 0 when it is run counts as repaired"
+    },
+    {
+      "picture": "Four roads up one mountain, and the one with two walkers is the highest",
+      "means": "On 833 real mistakes the network alone is below the old trick, both together are above it"
+    }
+  ],
+  "breaks": "The guards are only the numbers of the exercise, nobody walked anywhere. In this case the network was right at the second try; on most real mistakes its first guess is wrong, and alone it is not better than looking at the failing lines.",
+  "aspect": "16:9",
+  "journey": "road",
+  "palette": "garden",
+  "press": "stone",
+  "letters": "Fraunces",
+  "traveller": {
+    "kind": "own",
+    "is": "The eleventh guard: the number 11 that the wrong program really gives for ten trees, on the back of a coat"
+  }
+}

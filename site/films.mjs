@@ -1053,6 +1053,54 @@ export const FILMS = [
     ],
   },
   {
+    id: 'hgc-jepa-28',
+    engine: 28,
+    name: 'The eleventh guard',
+    about: 'H-GC-JEPA repairs a wrong program by imagining first. Printed posters by Claude Opus with the engine, seven of them its own',
+    day: '1 Jan',
+    verdict: 'lost',
+    paper: 'pink',
+    blind: 28,
+    lesson: '9 votes of 24. The story ended after a minute, and the film went on for another.',
+    slides: [
+      [
+        10,
+        'Eleven guards, ten trees',
+        'A small program counts the guards for a row of apple trees. It sends one too many.',
+        'Four of four understood it without sound. That had never happened to a film of posters.',
+      ],
+      [
+        27,
+        'Seventy-five posts',
+        'Every post is one change that could be made, as high as the network’s real number for it. The shortest is tried first.',
+        'Drawn by the model itself. The ready pictures are only the floor.',
+      ],
+      [
+        112,
+        'And then a fork in the road',
+        'The bug is repaired. Now come hills, a locomotive, five roads and a train window.',
+        'The worst fault, four of four. The engine had asked for that many pictures. Now it asks for one that stays.',
+      ],
+    ],
+  },
+  {
+    id: 'plain-hgc',
+    name: 'hgc-jepa, without the engine',
+    about: 'The same strong model, the same project, no lanternist',
+    day: '1 Jan',
+    verdict: 'rival',
+    paper: 'red',
+    lesson: 'A program as a music box, and a bug as a wrong tune. It never leaves the box.',
+    slides: [
+      [
+        12,
+        'Every step is a note',
+        'The lines of the program are the teeth of the comb. The drum plays them in the order in which they ran.',
+        '15 votes of 24.',
+      ],
+    ],
+  },
+  {
     id: 'vaultlint-26',
     engine: 26,
     name: 'vaultlint, who is calling?',
@@ -1257,12 +1305,12 @@ export const STEPS = [
 ];
 // How four judges voted, engine to plain film. From docs/blind-*.
 export const VOTES = [
-  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4, 4, 0, 0, 3, 2, 0, 0]],
-  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4, 4, 4, 4, 4, 0, 1, 1]],
-  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0]],
-  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4, 4, 3, 1, 2, 0, 0, 1]],
-  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1, 1, 0, 0, 0, 0, 0, 4]],
-  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0, 1, 0, 0, 0]],
+  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4, 4, 0, 0, 3, 2, 0, 0, 4]],
+  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4, 4, 4, 4, 4, 0, 1, 1, 0]],
+  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0]],
+  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4, 4, 3, 1, 2, 0, 0, 1, 0]],
+  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1, 1, 0, 0, 0, 0, 0, 4, 4]],
+  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0, 1, 0, 0, 0, 1]],
 ];
 // The pictures that went with the films and the posts: file, repository, what is on it.
 export const STILLS = [
@@ -1302,6 +1350,7 @@ export const ROUNDS = [
   'critwall 1',
   'vaultlint 2',
   'Wicketgate 2',
+  'hgc-jepa 1',
 ];
 // The film that stands in the gate first.
 export const FIRST = 'invoice-21';

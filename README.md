@@ -91,6 +91,7 @@ It is measured against the same model without lanternist: same project, same req
 <!-- rounds: written by scripts/rounds.mjs -->
 | Round | A film about a | Made by | Votes for lanternist, of 24 | Would publish it, of 4 |
 |--:|---|---|--:|--:|
+| [28](docs/blind-28/README.md) | research project | Opus, against Opus | 9 | 1 |
 | [27](docs/blind-27/README.md) | gate for crawlers | Sonnet | 6 | 0 |
 | [26](docs/blind-26/README.md) | checker for contracts | Haiku, against Sonnet | 2 | 0 |
 | [25](docs/blind-25/README.md) | design reviewer | Sonnet | 2 | 0 |

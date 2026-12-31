@@ -1,0 +1,97 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:05.000
+Ten apple trees stand in a row, and every tree gets one guard.
+
+00:00:05.080 --> 00:00:08.520
+Somebody wrote a small program to count the guards.
+
+00:00:08.940 --> 00:00:10.510
+It says eleven.
+
+00:00:11.660 --> 00:00:14.410
+The mistake is a single sign in a single line.
+
+00:00:14.490 --> 00:00:18.370
+Keep sending while you have fewer than ten, or exactly ten.
+
+00:00:18.450 --> 00:00:22.280
+So after the tenth guard, the gate opens once more.
+
+00:00:23.460 --> 00:00:26.530
+But there are seventy-five small changes you could make.
+
+00:00:26.610 --> 00:00:31.030
+Go at it blind, and it takes twenty-five tries on average.
+
+00:00:32.320 --> 00:00:38.620
+H-GC-JEPA takes a wrong program and imagines how every changed version would run.
+
+00:00:38.700 --> 00:00:42.390
+The closer that comes to the right run, the shorter the post.
+
+00:00:42.470 --> 00:00:46.870
+So the best guess stands in front, and nothing has been run yet.
+
+00:00:48.050 --> 00:00:50.820
+Now they are run for real, in that order.
+
+00:00:50.900 --> 00:00:52.610
+Its best guess is wrong.
+
+00:00:52.690 --> 00:00:56.790
+The second one takes the equals sign away, and it works.
+
+00:00:57.890 --> 00:01:01.490
+On the real page, every lamp is one of those changes.
+
+00:01:01.570 --> 00:01:05.410
+The network needed two tries, where luck needs twenty-five.
+
+00:01:05.489 --> 00:01:08.399
+And it found the same change the author made.
+
+00:01:09.690 --> 00:01:14.520
+So the equals sign goes, and after the tenth guard the gate stays shut.
+
+00:01:14.640 --> 00:01:16.610
+The eleventh can go home.
+
+00:01:18.050 --> 00:01:24.460
+One good case proves little, so it was tried on 833 mistakes that people really made.
+
+00:01:24.540 --> 00:01:28.030
+Alone it beats luck, but an old trick climbs higher.
+
+00:01:28.110 --> 00:01:31.420
+That one looks at the lines that ran when the answer was wrong.
+
+00:01:31.500 --> 00:01:34.619
+Use both, and they get further than either.
+
+00:01:35.760 --> 00:01:39.839
+The plan for that test was written down before there was any result.
+
+00:01:41.660 --> 00:01:45.210
+You can write your own program into the page, and break it.
+
+00:01:45.290 --> 00:01:48.450
+Or watch it work through all 833.
+
+00:01:48.530 --> 00:01:51.830
+The same network can often tell that a change will crash,
+
+00:01:51.910 --> 00:01:54.210
+write a report that shows every step,
+
+00:01:54.290 --> 00:01:56.550
+and it does all of it offline.
+
+00:01:57.890 --> 00:02:02.740
+It only knows small programs with whole numbers, so big projects go by.
+
+00:02:02.820 --> 00:02:05.910
+And it has to see how the right program runs.
+
+00:02:07.240 --> 00:02:11.500
+The guard goes home, and the next wrong program can be yours.

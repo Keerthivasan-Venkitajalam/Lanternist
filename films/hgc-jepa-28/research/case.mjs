@@ -1,0 +1,20 @@
+// One real mistake: every change, in the network's order, then run for real.
+import { readFileSync } from 'node:fs';
+import { applyAction, parse, run, source, showResult, TEST_INPUTS } from '../../hgcjepa/web/lang.js';
+import { METHODS, arrange, rank, triesNeeded } from '../../hgcjepa/web/engine.js';
+import { Model, unpack } from '../../hgcjepa/web/model.js';
+const html = readFileSync(new URL('live.html', import.meta.url), 'utf8');
+const data = JSON.parse(html.match(/<script type="application\/json" id="data">(.*?)<\/script>/s)[1]);
+const b = Buffer.from(data.weights, 'base64');
+const model = new Model(unpack(b.buffer.slice(b.byteOffset, b.byteOffset + b.length), data.layout));
+const [p, id, good, wrong] = data.bugs.find((x) => String(x[1]) === process.argv[2]);
+console.log(`$ node film/research/case.mjs ${process.argv[2]}`);
+console.log(`problem ${p}, submission ${id}\n\nTHE WRONG PROGRAM\n${wrong}\n\nTHE ACCEPTED PROGRAM\n${good}\n`);
+const g = run(parse(good)), w = run(parse(wrong));
+TEST_INPUTS.forEach((v, i) => console.log(`f(${v.join(', ')}) should give ${showResult(g[i])}, gives ${showResult(w[i])}`));
+const { ranked, ms } = rank(model, parse(good), parse(wrong));
+console.log(`\n${ranked.length} possible changes, put in order without running one`);
+for (const m of METHODS) console.log(`${m}: ${triesNeeded(arrange(ranked, m)).toFixed(1)} tries until it works`);
+const old = source(parse(wrong)).split('\n');
+console.log('\nTHE ORDER OF THE NETWORK (energy, then what running it shows)');
+ranked.forEach((c, i) => { const now = source(applyAction(parse(wrong), c.action)).split('\n'); const j = old.findIndex((l, k) => l !== now[k]); console.log(`${i + 1}. ${c.energy.toFixed(2)}  ${c.action.kind === 'delete' ? 'delete ' + old[j].trim() : now[j].trim()}  ${c.right} of 4 right${c.fixes ? '  WORKS' : ''}`); });

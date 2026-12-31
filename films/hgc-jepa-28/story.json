@@ -1,0 +1,404 @@
+{
+  "title": "The Eleventh Guard",
+  "silent": "A small program sends eleven guards to ten trees because of one wrong sign. There are 75 possible changes. H-GC-JEPA imagines how each would run and tries the best guess first: the second try works. On 833 real mistakes it is best together with an old trick.",
+  "scenes": [
+    {
+      "id": "row",
+      "job": "open",
+      "picture": "own",
+      "with": {
+        "sky": "dawn"
+      },
+      "title": "ELEVEN GUARDS",
+      "line": "One of them has no tree",
+      "says": [
+        {
+          "text": "Ten apple trees stand in a row, and every tree gets one guard.",
+          "fact": [
+            "eleven"
+          ]
+        },
+        {
+          "text": "Somebody wrote a small program to count the guards."
+        },
+        {
+          "text": "It says eleven.",
+          "fact": [
+            "eleven"
+          ],
+          "wait": 0.7
+        }
+      ]
+    },
+    {
+      "id": "sign",
+      "job": "break",
+      "picture": "own",
+      "with": {
+        "sky": "dusk"
+      },
+      "title": "ONE TOO MANY",
+      "line": "The equals sign lets him through",
+      "says": [
+        {
+          "text": "The mistake is a single sign in a single line.",
+          "fact": [
+            "sign"
+          ]
+        },
+        {
+          "text": "Keep sending while you have fewer than ten, or exactly ten.",
+          "fact": [
+            "eleven"
+          ]
+        },
+        {
+          "text": "So after the tenth guard, the gate opens once more.",
+          "fact": [
+            "eleven"
+          ]
+        }
+      ],
+      "link": "but the answer comes out of one line"
+    },
+    {
+      "id": "hill",
+      "job": "break",
+      "picture": "own",
+      "with": {
+        "sky": "night"
+      },
+      "title": "WHICH ONE?",
+      "line": "Every post is a change to try",
+      "says": [
+        {
+          "text": "But there are seventy-five small changes you could make.",
+          "fact": [
+            "changes"
+          ]
+        },
+        {
+          "text": "Go at it blind, and it takes twenty-five tries on average.",
+          "fact": [
+            "luck"
+          ]
+        }
+      ],
+      "link": "so one small thing has to change, but which"
+    },
+    {
+      "id": "order",
+      "job": "name",
+      "picture": "own",
+      "with": {
+        "sky": "dawn"
+      },
+      "title": "H-GC-JEPA",
+      "line": "The shortest post goes first",
+      "says": [
+        {
+          "text": "H-GC-JEPA takes a wrong program and imagines how every changed version would run.",
+          "say": "H, G C, Jeppa takes a wrong program and imagines how every changed version would run.",
+          "fact": [
+            "imagine"
+          ]
+        },
+        {
+          "text": "The closer that comes to the right run, the shorter the post.",
+          "fact": [
+            "imagine"
+          ]
+        },
+        {
+          "text": "So the best guess stands in front, and nothing has been run yet.",
+          "fact": [
+            "imagine"
+          ]
+        }
+      ],
+      "link": "but somebody can look ahead"
+    },
+    {
+      "id": "second",
+      "job": "turn",
+      "picture": "own",
+      "with": {
+        "sky": "noon"
+      },
+      "title": "THE SECOND TRY",
+      "line": "Less than. No longer equal.",
+      "says": [
+        {
+          "text": "Now they are run for real, in that order.",
+          "fact": [
+            "imagine"
+          ]
+        },
+        {
+          "text": "Its best guess is wrong.",
+          "fact": [
+            "two"
+          ]
+        },
+        {
+          "text": "The second one takes the equals sign away, and it works.",
+          "fact": [
+            "two"
+          ]
+        }
+      ],
+      "link": "so now they are run for real, best guess first"
+    },
+    {
+      "id": "page",
+      "job": "proof",
+      "picture": "counter",
+      "with": {
+        "sign": "TRY IT YOURSELF",
+        "screens": [
+          {
+            "file": "lamps@5x.png"
+          },
+          {
+            "file": "board@5x.png",
+            "on": 2
+          },
+          {
+            "file": "verdict@5x.png",
+            "on": 3
+          }
+        ],
+        "sky": "dusk"
+      },
+      "title": "THE REAL PAGE",
+      "line": "Green is the change that works",
+      "says": [
+        {
+          "text": "On the real page, every lamp is one of those changes.",
+          "fact": [
+            "imagine"
+          ]
+        },
+        {
+          "text": "The network needed two tries, where luck needs twenty-five.",
+          "fact": [
+            "luck"
+          ]
+        },
+        {
+          "text": "And it found the same change the author made."
+        }
+      ],
+      "link": "so every post was a lamp on the real page"
+    },
+    {
+      "id": "repair",
+      "job": "turn",
+      "picture": "own",
+      "with": {
+        "sky": "noon"
+      },
+      "title": "TEN GUARDS",
+      "line": "The gate shuts in time",
+      "says": [
+        {
+          "text": "So the equals sign goes, and after the tenth guard the gate stays shut.",
+          "fact": [
+            "eleven"
+          ]
+        },
+        {
+          "text": "The eleventh can go home.",
+          "fact": [
+            "eleven"
+          ],
+          "wait": 0.4
+        }
+      ],
+      "link": "so the sign in the gate is changed"
+    },
+    {
+      "id": "mountain",
+      "job": "proof",
+      "picture": "own",
+      "with": {
+        "sky": "dusk"
+      },
+      "title": "BETTER TOGETHER",
+      "line": "The higher, the more repaired",
+      "says": [
+        {
+          "text": "One good case proves little, so it was tried on 833 mistakes that people really made.",
+          "say": "One good case proves little, so it was tried on eight hundred and thirty-three mistakes that people really made.",
+          "fact": [
+            "real"
+          ]
+        },
+        {
+          "text": "Alone it beats luck, but an old trick climbs higher.",
+          "fact": [
+            "alone"
+          ]
+        },
+        {
+          "text": "That one looks at the lines that ran when the answer was wrong."
+        },
+        {
+          "text": "Use both, and they get further than either.",
+          "fact": [
+            "both"
+          ]
+        }
+      ],
+      "link": "but one good case proves little"
+    },
+    {
+      "id": "checks",
+      "job": "proof",
+      "picture": "checks",
+      "with": {
+        "names": [
+          {
+            "name": "THE PLAN",
+            "line": "before any result"
+          },
+          {
+            "name": "REAL MISTAKES",
+            "line": "made by people"
+          },
+          {
+            "name": "RANDOM ONES",
+            "line": "to compare"
+          },
+          {
+            "name": "A WRONG GOAL",
+            "line": "then it is no help"
+          }
+        ],
+        "sky": "dawn"
+      },
+      "says": [
+        {
+          "text": "The plan for that test was written down before there was any result.",
+          "fact": [
+            "plan"
+          ]
+        }
+      ],
+      "link": "so how it was tested matters"
+    },
+    {
+      "id": "whole",
+      "job": "whole",
+      "picture": "points",
+      "with": {
+        "ways": [
+          {
+            "name": "YOUR PROGRAM",
+            "line": "type it in"
+          },
+          {
+            "name": "833 MISTAKES",
+            "line": "run them all"
+          },
+          {
+            "name": "CRASHES",
+            "line": "often seen ahead"
+          },
+          {
+            "name": "A REPORT",
+            "line": "every step on a page"
+          },
+          {
+            "name": "OFFLINE",
+            "line": "nothing is sent"
+          }
+        ],
+        "code": "hgcjepa live",
+        "sky": "noon"
+      },
+      "says": [
+        {
+          "text": "You can write your own program into the page, and break it.",
+          "fact": [
+            "write"
+          ]
+        },
+        {
+          "text": "Or watch it work through all 833.",
+          "say": "Or watch it work through all eight hundred and thirty-three.",
+          "fact": [
+            "race"
+          ]
+        },
+        {
+          "text": "The same network can often tell that a change will crash,",
+          "fact": [
+            "crash"
+          ]
+        },
+        {
+          "text": "write a report that shows every step,",
+          "fact": [
+            "html"
+          ]
+        },
+        {
+          "text": "and it does all of it offline.",
+          "fact": [
+            "offline"
+          ]
+        }
+      ],
+      "link": "so here is all it can do"
+    },
+    {
+      "id": "limit",
+      "job": "part",
+      "picture": "pass",
+      "with": {
+        "stops": [
+          {
+            "name": "BIG PROJECTS",
+            "line": "not yet"
+          },
+          {
+            "name": "TEXT, LISTS",
+            "line": "whole numbers only"
+          }
+        ],
+        "sky": "dusk"
+      },
+      "says": [
+        {
+          "text": "It only knows small programs with whole numbers, so big projects go by.",
+          "fact": [
+            "small"
+          ]
+        },
+        {
+          "text": "And it has to see how the right program runs.",
+          "fact": [
+            "goal"
+          ]
+        }
+      ],
+      "link": "but it does not stop everywhere"
+    },
+    {
+      "id": "end",
+      "job": "return",
+      "picture": "depart",
+      "with": {
+        "sky": "night"
+      },
+      "line": "Imagines how each repair of a program would run",
+      "says": [
+        {
+          "text": "The guard goes home, and the next wrong program can be yours."
+        }
+      ],
+      "link": "so the guard goes home"
+    }
+  ]
+}

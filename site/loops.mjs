@@ -17,6 +17,8 @@ const only = process.argv[2],
   X = (crf) => ['-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart'];
 // Where each film is best, in seconds.
 export const BEST = {
+  'hgc-jepa-28': 9,
+  'plain-hgc': 8,
   'vaultlint-26': 1,
   'wicketgate-27': 5,
   'wicketgate-1': 0,
@@ -67,6 +69,7 @@ export const BEST = {
 // The reel: film, second, how long, where a tall picture is cut (0 top, 1 bottom).
 export const REEL = [
   ['hgc-jepa', 0.6, 2.4, 0.5],
+  ['hgc-jepa-28', 34, 2.4, 0.5],
   ['critwall-2', 14.5, 2.6, 0.5],
   ['wicketgate', 3.2, 2.2, 0.62],
   ['critwall', 15.5, 2.6, 0.5],

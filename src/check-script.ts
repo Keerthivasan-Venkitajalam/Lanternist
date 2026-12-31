@@ -30,13 +30,13 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[], poster = f
     name = facts.product,
     ids = new Set([...facts.facts, ...facts.limits].map((x) => x.id));
   const said: { at: number; end: number; text: string; scene: string }[] = [];
-  if (total < (poster ? 40 : 25) || total > (poster ? 140 : 95))
+  if (total < (poster ? 40 : 25) || total > (poster ? 110 : 95))
     f.push(
       fault(
         'script',
         `The film is ${total.toFixed(0)} s long`,
         poster
-          ? '60 to 120 s. This is reckoned from the words, a real voice is often a little quicker, so up to 140 goes through. Fewer stops, or fewer sentences'
+          ? '50 to 90 s. This is reckoned from the words, a real voice may be a little quicker, so up to 110 goes through. Fewer stops, or fewer sentences'
           : '45 to 90 s. Take away the scene nobody would miss',
       ),
     );
@@ -182,6 +182,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[], poster = f
       ),
     );
   const jobs = new Set(s.scenes.map((x) => x.job));
+  // A film of posters stays in its story. What else the project can do stands on its page.
   for (const [j, why] of [
     ['open', 'a first picture without the product'],
     ['break', 'the moment something believed turns out wrong'],
@@ -189,7 +190,8 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[], poster = f
     ['proof', 'the real thing: real output, real pixels, real data'],
     ['return', 'the first picture again, changed'],
   ] as const)
-    if (!jobs.has(j) && !(j === 'break' && jobs.has('turn'))) f.push(fault('script', `No scene has the job "${j}"`, `It is ${why}`));
+    if (!jobs.has(j) && !(j === 'break' && jobs.has('turn')) && !(poster && j === 'whole'))
+      f.push(fault('script', `No scene has the job "${j}"`, `It is ${why}`));
   const part = (j: string) => s.scenes.reduce((a, x, i) => a + (x.job === j || (j === 'proof' && x.proof) ? scenes[i]!.seconds : 0), 0) / total;
   if (part('proof') < 0.15)
     f.push(
@@ -197,7 +199,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[], poster = f
         'script',
         `The real thing is on screen for ${Math.round(part('proof') * 100)} % of the film`,
         poster
-          ? 'At least 20 %: show it in one more scene, with "counter", "under", or "points" with "code", or let such a scene last longer'
+          ? 'At least 20 %: show it in one more scene, with "counter", "under", "planks", or "points" with "code", or let such a scene last longer'
           : 'At least 20 %: mark scenes that show it with "proof": true',
       ),
     );
@@ -246,12 +248,12 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[], poster = f
     );
   const at = (j: string) => s.scenes.findIndex((x) => x.job === j);
   const mid = s.scenes.filter((x) => x.job === 'part');
-  if (mid.length > (poster ? 8 : 4))
+  if (mid.length > (poster ? 5 : 4))
     f.push(
       fault(
         'script',
         `${mid.length} scenes with the job "part"`,
-        `Three, ${poster ? 'eight' : 'four'} at most. Put together what belongs together, and leave out what is only true`,
+        `Three, ${poster ? 'five' : 'four'} at most. Put together what belongs together, and leave out what is only true`,
       ),
     );
   const whole = s.scenes.filter((x) => x.job === 'whole'),
@@ -268,7 +270,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[], poster = f
     // What the story has shown already does not have to be said again in a list.
     const told = new Set(s.scenes.flatMap((x) => x.says.flatMap((p) => p.fact ?? []))),
       left = facts.whole.can.filter((i) => !told.has(i));
-    if (left.length > facts.whole.can.length * 0.25)
+    if (!poster && left.length > facts.whole.can.length * 0.25)
       f.push(
         fault(
           'script',
@@ -290,7 +292,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[], poster = f
       );
     // The second half of a film is where the list used to be. After everything has been named, only the last page is left to show.
     const behind = s.scenes.length - 2 - s.scenes.findLastIndex((x) => x.job === 'whole');
-    if (behind > (poster ? 3 : 1))
+    if (behind > (poster ? 2 : 1))
       f.push(
         fault(
           'script',

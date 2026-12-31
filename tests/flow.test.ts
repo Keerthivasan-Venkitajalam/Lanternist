@@ -179,11 +179,14 @@ describe('a film from beginning to end', () => {
         advert: 'none',
         untrue: 'none',
         by: 'myself',
-        weakest: ids.slice(0, 3).map((scene) => ({ scene, why: 'too far away', change: 'move the camera closer to the button' })),
+        weakest: ids.slice(0, 3).map((scene) => ({ scene, why: 'the light is flat', change: 'move the camera closer to the button' })),
       };
+      const old = { ...weak, weakest: weak.weakest.map((w) => ({ ...w, why: 'too far away' })) };
+      expect((await flow.submit(dir, old)).text).toContain('word for word');
       expect((await flow.submit(dir, weak)).text).toContain('go back to the bench');
       f.write('state.json', { ...loadState(f), step: 'review' });
-      expect((await flow.submit(dir, { ...weak, good_enough: 'the bell reads well at every size' })).text).toContain('Everything is approved');
+      const last = weak.weakest.map((w) => ({ ...w, why: 'a little slow' }));
+      expect((await flow.submit(dir, { ...weak, weakest: last, good_enough: 'the bell reads well at every size' })).text).toContain('Everything is approved');
       expect(flow.why(f)).toContain('Weak places that are left');
       const page = readFileSync(join(dir, 'film/board.html'), 'utf8');
       expect(page).toContain('build/draft.mp4');

@@ -92,6 +92,7 @@ export function tidy(data: Data): Data {
   }
   return d;
 }
+const TRUE = /^\W*(none|no|nothing)\b/i;
 const facts = (f: Film) => f.read<Facts>('facts.json'),
   concepts = (f: Film) => f.read<{ concepts: Concept[] }>('concepts.json').concepts,
   chosen = (f: Film, s: State) => concepts(f).find((c) => c.id === s.concept)!;
@@ -198,7 +199,13 @@ export async function judge(film: Film, shots: Picture[], where: string, flat: b
           ),
         );
       // The last page is the one that stays on the screen. Nothing may touch its words.
-      if (!meant && (b.over ?? 0) <= 0.02 && (b.near ?? 0) > 0.012 && film.scenes().at(-1)?.id === s.info.scene && s.info.t > film.length() - 3)
+      if (
+        !meant &&
+        (b.over ?? 0) <= 0.02 &&
+        (b.near ?? 0) > 0.012 &&
+        film.scenes().at(-1)?.id === s.info.scene &&
+        s.info.t > film.scenes().reduce((a, x) => Math.max(a, x.start + x.seconds), 0) - 3
+      )
         once(
           `n${b.text}`,
           fault(
@@ -1577,7 +1584,10 @@ async function sound(film: Film, s: State, data: Data): Promise<Answer> {
     const file = voice === 'computer' ? undefined : isAbsolute(voice) ? voice : resolve(film.project, voice);
     try {
       const v = await layVoice(film, file);
-      said = `The voice is ${v.how}. ${v.phrases.length} phrases, the last ends at ${v.phrases.at(-1)?.end.toFixed(1)} s of ${film.length().toFixed(1)} s.`;
+      said = `The voice is ${v.how}. ${v.phrases.length} phrases, the last ends at ${v.phrases.at(-1)?.end.toFixed(1)} s of ${film
+        .scenes()
+        .reduce((a, x) => Math.max(a, x.start + x.seconds), 0)
+        .toFixed(1)} s.`;
       if (file) {
         mkdirSync(film.path('voice'), { recursive: true });
         const to = film.path('voice', file.split(/[\\/]/).pop()!);
@@ -1619,9 +1629,18 @@ function review(film: Film, s: State, data: Data): Answer {
   const ids = film.script.scenes.map((x) => x.id),
     odd = p.data.weakest.find((w) => !ids.includes(w.scene));
   if (odd) return refuse(`There is no scene "${odd.scene}". There are: ${ids.join(', ')}`);
+  // The last review ends up in WHY.md. What was put right since does not belong there.
+  const before = `research/review-${s.tries.review ?? 0}.json`,
+    old = film.has(before) ? film.read<{ weakest: { scene: string; why: string }[]; untrue: string }>(before) : undefined,
+    // After something untrue nothing went back to the bench, so the weak places may still be the same.
+    same = old && TRUE.test(old.untrue) && p.data.weakest.find((x) => old.weakest.some((w) => w.scene === x.scene && w.why === x.why));
+  if (same && s.reviewed !== s.draft)
+    return refuse(
+      `"${same.scene}" is called weak for the same reason, word for word, as in the last review. Look at the new draft and say what is weak in it now.`,
+    );
   film.write(`research/review-${(s.tries.review ?? 0) + 1}.json`, p.data);
   s.tries.review = (s.tries.review ?? 0) + 1;
-  if (!/^\W*(none|no|nothing)\b/i.test(p.data.untrue)) {
+  if (!TRUE.test(p.data.untrue)) {
     s.weakest = { ...s.weakest };
     return refuse(
       `Something untrue must go before anything else: ${p.data.untrue}\nCorrect it in the script, the world or the shot, make a new draft, and review that one. "untrue" is about the draft you just saw: if it is right there already, write "none".`,
@@ -1682,6 +1701,9 @@ export async function look(project: string, at: { seconds?: number[]; scene?: st
     scenes = film.scenes().filter((x) => !missing.includes(x.id)),
     one = scenes.find((x) => x.id === at.scene);
   if (at.scene && !one) return refuse(`There is no picture of "${at.scene}" yet. There are: ${scenes.map((x) => x.id).join(', ')}`);
+  const end = one ? one.seconds : film.scenes().reduce((a, x) => Math.max(a, x.start + x.seconds), 0),
+    late = at.film ? undefined : at.seconds?.find((t) => t > end + 0.05 || t < 0);
+  if (late !== undefined) return refuse(`Second ${late} does not exist: ${one ? `"${one.id}"` : 'the film'} is ${end.toFixed(1)} s long.`);
   const times = at.film
     ? scenes.flatMap((x) => (x.seconds > 7 ? [0.3, 0.75] : [0.6]).map((k) => x.start + x.seconds * k)).slice(0, 24)
     : one
@@ -1792,6 +1814,8 @@ export async function render(project: string, which?: 'draft' | 'final'): Promis
   if (r.failed) return r;
   const again = r.text;
   mkdirSync(film.path('build'), { recursive: true });
+  // The film opens a browser of its own. The one for the pictures holds almost a gigabyte and would only wait.
+  await closeStage();
   const c = spawn(process.execPath, [join(home, 'cli.mjs'), 'film', film.project, quality], { detached: true, stdio: 'ignore', windowsHide: true });
   c.unref();
   writeFileSync(
@@ -1799,7 +1823,12 @@ export async function render(project: string, which?: 'draft' | 'final'): Promis
     JSON.stringify({ state: 'working', what: 'starting', share: 0, started: Date.now(), pid: c.pid ?? 0, quality, print: print(film) } satisfies Job),
   );
   return ok(
-    `Filming began, ${film.length().toFixed(0)} s of film.${again} Ask status. ${quality === 'draft' ? 'A draft takes a minute or two on a computer with a graphics card.' : 'The final film can take from ten minutes to an hour, and status tells how long. It goes on by itself, also when this conversation ends.'}`,
+    `Filming began, ${film
+      .scenes()
+      .reduce((a, x) => Math.max(a, x.start + x.seconds), 0)
+      .toFixed(
+        0,
+      )} s of film.${again} Ask status. ${quality === 'draft' ? 'A draft takes a minute or two on a computer with a graphics card.' : 'The final film can take from ten minutes to an hour, and status tells how long. It goes on by itself, also when this conversation ends.'}`,
   );
 }
 /** The work itself, in its own process. */
@@ -1862,7 +1891,7 @@ export async function filming(project: string, quality: 'draft' | 'final', say: 
         '-b:a',
         '128k',
         '-t',
-        String(film.length()),
+        String(film.scenes().reduce((a, x) => Math.max(a, x.start + x.seconds), 0)),
         out0,
       ]);
       out = [out0];
@@ -1975,7 +2004,10 @@ export function why(film: Film): string {
     order = fair.length ? rank(known, fair) : known.map((id) => ({ id }));
   return `# Why this film looks the way it does
 
-**${sc.title}**, ${film.length().toFixed(0)} seconds, ${l.aspect}. The product is ${f.product}: ${f.address}
+**${sc.title}**, ${film
+    .scenes()
+    .reduce((a, x) => Math.max(a, x.start + x.seconds), 0)
+    .toFixed(0)} seconds, ${l.aspect}. The product is ${f.product}: ${f.address}
 
 ## The idea
 ${c.sentence}

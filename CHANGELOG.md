@@ -15,10 +15,12 @@
 - The cards say how many letters fit into each field. `change` says what stayed as it was. A wish or `"hand": "free"` that comes after `start` still counts.
 - The world of a film of posters has the same tools as its scenes, and every picture of one's own counts as a kind of its own.
 - `photograph` takes `index.html#/a-place`.
+- One picture stays through a film, and the others are few. Until now the engine asked for many. [Round 28](docs/blind-28/README.md) shows why that was wrong.
 - `queue`: a row of real things, each as long as its real number, that jams, is read, and is sorted. It comes from the film that beat ours in [round 27](docs/blind-27/README.md).
 - `planks`: a wall of real lines of a file with one of them wrong or missing, that is found and put right. It comes from the film that beat ours in [round 26](docs/blind-26/README.md).
 - Text on the thing that travels fills its card.
 - What stopped because the disk was full goes on by itself when there is room. `render` needs no quality any more.
+- The browser for the pictures is closed before a film is made, which leaves almost a gigabyte more for it.
 - Filming takes about a third of the memory for the encoder. When the disk is full, the message says so and what to do.
 
 ## 0.1.0

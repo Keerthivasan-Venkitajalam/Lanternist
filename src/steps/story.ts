@@ -53,7 +53,7 @@ export const RouteSchema = z.object({
   why: z.string().min(12),
   stops: z
     .array(z.object({ picture: z.string().min(3), means: z.string().min(3) }))
-    .min(4)
+    .min(3)
     .describe('Each thing on the way, and the real part of the project it stands for'),
   breaks: z.string().min(8).describe('Where the comparison stops being true'),
   aspect: z.enum(['16:9', '4:5']),
@@ -385,7 +385,7 @@ export const PICTURES: Record<string, Ready> = {
   },
   planks: {
     says: 'ONE THING WITH A FAULT IN IT, SEEN. A wall as high as a house, and every plank is a real line of a file, a page, a letter. "line" is the plank that is wrong; with "gap": true a plank is missing before it. The same wall may come back: "state" is "wrong" (at sentence 2 what the wall should hold runs out there, "loses" says what), "found" (a light goes down the lines and stops at sentence 2), "mended" (at sentence 2 the plank "fix" slides in, nothing runs any more, the traveller goes on). Give code, line, gap and fix once, the later scenes take them over. For everything that reads, checks or repairs something: code, contracts, forms, settings, documents.',
-    like: '{ "state": "wrong|found|mended", "code": "real lines\\\\nof a file\\\\n…", "line": 3, "gap": true, "fix": "the line that belongs there", "loses": "THE HOUR", "note": { "head": "TT-07", "text": "no time zone" }, "on": 2 }',
+    like: '{ "state": "wrong|found|mended", "code": "from: Bern\\nto: Lisbon\\nleaves: 21:40\\narrives: 09:15", "line": 4, "gap": true, "fix": "zone: Europe/Zurich", "loses": "THE HOUR", "note": { "head": "TT-07", "text": "no time zone" }, "on": 2 }',
     data: z.object({
       state: z.enum(['wrong', 'found', 'mended']),
       code: z
@@ -414,6 +414,7 @@ export const PICTURES: Record<string, Ready> = {
       if (d.state === 'found') return [cue(0.5, 'whoosh', 0.35, { long: Math.max(0.6, t - 0.5) }), cue(t + 0.1, 'bell', 0.7)];
       return [cue(t + 0.1, 'whoosh', 0.6, { long: 0.7 }), cue(t + 0.72, 'thud', 1), cue(t + 1.3, 'chime', 0.6)];
     },
+    real: () => true,
     sees: (d) =>
       `A wall whose planks are real lines${d.gap ? ', and one is missing' : ''}: ${d.state === 'wrong' ? 'what it should hold runs out' : d.state === 'found' ? 'a light goes down the lines and stops at the fault' : 'the right line slides in and it holds'}`,
   },
@@ -491,7 +492,7 @@ export const PICTURES: Record<string, Ready> = {
     sees: (d) => `A round town from above cut into ${(d.names as string[]).length} parts; a beam falls on "${(d.names as string[])[num(d.lit, 1) - 1]}"`,
   },
   points: {
-    says: 'One line becomes many: the points are set at sentence 2 and the lines run on in their colours to 2 to 7 signs; at sentence 3 everything drives off. "code" is the real order that does it. For "one input, many results". The best picture for the scene "whole" or the turn.',
+    says: 'One line becomes many: 2 to 7 signs stand at the ends, the points are set at sentence 2 and the lines light up in their colours; at sentence 3 everything drives off. "code" is the real order that does it. For "one input, many results". The best picture for the scene "whole" or the turn.',
     like: '{ "ways": [{ "name": "PDF", "line": "for people" }, …], "code": "npx tool build in.json" }',
     data: z.object({ ways: z.array(named(13, 20)).min(2).max(7), code: maybe(z.string().max(420)), ...on, go_on: maybe(z.number().int().min(2).max(8)), sky }),
     needs: (d, b) =>
@@ -504,7 +505,7 @@ export const PICTURES: Record<string, Ready> = {
         ...(d.code ? [cue(0.5, 'key', 0.35, { times: 12, every: 0.08 })] : []),
         cue(t, 'switch', 0.9),
         cue(t + 0.3, 'metal', 0.9, { pitch: 0.6 }),
-        cue(t + 0.6, 'tick', 0.6, { times: n, every: 0.14 }),
+        cue(0.3, 'tick', 0.5, { times: n, every: 0.14 }),
         ...leaves(b.journey, go, 0.7),
       ];
     },
@@ -623,9 +624,9 @@ export const PICTURES: Record<string, Ready> = {
     sees: () => 'It leaves along its way into the sun under fireworks, and the name stands large above it',
   },
   own: {
-    says: 'A picture of your own, in film/shots/<id>.mjs (guide "own").',
-    like: '{ }',
-    data: z.looseObject({}),
+    says: 'A picture of your own, in film/shots/<id>.mjs (guide "own"). "place": one word for where it happens; pictures with the same place are one picture that goes on.',
+    like: '{ "place": "orchard" }',
+    data: z.looseObject({ place: maybe(z.string().max(30)) }),
     needs: (_, b) => Math.max(4, b.said(b.n) + 1.2),
     sounds: () => [],
     sees: () => '',
@@ -909,6 +910,64 @@ export function bring(film: Film, s: Story): Fault[] {
   }
   return f;
 }
+/** Pictures that are lists. One of them is enough for a film. */
+const LISTS = ['points', 'checks', 'pass', 'wall'],
+  // These may come back as often as the story needs them. A great thing or a journey that comes back says nothing new.
+  STAYS = ['queue', 'planks', 'gate', 'compare', 'city', 'board', 'counter', 'under', 'clock', 'load'],
+  placeOf = (x: Told) => (x.picture === 'own' ? `own ${(x.with as Data).place ?? x.id}` : x.picture);
+/** The picture the film stays in: the one that is there most often. */
+export function homeOf(s: Story) {
+  const n = new Map<string, number>();
+  for (const x of s.scenes) if (x.picture === 'own' || STAYS.includes(x.picture)) n.set(placeOf(x), (n.get(placeOf(x)) ?? 0) + 1);
+  const [name, times] = [...n].sort((a, b) => b[1] - a[1])[0] ?? ['', 0];
+  return { name, times, last: s.scenes.findLastIndex((x) => placeOf(x) === name) };
+}
+export function checkHome(s: Story): Fault[] {
+  const f: Fault[] = [],
+    home = homeOf(s),
+    way = s.scenes.filter((x) => x.picture !== 'depart'),
+    side = way.filter((x) => placeOf(x) !== home.name),
+    places = new Set(side.map(placeOf)),
+    lists = way.filter((x) => LISTS.includes(x.picture)),
+    after = way.slice(home.last + 1);
+  if (home.times < 3 || home.times < way.length * 0.4)
+    f.push(
+      fault(
+        'script',
+        home.times < 2 ? 'Every scene is another picture' : `The film comes back to "${home.name}" only ${home.times} times in ${way.length} scenes`,
+        `One picture of the problem has to stay: at least three scenes and 40 % of them, first as it is today, then with the project at work, then what came of it. "queue" and "planks" are made for it, and ${STAYS.slice(
+          2,
+        )
+          .map((x) => `"${x}"`)
+          .join(', ')} may come back with other data. Pictures of your own belong together when they have the same "place"`,
+      ),
+    );
+  if (places.size > 4)
+    f.push(
+      fault(
+        'script',
+        `${places.size} other pictures beside the one that stays: ${[...places].join(', ')}`,
+        'Four at most. Every new picture makes the viewer begin again. All four judges of our best film named that its worst fault: "a parade of charts, train and road forks"',
+      ),
+    );
+  if (lists.length > 1)
+    f.push(
+      fault(
+        'script',
+        `${lists.length} lists: ${lists.map((x) => `${x.id} (${x.picture})`).join(', ')}`,
+        'One at most. Choose the one that matters, leave the other out',
+      ),
+    );
+  if (home.times >= 3 && after.length > 2)
+    f.push(
+      fault(
+        'script',
+        `${after.length} more scenes come after "${home.name}" was seen for the last time: ${after.map((x) => x.id).join(', ')}`,
+        'Two at most, then the end. When the problem is solved the story is over. What still has to be told belongs before that, or takes place in the picture that stays',
+      ),
+    );
+  return f;
+}
 export function checkStory(film: Film, s: Story, facts: Facts, free: boolean): Fault[] {
   const f: Fault[] = [],
     all = [...facts.facts, ...facts.limits],
@@ -920,6 +979,7 @@ export function checkStory(film: Film, s: Story, facts: Facts, free: boolean): F
     ]),
     files = [...new Set(all.map((x) => x.file))].map((x) => inProject(film.project, x) ?? '').join('\n'),
     seen = new Map<string, string>(),
+    home = homeOf(s),
     count: Record<string, number> = {};
   s.scenes.forEach((x, i) => {
     const d = x.with as Data;
@@ -983,11 +1043,20 @@ export function checkStory(film: Film, s: Story, facts: Facts, free: boolean): F
         ? `giant ${d.thing}`
         : x.picture === 'city'
           ? `city ${d.link ? 'link' : 'bars'}`
-          : x.picture === 'queue'
-            ? `queue ${d.state}`
+          : x.picture === 'queue' || x.picture === 'planks'
+            ? `${x.picture} ${d.state}`
             : x.picture;
-    if (seen.has(key) && x.picture !== 'own')
-      f.push(fault(x.id, `"${key}" is in the film twice, also in "${seen.get(key)}"`, 'Every stop is a new picture. Another one, or put the two together'));
+    const stays = x.picture === home.name && !['queue', 'planks'].includes(x.picture);
+    if (seen.has(key) && x.picture !== 'own' && !stays)
+      f.push(
+        fault(
+          x.id,
+          `"${key}" is in the film twice, also in "${seen.get(key)}"`,
+          'Only the picture the film stays in comes back. Another one, or put the two together',
+        ),
+      );
+    if (stays && s.scenes.some((q, k) => k < i && q.picture === x.picture && JSON.stringify(q.with) === JSON.stringify(x.with)))
+      f.push(fault(x.id, `"${x.picture}" comes back with the same data`, 'Something has changed since the last time. Show that'));
     seen.set(key, x.id);
     if (i && s.scenes[i - 1]!.picture === 'giant' && s.scenes[i - 2]?.picture === 'giant' && s.scenes[i - 3]?.picture === 'giant' && x.picture === 'giant')
       f.push(fault(x.id, 'Four great things in a row', 'Put another kind of picture between them'));
@@ -1042,9 +1111,7 @@ export function checkStory(film: Film, s: Story, facts: Facts, free: boolean): F
         'Four at most. They are the easiest picture and they look alike: a gate, a board, a city, a scale of two numbers, a real window say more',
       ),
     );
-  // Every picture of one's own is a kind of its own.
-  const kinds = Object.keys(count).filter((k) => k !== 'depart' && k !== 'own').length + (count.own ?? 0);
-  if (kinds < 5) f.push(fault('script', `Only ${kinds} kinds of pictures besides the end`, 'At least five'));
+  f.push(...checkHome(s));
   const shows = s.scenes.filter((x) => ['counter', 'under', 'own', 'planks'].includes(x.picture) || (x.with as Data).code);
   if (!shows.length)
     f.push(

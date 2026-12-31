@@ -82,26 +82,21 @@ const STORY = {
       link: 'so somebody has to count what was meant',
     },
     {
-      id: 'under',
+      id: 'hole',
       job: 'turn',
-      picture: 'under',
-      with: { below: 'if (now - last < GAP) return count;\nlast = now;\nreturn ++count;' },
-      title: 'THE RULE',
-      line: 'Closer than 80 ms is one press',
-      says: ['Above, it is only a bell.', { text: 'Below, a signal that comes too soon is not new: the metal still shakes.', fact: 'gap' }],
+      picture: 'planks',
+      with: {
+        state: 'wrong',
+        code: 'export function ring(now) {\n  last = now;\n  return ++count;\n}',
+        line: 2,
+        gap: true,
+        fix: '  if (now - last < GAP) return count;',
+        loses: 'RINGS',
+      },
+      title: 'NO GAP',
+      line: 'Every signal counts',
+      says: ['Without a rule it counts what it hears.', { text: 'So a signal that comes too soon is counted, though the metal still shakes.', fact: 'gap' }],
       link: 'so it looks at the time between two signals',
-    },
-    {
-      id: 'lines',
-      job: 'part',
-      picture: 'points',
-      with: { ways: ['ONE PRESS', 'ONE STROKE', 'ONE RING'], code: 'npm install dingdong' },
-      says: [
-        { text: 'One line brings it in.', fact: 'one' },
-        'Then every press goes its own way.',
-        { text: 'Each one ends as a single ring in the books.', fact: 'one' },
-      ],
-      link: 'so the rule is one line to add',
     },
     {
       id: 'board',
@@ -113,17 +108,27 @@ const STORY = {
       link: 'but does it hold for a whole day',
     },
     {
-      id: 'wall',
-      job: 'whole',
-      picture: 'wall',
-      with: {},
-      title: 'ONE STROKE',
-      line: 'for each press',
+      id: 'found',
+      job: 'part',
+      picture: 'planks',
+      with: { state: 'found' },
+      title: 'HERE',
+      line: 'Nobody asks how long ago',
+      says: ['The place is easy to see.', { text: 'Nobody asks how long ago the last one was.', fact: 'one' }],
+      link: 'so the hole has a place',
+    },
+    {
+      id: 'mended',
+      job: 'part',
+      picture: 'planks',
+      with: { state: 'mended' },
+      title: 'ONE LINE',
+      line: 'Closer than 80 ms is one press',
       says: [
-        { text: 'It waits a moment before it believes the next one.', fact: 'gap' },
-        { text: 'One press, one stroke, one ring.', fact: 'one' },
+        { text: 'One line goes in.', fact: 'one' },
+        { text: 'Now each press ends as a single ring in the books.', fact: 'one' },
       ],
-      link: 'so everything stands on one wall',
+      link: 'so one line is enough',
     },
     {
       id: 'leave',
@@ -210,10 +215,10 @@ describe('a film of posters from beginning to end', () => {
     expect(b.failed, b.text).toBeFalsy();
     expect(b.text).toContain('Step 3 of 6');
   });
-  it('refuses a number without a source, a picture twice and an end in the middle', async () => {
+  it('refuses a number without a source, a picture twice and a list of comparisons', async () => {
     const s = structuredClone(STORY) as { scenes: { with: Record<string, unknown>; picture: string; line?: string }[] };
-    s.scenes[5]!.with = { heading: 'ONE DAY', rows: ['14 SIGNALS', '977 GUESTS', '1 RING'] };
-    s.scenes[3] = { ...s.scenes[3]!, picture: 'gate', with: { sign: 'AGAIN' } };
+    s.scenes[4]!.with = { heading: 'ONE DAY', rows: ['14 SIGNALS', '977 GUESTS', '1 RING'] };
+    s.scenes[2] = { ...s.scenes[2]!, picture: 'gate', with: { sign: 'AGAIN' } };
     const a = await flow.submit(dir, s);
     expect(a.failed).toBe(true);
     expect(a.text).toContain('977');

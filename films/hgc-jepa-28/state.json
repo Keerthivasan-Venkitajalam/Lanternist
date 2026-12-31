@@ -1,0 +1,263 @@
+{
+  "film": "hgcjepa",
+  "seed": 1087811452,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "look": 1,
+    "script": 0,
+    "review": 2,
+    "seen-mountain": 0,
+    "seen-second": 0,
+    "seen-whole": 0
+  },
+  "takes": {
+    "row": [
+      {
+        "n": 1,
+        "hash": "857338d9dd3b-zawuck",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "7797a838aee6-zawuck",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "4c83a61c225c-zawuck",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "b06c9edf63bd-zawuck",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "e132ed2e6bae-zawuck",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "sign": [
+      {
+        "n": 1,
+        "hash": "4df08538f370-1dh4te3",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "c2e0cda2b236-1dh4te3",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "3e4cd0aef105-1dh4te3",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "5f011474c615-1dh4te3",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "3516086b7433-1dh4te3",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "hill": [
+      {
+        "n": 1,
+        "hash": "f3950c5be66f-1owtrn6",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b71f76b114e3-1owtrn6",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "8028cca98761-1owtrn6",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "08cd3e8ef7d5-1owtrn6",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "order": [
+      {
+        "n": 1,
+        "hash": "b2f97d6b53c4-szc6bu",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "4a78d86a52e2-szc6bu",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "99a12c04ee3f-szc6bu",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "4ded7df12a01-szc6bu",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "second": [
+      {
+        "n": 1,
+        "hash": "2e8d613c5a02-mfvq03",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "page": [
+      {
+        "n": 1,
+        "hash": "f91654cee902-1l66rmq",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "f91654cee902-x2yft9",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "repair": [
+      {
+        "n": 1,
+        "hash": "a1084a613c51-sakctz",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "0d3144feb8be-sakctz",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "72cd89054fe4-sakctz",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "2c63d61c0ab3-sakctz",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "b884b61d44b2-sakctz",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "mountain": [
+      {
+        "n": 1,
+        "hash": "e21e376d76c9-r40h52",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "checks": [
+      {
+        "n": 1,
+        "hash": "f91654cee902-17ln9g5",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "f91654cee902-yzj3f3",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "limit": [
+      {
+        "n": 1,
+        "hash": "f91654cee902-i0borw",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "f91654cee902-149ejr1",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "f91654cee902-nvfr1r",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "page": "f91654cee902-x2yft9",
+    "checks": "f91654cee902-17ln9g5",
+    "limit": "f91654cee902-149ejr1",
+    "end": "f91654cee902-nvfr1r",
+    "row": "e132ed2e6bae-zawuck",
+    "sign": "3516086b7433-1dh4te3",
+    "hill": "08cd3e8ef7d5-1owtrn6",
+    "order": "4ded7df12a01-szc6bu",
+    "repair": "b884b61d44b2-sakctz",
+    "second": "2e8d613c5a02-mfvq03",
+    "mountain": "e21e376d76c9-r40h52",
+    "whole": "f91654cee902-yzj3f3"
+  },
+  "results": [],
+  "let": [],
+  "kind": "poster",
+  "hand": "free",
+  "concept": "eleventh",
+  "draft": "4d02d0bf7452",
+  "weakest": {
+    "mountain": "The first hill stands still for a whole sentence → Let it grow through the sentence",
+    "second": "The board of lamps is seen too short before the real page comes → Arrive earlier and hold it",
+    "whole": "The signs are small and the road is empty at first → Leave it, it is the only scene that shows the five uses together"
+  },
+  "reviewed": "4d02d0bf7452",
+  "known": [
+    "mountain: The first hill stands still for a whole sentence",
+    "second: The board of lamps is seen too short before the real page comes",
+    "whole: The signs are small and the road is empty at first"
+  ]
+}

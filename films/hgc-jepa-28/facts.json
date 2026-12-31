@@ -1,0 +1,215 @@
+{
+  "product": "H-GC-JEPA",
+  "address": "keerthivasan-venkitajalam.github.io/hgc-jepa",
+  "mechanism": {
+    "input": "A program that gives the wrong answer, and what it should give",
+    "decision": "For every small change that is possible, the network guesses how the changed program would run, without running it. The change whose guessed run lies nearest to the wanted run is tried first.",
+    "at": "hgcjepa/web/engine.js:62",
+    "output": "All possible changes in order, best guess first",
+    "usual": "Change something, run it, see that it is still wrong, change something else",
+    "surprise": "The order is made before anything runs: in the case of the trees the second try of 75 is right, and it is the change the author made",
+    "verb": "imagine"
+  },
+  "whole": {
+    "now": "Whoever repairs a program, by hand or with a coding agent, pays for every wrong try with a run. The project measured it on 833 mistakes people really made",
+    "does": "Give it a small wrong program: it imagines how every possible change would run, and tries the best guess first",
+    "main": "imagine",
+    "trust": "plan",
+    "start": "pip install hgcjepa",
+    "can": [
+      "imagine",
+      "crash",
+      "write",
+      "html",
+      "both",
+      "offline",
+      "race"
+    ]
+  },
+  "facts": [
+    {
+      "id": "imagine",
+      "says": "A neural network puts all changes in order by imagining how each new version would run",
+      "file": "hgcjepa/web/index.html",
+      "quote": "A neural network puts them in order by imagining how each new version would run."
+    },
+    {
+      "id": "trees",
+      "says": "The task: x trees in a row, a guard sees the tree in front and y to each side",
+      "file": "hgcjepa/web/tasks.js",
+      "quote": "x trees stand in a row. A guard sees the tree in front and y trees to each side. How many guards see them all?"
+    },
+    {
+      "id": "eleven",
+      "says": "f(10, 0), ten trees, should give 10 guards and gives 11",
+      "number": "11",
+      "file": "film/research/case.txt",
+      "quote": "f(10, 0) should give 10, gives 11"
+    },
+    {
+      "id": "changes",
+      "says": "There are 75 possible one-step changes, put in order without running one",
+      "number": "75",
+      "file": "film/research/case.txt",
+      "quote": "75 possible changes, put in order without running one"
+    },
+    {
+      "id": "two",
+      "says": "The second change the network tries works",
+      "number": "2",
+      "file": "film/research/case.txt",
+      "quote": "network: 2.0 tries until it works"
+    },
+    {
+      "id": "luck",
+      "says": "Blind luck needs 25 tries on average for the same program",
+      "number": "25",
+      "file": "film/research/case.txt",
+      "quote": "blind: 25.3 tries until it works"
+    },
+    {
+      "id": "sign",
+      "says": "The repair is one sign: while b < x instead of while b <= x",
+      "file": "film/research/case.txt",
+      "quote": "2. 3.71  while b < x:  4 of 4 right  WORKS"
+    },
+    {
+      "id": "real",
+      "says": "It was measured on 833 mistakes people really made, which one change repairs",
+      "number": "833",
+      "file": "README.md",
+      "quote": "833 real mistakes that one edit repairs"
+    },
+    {
+      "id": "pairs",
+      "says": "They come from 50,751 pairs of a wrong and an accepted contest program",
+      "number": "50,751",
+      "file": "README.md",
+      "quote": "From 50,751 pairs of a wrong and an accepted contest program"
+    },
+    {
+      "id": "both",
+      "says": "Together with an old trick, looking first at the lines that run when the answer is wrong, it is better than either alone",
+      "file": "hgcjepa/web/app.js",
+      "quote": "Using both is better than either."
+    },
+    {
+      "id": "ten",
+      "says": "Within ten tries both together repair 0.535 of the real mistakes",
+      "number": "0.535",
+      "file": "docs/real-bugs.md",
+      "quote": "| **Ochiai + model**, mean of four | 0.082 (0.064 to 0.103) | 0.308 (0.269 to 0.351) | 0.535 (0.479 to 0.597) | 0.790 (0.744 to 0.834) |"
+    },
+    {
+      "id": "plan",
+      "says": "The plan of the test was written down before any result",
+      "file": "README.md",
+      "quote": "The plan was committed before any result"
+    },
+    {
+      "id": "crash",
+      "says": "It also predicts whether a change will make the program crash",
+      "file": "README.md",
+      "quote": "can a probe trained on real execution embeddings tell, from the *prediction*, that an edit will make the program fail?"
+    },
+    {
+      "id": "write",
+      "says": "You can write your own program into the page",
+      "file": "README.md",
+      "quote": "You can also write your own program."
+    },
+    {
+      "id": "html",
+      "says": "It repairs a program file against a reference and writes a page that shows every step",
+      "file": "README.md",
+      "quote": "hgcjepa repair bug.py --reference good.py --html repair.html"
+    },
+    {
+      "id": "offline",
+      "says": "The page is one file, works offline and sends nothing",
+      "file": "README.md",
+      "quote": "The file works offline and its security policy blocks every network request."
+    },
+    {
+      "id": "race",
+      "says": "The page runs all 833 real mistakes, or 200 random programs, while you watch",
+      "number": "833",
+      "file": "README.md",
+      "quote": "a second panel runs all 833 real mistakes, or 200 random programs, while you watch"
+    },
+    {
+      "id": "install",
+      "says": "It is installed with pip",
+      "file": "README.md",
+      "quote": "`pip install hgcjepa` installs the library and the `hgcjepa` command"
+    },
+    {
+      "id": "old",
+      "says": "Within ten tries the old trick alone (Ochiai) repairs 0.433 of them",
+      "number": "0.433",
+      "file": "docs/real-bugs.md",
+      "quote": "| **Ochiai** (no learning) | 0.055 (0.048 to 0.064) | 0.247 (0.217 to 0.280) | 0.433 (0.389 to 0.483) | 0.686 (0.637 to 0.738) |"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "film/assets/found.png",
+      "shows": "The live page after the network has tried: 2 tries, blind luck 25, the second lamp is green"
+    },
+    {
+      "file": "film/assets/code@5x.png",
+      "shows": "The wrong program alone, seven lines, every part that can be changed underlined"
+    },
+    {
+      "file": "film/assets/line@5x.png",
+      "shows": "The one line everything turns on: while b <= x"
+    },
+    {
+      "file": "film/assets/calls@5x.png",
+      "shows": "The four calls: f(10, 0) should give 10 and gives 11"
+    },
+    {
+      "file": "film/assets/board@5x.png",
+      "shows": "The three counters: you 0, the network 2, blind luck on average 25"
+    },
+    {
+      "file": "film/assets/lamps@5x.png",
+      "shows": "The 75 lamps, one for each change, the second one green"
+    },
+    {
+      "file": "film/assets/verdict@5x.png",
+      "shows": "It took 2 tries. The author turned while b <= x into while b < x"
+    },
+    {
+      "file": "film/assets/race@3x.png",
+      "shows": "All 833 real mistakes run on the page: a chart and a table of four orders, both together highest"
+    }
+  ],
+  "limits": [
+    {
+      "id": "small",
+      "says": "Only small programs with whole numbers and two arguments, nothing here speaks for real repositories",
+      "file": "docs/real-bugs.md",
+      "quote": "Nothing here speaks for real repositories."
+    },
+    {
+      "id": "alone",
+      "says": "Alone the network is not better than the old trick that learns nothing",
+      "file": "docs/real-bugs.md",
+      "quote": "**Alone, the model is not better than Ochiai**, which learns nothing."
+    },
+    {
+      "id": "first",
+      "says": "Most first guesses are still wrong",
+      "file": "docs/real-bugs.md",
+      "quote": "Most first guesses are still wrong."
+    },
+    {
+      "id": "goal",
+      "says": "It sees the execution of the accepted program step by step, not only the expected outputs",
+      "file": "docs/real-bugs.md",
+      "quote": "The model sees the accepted program's execution step by step. Someone repairing a real bug has only the expected outputs."
+    }
+  ],
+  "scene": "Ten apple trees stand in a row, each with one guard under it. An eleventh guard walks along the row and finds no tree, because one sign in the program is wrong."
+}

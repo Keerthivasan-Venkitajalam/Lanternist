@@ -1,0 +1,623 @@
+{
+  "title": "The Eleventh Guard",
+  "bpm": 122,
+  "silent": "A small program sends eleven guards to ten trees because of one wrong sign. There are 75 possible changes. H-GC-JEPA imagines how each would run and tries the best guess first: the second try works. On 833 real mistakes it is best together with an old trick.",
+  "scenes": [
+    {
+      "id": "row",
+      "beats": 23,
+      "job": "open",
+      "sees": "",
+      "changes": "A picture of your own, in film/shots/<id>.mjs (guide \"own\").",
+      "says": [
+        {
+          "at": 0.9,
+          "text": "Ten apple trees stand in a row, and every tree gets one guard.",
+          "fact": [
+            "eleven"
+          ]
+        },
+        {
+          "at": 5.08,
+          "text": "Somebody wrote a small program to count the guards."
+        },
+        {
+          "at": 8.94,
+          "text": "It says eleven.",
+          "fact": [
+            "eleven"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "ELEVEN GUARDS",
+          "from": 0.3,
+          "to": 11.311475409836065,
+          "role": "title"
+        },
+        {
+          "text": "One of them has no tree",
+          "from": 0.45,
+          "to": 11.311475409836065,
+          "role": "line"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "sign",
+      "beats": 24,
+      "job": "break",
+      "link": "but the answer comes out of one line",
+      "sees": "",
+      "changes": "A picture of your own, in film/shots/<id>.mjs (guide \"own\").",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "The mistake is a single sign in a single line.",
+          "fact": [
+            "sign"
+          ]
+        },
+        {
+          "at": 3.18,
+          "text": "Keep sending while you have fewer than ten, or exactly ten.",
+          "fact": [
+            "eleven"
+          ]
+        },
+        {
+          "at": 7.14,
+          "text": "So after the tenth guard, the gate opens once more.",
+          "fact": [
+            "eleven"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "ONE TOO MANY",
+          "from": 0.3,
+          "to": 11.803278688524589,
+          "role": "title"
+        },
+        {
+          "text": "The equals sign lets him through",
+          "from": 0.45,
+          "to": 11.803278688524589,
+          "role": "line"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "hill",
+      "beats": 18,
+      "job": "break",
+      "link": "so one small thing has to change, but which",
+      "sees": "",
+      "changes": "A picture of your own, in film/shots/<id>.mjs (guide \"own\").",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "But there are seventy-five small changes you could make.",
+          "fact": [
+            "changes"
+          ]
+        },
+        {
+          "at": 3.5,
+          "text": "Go at it blind, and it takes twenty-five tries on average.",
+          "fact": [
+            "luck"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "WHICH ONE?",
+          "from": 0.3,
+          "to": 8.852459016393443,
+          "role": "title"
+        },
+        {
+          "text": "Every post is a change to try",
+          "from": 0.45,
+          "to": 8.852459016393443,
+          "role": "line"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "order",
+      "beats": 32,
+      "job": "name",
+      "link": "but somebody can look ahead",
+      "sees": "",
+      "changes": "A picture of your own, in film/shots/<id>.mjs (guide \"own\").",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "H-GC-JEPA takes a wrong program and imagines how every changed version would run.",
+          "say": "H, G C, Jeppa takes a wrong program and imagines how every changed version would run.",
+          "fact": [
+            "imagine"
+          ]
+        },
+        {
+          "at": 6.73,
+          "text": "The closer that comes to the right run, the shorter the post.",
+          "fact": [
+            "imagine"
+          ]
+        },
+        {
+          "at": 10.5,
+          "text": "So the best guess stands in front, and nothing has been run yet.",
+          "fact": [
+            "imagine"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "H-GC-JEPA",
+          "from": 0.3,
+          "to": 15.737704918032787,
+          "role": "title"
+        },
+        {
+          "text": "The shortest post goes first",
+          "from": 0.45,
+          "to": 15.737704918032787,
+          "role": "line"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "second",
+      "beats": 20,
+      "job": "turn",
+      "link": "so now they are run for real, best guess first",
+      "sees": "",
+      "changes": "A picture of your own, in film/shots/<id>.mjs (guide \"own\").",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Now they are run for real, in that order.",
+          "fact": [
+            "imagine"
+          ]
+        },
+        {
+          "at": 3.2,
+          "text": "Its best guess is wrong.",
+          "fact": [
+            "two"
+          ]
+        },
+        {
+          "at": 4.99,
+          "text": "The second one takes the equals sign away, and it works.",
+          "fact": [
+            "two"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "THE SECOND TRY",
+          "from": 0.3,
+          "to": 9.836065573770492,
+          "role": "title"
+        },
+        {
+          "text": "Less than. No longer equal.",
+          "from": 0.45,
+          "to": 9.836065573770492,
+          "role": "line"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "page",
+      "beats": 24,
+      "job": "proof",
+      "link": "so every post was a lamp on the real page",
+      "sees": "The real program at work behind the brass counter: lamps@5x.png, board@5x.png, verdict@5x.png",
+      "changes": "The real program behind the glass of a booking office: 1 to 6 pictures from film/assets, one after the other with your sentences",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "On the real page, every lamp is one of those changes.",
+          "fact": [
+            "imagine"
+          ]
+        },
+        {
+          "at": 4.03,
+          "text": "The network needed two tries, where luck needs twenty-five.",
+          "fact": [
+            "luck"
+          ]
+        },
+        {
+          "at": 7.95,
+          "text": "And it found the same change the author made."
+        }
+      ],
+      "words": [
+        {
+          "text": "THE REAL PAGE",
+          "from": 0.3,
+          "to": 11.803278688524589,
+          "role": "title"
+        },
+        {
+          "text": "Green is the change that works",
+          "from": 0.45,
+          "to": 11.803278688524589,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.4,
+          "sound": "metal",
+          "loud": 0.4,
+          "pitch": 3
+        },
+        {
+          "at": 4.03,
+          "sound": "clack",
+          "loud": 0.5
+        },
+        {
+          "at": 7.95,
+          "sound": "clack",
+          "loud": 0.5
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "repair",
+      "beats": 17,
+      "job": "turn",
+      "link": "so the sign in the gate is changed",
+      "sees": "",
+      "changes": "A picture of your own, in film/shots/<id>.mjs (guide \"own\").",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "So the equals sign goes, and after the tenth guard the gate stays shut.",
+          "fact": [
+            "eleven"
+          ]
+        },
+        {
+          "at": 5.3,
+          "text": "The eleventh can go home.",
+          "fact": [
+            "eleven"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "TEN GUARDS",
+          "from": 0.3,
+          "to": 8.360655737704917,
+          "role": "title"
+        },
+        {
+          "text": "The gate shuts in time",
+          "from": 0.45,
+          "to": 8.360655737704917,
+          "role": "line"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "mountain",
+      "beats": 36,
+      "job": "proof",
+      "link": "but one good case proves little",
+      "sees": "",
+      "changes": "A picture of your own, in film/shots/<id>.mjs (guide \"own\").",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "One good case proves little, so it was tried on 833 mistakes that people really made.",
+          "say": "One good case proves little, so it was tried on eight hundred and thirty-three mistakes that people really made.",
+          "fact": [
+            "real"
+          ]
+        },
+        {
+          "at": 6.84,
+          "text": "Alone it beats luck, but an old trick climbs higher.",
+          "fact": [
+            "alone"
+          ]
+        },
+        {
+          "at": 10.41,
+          "text": "That one looks at the lines that ran when the answer was wrong."
+        },
+        {
+          "at": 13.8,
+          "text": "Use both, and they get further than either.",
+          "fact": [
+            "both"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "BETTER TOGETHER",
+          "from": 0.3,
+          "to": 17.704918032786885,
+          "role": "title"
+        },
+        {
+          "text": "The higher, the more repaired",
+          "from": 0.45,
+          "to": 17.704918032786885,
+          "role": "line"
+        }
+      ],
+      "cues": []
+    },
+    {
+      "id": "checks",
+      "beats": 12,
+      "job": "proof",
+      "link": "so how it was tested matters",
+      "sees": "A hammer goes along the wheels and strikes each one: THE PLAN, REAL MISTAKES, RANDOM ONES, A WRONG GOAL",
+      "changes": "Somebody walks along and strikes one wheel after the other with a hammer, and it rings (on a ship or a plane: round windows, and each one lights up)",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "The plan for that test was written down before there was any result.",
+          "fact": [
+            "plan"
+          ]
+        }
+      ],
+      "words": [],
+      "cues": [
+        {
+          "at": 0.85,
+          "sound": "ring",
+          "loud": 0.8,
+          "pitch": 1
+        },
+        {
+          "at": 2.17,
+          "sound": "ring",
+          "loud": 0.8,
+          "pitch": 1.189207115002721
+        },
+        {
+          "at": 3.48,
+          "sound": "ring",
+          "loud": 0.8,
+          "pitch": 1.4983070768766815
+        },
+        {
+          "at": 4.8,
+          "sound": "ring",
+          "loud": 0.8,
+          "pitch": 1.5874010519681994
+        }
+      ]
+    },
+    {
+      "id": "whole",
+      "beats": 33,
+      "job": "whole",
+      "link": "so here is all it can do",
+      "sees": "The way splits: from one line run coloured lines to YOUR PROGRAM, 833 MISTAKES, CRASHES, A REPORT, OFFLINE, and one departs on each",
+      "changes": "One line becomes many: the points are set at sentence 2 and the lines run on in their colours to 2 to 7 signs; at sentence 3 everything drives off",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "You can write your own program into the page, and break it.",
+          "fact": [
+            "write"
+          ]
+        },
+        {
+          "at": 3.98,
+          "text": "Or watch it work through all 833.",
+          "say": "Or watch it work through all eight hundred and thirty-three.",
+          "fact": [
+            "race"
+          ]
+        },
+        {
+          "at": 7.22,
+          "text": "The same network can often tell that a change will crash,",
+          "fact": [
+            "crash"
+          ]
+        },
+        {
+          "at": 10.6,
+          "text": "write a report that shows every step,",
+          "fact": [
+            "html"
+          ]
+        },
+        {
+          "at": 12.98,
+          "text": "and it does all of it offline.",
+          "fact": [
+            "offline"
+          ]
+        }
+      ],
+      "words": [],
+      "cues": [
+        {
+          "at": 0.5,
+          "sound": "key",
+          "loud": 0.35,
+          "times": 12,
+          "every": 0.08
+        },
+        {
+          "at": 4.48,
+          "sound": "switch",
+          "loud": 0.9
+        },
+        {
+          "at": 4.78,
+          "sound": "metal",
+          "loud": 0.9,
+          "pitch": 0.6
+        },
+        {
+          "at": 5.08,
+          "sound": "tick",
+          "loud": 0.6,
+          "times": 5,
+          "every": 0.14
+        },
+        {
+          "at": 7.22,
+          "sound": "motor",
+          "loud": 0.7,
+          "long": 4.5,
+          "pitch": 1
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "limit",
+      "beats": 19,
+      "job": "part",
+      "link": "but it does not stop everywhere",
+      "sees": "Through a window BIG PROJECTS, TEXT, LISTS go by without a stop",
+      "changes": "From a window: 1 to 3 places go by where it does not stop",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "It only knows small programs with whole numbers, so big projects go by.",
+          "fact": [
+            "small"
+          ]
+        },
+        {
+          "at": 5.28,
+          "text": "And it has to see how the right program runs.",
+          "fact": [
+            "goal"
+          ]
+        }
+      ],
+      "words": [],
+      "cues": [
+        {
+          "at": 0,
+          "sound": "motor",
+          "loud": 0.48999999999999994,
+          "long": 9,
+          "pitch": 0.8
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "beats": 17,
+      "job": "return",
+      "link": "so the guard goes home",
+      "sees": "It leaves along its way into the sun under fireworks, and the name stands large above it",
+      "changes": "The end: it leaves with fireworks, and over it stand the name, one line, how to begin and the address",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "The guard goes home, and the next wrong program can be yours."
+        }
+      ],
+      "words": [
+        {
+          "text": "H-GC-JEPA",
+          "from": 0.4,
+          "to": 8.360655737704917,
+          "role": "title"
+        },
+        {
+          "text": "Imagines how each repair of a program would run",
+          "from": 0.4,
+          "to": 8.360655737704917,
+          "role": "line"
+        },
+        {
+          "text": "pip install hgcjepa",
+          "from": 0.4,
+          "to": 8.360655737704917,
+          "role": "code"
+        },
+        {
+          "text": "keerthivasan-venkitajalam.github.io/hgc-jepa",
+          "from": 0.4,
+          "to": 8.360655737704917,
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.2,
+          "sound": "motor",
+          "loud": 0.8,
+          "long": 4.5,
+          "pitch": 1
+        },
+        {
+          "at": 1.5,
+          "sound": "burst",
+          "loud": 0.8,
+          "pan": -0.4
+        },
+        {
+          "at": 2.2,
+          "sound": "burst",
+          "loud": 0.7200000000000001,
+          "pan": 0
+        },
+        {
+          "at": 3.1,
+          "sound": "burst",
+          "loud": 0.64,
+          "pan": 0.4
+        },
+        {
+          "at": 3.9,
+          "sound": "burst",
+          "loud": 0.56,
+          "pan": -0.4
+        },
+        {
+          "at": 4.6,
+          "sound": "burst",
+          "loud": 0.48000000000000004,
+          "pan": 0
+        },
+        {
+          "at": 5.5,
+          "sound": "burst",
+          "loud": 0.4,
+          "pan": 0.4
+        }
+      ]
+    }
+  ]
+}

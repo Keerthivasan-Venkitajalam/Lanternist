@@ -39,7 +39,11 @@ const say = async (work: () => flow.Answer | Promise<flow.Answer>) => {
       ...(a.failed && !seen ? { isError: true } : {}),
     };
   } catch (e) {
-    return { content: [{ type: 'text' as const, text: (e as Error).message }], isError: true };
+    const text = (e as Error).message;
+    return {
+      content: [{ type: 'text' as const, text: /ENOSPC/.test(text) ? 'The disk is full, so this could not be saved. Make room and send it again.' : text }],
+      isError: true,
+    };
   }
 };
 /** The folder that was named, or the one the agent works in. */

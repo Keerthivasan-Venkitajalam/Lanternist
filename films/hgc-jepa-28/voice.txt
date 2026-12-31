@@ -1,0 +1,43 @@
+Ten apple trees stand in a row, and every tree gets one guard.
+Somebody wrote a small program to count the guards.
+It says eleven.
+
+The mistake is a single sign in a single line.
+Keep sending while you have fewer than ten, or exactly ten.
+So after the tenth guard, the gate opens once more.
+
+But there are seventy-five small changes you could make.
+Go at it blind, and it takes twenty-five tries on average.
+
+H, G C, Jeppa takes a wrong program and imagines how every changed version would run.
+The closer that comes to the right run, the shorter the post.
+So the best guess stands in front, and nothing has been run yet.
+
+Now they are run for real, in that order.
+Its best guess is wrong.
+The second one takes the equals sign away, and it works.
+
+On the real page, every lamp is one of those changes.
+The network needed two tries, where luck needs twenty-five.
+And it found the same change the author made.
+
+So the equals sign goes, and after the tenth guard the gate stays shut.
+The eleventh can go home.
+
+One good case proves little, so it was tried on eight hundred and thirty-three mistakes that people really made.
+Alone it beats luck, but an old trick climbs higher.
+That one looks at the lines that ran when the answer was wrong.
+Use both, and they get further than either.
+
+The plan for that test was written down before there was any result.
+
+You can write your own program into the page, and break it.
+Or watch it work through all eight hundred and thirty-three.
+The same network can often tell that a change will crash,
+write a report that shows every step,
+and it does all of it offline.
+
+It only knows small programs with whole numbers, so big projects go by.
+And it has to see how the right program runs.
+
+The guard goes home, and the next wrong program can be yours.

@@ -1,0 +1,14 @@
+{
+  "picture": "pass",
+  "stops": [
+    {
+      "name": "BIG PROJECTS",
+      "line": "not yet"
+    },
+    {
+      "name": "TEXT, LISTS",
+      "line": "whole numbers only"
+    }
+  ],
+  "sky": "dusk"
+}

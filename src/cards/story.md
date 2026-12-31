@@ -1,18 +1,25 @@
 # Step 3 of 6. The film, stop by stop
 
-Write the whole film at once: 9 to 14 scenes, 60 to 120 seconds. For each scene you choose a ready picture, give it real data, and write what is said. The engine works out every second, every noise and the music. You give no times: "on": 2 means "when sentence 2 begins".
+Write the whole film at once: 7 to 11 scenes, 50 to 90 seconds. For each scene you choose a ready picture, give it real data, and write what is said. The engine works out every second, every noise and the music. You give no times: "on": 2 means "when sentence 2 begins".
+
+## One picture stays
+This comes before everything else. Choose ONE picture that IS the problem, and let the film happen in it: first as it is today, then with the project at work, then what came of it. At least three scenes and 40 % of them. Whoever watches without sound must SEE what goes wrong and SEE the project change it, in the same place, with the same things.
+
+- `queue`: many things that are treated alike and should not be. "jam", "read", "sort".
+- `planks`: one thing with a fault in it. "wrong", "found", "mended". Lines of a file, a chat, a form, a page.
+- `gate`, `compare`, `city`, `board`, `counter`, `under`, `clock`, `load` may also be the one that stays, with other data each time.
+
+A film of eight fine comparisons explains nothing: a scale, then an hourglass, then a fork in the road is a list with drawings. So there are four other pictures at most, one list at most (`points`, `checks`, `pass`, `wall`), and when the problem is solved the film is nearly over: two short scenes at most, then the end. Leave out what is only true. A viewer who remembers one thing beats one who has heard ten.
 
 ## The way of the story
 1. `open`: the traveller and the moment it matters. Nobody names the project.
-2. `break`: where it is stopped today, and what that costs. `queue` with "jam", `planks` with "wrong", `gate`, or `compare`. Show how many there are, not one.
+2. `break`: where it is stopped today, and what that costs. The picture that stays, for the first time. Show how many there are, not one.
 3. `name`: the project, by name, and in one breath of nine to twenty words what goes in, what is done with it, what comes out.
-4. `turn` and `part`: the same thing goes on, stop after stop. Each stop is ONE real demand or ability, with its real field, number or name. Three to six of them. This is the heart of the film: the main thing the project does gets a quarter of it at least.
-5. `whole`: everything it is good for, in one picture. `points` or `wall`.
-6. `proof`: the real program, and why it can be believed. `counter`, `checks`, `under`.
+4. `turn` and `part`: the project at work, in the picture that stays. Each scene is ONE real thing it does there, with its real field, number or name. Two to four of them. This is the heart of the film.
+5. `proof`: the real program, and why it can be believed. `counter` with its real window. Best in between, while the problem is still open.
+6. `whole`, only if there is something nobody would guess: everything it is good for, in one picture.
 7. `return`: `depart`.
-A thing it does not do may be said once, honestly, in passing (`pass`).
-
-**The thing itself has to be seen happening.** A film of eight fine comparisons explains nothing: a scale, then an hourglass, then an envelope is a list with drawings. Whoever watches without sound must SEE what goes wrong, with many of them, and SEE the project change it. So choose ONE picture of the problem and come back to it: first as it is today (`break`), then with the project at work (`turn`), then what came of it. Two pictures are made for that and may stand in the film up to three times. `queue`, for many things that are treated differently: "jam", "read", "sort". `planks`, for one thing with a fault in it: "wrong", "found", "mended". Where neither is true of your project, take `compare` or `gate` and let `city` with "bars" show before and after. Everything else in the film is a side road, so keep it short.
+A thing it does not do may be said once, honestly, in half a sentence.
 
 One number has one value. If the picture says 41, the voice does not say "about fifty". A number with a condition is said with it: "22 of 28" is another thing when the rules were learnt from those 28.
 
@@ -20,7 +27,7 @@ One number has one value. If the picture says 41, the voice does not say "about 
 A calm person who knows the thing and likes it. Short sentences, and now and then a longer one that joins two thoughts with "so", "but" or "because". The picture is what the sentence is about: a sentence about a coin has a coin, not a magnet. And it acts on it: say "It falls on the word nobody checked", not "The system validates fields". What is on the screen is not read aloud. No advertising, no "we", no exclamation marks. A small joke is welcome if it is true.
 
 ## Rules the engine checks
-Every number, in the voice and in the pictures, stands in one of your facts. Code and file lines are copied from real files. No picture twice (`giant` counts by its thing, `queue` and `planks` by their state). Every scene follows from the one before: "link" begins with "but" or "so".
+Every number, in the voice and in the pictures, stands in one of your facts. Code and file lines are copied from real files. Only the picture that stays comes back (`queue` and `planks` with another state). Every scene follows from the one before: "link" begins with "but" or "so".
 
 ## The pictures
 {{PICTURES}}
