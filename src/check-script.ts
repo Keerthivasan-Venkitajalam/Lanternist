@@ -27,6 +27,14 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
     ids = new Set([...facts.facts, ...facts.limits].map((x) => x.id));
   const said: { at: number; end: number; text: string; scene: string }[] = [];
   if (total < 25 || total > 95) f.push(fault('script', `The film is ${total.toFixed(0)} s long`, '45 to 90 s. Take away the scene nobody would miss'));
+  // "Some findings come with a patch" tells nobody what the project is. Somewhere one sentence has to say it all: what goes in, what is done with it, what comes out.
+  const does = bag(facts.whole.does),
+    breath = s.scenes
+      .filter((x) => !['open', 'break', 'return'].includes(x.job))
+      .flatMap((x) => x.says.map((p) => p.text))
+      .map((t) => ({ t, n: [...bag(t)].filter((w) => does.has(w)).length }))
+      .filter((x) => wordsOf(x.t).length >= 9 && x.n >= Math.min(3, does.size))
+      .sort((a, b) => b.n - a.n)[0]?.t;
   const seen = new Set<string>();
   s.scenes.forEach((x, i) => {
     const t = scenes[i]!;
@@ -42,7 +50,9 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
       said.push({ at, end, text: p.text, scene: x.id });
       f.push(...tone(`${x.id}: "${p.text}"`, p.text, name));
       const n = wordsOf(p.text).length;
-      if (n > 14) f.push(fault(`${x.id}: "${p.text}"`, `${n} words`, 'At most 14, better 7. Make two sentences'));
+      // One breath that says what it is may be longer than the others.
+      const most = p.text === breath ? 20 : 14;
+      if (n > most) f.push(fault(`${x.id}: "${p.text}"`, `${n} words`, `At most ${most}, better 7. Make two sentences`));
       for (const id of p.fact ?? []) if (!ids.has(id)) f.push(fault(`${x.id}: "${p.text}"`, `There is no fact "${id}"`, `Known: ${[...ids].join(', ')}`));
       if (
         !p.fact?.length &&
@@ -122,6 +132,14 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
     f.push(fault('script', `There are ${big} pauses of more than a second`, 'At least 3. After something surprising, let the picture work alone'));
   if (said.length > 5 && quantile(gaps, 0.9) < 1.8 * Math.max(0.2, quantile(gaps, 0.2)))
     f.push(fault('script', 'All pauses are the same length', 'Some sentences follow at once, others wait'));
+  if (!breath)
+    f.push(
+      fault(
+        'script',
+        'No sentence of the voice says what the project is',
+        `Right after the name, in one breath of nine to twenty words: what goes in, what is done with it, what comes out. In its own words: ${facts.whole.does}`,
+      ),
+    );
   const named = said.findIndex((x) => plain(x.text).includes(plain(name)));
   if (named < 0) f.push(fault('script', `The voice never says "${name}"`, 'Once is enough'));
   else {
@@ -229,7 +247,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
     // What the story has shown already does not have to be said again in a list.
     const told = new Set(s.scenes.flatMap((x) => x.says.flatMap((p) => p.fact ?? []))),
       left = facts.whole.can.filter((i) => !told.has(i));
-    if (left.length > facts.whole.can.length * 0.5)
+    if (left.length > facts.whole.can.length * 0.25)
       f.push(
         fault(
           'script',
@@ -291,6 +309,11 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
       ),
     );
   const end = s.scenes.at(-1)!.words.map((w) => w.text);
+  const begin = facts.whole.start;
+  if (begin && !end.some((t) => plain(t).includes(plain(begin))) && !plain(facts.address).includes(plain(begin)))
+    f.push(
+      fault('script', 'The last picture does not say how to begin', `Show "${begin}" there, role "code": somebody who liked the film wants to try it now`),
+    );
   if (!end.some((t) => plain(t).includes(plain(facts.address)) || plain(facts.address).includes(plain(t))))
     f.push(fault('script', 'The address is not on the last picture', `Show "${facts.address}" in the last scene`));
   if (!end.some((t) => wordsOf(t).length > 3 && !plain(t).includes(plain(facts.address))))

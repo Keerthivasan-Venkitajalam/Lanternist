@@ -111,7 +111,7 @@ export interface Info {
   /** Real text on things in the picture, and how high its letters are, as a share of the picture. */
   prints?: { text: string; high: number; cut?: number }[];
   /** Pictures of the real thing: how many pixels of the film one of theirs gets, along a line. */
-  photos?: { file: string; sharp: number; wide?: number; near?: number }[];
+  photos?: { file: string; sharp: number; wide?: number; near?: number; part?: boolean }[];
   /** How large the hero stands in the picture. */
   hero?: number;
   /** Of a page: the colour behind it, how many of its texts are faded away, and whether it is seen from an angle. */

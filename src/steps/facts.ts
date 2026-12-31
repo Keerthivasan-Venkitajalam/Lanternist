@@ -42,6 +42,10 @@ export const FactsSchema = z.object({
         .describe(
           'The id of the fact that lets a stranger believe it: checked against an official tool, a measured result, real users, the number of tests. Leave it out only if there is none',
         ),
+      start: z
+        .string()
+        .optional()
+        .describe('The one thing somebody types or presses to begin, copied from the project: npx dingdong check bell.log. It stands on the last page'),
       can: z.array(z.string()).min(3).max(8).describe('Ids of the facts that together show everything it is good for, not only the rule above'),
     })
     .describe('What a visitor has to know when the film is over'),

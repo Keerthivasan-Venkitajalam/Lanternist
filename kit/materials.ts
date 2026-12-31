@@ -146,6 +146,8 @@ export function surface(
     sheenRoughness: 0.6,
     sheenColor: new THREE.Color(colour ?? k.colour).lerp(new THREE.Color('#fff'), 0.4),
   });
+  // Ink on paper is matt. With the shine of plastic, print turned grey as soon as the lamp stood opposite.
+  if (kind === 'paper' || kind === 'card') m.specularIntensity = 0.25;
   if (k.grain) {
     const t = relief(k.grain, 256, grains[k.grain]!(), how.every ?? k.every ?? 1);
     m.bumpMap = t;

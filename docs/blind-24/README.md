@@ -34,3 +34,15 @@ What has changed since:
 - A number that is said has to be the number that is seen.
 
 Two things a reader should know. The project's own first line, "Every vault looks fine in daylight", gives away the idea of its film made by hand, so it was taken out of both copies, with the website and the promo. And an example about this project was taken off the engine's card.
+
+## Round 25, written down before it is made
+
+critwall, a program that measures a web page in a real browser and lists what stops people, with the evidence. The engine has never made a film about it. Two films about it were made by hand, and what was learnt from them is in the engine. So the films, the website and every line about them are taken out of both copies, with the first line of the README, "You only see the front of a web page", because it is the idea of one of those films. Two examples about it are taken off the engine's cards.
+
+Claude Sonnet, one sentence with the engine, and a new film by the same model without it. The same six questions, two Claude Opus and two Claude Sonnet, both orders, stills and spoken words. A win is still more than 12 of 24 votes and at least three of four who would publish it. It goes on the page however it ends.
+
+What is new in the engine for this round:
+
+- A scene could never change its light. `{ light: { from: 'night' } }` was printed on the cards and silently ignored, so every film so far had one light from beginning to end. It works now, and one light passes softly into the next.
+- The light is metered on a white sheet. Pale paper burnt out under a lamp, so the last film printed everything on grey-green, and two judges called it muddy.
+- The voice has to say in one breath what goes in, what is done with it and what comes out, name at least three quarters of what the project can do, show the complete result once, and end on the line somebody types to begin. This was learnt from the words of the plain films, which won "tells more about it" twelve times out of twelve in the last three rounds.

@@ -199,12 +199,12 @@ export const SCRIPT = {
     ),
     scene(
       'name',
-      9,
+      14,
       'name',
       'Red strokes in a row on white paper beside the bell',
       [
         [0.4, 'Dingdong waits until it is still.'],
-        [2.8, 'Then it counts.'],
+        [2.8, 'Then it counts one stroke for each press of the desk bell.', ['one']],
       ],
       [['counts somebody once', 1, 4]],
     ),

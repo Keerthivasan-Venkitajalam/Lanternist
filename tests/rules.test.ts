@@ -261,6 +261,14 @@ describe('a script', () => {
     says = (s: Script) => JSON.stringify(checkScript(s, FACTS as never, film.scenes(s)).faults.filter((x) => x.hard));
   it('is a story without sound, one thread, and never a list', () => {
     expect(says(base)).toBe('[]');
+    // Short sentences alone leave a stranger with a riddle.
+    const clipped = {
+      ...base,
+      scenes: base.scenes.map((x) => (x.id === 'name' ? { ...x, says: [x.says[0]!, { ...x.says[1]!, text: 'Then it counts.' }] } : x)),
+    };
+    expect(says(clipped)).toContain('No sentence of the voice says what the project is');
+    const start = { ...FACTS, whole: { ...FACTS.whole, start: 'npx dingdong check bell.log' } };
+    expect(JSON.stringify(checkScript(base, start as never, film.scenes(base)).faults)).toContain('does not say how to begin');
     expect(says({ ...base, silent: '' })).toContain('one press, fourteen signals');
     expect(says({ ...base, scenes: base.scenes.map((x, i) => (i === 3 ? { ...x, link: 'and then it prints' } : x)) })).toContain('does not begin with');
     expect(

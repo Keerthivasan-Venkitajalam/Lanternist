@@ -189,7 +189,7 @@ export function forStage(l: LookFile) {
       dark: lum(l.ground) < 0.4,
     },
     colours: l.colours,
-    light: base,
+    light: { ...base, from: seed },
     room: l.room,
     way: wayOf(l.way),
     fps: l.fps,

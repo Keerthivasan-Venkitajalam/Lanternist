@@ -135,12 +135,12 @@ export class Page {
     printed: Cover;
     box: (o: never) => Rect;
     view: Seen;
-    photos: () => { file: string; sharp: number; wide: number; near?: number }[];
+    photos: () => { file: string; sharp: number; wide: number; near?: number; part?: boolean }[];
   };
   /** How much of a part of the picture is taken by printed things of the place. */
   private printed?: Cover;
   private seenFrom?: Seen;
-  private shows?: () => { file: string; sharp: number; wide: number; near?: number }[];
+  private shows?: () => { file: string; sharp: number; wide: number; near?: number; part?: boolean }[];
   /** The place of the film: what world.mjs gives back as `place`. */
   home: Behind & { views?: object } = {};
   /** Photographs a solid thing alone. The stage gives it to every page. */
@@ -1252,7 +1252,7 @@ export class Page {
         meant: boolean;
         from: Element;
       }[] = [],
-      photos: { file: string; sharp: number; wide: number; near?: number }[] = [],
+      photos: { file: string; sharp: number; wide: number; near?: number; part?: boolean }[] = [],
       seen = (e: Element) => {
         let v = 1;
         for (let q: Element | null = e; q && q !== this.stage; q = q.parentElement) {

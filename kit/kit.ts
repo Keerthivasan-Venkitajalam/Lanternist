@@ -197,7 +197,7 @@ export function makeKit(
       // A window of 1440 pixels photographed with three pixels for one is 4320 wide.
       // One part of it alone says in its name how many pixels it has for one: total@7x.png.
       const many = Number(/@(\d+)x\.png$/.exec(file)?.[1] ?? Math.max(1, Math.round(i.width / 1440)));
-      f.userData.photo = { file, px: cw, w, dense: many };
+      f.userData.photo = { file, px: cw, w, dense: many, part: cw * ch < i.width * i.height * 0.6 };
       f.receiveShadow = true;
       f.userData.real = true;
       f.position.z = thick / 2 + 0.0006;

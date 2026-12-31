@@ -1,5 +1,7 @@
 # Step 7 of 10. Build the world
 
+Paper is white: #f6f2e8 or lighter. The engine meters the light so that it neither burns nor turns grey. In the last film every sheet was made grey-green on purpose, and it was called muddy.
+
 `film/world.mjs` makes everything once: `export default (kit) => { … return { ticket, desk, lamp } }`. What you return is what the shots can move. Read `guide("kit")` and `guide("recipes")` first.
 
 Return the main thing as `hero` and build it with the most care. It needs five or more parts, an edge with a thickness, two materials that catch the light in different ways, and one thing that is not perfect. If you can name a part of the real object that is missing, add it.

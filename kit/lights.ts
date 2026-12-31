@@ -7,6 +7,8 @@ export interface Lamp {
   colour: string;
 }
 export interface Light {
+  /** The one of the list it began as. */
+  from?: string;
   key: Lamp;
   rim: Lamp;
   sky: { power: number; colour: string };

@@ -145,14 +145,51 @@ function remember(root: THREE.Object3D): Kept {
 const lit = (base: Light, more?: string | Partial<Light>): Light => {
   const c = structuredClone(base);
   if (!more) return c;
-  if (typeof more === 'string') {
-    const l = LIGHTS[more];
-    if (!l) throw new Error(`There is no light "${more}". Use one of: ${Object.keys(LIGHTS).join(', ')}`);
-    return structuredClone(l);
+  // The light of the film by its name is the one of the look, with everything the look changed. Another name is another light.
+  const name = typeof more === 'string' ? more : more.from;
+  if (name && name !== base.from) {
+    const l = LIGHTS[name];
+    if (!l) throw new Error(`There is no light "${name}". Use one of: ${Object.keys(LIGHTS).join(', ')}`);
+    return lit({ ...structuredClone(l), from: name }, typeof more === 'string' ? undefined : more);
   }
+  if (typeof more === 'string') return c;
   for (const [k, v] of Object.entries(more))
     (c as unknown as Record<string, unknown>)[k] = typeof v === 'object' ? { ...(c as unknown as Record<string, object>)[k], ...v } : v;
   return c;
+};
+
+/** The light is metered on a white sheet that lies there, as a photographer does it: paper is white in every light, and what is printed on it stays black. Nobody has to darken the room, or print on grey, because it burns. */
+const SHEET = 0.85;
+const metered = (l: Light): Light => {
+  const falls = (q: Light['key'], k = 1) => {
+      const c = new THREE.Color(q.colour);
+      return q.power * k * Math.max(0.05, Math.sin((q.pitch * Math.PI) / 180)) * (0.2126 * c.r + 0.7152 * c.g + 0.0722 * c.b);
+    },
+    all = falls(l.key, l.panes ? 1.35 : 1) + falls(l.rim) + l.sky.power * 0.6;
+  return all > SHEET ? { ...l, exposure: (l.exposure * SHEET) / all } : l;
+};
+/** From one light to another, while the camera is on its way. */
+const mixed = (a: Light, b: Light, k: number): Light => {
+  const n = (x: number, y: number) => x + (y - x) * k,
+    c = (x: string, y: string) => `#${new THREE.Color(x).lerp(new THREE.Color(y), k).getHexString()}`,
+    q = (x: Light['key'], y: Light['key']) => ({
+      yaw: x.yaw + (((((y.yaw - x.yaw) % 360) + 540) % 360) - 180) * k,
+      pitch: n(x.pitch, y.pitch),
+      size: n(x.size, y.size),
+      power: n(x.power, y.power),
+      colour: c(x.colour, y.colour),
+    }),
+    panes = (k < 0.5 ? a : b).panes;
+  return {
+    key: q(a.key, b.key),
+    rim: q(a.rim, b.rim),
+    sky: { power: n(a.sky.power, b.sky.power), colour: c(a.sky.colour, b.sky.colour) },
+    shine: b.shine,
+    exposure: n(a.exposure, b.exposure),
+    haze: n(a.haze, b.haze),
+    pool: n(a.pool ?? 0.6, b.pool ?? 0.6),
+    ...(panes ? { panes } : {}),
+  };
 };
 
 let film: Film, studio: Studio, kit: Kit, world: World, shots: Map<string, Shot>, pages: Map<string, Page>, restore: Kept, views: Map<string, [number, Full][]>;
@@ -384,7 +421,7 @@ export interface Info {
   subject?: { x: number; y: number; w: number; h: number; inside: number };
   view?: { yaw: number; pitch: number; wide: number; at: [number, number, number]; set: string };
   prints?: { text: string; high: number; cut?: number }[];
-  photos?: { file: string; sharp: number; wide?: number; near?: number }[];
+  photos?: { file: string; sharp: number; wide?: number; near?: number; part?: boolean }[];
   hero?: number;
   /** Of a page: the colour behind it, how many of its texts are faded away, and whether it is seen from an angle. */
   ground?: string;
@@ -507,12 +544,14 @@ function alone(thing: THREE.Object3D, yaw: number, pitch: number, lit: number, s
 }
 /** Where the camera of the place stood in the picture before, and how far it still has to come from there: from scene to scene it travels, and nobody sees a cut. */
 let blind = false;
-let stands: Full | undefined, leaves: { from: Full; k: number } | undefined;
+let stands: Full | undefined, shone: Light | undefined, leaves: { from: Full; light?: Light; k: number } | undefined;
 /** The whole room of the film behind a page: a real place, real light, a camera that travels. */
 function around(path: Path | View, t: number, how: Behind, w: number, h: number) {
   const { look } = film,
     room = { ...(look.room.kind === 'none' ? { kind: 'dark' as const, colour: look.inks.ground } : look.room), ...how.room },
-    light = lit(look.light, how.light);
+    own = metered(lit(look.light, how.light)),
+    light = leaves?.light ? mixed(leaves.light, own, leaves.k) : own;
+  shone = light;
   studio.build(room);
   studio.mirror(studio.room, light.shine);
   only(how.set);
@@ -556,16 +595,17 @@ function around(path: Path | View, t: number, how: Behind, w: number, h: number)
     view: { yaw: goes.yaw, pitch: goes.pitch, wide: goes.wide, at: goes.at.toArray() as [number, number, number], set: how.set ?? '' },
     /** The pictures of the real program that stand in the place, and how large they are seen. */
     photos: () => {
-      const found: { file: string; sharp: number; wide: number; near: number }[] = [];
+      const found: { file: string; sharp: number; wide: number; near: number; part?: boolean }[] = [];
       studio.root.traverseVisible((o) => {
-        const f = o.userData.photo as { file: string; px: number; w: number; dense: number } | undefined;
+        const f = o.userData.photo as { file: string; px: number; w: number; dense: number; part?: boolean } | undefined;
         if (!f) return;
         const l = to(o.localToWorld(new THREE.Vector3(-f.w / 2, 0, 0))),
           r = to(o.localToWorld(new THREE.Vector3(f.w / 2, 0, 0))),
           x = (l.x + r.x) / 2,
           y = (l.y + r.y) / 2,
           long = Math.hypot(r.x - l.x, r.y - l.y);
-        if (x > 0 && x < film.W && y > 0 && y < 1080) found.push({ file: f.file, sharp: long / f.px, wide: long / film.W, near: (long / f.px) * f.dense });
+        if (x > 0 && x < film.W && y > 0 && y < 1080)
+          found.push({ file: f.file, sharp: long / f.px, wide: long / film.W, near: (long / f.px) * f.dense, ...(f.part ? { part: true } : {}) });
       });
       return found;
     },
@@ -648,7 +688,7 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     from = take ? undefined : old.hero();
     if (take && stands) {
       last = old.place();
-      leaves = { from: stands, k: ease(t, half + 0.2, way) };
+      leaves = { from: stands, ...(shone ? { light: shone } : {}), k: ease(t, half + 0.2, way) };
     }
   }
   if (changes && t < half) {

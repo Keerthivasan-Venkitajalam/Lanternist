@@ -1192,7 +1192,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
             .filter((q) => q.file === x.file)
             .map((q) => q.near ?? q.sharp),
         ),
-      small = pages.flatMap((x) => x.info.photos ?? []).find((x) => (x.wide ?? 0) > 0.55 && near(x) < 1.9 && !/(icon|logo|mark)/i.test(x.file));
+      small = pages.flatMap((x) => x.info.photos ?? []).find((x) => (x.wide ?? 0) > 0.55 && !x.part && near(x) < 1.9 && !/(icon|logo|mark)/i.test(x.file));
     if (small)
       f.push(
         fault(
