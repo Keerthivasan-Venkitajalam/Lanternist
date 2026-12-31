@@ -1,0 +1,15 @@
+HIGH     4626-DONATION
+         fixtures/PlainVaults.sol:17  PlainVaultFlawed.totalAssets
+         Share price follows the raw token balance
+
+MEDIUM   4626-OFFSET
+         fixtures/PlainVaults.sol:11  PlainVaultFlawed
+         PlainVaultFlawed inherits ERC4626 without overriding _decimalsOffset().
+         fix: Add virtual shares (OpenZeppelin's inflation-attack mitigation). A larger offset makes the attack costlier; pick one for your asset's decimals. (vaultlint audit --fix applies it)
+
+MEDIUM   4626-ROUNDING
+         fixtures/PlainVaults.sol:22  PlainVaultFlawed.previewWithdraw
+         previewWithdraw uses Math.Rounding.Floor; EIP-4626 requires rounding up here.
+         fix: Round up, against the user: use Math.Rounding.Ceil. (vaultlint audit --fix applies it)
+
+3 findings (0 critical, 1 high, 2 medium, 0 low)

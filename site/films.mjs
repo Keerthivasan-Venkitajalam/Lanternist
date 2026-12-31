@@ -1232,12 +1232,12 @@ export const STEPS = [
 ];
 // How four judges voted, engine to plain film. From docs/blind-*.
 export const VOTES = [
-  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4, 4, 0, 0, 3, 2, 0]],
-  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4, 4, 4, 4, 4, 0, 1]],
-  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 0]],
-  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4, 4, 3, 1, 2, 0, 1]],
-  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1, 1, 0, 0, 0, 0, 4]],
-  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0, 1, 0, 0]],
+  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4, 4, 0, 0, 3, 2, 0, 0]],
+  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4, 4, 4, 4, 4, 0, 1, 1]],
+  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0]],
+  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4, 4, 3, 1, 2, 0, 0, 1]],
+  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1, 1, 0, 0, 0, 0, 0, 4]],
+  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0, 1, 0, 0, 0]],
 ];
 // The pictures that went with the films and the posts: file, repository, what is on it.
 export const STILLS = [
@@ -1275,6 +1275,7 @@ export const ROUNDS = [
   'Wicketgate 1',
   'vaultlint 1',
   'critwall 1',
+  'vaultlint 2',
   'Wicketgate 2',
 ];
 // The film that stands in the gate first.

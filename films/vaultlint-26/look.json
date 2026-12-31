@@ -1,0 +1,58 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "poster",
+  "poster": {
+    "journey": "road",
+    "palette": "midnight",
+    "press": "cut",
+    "traveller": {
+      "kind": "card",
+      "text": "function withdraw(uint256 assets, address receiver, address owner) public override returns (uint256 shares) {"
+    }
+  },
+  "colours": {
+    "iron": "#1d3a50",
+    "brass": "#dca94a",
+    "red": "#c8402b",
+    "wood": "#7a3a1e",
+    "body": "#173049",
+    "gold": "#f2c766"
+  },
+  "ink": "#0c1826",
+  "quiet": "#1d3a50",
+  "accent": "#c8402b",
+  "ground": "#efe3c8",
+  "fonts": {
+    "head": "Alfa Slab One",
+    "body": "Jost",
+    "code": "JetBrains Mono"
+  },
+  "light": "studio",
+  "room": {
+    "kind": "none",
+    "colour": "#efe3c8"
+  },
+  "materials": [
+    "printing ink",
+    "paper"
+  ],
+  "hero": "The real signature of the withdraw function in fixtures/HackedPatterns.sol, line 22, which the rule reads., on its way",
+  "rule": "A gate with no guard in it, and a stranger walking out with a depositor's card.",
+  "instruments": [
+    "pluck",
+    "rhodes",
+    "marimba",
+    "reed",
+    "kalimba",
+    "organ",
+    "flute"
+  ],
+  "key": {
+    "root": "A",
+    "mode": "minor"
+  },
+  "way": {
+    "music": "theme"
+  }
+}

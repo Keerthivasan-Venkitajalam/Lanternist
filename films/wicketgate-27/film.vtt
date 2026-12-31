@@ -1,0 +1,85 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:04.110
+Someone wants to read one commit on a small code site.
+
+00:00:04.190 --> 00:00:07.489
+It is late, and they are not alone on the road.
+
+00:00:08.710 --> 00:00:14.550
+A small mirror got 745,104 requests in one day.
+
+00:00:14.630 --> 00:00:17.080
+Each address came once or twice,
+
+00:00:17.160 --> 00:00:19.870
+so a limit per address never noticed.
+
+00:00:21.500 --> 00:00:24.960
+Wicketgate is a small gate that stands in front of your site.
+
+00:00:25.040 --> 00:00:29.180
+It learns what each page costs and makes the expensive ones take turns.
+
+00:00:29.260 --> 00:00:32.030
+It never asks you to prove you are human.
+
+00:00:32.810 --> 00:00:35.940
+Here a page gets weighed by the time it takes your server.
+
+00:00:36.020 --> 00:00:40.650
+All those commit addresses are one kind of page, with one price.
+
+00:00:41.660 --> 00:00:44.180
+Someone already browsing goes first.
+
+00:00:44.260 --> 00:00:46.720
+A cheap page keeps flowing for everybody.
+
+00:00:46.800 --> 00:00:50.570
+A stranger asking for a dear one is told to wait a little.
+
+00:00:51.990 --> 00:00:55.890
+Waiting is one plain page, with no puzzle and no script.
+
+00:00:55.970 --> 00:01:00.420
+It opens by itself, usually after about four seconds.
+
+00:01:01.330 --> 00:01:04.640
+A false Googlebot is refused when the gate is protecting.
+
+00:01:04.720 --> 00:01:07.309
+A git clone or push never waits.
+
+00:01:08.220 --> 00:01:10.390
+This is the page a stranger sees.
+
+00:01:10.470 --> 00:01:12.810
+The owner sees what is being held back,
+
+00:01:12.890 --> 00:01:15.350
+and the price of each kind of page.
+
+00:01:17.070 --> 00:01:21.390
+In the demo, a typical page took ten seconds without the gate.
+
+00:01:21.510 --> 00:01:25.280
+With it, 241 milliseconds.
+
+00:01:26.910 --> 00:01:29.450
+Try it on an old access log first.
+
+00:01:29.530 --> 00:01:33.000
+Then let it only watch, or look for leaked secrets.
+
+00:01:33.080 --> 00:01:36.369
+An app can also carry the gate inside itself.
+
+00:01:38.220 --> 00:01:41.429
+It does not stop crawlers from reading your site.
+
+00:01:42.650 --> 00:01:46.670
+So the one commit arrives, and the crowd gets the time left over.
+
+00:01:46.750 --> 00:01:48.850
+Start by letting it watch.

@@ -1,0 +1,90 @@
+{
+  "chords": [
+    1,
+    1,
+    4,
+    4,
+    1,
+    5,
+    6,
+    5
+  ],
+  "scenes": {
+    "open": {
+      "play": [
+        "pluck"
+      ],
+      "energy": 1
+    },
+    "flood": {
+      "play": [
+        "rhodes"
+      ],
+      "energy": 1
+    },
+    "name": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "cost": {
+      "play": [
+        "reed"
+      ],
+      "energy": 2
+    },
+    "turns": {
+      "play": [
+        "kalimba"
+      ],
+      "energy": 2
+    },
+    "wait": {
+      "play": [
+        "organ"
+      ],
+      "energy": 2
+    },
+    "bots": {
+      "play": [
+        "flute"
+      ],
+      "energy": 2
+    },
+    "proof": {
+      "play": [
+        "pluck"
+      ],
+      "energy": 2
+    },
+    "typical": {
+      "play": [
+        "rhodes"
+      ],
+      "energy": 2
+    },
+    "whole": {
+      "play": [
+        "marimba",
+        "reed",
+        "kalimba"
+      ],
+      "energy": 3
+    },
+    "limit": {
+      "play": [
+        "reed"
+      ],
+      "energy": 2
+    },
+    "end": {
+      "play": [
+        "pluck",
+        "rhodes",
+        "marimba"
+      ],
+      "energy": 3
+    }
+  }
+}

@@ -383,6 +383,40 @@ export const PICTURES: Record<string, Ready> = {
     sees: (d) =>
       `A row in front of a door, every thing as long as its number (${names(d, 'things')}), the traveller among them: ${d.state === 'jam' ? 'it comes to a halt' : d.state === 'read' ? 'a light goes along it and each gets its name and number' : 'the long ones go aside and the traveller goes through'}`,
   },
+  planks: {
+    says: 'ONE THING WITH A FAULT IN IT, SEEN. A wall as high as a house, and every plank is a real line of a file, a page, a letter. "line" is the plank that is wrong; with "gap": true a plank is missing before it. The same wall may come back: "state" is "wrong" (at sentence 2 what the wall should hold runs out there, "loses" says what), "found" (a light goes down the lines and stops at sentence 2), "mended" (at sentence 2 the plank "fix" slides in, nothing runs any more, the traveller goes on). Give code, line, gap and fix once, the later scenes take them over. For everything that reads, checks or repairs something: code, contracts, forms, settings, documents.',
+    like: '{ "state": "wrong|found|mended", "code": "real lines\\\\nof a file\\\\n…", "line": 3, "gap": true, "fix": "the line that belongs there", "loses": "THE HOUR", "note": { "head": "TT-07", "text": "no time zone" }, "on": 2 }',
+    data: z.object({
+      state: z.enum(['wrong', 'found', 'mended']),
+      code: z
+        .string()
+        .refine(
+          (v) => v.split('\n').filter((x) => x.trim()).length >= 4 && v.split('\n').filter((x) => x.trim()).length <= 11,
+          'four to eleven lines, with \\n between them',
+        ),
+      line: z.coerce.number().int().min(1).max(12),
+      gap: maybe(z.boolean()),
+      fix: maybe(z.string().max(60)),
+      loses: maybe(line(16)),
+      note: noteOf,
+      ...on,
+      sky,
+    }),
+    needs: (d, b) => Math.max(num(d.at, b.say(2)) + (d.state === 'mended' ? 3.8 : 3.2), b.said(b.n) + 1),
+    sounds: (d, b) => {
+      const t = num(d.at, b.say(Math.min(2, Math.max(1, b.n))));
+      if (d.state === 'wrong')
+        return [
+          cue(t, 'wood', 0.9),
+          ...[0, 1, 2, 3, 4, 5, 6, 7].map((i) => cue(t + 0.7 + i * 0.22, 'drop', 0.55 - i * 0.04)),
+          ...(d.loses ? [cue(t + 1.4, 'clack', 0.6)] : []),
+        ];
+      if (d.state === 'found') return [cue(0.5, 'whoosh', 0.35, { long: Math.max(0.6, t - 0.5) }), cue(t + 0.1, 'bell', 0.7)];
+      return [cue(t + 0.1, 'whoosh', 0.6, { long: 0.7 }), cue(t + 0.72, 'thud', 1), cue(t + 1.3, 'chime', 0.6)];
+    },
+    sees: (d) =>
+      `A wall whose planks are real lines${d.gap ? ', and one is missing' : ''}: ${d.state === 'wrong' ? 'what it should hold runs out' : d.state === 'found' ? 'a light goes down the lines and stops at the fault' : 'the right line slides in and it holds'}`,
+  },
   city: {
     says: 'A town that grows out of the ground. With "bars" it is a chart: every tower is as high as its real number (2 to 6). With "link" the town is seen from above at sentence 2 and is a code that a telephone can read.',
     like: '{ "bars": [{ "name": "GERMANY", "value": 128, "show": "128 rules" }, …], "lit": "GERMANY" }  or  { "link": "https://…" }',
@@ -667,16 +701,43 @@ export function loosen(d: Data): Data {
   };
 }
 /** Zod's words for a picture's data, with the place they belong to. */
+function wrongWall(id: string, d: Data, first: Data): Fault[] {
+  const f: Fault[] = [],
+    n = String(d.code)
+      .split('\n')
+      .filter((q) => q.trim()).length;
+  if (Number(d.line) > n + (d.gap ? 1 : 0))
+    f.push(fault(id, `There is no line ${d.line}, the wall has ${n}`, 'Count the lines of "code" from 1, empty ones not'));
+  if (d.state === 'mended' && !d.fix)
+    f.push(fault(id, '"mended" needs the right line', '"fix": the line as it should be, as the program or its documents give it'));
+  if (first.code !== d.code) f.push(fault(id, 'It is another wall than the first time', 'Leave out "code" here: the wall is taken over from the first scene'));
+  return f;
+}
 export function readData(s: Story): { story: Story; faults: Fault[] } {
-  // The row of a queue is given once. Where it comes back it is the same one.
-  const row = s.scenes.map((x) => (x.picture === 'queue' ? (x.with as Data | undefined) : undefined)).find((d) => d?.things),
-    again = row && Object.fromEntries((['things', 'me', 'door'] as const).filter((k) => row[k] !== undefined).map((k) => [k, row[k]]));
+  // The row of a queue and the wall of planks are given once. Where they come back they are the same.
+  const KEEP: Record<string, string[]> = { queue: ['things', 'me', 'door'], planks: ['code', 'line', 'gap', 'fix'] },
+    given = (kind: string) => {
+      const keep = KEEP[kind];
+      if (!keep) return {};
+      const all = s.scenes.filter((x) => x.picture === kind).map((x) => (x.with ?? {}) as Data);
+      return Object.fromEntries(
+        keep.flatMap((k) =>
+          all
+            .filter((d) => d[k] !== undefined && d[k] !== null)
+            .map((d) => [k, d[k]] as const)
+            .slice(0, 1),
+        ),
+      );
+    };
   const faults: Fault[] = [],
     scenes = s.scenes.map((y) => {
-      const x = y.picture === 'queue' && again ? { ...y, with: { ...again, ...(y.with as Data) } } : y;
+      const x = KEEP[y.picture] ? { ...y, with: { ...given(y.picture), ...(y.with as Data) } } : y;
       const p = PICTURES[x.picture]!,
         r = p.data.safeParse(x.with ?? {});
-      if (r.success) return { ...x, with: r.data as Data };
+      if (r.success) {
+        if (x.picture === 'planks') faults.push(...wrongWall(x.id, r.data as Data, given('planks')));
+        return { ...x, with: r.data as Data };
+      }
       for (const i of r.error.issues.slice(0, 4))
         faults.push(fault(`${x.id}, ${x.picture}: ${i.path.join('.') || 'with'}`, i.message, `"with" of ${x.picture}: ${p.like}`));
       return x;
@@ -809,6 +870,8 @@ const SKIP = new Set([
   'names',
   'below',
   'code',
+  'fix',
+  'line',
   'scenes',
 ]);
 /** The files named in a picture are brought into film/assets when they lie somewhere else in the project. */
@@ -982,13 +1045,13 @@ export function checkStory(film: Film, s: Story, facts: Facts, free: boolean): F
   // Every picture of one's own is a kind of its own.
   const kinds = Object.keys(count).filter((k) => k !== 'depart' && k !== 'own').length + (count.own ?? 0);
   if (kinds < 5) f.push(fault('script', `Only ${kinds} kinds of pictures besides the end`, 'At least five'));
-  const shows = s.scenes.filter((x) => ['counter', 'under', 'own'].includes(x.picture) || (x.with as Data).code);
+  const shows = s.scenes.filter((x) => ['counter', 'under', 'own', 'planks'].includes(x.picture) || (x.with as Data).code);
   if (!shows.length)
     f.push(
       fault(
         'script',
         'The real program is nowhere to be seen',
-        '"counter" with its real window, "under" with the real lines of a file, or "points" with the real "code"',
+        '"counter" with its real window, "under" with the real lines of a file, "planks" with real lines, or "points" with the real "code"',
       ),
     );
   const pics = (facts.pictures ?? []).map((x) => basename(x.file));

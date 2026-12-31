@@ -1,0 +1,51 @@
+{
+  "concepts": [
+    {
+      "id": "gate",
+      "sentence": "A depositor's shares leave a vault by the withdraw gate; at each gate a guard must ask who is calling, and the gate that forgot lets a stranger through.",
+      "maps": [
+        {
+          "picture": "Gate 1: who is calling?",
+          "means": "4626-AUTH refuses a withdraw() that never checks msg.sender against the owner or an approval."
+        },
+        {
+          "picture": "Gate 2: what does the vault hold?",
+          "means": "4626-DONATION refuses a share price that follows the raw token balance."
+        },
+        {
+          "picture": "Gate 3: which way does the rounding go?",
+          "means": "4626-ROUNDING refuses a conversion that rounds in the user's favour."
+        },
+        {
+          "picture": "Gate 4: the guard is in place",
+          "means": "The fixed withdraw() with the check passes, and the traveller leaves for the depositor."
+        }
+      ],
+      "rule": "One thing travels through every picture. What stops it is what goes wrong today, and what lets it pass is what the program does.",
+      "breaks": "A real vault often puts its check in a modifier or a helper. vaultlint follows those six calls deep, but not guards in external calls, so the gate is not always as empty as the picture shows.",
+      "turn": "A gate with no guard in it, and a stranger walking out with a depositor's card.",
+      "wonder": "A gate with no guard in it, and a stranger walking out with a depositor's card.",
+      "medium": "poster"
+    },
+    {
+      "id": "report",
+      "sentence": "A vault's source travels to a reviewer's desk past rule checkpoints, and comes back with a list of what to fix.",
+      "maps": [],
+      "rule": "One thing travels through every picture. What stops it is what goes wrong today, and what lets it pass is what the program does.",
+      "breaks": "",
+      "turn": "A report sheet stamped with the number of issues to review.",
+      "wonder": "A report sheet stamped with the number of issues to review.",
+      "medium": "poster"
+    },
+    {
+      "id": "donation",
+      "sentence": "A coin dropped straight into a vault sinks down to the share price, and a buoy reads the new depth.",
+      "maps": [],
+      "rule": "One thing travels through every picture. What stops it is what goes wrong today, and what lets it pass is what the program does.",
+      "breaks": "",
+      "turn": "A buoy whose depth reading moves when a stranger drops a coin in.",
+      "wonder": "A buoy whose depth reading moves when a stranger drops a coin in.",
+      "medium": "poster"
+    }
+  ]
+}

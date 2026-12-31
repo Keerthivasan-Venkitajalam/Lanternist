@@ -1,6 +1,6 @@
-// The row of a queue: true lengths, and the same row wherever it comes back.
+// The row of a queue and the wall of planks: true to their data, and the same wherever they come back.
 import { describe, expect, it } from 'vitest';
-import { rowOf } from '../kit/plates.ts';
+import { planksOf, rowOf } from '../kit/plates.ts';
 import { PICTURES, readData, type Story } from '../src/steps/story.ts';
 
 const THINGS = [
@@ -49,5 +49,34 @@ describe('a row that comes back', () => {
   it('has room for what it does after the last sentence', () => {
     const b = { say: (i: number) => i * 2, said: (i: number) => i * 2 + 1, n: 2, journey: 'rail' as const };
     expect(PICTURES.queue!.needs({ state: 'sort' }, b)).toBeGreaterThan(b.say(2) + 4);
+  });
+});
+
+const CODE = 'from: Bern\nto: Lisbon\nleaves: 21:40\narrives: 09:15\nseats: 2';
+const wall = (id: string, d: object) => ({ ...scene(id, d), picture: 'planks' });
+const read = (...scenes: object[]) => readData({ title: 'x', scenes } as unknown as Story);
+describe('the wall', () => {
+  it('loses the indent its lines share and nothing else', () => {
+    expect(planksOf('    a {\n      b\n\n    }', 40)).toEqual(['a {', '  b', '}']);
+    expect(planksOf('x'.repeat(60), 40)[0]).toHaveLength(40);
+  });
+  it('is taken over from the first scene, with its fault', () => {
+    const { story, faults } = read(
+      wall('a', { state: 'wrong', code: CODE, line: 4, gap: true, fix: 'zone: Europe/Zurich', loses: 'ONE HOUR' }),
+      wall('b', { state: 'found', note: { text: 'no zone' } }),
+      wall('c', { state: 'mended' }),
+    );
+    expect(faults).toEqual([]);
+    expect(story.scenes[2]!.with).toMatchObject({ code: CODE, line: 4, gap: true, fix: 'zone: Europe/Zurich' });
+    expect(story.scenes[2]!.with).not.toHaveProperty('loses');
+  });
+  it('is not mended without the right line', () => {
+    expect(read(wall('a', { state: 'mended', code: CODE, line: 2 })).faults).toHaveLength(1);
+  });
+  it('has no line behind its last one', () => {
+    expect(read(wall('a', { state: 'wrong', code: CODE, line: 9 })).faults).toHaveLength(1);
+  });
+  it('stays the same wall', () => {
+    expect(read(wall('a', { state: 'wrong', code: CODE, line: 2 }), wall('b', { state: 'found', code: `${CODE}\nmore: 1` })).faults).toHaveLength(1);
   });
 });

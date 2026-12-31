@@ -1,0 +1,17 @@
+$ wicketgate demo --seconds 90
+A site that can work on two pages at once, a crawler with a new address for every request, and eight people.
+  watch it live at http://127.0.0.1:9180
+
+  90 s without the gate…
+  letting the site recover…
+  90 s with it…
+
+                                                   without        with
+  People: a typical page takes                      10.0 s      241 ms
+  People: one page in twenty is slower than         10.3 s       5.4 s
+  People: gave up on a page                             0%          0%
+  People: pages opened                                  56         206
+  People: saw the waiting page                          0%         33%
+  Crawlers: requests that got a page                    4%         18%
+  The site: kept busy                                  99%         73%
+

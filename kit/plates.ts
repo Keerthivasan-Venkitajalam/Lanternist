@@ -27,7 +27,7 @@ import {
   type TextHow,
   type Things,
 } from './journey.ts';
-import { flat, glow, ink, type Sky } from './spray.ts';
+import { flat, glow, ink, mixed, type Sky } from './spray.ts';
 import { qr } from './qr.ts';
 import { arrive, clamp, ease, mix, ramp, smooth } from './time.ts';
 
@@ -1117,6 +1117,177 @@ const points: Make<{ ways: { name: string; line?: string }[]; code?: string; at?
   };
 };
 
+/** Real lines as planks: without the indent they share, and not longer than fits. */
+export const planksOf = (code: string, most: number) => {
+  const l = code
+      .replace(/\t/g, '  ')
+      .split('\n')
+      .map((x) => x.trimEnd())
+      .filter((x) => x.trim()),
+    dent = Math.min(...l.map((x) => x.length - x.trimStart().length));
+  return l.map((x) => x.slice(dent)).map((x) => (x.length > most ? `${x.slice(0, most - 1)}…` : x));
+};
+const planks: Make<{
+  state: 'wrong' | 'found' | 'mended';
+  code: string;
+  line: number;
+  gap?: boolean;
+  fix?: string;
+  loses?: string;
+  note?: { head?: string; text: string; at?: number };
+  at?: number;
+}> = async (s, d) => {
+  // A wall as high as a house, and every plank is a real line. Where one is wrong or missing, what it should hold runs out.
+  const most = s.tall ? 38 : 50,
+    real = planksOf(d.code, 400).map((x) => (x.length > most ? `${x.slice(0, most - 1)}…` : x)),
+    m = clamp(Math.round(d.line) - 1, 0, d.gap ? real.length : real.length - 1),
+    lines = d.gap ? [...real.slice(0, m), '', ...real.slice(m)] : real,
+    n = lines.length,
+    h = Math.min(0.94, 6.9 / n),
+    longest = Math.max(12, ...lines.map((x) => x.length), Math.min(most, d.fix?.trim().length ?? 0)),
+    // As wide as its longest line, so that there is room beside it.
+    W = clamp(longest * 0.6 * h * 0.62 + 1.1, s.tall ? 7.2 : 8.2, s.tall ? 8.8 : 13.6),
+    base = 0.55,
+    y = (i: number) => base + (n - i - 0.5) * h,
+    z0 = -3,
+    size = Math.min(h * 0.62, (W - 0.9) / (longest * 0.6)),
+    face = (words: string, ground: string, colour: string) => {
+      const o = group(
+        mesh(box(W, h * 0.93, 0.55), ink([mixed(ground, '#070f1a', 0.5), ground, ground], { span: [0.2, 0.7] })),
+        card(
+          W,
+          h * 0.93,
+          printed(2000, Math.round((2000 * h * 0.93) / W), (c, w, H) => {
+            c.fillStyle = ground;
+            c.fillRect(0, 0, w, H);
+            const k = w / W;
+            text(c, words, 0.45 * k, H / 2 + size * k * 0.33, size * k, { font: s.fonts.code, weight: 700, align: 'left', colour });
+          }),
+          { cut: 0, even: 1 },
+        ).translateZ(0.281),
+      );
+      return o;
+    },
+    plain = lines.map((x, i) => {
+      const o = face(x, i % 2 ? '#ecd9b0' : '#f7e8c8', s.p.ink);
+      o.position.set(0, y(i), z0);
+      o.visible = !(d.gap && i === m);
+      return o;
+    }),
+    bad = d.gap ? undefined : face(lines[m]!, s.p.red[1], '#fff3d6'),
+    good = d.fix ? face(d.fix.trim().slice(0, most), s.p.gold, s.p.ink) : undefined,
+    g = group(
+      s.t.land({ along: true }),
+      ...plain,
+      ...[-1, 1].map((a) => mesh(box(0.5, n * h + 1, 0.8), s.t.iron(), (a * (W + 0.5)) / 2, (n * h + 1) / 2 + 0.05, z0)),
+      mesh(box(W + 1.4, 0.3, 0.95), s.t.brass(), 0, base + n * h + 0.14, z0),
+      // What stands behind it is light, and one sees it where a plank is missing.
+      mesh(box(W, n * h, 0.05), flat('#ffb648'), 0, base + (n * h) / 2, z0 - 0.35),
+      bad,
+      good,
+    ),
+    me = s.traveller(s.tall ? 1.3 : 1.9),
+    at = d.at ?? s.say(Math.min(2, Math.max(1, s.lines))),
+    beam = glow('#ffd34d', [W * 1.15, h * 2.2], 0.5),
+    hot = glow('#ff8a3c', [W * 1.05, h * 5], 0.8),
+    COINS = 320,
+    coins = new THREE.InstancedMesh(tube(0.2, 0.2, 0.09, 18), s.t.red({ span: [0, 0.7] }), COINS),
+    o3 = new THREE.Object3D(),
+    room = !s.tall && W < 11,
+    // What runs out, or what was found: a sign beside the wall where there is room, at its foot where there is none.
+    says = d.state === 'found' && d.note ? ([d.note.text, d.note.head] as const) : d.loses && d.state === 'wrong' ? ([d.loses, undefined] as const) : undefined,
+    signWide = room ? 5.4 : s.tall ? 3.6 : 4,
+    sign = says ? s.t.sign(says[0], says[1], s.p.red[1], signWide) : undefined;
+  coins.frustumCulled = false;
+  g.add(me, beam, hot, coins);
+  bad?.position.set(0, y(m), z0 + 0.02);
+  beam.position.z = z0 + 0.75;
+  // The heat comes from behind where a plank is missing, and lies softly on the one that is wrong.
+  hot.position.set(0, y(m), d.gap ? z0 - 0.3 : z0 + 0.5);
+  if (sign) {
+    sign.position.set(room ? W / 2 + 3.5 : W * 0.24, room ? 2.6 : signWide * 0.223 + 0.12, room ? -1.8 : s.tall ? 4 : 1.6);
+    g.add(sign);
+  }
+  const wrong = d.state === 'wrong',
+    found = d.state === 'found',
+    mended = d.state === 'mended',
+    // How far the lens has to stand off, so that the whole wall is in the picture.
+    fov = 38,
+    slope = 2 * Math.tan((fov * Math.PI) / 360),
+    foot = (d.name ? 0.17 : 0.06) + (room ? 0 : s.tall ? 0.15 : 0.1),
+    far = Math.max((base + n * h + 1) / (0.93 - foot) / slope, (W + (room ? 4 : s.tall ? 1 : 2)) / (slope * (s.W / 1080))),
+    // Something stands to the right of it, so it moves a little to the left.
+    off = room && sign ? 1.7 : 0,
+    mid = (0.5 - foot) * far * slope - 0.45;
+  return {
+    root: g,
+    place: (t) => {
+      const seen = wrong || mended ? 1 : ease(t, at, at + 0.25),
+        shut = mended ? fall(t, at + 0.15, 0.7) : 0,
+        // It runs from the start where it is wrong, and stops when the plank is in.
+        since = wrong ? at : mended ? -6 : Number.POSITIVE_INFINITY,
+        until = mended ? at + 0.5 : Number.POSITIVE_INFINITY;
+      if (bad) {
+        bad.visible = seen > 0 && shut < 1;
+        plain[m]!.visible = !bad.visible && shut < 1;
+        bad.position.x = wrong && t > at ? 0.05 * Math.sin((t - at) * 30) * Math.exp(-(t - at) * 3) : 0;
+        bad.rotation.z = wrong ? -0.018 * fall(t, at, 0.5) : mended ? -0.018 : 0;
+      }
+      if (good) {
+        good.visible = mended && t > at - 0.35;
+        good.position.set((1 - shut) * (W + 3), y(m), z0 + 0.06 + (1 - shut) * 0.9);
+      }
+      const near = clamp((t - 0.4) / Math.max(0.5, at - 0.5));
+      beam.position.y = mix(y(0) + h, y(m), smooth(near));
+      beam.k.value = found ? 0.75 * ease(t, 0.2, 0.6) : 0;
+      hot.k.value = (d.gap ? 1 : 0.35) * (wrong ? (d.gap ? 0.5 : 0) + 0.5 * ease(t, at, at + 0.3) : found ? 0.7 * seen : 0.8 * (1 - shut));
+      for (let i = 0; i < COINS; i++) {
+        const born = since + i * 0.028 + (mended ? 0 : 0.05),
+          a = t - born,
+          x = (lot(i) - 0.5) * W * 0.8,
+          v = 1.6 + lot(i, 1) * 2.2,
+          up = 0.6 + lot(i, 2) * 1.4,
+          H = y(m) - 0.1,
+          land = (up + Math.sqrt(up * up + 19.6 * H)) / 9.8;
+        if (a < 0 || born > until) o3.scale.setScalar(0.0001);
+        else {
+          const f = Math.min(a, land),
+            roll = Math.max(0, Math.min(a - land, 0.8)),
+            spin = f * (4 + lot(i, 3) * 7);
+          o3.scale.setScalar(1);
+          o3.position.set(x + (lot(i, 4) - 0.5) * (f + roll), Math.max(0.1, H + up * f - 4.9 * f * f), z0 + 0.45 + v * f + (roll - (roll * roll) / 1.6) * 1.4);
+          o3.rotation.set(a > land ? 0 : spin, lot(i, 5) * 6, a > land ? 0 : spin * 0.6);
+        }
+        o3.updateMatrix();
+        coins.setMatrixAt(i, o3.matrix);
+      }
+      coins.instanceMatrix.needsUpdate = true;
+      if (sign) {
+        const k = fall(t, at + (wrong ? 1.1 : 0.45), 0.35);
+        sign.visible = k > 0;
+        sign.scale.setScalar(Math.max(0.001, k));
+      }
+      const go = mended ? ease(t, at + 1, s.len - 0.3) : 0,
+        side = room ? W / 2 + 1.7 : W / 2 - 0.9;
+      me.position.set(mix(room ? -side + 0.2 : -side, side, go), 0.05 + hop(t, go > 0.01 && go < 0.99 ? 1 : 0), room ? -1.2 : s.tall ? 2.4 : 1.2);
+      // It begins at the plank it is about, and then the whole wall is seen.
+      const q = wrong ? ease(t, 0.2, Math.max(1.6, at + 0.6)) : 1,
+        sky = s.sky(d.sky, wrong ? 'dusk' : found ? 'night' : 'dawn', { disc: [0.5, 0.6, 0.08], halo: 0.5 });
+      return {
+        cam: {
+          eye: [mix(-W * 0.12, off, q), mix(y(m), mid + 0.5, q), z0 + mix(far * 0.62, far, q) - ease(t, 0, s.len) * 0.3],
+          look: [mix(-W * 0.12, off, q), mix(y(m) - 0.4, mid, q), z0],
+          fov,
+        },
+        sun: [-0.35, 0.6, 0.7],
+        haze: sky.inks[1],
+        reach: [far + 10, far + 120],
+        sky,
+      };
+    },
+  };
+};
+
 const KINDS = 4;
 /** The row of a queue, from the front to the back: every thing as long as its number, and the traveller among them. */
 export const rowOf = (values: number[], tall: boolean) => {
@@ -2106,6 +2277,7 @@ const depart: Make<{ title: string; tagline: string; address?: string; start?: s
 
 export const PLATES = {
   queue,
+  planks,
   giant: giantPlate,
   board,
   gate,

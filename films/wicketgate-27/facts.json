@@ -1,0 +1,204 @@
+{
+  "product": "Wicketgate",
+  "address": "github.com/Keerthivasan-Venkitajalam/Wicketgate",
+  "mechanism": {
+    "input": "every request to a small site, whoever sends it",
+    "decision": "The site has only so many seconds of work each second; every page is charged what it usually costs, so when time runs short the dear pages from strangers wait and cheap pages and returning visitors pass.",
+    "at": "wicketgate-core/src/gate.rs:1",
+    "output": "let in now, or a plain page that opens by itself in about 4 seconds",
+    "usual": "Count requests per address, or set a puzzle to prove you are human",
+    "surprise": "It never asks who you are. It asks what your page costs.",
+    "verb": "takes turns"
+  },
+  "whole": {
+    "now": "Crawlers come with a new address and a believable browser name for every request, and a small server drowns in its own expensive pages.",
+    "does": "A reverse proxy that learns what each page costs and makes the expensive ones take turns when the server runs short of time.",
+    "main": "does",
+    "trust": "typical",
+    "start": "cargo install --git https://github.com/Keerthivasan-Venkitajalam/Wicketgate",
+    "can": [
+      "does",
+      "turns",
+      "no-puzzle",
+      "replay",
+      "observe",
+      "git",
+      "audit",
+      "adapters"
+    ]
+  },
+  "facts": [
+    {
+      "id": "mirror",
+      "says": "A small Forgejo mirror got 745,104 requests in 24 hours; each address appeared once or twice, so a limit per address never triggered.",
+      "number": "745,104",
+      "file": "README.md",
+      "quote": "745,104 requests and 175 GB of traffic in 24 hours"
+    },
+    {
+      "id": "per-address",
+      "says": "A limit per address never triggered there.",
+      "file": "README.md",
+      "quote": "Each address appeared once or twice, so a limit per address never triggered."
+    },
+    {
+      "id": "does",
+      "says": "Wicketgate learns what each kind of page costs and makes the expensive ones take turns.",
+      "file": "README.md",
+      "quote": "Wicketgate is a reverse proxy that **learns what each kind of page costs** your server."
+    },
+    {
+      "id": "turns",
+      "says": "Browsing visitors go first, strangers wait a few seconds, cheap pages keep flowing.",
+      "file": "README.md",
+      "quote": "visitors who are already browsing go first, strangers wait a few seconds on a plain HTML page, and cheap pages keep flowing for everybody."
+    },
+    {
+      "id": "no-puzzle",
+      "says": "No CAPTCHA, no JavaScript, no account, no cloud.",
+      "file": "README.md",
+      "quote": "No CAPTCHA, no JavaScript, no account, no cloud."
+    },
+    {
+      "id": "shapes",
+      "says": "Addresses of the same kind are folded into one shape and timed.",
+      "file": "README.md",
+      "quote": "Wicketgate folds addresses into shapes such as `/*/*/commit/#`"
+    },
+    {
+      "id": "typical",
+      "says": "In the built-in demo a typical page went from 10.0 s to 241 ms.",
+      "number": "241 ms",
+      "file": "film/research/demo.txt",
+      "quote": "People: a typical page takes                      10.0 s      241 ms"
+    },
+    {
+      "id": "opened",
+      "says": "In the built-in demo eight people opened 206 pages instead of 56.",
+      "number": "206",
+      "file": "film/research/demo.txt",
+      "quote": "People: pages opened                                  56         206"
+    },
+    {
+      "id": "waited",
+      "says": "In the same demo a third of pages showed the waiting page first.",
+      "number": "33%",
+      "file": "film/research/demo.txt",
+      "quote": "People: saw the waiting page                          0%         33%"
+    },
+    {
+      "id": "replay",
+      "says": "Replaying an access log shows what it would have done before it is put in front of the site.",
+      "file": "README.md",
+      "quote": "It reads nginx, Apache and Caddy logs and reports which pages cost the most, how much work would have been saved"
+    },
+    {
+      "id": "observe",
+      "says": "It starts in observe mode: everything passes and the dashboard shows who would have waited.",
+      "file": "README.md",
+      "quote": "Wicketgate starts in **observe** mode: everything passes, and the dashboard shows who *would* have waited."
+    },
+    {
+      "id": "bots",
+      "says": "Bots that say who they are are checked against published address lists; a false Googlebot is refused when protecting.",
+      "file": "README.md",
+      "quote": "When protecting, a false Googlebot is refused."
+    },
+    {
+      "id": "git",
+      "says": "git clone, fetch and push, robots.txt and Git LFS never wait.",
+      "file": "README.md",
+      "quote": "`robots.txt`, `/.well-known/`, git clone, fetch and push, and Git LFS never wait."
+    },
+    {
+      "id": "audit",
+      "says": "wicketgate audit is a one-shot read-only report of leaks, missing security headers and secrets in shipped JavaScript.",
+      "file": "README.md",
+      "quote": "A one-shot, read-only report: real leaks"
+    },
+    {
+      "id": "small",
+      "says": "The program is one file of about 8 MB with the dashboard inside.",
+      "number": "8 MB",
+      "file": "README.md",
+      "quote": "The program is one file of about 8 MB with the dashboard inside."
+    },
+    {
+      "id": "adapters",
+      "says": "Middleware for Express, Fastify, Koa; WSGI and ASGI; a Cloudflare Worker; WebAssembly.",
+      "file": "README.md",
+      "quote": "Middleware for Express, Fastify, Koa and `node:http`, for apps that cannot have a proxy in front"
+    },
+    {
+      "id": "sim",
+      "says": "Sixteen simulated crowds were measured; it is a simulation, not a real site.",
+      "file": "README.md",
+      "quote": "This is a simulation, not a measurement of a real site."
+    }
+  ],
+  "pictures": [
+    {
+      "file": "docs/dashboard-light.png",
+      "shows": "The dashboard: holding back 15 requests a second, dots waiting outside a gate while returning visitors pass"
+    },
+    {
+      "file": "film/assets/holding.png",
+      "shows": "The live dashboard of my own demo run: holding back 15 requests a second"
+    },
+    {
+      "file": "film/assets/costs.png",
+      "shows": "What each kind of page costs: commit 375 ms, archive 1.5 s, front page 29 ms"
+    },
+    {
+      "file": "film/assets/waiting.png",
+      "shows": "The page a stranger sees: One moment, please, with a small gate"
+    },
+    {
+      "file": "film/assets/waiting-line@5x.png",
+      "shows": "The sentence: this site is busy, so visitors are taking turns; opens by itself in about 4 seconds"
+    },
+    {
+      "file": "film/assets/holding-number@3x.png",
+      "shows": "The headline: Holding back 15 requests a second."
+    },
+    {
+      "file": "film/assets/price-list@3x.png",
+      "shows": "The price list: commit pages cost hundreds of milliseconds, the front page a few dozen"
+    },
+    {
+      "file": "film/assets/price-card@4x.png",
+      "shows": "The price list: what each kind of page costs, in milliseconds"
+    },
+    {
+      "file": "film/assets/held-top.png",
+      "shows": "The headline: holding back so many requests a second, over the gate"
+    }
+  ],
+  "limits": [
+    {
+      "id": "reads",
+      "says": "It does not stop crawlers from reading the site; it limits how much of the server they use.",
+      "file": "README.md",
+      "quote": "**It does not stop crawlers from reading your site.** It limits how much of your server they can use."
+    },
+    {
+      "id": "new",
+      "says": "It is new and has been tested with simulated crowds, not on a busy public site.",
+      "file": "README.md",
+      "quote": "not yet on a busy public site. Start in observe mode."
+    },
+    {
+      "id": "wait",
+      "says": "Someone new can wait while the site is under load.",
+      "file": "README.md",
+      "quote": "**Someone new can wait while the site is under load,** usually about four seconds and sometimes longer."
+    },
+    {
+      "id": "slow",
+      "says": "The slowest pages barely improve under heavy load.",
+      "file": "README.md",
+      "quote": "The slowest pages barely improve: one in twenty still takes 10 to 12 seconds."
+    }
+  ],
+  "scene": "A small code host at night: one person wants to read one commit while thousands of crawler requests, each from a new address, queue at an arched gate."
+}

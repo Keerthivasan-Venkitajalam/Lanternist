@@ -1,0 +1,13 @@
+{
+  "picture": "compare",
+  "says": {
+    "label": "THE CODE",
+    "value": "PAYS OUT"
+  },
+  "real": {
+    "label": "THE CALLER CHECK",
+    "value": "NONE"
+  },
+  "rule": "4626-AUTH",
+  "by": "critical"
+}

@@ -1,0 +1,20 @@
+{
+  "picture": "board",
+  "heading": "SHORT OF TIME",
+  "date": "BUSY",
+  "rows": [
+    {
+      "name": "REGULARS",
+      "line": "go first"
+    },
+    {
+      "name": "CHEAP PAGES",
+      "line": "keep flowing"
+    },
+    {
+      "name": "STRANGERS",
+      "line": "wait a little"
+    }
+  ],
+  "sky": "night"
+}

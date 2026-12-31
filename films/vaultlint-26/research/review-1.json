@@ -1,0 +1,29 @@
+{
+  "does": "Reads the Solidity behind a vault and reports the line that drains it.",
+  "does_not": "It does not replace an audit, does not read Vyper, and does not generate exploits.",
+  "remember": "The padlock springs open while a stranger walks up to withdraw.",
+  "bored": {
+    "scene": "letter",
+    "why": "An envelope opens and says only that tests exist; the picture shows nothing about a test."
+  },
+  "advert": "Reads the vault before it ships",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "gap",
+      "why": "The break gives no reason to care now. The case is real and dated, but the film never says so.",
+      "change": "Add one sentence with fact yieldcore: YieldCore lost $399K on 28 April 2026 to this mistake."
+    },
+    {
+      "scene": "coin",
+      "why": "The second sentence repeats the first.",
+      "change": "Drop the second sentence."
+    },
+    {
+      "scene": "letter",
+      "why": "Says only that tests exist; the film runs 124 s, over the 60 to 110 s asked for.",
+      "change": "Cut the scene to bring the film under 110 s."
+    }
+  ],
+  "by": "myself"
+}

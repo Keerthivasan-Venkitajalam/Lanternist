@@ -1,0 +1,483 @@
+{
+  "film": "vaultlint-fhe",
+  "seed": 624953014,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "script": 1,
+    "review": 2,
+    "seen-gap": 0,
+    "seen-coin": 0,
+    "seen-letter": 0
+  },
+  "takes": {
+    "padlock": [
+      {
+        "n": 1,
+        "hash": "b99982b477b9-1lznage",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b99982b477b9-1lznage",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "b99982b477b9-1lznage",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "gap": [
+      {
+        "n": 1,
+        "hash": "b99982b477b9-1yv4emw",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b99982b477b9-1yv4emw",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "b99982b477b9-1yv4emw",
+        "hard": 2,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "b99982b477b9-147ezse",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b99982b477b9-147ezse",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "b99982b477b9-147ezse",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "lever": [
+      {
+        "n": 1,
+        "hash": "b99982b477b9-1rf6ze",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b99982b477b9-1rf6ze",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "b99982b477b9-1rf6ze",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "b99982b477b9-vhnfjt",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "line": [
+      {
+        "n": 1,
+        "hash": "b99982b477b9-1v8eqbv",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b99982b477b9-1v8eqbv",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "b99982b477b9-1v8eqbv",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "b99982b477b9-wpu6i5",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "coin": [
+      {
+        "n": 1,
+        "hash": "b99982b477b9-1xsip9g",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b99982b477b9-1xsip9g",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "b99982b477b9-1xsip9g",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "stamp": [
+      {
+        "n": 1,
+        "hash": "b99982b477b9-1kjx46r",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b99982b477b9-1kjx46r",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "b99982b477b9-1kjx46r",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "b99982b477b9-1tmu42u",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "b99982b477b9-1fhrvz2",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "b99982b477b9-1fhrvz2",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "letter": [],
+    "page": [
+      {
+        "n": 1,
+        "hash": "b99982b477b9-14ngmvj",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b99982b477b9-1465yz6",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "b99982b477b9-1465yz6",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "b99982b477b9-1j6lgqn",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "b99982b477b9-1b6mttw",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "b99982b477b9-1b6mttw",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 7,
+        "hash": "b99982b477b9-1b6mttw",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "city": [
+      {
+        "n": 1,
+        "hash": "b99982b477b9-jjnw5g",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b99982b477b9-jjnw5g",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "b99982b477b9-jjnw5g",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "b99982b477b9-1kbt31v",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "b99982b477b9-1kbt31v",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "b99982b477b9-1kbt31v",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "pass": [
+      {
+        "n": 1,
+        "hash": "b99982b477b9-qidyw5",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b99982b477b9-qidyw5",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "b99982b477b9-qidyw5",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "b99982b477b9-3arqon",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "b99982b477b9-3arqon",
+        "hard": 1,
+        "soft": 0
+      }
+    ],
+    "ways": [
+      {
+        "n": 1,
+        "hash": "b99982b477b9-1cvna3g",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b99982b477b9-1cvna3g",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "b99982b477b9-1cvna3g",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "b99982b477b9-1tlw2dk",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "depart": [
+      {
+        "n": 1,
+        "hash": "b99982b477b9-19odjdr",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b99982b477b9-19odjdr",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "b99982b477b9-19odjdr",
+        "hard": 1,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "padlock": "b99982b477b9-1lznage",
+    "name": "b99982b477b9-147ezse",
+    "lever": "b99982b477b9-vhnfjt",
+    "line": "b99982b477b9-wpu6i5",
+    "stamp": "b99982b477b9-1fhrvz2",
+    "city": "b99982b477b9-1kbt31v",
+    "pass": "b99982b477b9-3arqon",
+    "ways": "b99982b477b9-1tlw2dk",
+    "depart": "b99982b477b9-19odjdr",
+    "page": "b99982b477b9-1b6mttw",
+    "gap": "b99982b477b9-1yv4emw",
+    "coin": "b99982b477b9-1xsip9g"
+  },
+  "results": [],
+  "let": [
+    {
+      "where": "padlock",
+      "says": "1 measured faults",
+      "why": "The title of each scene fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on, the titles read clearly on the sheets I looked at."
+    },
+    {
+      "where": "gap",
+      "says": "2 measured faults",
+      "why": "The title of each scene fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on, the titles read clearly on the sheets I looked at."
+    },
+    {
+      "where": "name",
+      "says": "1 measured faults",
+      "why": "The title of each scene fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on, the titles read clearly on the sheets I looked at."
+    },
+    {
+      "where": "lever",
+      "says": "1 measured faults",
+      "why": "The title of each scene fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on, the titles read clearly on the sheets I looked at."
+    },
+    {
+      "where": "line",
+      "says": "1 measured faults",
+      "why": "The title of each scene fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on, the titles read clearly on the sheets I looked at."
+    },
+    {
+      "where": "coin",
+      "says": "1 measured faults",
+      "why": "The title of each scene fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on, the titles read clearly on the sheets I looked at."
+    },
+    {
+      "where": "stamp",
+      "says": "1 measured faults",
+      "why": "The title of each scene fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on, the titles read clearly on the sheets I looked at."
+    },
+    {
+      "where": "letter",
+      "says": "1 measured faults",
+      "why": "The title of each scene fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on, the titles read clearly on the sheets I looked at."
+    },
+    {
+      "where": "city",
+      "says": "1 measured faults",
+      "why": "The title of each scene fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on, the titles read clearly on the sheets I looked at."
+    },
+    {
+      "where": "pass",
+      "says": "1 measured faults",
+      "why": "The title of each scene fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on, the titles read clearly on the sheets I looked at."
+    },
+    {
+      "where": "ways",
+      "says": "2 measured faults",
+      "why": "The title of each scene fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on, the titles read clearly on the sheets I looked at."
+    },
+    {
+      "where": "depart",
+      "says": "1 measured faults",
+      "why": "The title of each scene fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on, the titles read clearly on the sheets I looked at."
+    },
+    {
+      "where": "page",
+      "says": "1 measured faults",
+      "why": "The title of each scene fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on, the titles read clearly on the sheets I looked at."
+    },
+    {
+      "where": "gap",
+      "says": "2 measured faults",
+      "why": "Each scene's title fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on the titles read clearly. The red PAYS OUT value on cream measures 4.07 to 1 and is the scene's warning colour; it reads clearly in the sheets I looked at."
+    },
+    {
+      "where": "line",
+      "says": "1 measured faults",
+      "why": "Each scene's title fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on the titles read clearly. The red PAYS OUT value on cream measures 4.07 to 1 and is the scene's warning colour; it reads clearly in the sheets I looked at."
+    },
+    {
+      "where": "coin",
+      "says": "1 measured faults",
+      "why": "Each scene's title fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on the titles read clearly. The red PAYS OUT value on cream measures 4.07 to 1 and is the scene's warning colour; it reads clearly in the sheets I looked at."
+    },
+    {
+      "where": "stamp",
+      "says": "1 measured faults",
+      "why": "Each scene's title fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on the titles read clearly. The red PAYS OUT value on cream measures 4.07 to 1 and is the scene's warning colour; it reads clearly in the sheets I looked at."
+    },
+    {
+      "where": "page",
+      "says": "1 measured faults",
+      "why": "Each scene's title fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on the titles read clearly. The red PAYS OUT value on cream measures 4.07 to 1 and is the scene's warning colour; it reads clearly in the sheets I looked at."
+    },
+    {
+      "where": "city",
+      "says": "1 measured faults",
+      "why": "Each scene's title fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on the titles read clearly. The red PAYS OUT value on cream measures 4.07 to 1 and is the scene's warning colour; it reads clearly in the sheets I looked at."
+    },
+    {
+      "where": "pass",
+      "says": "1 measured faults",
+      "why": "Each scene's title fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on the titles read clearly. The red PAYS OUT value on cream measures 4.07 to 1 and is the scene's warning colour; it reads clearly in the sheets I looked at."
+    },
+    {
+      "where": "lever",
+      "says": "1 measured faults",
+      "why": "Each scene's title fades in over its first second, so the 1.0 s moment is measured mid-fade; from two seconds on the titles read clearly. The red PAYS OUT value on cream measures 4.07 to 1 and is the scene's warning colour; it reads clearly in the sheets I looked at."
+    }
+  ],
+  "wish": "Make a film about this project (vaultlint-fhe: defensive static analysis that reads the Solidity behind a vault and reports the line that drains it), made with lanternist. Short, clear, honest; use real facts from the project files.",
+  "kind": "poster",
+  "concept": "gate",
+  "draft": "64c7c3b97bc9",
+  "weakest": {
+    "gap": "The break gives no reason to care now. The case is real and dated, but the film never says so. → Add one sentence with fact yieldcore: YieldCore lost $399K on 28 April 2026 to this mistake.",
+    "coin": "The second sentence repeats the first. → Drop the second sentence.",
+    "letter": "Says only that tests exist; the film runs 124 s, over the 60 to 110 s asked for. → Cut the scene to bring the film under 110 s."
+  },
+  "reviewed": "64c7c3b97bc9",
+  "known": [
+    "ways: The format labels are too small to read on a phone.",
+    "page: The code on the playground screen is too small to read in the picture.",
+    "pass: The VYPER and EXPLOITS signs are plain text on a stage."
+  ]
+}

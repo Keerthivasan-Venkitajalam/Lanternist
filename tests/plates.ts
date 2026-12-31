@@ -69,6 +69,21 @@ export const PLATES: Record<string, object> = {
       },
     ]),
   ),
+  ...Object.fromEntries(
+    ['wrong', 'found', 'mended'].map((state) => [
+      `p-${state}`,
+      {
+        picture: 'planks',
+        state,
+        code: 'from: Bern\nto: Lisbon\nleaves: 21:40\narrives: 09:15\nseats: 2\ncoach: 14\nclass: second',
+        line: 4,
+        gap: true,
+        fix: 'zone: Europe/Zurich',
+        ...(state === 'wrong' ? { loses: 'ONE HOUR' } : {}),
+        ...(state === 'found' ? { note: { head: 'TT-07', text: 'no time zone' } } : {}),
+      },
+    ]),
+  ),
   checks: { picture: 'checks', names: [n('CEN', 'the standard'), n('KOSIT', 'Germany'), n('MUSTANG', 'Factur-X'), n('ANAF', 'Romania')] },
   pass: { picture: 'pass', stops: [n('ITALIA', 'not yet'), n('ESPANA', 'not yet')] },
   travel: { picture: 'travel', signs: [n('VIENNA', '12 km'), n('BUDAPEST', '240 km')] },

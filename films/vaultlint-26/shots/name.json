@@ -1,0 +1,10 @@
+{
+  "picture": "travel",
+  "signs": [
+    {
+      "name": "VAULTLINT",
+      "line": "reads the vault"
+    }
+  ],
+  "sky": "dawn"
+}

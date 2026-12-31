@@ -1,0 +1,16 @@
+{
+  "picture": "city",
+  "bars": [
+    {
+      "name": "ROBBED",
+      "value": 28,
+      "show": "28 vaults"
+    },
+    {
+      "name": "CAUGHT",
+      "value": 22,
+      "show": "22 of 28"
+    }
+  ],
+  "lit": "CAUGHT"
+}

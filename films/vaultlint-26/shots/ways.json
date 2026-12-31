@@ -1,0 +1,21 @@
+{
+  "picture": "points",
+  "ways": [
+    {
+      "name": "TEXT",
+      "line": "in the terminal"
+    },
+    {
+      "name": "SARIF",
+      "line": "for code scanning"
+    },
+    {
+      "name": "HTML",
+      "line": "one file to share"
+    },
+    {
+      "name": "MARKDOWN",
+      "line": "a table to paste"
+    }
+  ]
+}

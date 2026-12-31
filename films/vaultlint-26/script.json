@@ -1,0 +1,656 @@
+{
+  "title": "Who Is Calling?",
+  "bpm": 122,
+  "silent": "A vault pays out a depositor's shares, and its withdraw function sometimes never asks who is calling. vaultlint reads the Solidity behind the vault and reports that line before the vault is deployed, and it says what it does not do.",
+  "scenes": [
+    {
+      "id": "padlock",
+      "beats": 19,
+      "job": "open",
+      "sees": "A padlock as tall as a tower against the sun: closed. It springs open at the second sentence",
+      "changes": "One thing as tall as a tower, and something happens to it at sentence 2",
+      "says": [
+        {
+          "at": 0.9,
+          "text": "A depositor's shares sit in a vault, behind one lock.",
+          "fact": [
+            "auth-rule"
+          ]
+        },
+        {
+          "at": 4.66,
+          "text": "Then a stranger calls withdraw, and nothing asks who they are.",
+          "fact": [
+            "auth-rule"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "WITHDRAW",
+          "from": 0.3,
+          "to": 9.344262295081966,
+          "role": "title"
+        },
+        {
+          "text": "Who is calling?",
+          "from": 0.45,
+          "to": 9.344262295081966,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 4.66,
+          "sound": "metal",
+          "loud": 0.6
+        },
+        {
+          "at": 4.78,
+          "sound": "clack",
+          "loud": 0.7
+        }
+      ]
+    },
+    {
+      "id": "gap",
+      "beats": 29,
+      "job": "break",
+      "link": "but the check is what decides who gets paid",
+      "sees": "The traveller stays behind on the platform; a paper beside it says PAYS OUT against NONE",
+      "changes": "The wrong one stays behind",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "The function takes an owner and pays a receiver.",
+          "fact": [
+            "auth-title"
+          ]
+        },
+        {
+          "at": 3.22,
+          "text": "It never checks whether the caller is that owner.",
+          "fact": [
+            "auth-rule"
+          ]
+        },
+        {
+          "at": 5.91,
+          "text": "YieldCore lost $399K on 28 April 2026 to this mistake.",
+          "fact": [
+            "yieldcore"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "NO GUARD",
+          "from": 0.3,
+          "to": 14.262295081967213,
+          "role": "title"
+        },
+        {
+          "text": "The check is missing",
+          "from": 0.45,
+          "to": 14.262295081967213,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 3.42,
+          "sound": "paper",
+          "loud": 0.7
+        },
+        {
+          "at": 5.91,
+          "sound": "thud",
+          "loud": 0.8
+        },
+        {
+          "at": 5.96,
+          "sound": "wrong",
+          "loud": 0.8
+        },
+        {
+          "at": 11.66,
+          "sound": "motor",
+          "loud": 0.4,
+          "long": 4.5,
+          "pitch": 1
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "name",
+      "beats": 12,
+      "job": "name",
+      "link": "so the question goes to the code itself",
+      "sees": "It travels through open country past the signs VAULTLINT",
+      "changes": "Along with it, out in the open; 0 to 3 signs come up and go by",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "vaultlint reads the Solidity behind a vault and reports the line that drains it.",
+          "fact": [
+            "start"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "VAULTLINT",
+          "from": 0.3,
+          "to": 5.9016393442622945,
+          "role": "title"
+        },
+        {
+          "text": "Reads the vault before it ships",
+          "from": 0.45,
+          "to": 5.9016393442622945,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0,
+          "sound": "motor",
+          "loud": 0.5599999999999999,
+          "long": 5.9016393442622945,
+          "pitch": 0.8
+        },
+        {
+          "at": 0.2,
+          "sound": "wind",
+          "loud": 0.4,
+          "long": 4
+        }
+      ]
+    },
+    {
+      "id": "lever",
+      "beats": 14,
+      "job": "turn",
+      "link": "so the rule has one question to ask",
+      "sees": "A lever as tall as a tower against the sun: a switch as tall as a house. It is thrown at the second sentence",
+      "changes": "One thing as tall as a tower, and something happens to it at sentence 2",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "The rule asks the one question the vault forgot: who is calling.",
+          "fact": [
+            "auth-rule"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "STOP ONE",
+          "from": 0.3,
+          "to": 6.885245901639344,
+          "role": "title"
+        },
+        {
+          "text": "The rule that decides",
+          "from": 0.45,
+          "to": 6.885245901639344,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 4.42,
+          "sound": "switch",
+          "loud": 1
+        },
+        {
+          "at": 4.47,
+          "sound": "thud",
+          "loud": 0.8
+        }
+      ]
+    },
+    {
+      "id": "line",
+      "beats": 18,
+      "job": "part",
+      "link": "but a stranger with the owner's shares does not need the owner",
+      "sees": "The page stands in the sea like an iceberg; then the lens dives and the real lines lie below the surface",
+      "changes": "Something stands on the water; at sentence 2 the lens dives, and below the line lies what is really in it",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "The withdraw function looks like any other, and its signature hides nothing.",
+          "fact": [
+            "auth-fixture"
+          ]
+        },
+        {
+          "at": 4.73,
+          "text": "Under the line it pays out the owner's shares to the receiver.",
+          "fact": [
+            "auth-rule"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "LOOKS NORMAL",
+          "from": 0.3,
+          "to": 8.852459016393443,
+          "role": "title"
+        },
+        {
+          "text": "Under the surface it pays",
+          "from": 0.45,
+          "to": 8.852459016393443,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.1,
+          "sound": "waves",
+          "loud": 0.6,
+          "long": 4
+        },
+        {
+          "at": 4.53,
+          "sound": "drop",
+          "loud": 0.8,
+          "times": 4,
+          "every": 0.22
+        },
+        {
+          "at": 4.73,
+          "sound": "whoosh",
+          "loud": 0.8,
+          "long": 1.6,
+          "pitch": 0.6
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "coin",
+      "beats": 16,
+      "job": "turn",
+      "link": "but the price is only one of the gates",
+      "sees": "A magnet as tall as a tower against the sun: a horseshoe. From the second sentence on small things fly to it",
+      "changes": "One thing as tall as a tower, and something happens to it at sentence 2",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "A share price that follows the raw token balance can be pushed by a direct transfer.",
+          "fact": [
+            "donation"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "STOP TWO",
+          "from": 0.3,
+          "to": 7.868852459016393,
+          "role": "title"
+        },
+        {
+          "text": "A coin sent straight in",
+          "from": 0.45,
+          "to": 7.868852459016393,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 5.46,
+          "sound": "clack",
+          "loud": 0.5,
+          "times": 9,
+          "every": 0.14
+        }
+      ]
+    },
+    {
+      "id": "stamp",
+      "beats": 16,
+      "job": "turn",
+      "link": "so the fix is the same check, written into the file",
+      "sees": "A stamp as tall as a tower against the sun, on it \"--fix\": a rubber stamp. It comes down at the second sentence and leaves the words",
+      "changes": "One thing as tall as a tower, and something happens to it at sentence 2",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "The rule's own help says what to add: a check that msg.sender is the owner.",
+          "fact": [
+            "auth-rule"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "STOP THREE",
+          "from": 0.3,
+          "to": 7.868852459016393,
+          "role": "title"
+        },
+        {
+          "text": "Fixes into the files",
+          "from": 0.45,
+          "to": 7.868852459016393,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 5.16,
+          "sound": "stamp",
+          "loud": 1
+        },
+        {
+          "at": 5.16,
+          "sound": "thud",
+          "loud": 0.9
+        }
+      ]
+    },
+    {
+      "id": "page",
+      "beats": 11,
+      "job": "proof",
+      "link": "but a picture of a page is not a proof on its own",
+      "sees": "The real program at work behind the brass counter: playground-light.png",
+      "changes": "The real program behind the glass of a booking office: 1 to 6 pictures from film/assets, one after the other with your sentences",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Here is the real program at work, with its findings on the right.",
+          "fact": [
+            "donation"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "THE REAL PROGRAM",
+          "from": 0.3,
+          "to": 5.409836065573771,
+          "role": "title"
+        },
+        {
+          "text": "The page, with its own findings",
+          "from": 0.45,
+          "to": 5.409836065573771,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.4,
+          "sound": "metal",
+          "loud": 0.4,
+          "pitch": 3
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "city",
+      "beats": 30,
+      "job": "proof",
+      "link": "so the claim can be checked by anyone",
+      "sees": "A skyline at dusk whose towers are real numbers: ROBBED, CAUGHT",
+      "changes": "A town that grows out of the ground",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "The backtest ran on 28 vaults that were robbed between 2020 and 2026.",
+          "fact": [
+            "robbed"
+          ]
+        },
+        {
+          "at": 6.3,
+          "text": "22 of 28 robbed vaults are caught by today's rules.",
+          "fact": [
+            "caught"
+          ]
+        },
+        {
+          "at": 10.34,
+          "text": "Anyone can run the backtest again with one command.",
+          "fact": [
+            "backtest-rerun"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "WHY BELIEVE IT",
+          "from": 0.3,
+          "to": 14.754098360655737,
+          "role": "title"
+        },
+        {
+          "text": "Checked against real losses",
+          "from": 0.45,
+          "to": 14.754098360655737,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 6.3,
+          "sound": "wood",
+          "loud": 0.5,
+          "times": 5,
+          "every": 0.09,
+          "pitch": 0.8
+        },
+        {
+          "at": 10.34,
+          "sound": "wood",
+          "loud": 0.5,
+          "times": 5,
+          "every": 0.09,
+          "pitch": 0.9
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "pass",
+      "beats": 13,
+      "job": "turn",
+      "link": "so a finding starts a review and does not end one",
+      "sees": "Through a window VYPER, EXPLOITS go by without a stop",
+      "changes": "From a window: 1 to 3 places go by where it does not stop",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Vyper contracts are not read at all.",
+          "fact": [
+            "lim-vyper"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "NOT THIS",
+          "from": 0.3,
+          "to": 6.393442622950819,
+          "role": "title"
+        },
+        {
+          "text": "What it does not do",
+          "from": 0.45,
+          "to": 6.393442622950819,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0,
+          "sound": "motor",
+          "loud": 0.48999999999999994,
+          "long": 6.393442622950819,
+          "pitch": 0.8
+        }
+      ]
+    },
+    {
+      "id": "ways",
+      "beats": 25,
+      "job": "whole",
+      "link": "but a report is only useful when someone reads it",
+      "sees": "The way splits: from one line run coloured lines to TEXT, SARIF, HTML, MARKDOWN, and one departs on each",
+      "changes": "One line becomes many: the points are set at sentence 2 and the lines run on in their colours to 2 to 7 signs; at sentence 3 everything drives off",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "It writes several output formats, from plain text to SARIF and HTML.",
+          "fact": [
+            "formats"
+          ]
+        },
+        {
+          "at": 5.44,
+          "text": "It can also write Foundry property tests for a vault.",
+          "fact": [
+            "invariants"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "ONE RUN, MANY REPORTS",
+          "from": 0.3,
+          "to": 12.295081967213115,
+          "role": "title"
+        },
+        {
+          "text": "Each format from the same check",
+          "from": 0.45,
+          "to": 12.295081967213115,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 5.94,
+          "sound": "switch",
+          "loud": 0.9
+        },
+        {
+          "at": 6.24,
+          "sound": "metal",
+          "loud": 0.9,
+          "pitch": 0.6
+        },
+        {
+          "at": 6.54,
+          "sound": "tick",
+          "loud": 0.6,
+          "times": 4,
+          "every": 0.14
+        },
+        {
+          "at": 7.54,
+          "sound": "motor",
+          "loud": 0.7,
+          "long": 4.5,
+          "pitch": 1
+        }
+      ]
+    },
+    {
+      "id": "depart",
+      "beats": 19,
+      "job": "return",
+      "link": "so the vault is checked before anyone deposits",
+      "sees": "It leaves along its way into the sun under fireworks, and the name stands large above it",
+      "changes": "The end: it leaves with fireworks, and over it stand the name, one line, how to begin and the address",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Start with one line: vaultlint audit src/Vault.sol.",
+          "fact": [
+            "start"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "VAULTLINT",
+          "from": 0.4,
+          "to": 9.344262295081966,
+          "role": "title"
+        },
+        {
+          "text": "Reads the vault before it ships",
+          "from": 0.4,
+          "to": 9.344262295081966,
+          "role": "line"
+        },
+        {
+          "text": "vaultlint audit src/Vault.sol",
+          "from": 0.4,
+          "to": 9.344262295081966,
+          "role": "code"
+        },
+        {
+          "text": "keerthivasan-venkitajalam.github.io/vaultlint",
+          "from": 0.4,
+          "to": 9.344262295081966,
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.2,
+          "sound": "motor",
+          "loud": 0.8,
+          "long": 4.5,
+          "pitch": 1
+        },
+        {
+          "at": 1.5,
+          "sound": "burst",
+          "loud": 0.8,
+          "pan": -0.4
+        },
+        {
+          "at": 2.2,
+          "sound": "burst",
+          "loud": 0.7200000000000001,
+          "pan": 0
+        },
+        {
+          "at": 3.1,
+          "sound": "burst",
+          "loud": 0.64,
+          "pan": 0.4
+        },
+        {
+          "at": 3.9,
+          "sound": "burst",
+          "loud": 0.56,
+          "pan": -0.4
+        },
+        {
+          "at": 4.6,
+          "sound": "burst",
+          "loud": 0.48000000000000004,
+          "pan": 0
+        },
+        {
+          "at": 5.5,
+          "sound": "burst",
+          "loud": 0.4,
+          "pan": 0.4
+        }
+      ]
+    }
+  ]
+}

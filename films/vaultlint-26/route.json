@@ -1,0 +1,50 @@
+{
+  "ideas": [
+    {
+      "id": "gate",
+      "sentence": "A depositor's shares leave a vault by the withdraw gate; at each gate a guard must ask who is calling, and the gate that forgot lets a stranger through.",
+      "best": "A gate with no guard in it, and a stranger walking out with a depositor's card."
+    },
+    {
+      "id": "report",
+      "sentence": "A vault's source travels to a reviewer's desk past rule checkpoints, and comes back with a list of what to fix.",
+      "best": "A report sheet stamped with the number of issues to review."
+    },
+    {
+      "id": "donation",
+      "sentence": "A coin dropped straight into a vault sinks down to the share price, and a buoy reads the new depth.",
+      "best": "A buoy whose depth reading moves when a stranger drops a coin in."
+    }
+  ],
+  "pick": "gate",
+  "why": "Its best picture is what the rule does: a withdraw that never asks who is calling lets a stranger take the depositor's shares, and the gate falls only when the check is added.",
+  "stops": [
+    {
+      "picture": "Gate 1: who is calling?",
+      "means": "4626-AUTH refuses a withdraw() that never checks msg.sender against the owner or an approval."
+    },
+    {
+      "picture": "Gate 2: what does the vault hold?",
+      "means": "4626-DONATION refuses a share price that follows the raw token balance."
+    },
+    {
+      "picture": "Gate 3: which way does the rounding go?",
+      "means": "4626-ROUNDING refuses a conversion that rounds in the user's favour."
+    },
+    {
+      "picture": "Gate 4: the guard is in place",
+      "means": "The fixed withdraw() with the check passes, and the traveller leaves for the depositor."
+    }
+  ],
+  "breaks": "A real vault often puts its check in a modifier or a helper. vaultlint follows those six calls deep, but not guards in external calls, so the gate is not always as empty as the picture shows.",
+  "aspect": "16:9",
+  "journey": "road",
+  "palette": "midnight",
+  "press": "cut",
+  "letters": "Alfa Slab One",
+  "traveller": {
+    "kind": "card",
+    "text": "function withdraw(uint256 assets, address receiver, address owner) public override returns (uint256 shares) {",
+    "is": "The real signature of the withdraw function in fixtures/HackedPatterns.sol, line 22, which the rule reads."
+  }
+}

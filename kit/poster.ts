@@ -138,13 +138,17 @@ export class Posters {
     const tex = file ? await this.asset(kit, file) : undefined,
       im = tex?.image as HTMLImageElement | undefined,
       lines = (c: C, w: number, h: number, size: number, colour: string, x = w * 0.08, y0 = h * 0.12) => {
-        // Real lines are often very long. They go on in the next line, or nobody can read them.
-        const cols = Math.floor((w * 0.84) / (size * 0.6)),
-          l = (words ?? '')
-            .split('\n')
-            .flatMap((q) => fold(q, cols))
-            .slice(0, 22),
-          z = Math.min(size, (w * 0.84) / (Math.max(1, ...l.map((q) => q.length)) * 0.6));
+        // Real lines are often very long. They go on in the next line, and the letters are as large as the sheet lets them be, or nobody can read them.
+        const from = (words ?? '').split('\n'),
+          set = (z: number) => from.flatMap((q) => fold(q, Math.floor((w * 0.84) / (z * 0.6)))),
+          fits = (z: number) => {
+            const q = set(z);
+            return q.length * z * 1.45 <= h * 0.8 && Math.max(...q.map((x) => x.length)) * z * 0.6 <= w * 0.84;
+          };
+        let z = size * 1.9;
+        while (z > size && !fits(z)) z -= 2;
+        const l = set(z).slice(0, 22);
+        z = Math.min(z, (w * 0.84) / (Math.max(1, ...l.map((q) => q.length)) * 0.6));
         l.forEach((q, i) => {
           const y = y0 + z + i * z * 1.45;
           if (y < h * 0.95) text(c, q, x, y, z, { font: this.inks.fonts.code, weight: 400, align: 'left', colour });

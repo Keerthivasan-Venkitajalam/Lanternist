@@ -1,0 +1,58 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "poster",
+  "poster": {
+    "journey": "road",
+    "palette": "midnight",
+    "press": "stone",
+    "traveller": {
+      "kind": "card",
+      "text": "GET /ada/kernel/commit/9f3c2b7a\none person, one page"
+    }
+  },
+  "colours": {
+    "iron": "#1d3a50",
+    "brass": "#dca94a",
+    "red": "#c8402b",
+    "wood": "#7a3a1e",
+    "body": "#173049",
+    "gold": "#f2c766"
+  },
+  "ink": "#0c1826",
+  "quiet": "#1d3a50",
+  "accent": "#c8402b",
+  "ground": "#efe3c8",
+  "fonts": {
+    "head": "Big Shoulders",
+    "body": "Jost",
+    "code": "Courier Prime"
+  },
+  "light": "studio",
+  "room": {
+    "kind": "none",
+    "colour": "#efe3c8"
+  },
+  "materials": [
+    "printing ink",
+    "paper"
+  ],
+  "hero": "the request of one reader for one commit page, on its way",
+  "rule": "A single lit card at a great arched gate with a long line of identical grey ones waiting beside the road",
+  "instruments": [
+    "pluck",
+    "rhodes",
+    "marimba",
+    "reed",
+    "kalimba",
+    "organ",
+    "flute"
+  ],
+  "key": {
+    "root": "A",
+    "mode": "minor"
+  },
+  "way": {
+    "music": "theme"
+  }
+}

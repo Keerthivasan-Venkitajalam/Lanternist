@@ -4,7 +4,7 @@
 
 - A new kind of film, and the usual one from now on: a journey through printed travel posters. It was learnt from a film made by hand, [The 00:00](https://github.com/Keerthivasan-Venkitajalam/eu-einvoice/tree/main/promo/film).
 - Six steps instead of ten. The agent chooses pictures and gives real data. It writes no times, no noises and no code; the engine works them out from the sentences.
-- 17 ready pictures, 18 things as tall as a house, four ways to travel, seven sets of inks, three presses, five tunes.
+- 18 ready pictures, 18 things as tall as a house, four ways to travel, seven sets of inks, three presses, five tunes.
 - `"hand": "free"` for strong models: posters of their own in three.js, printed by the same press. `guide own` shows how.
 - The voice comes first and the pictures follow it. A recording can be handed in at any time with `{ "voice": "path" }`.
 - The draft and the finished film are filmed by themselves. A draft takes about a minute.
@@ -16,6 +16,8 @@
 - The world of a film of posters has the same tools as its scenes, and every picture of one's own counts as a kind of its own.
 - `photograph` takes `index.html#/a-place`.
 - `queue`: a row of real things, each as long as its real number, that jams, is read, and is sorted. It comes from the film that beat ours in [round 27](docs/blind-27/README.md).
+- `planks`: a wall of real lines of a file with one of them wrong or missing, that is found and put right. It comes from the film that beat ours in [round 26](docs/blind-26/README.md).
+- Text on the thing that travels fills its card.
 - What stopped because the disk was full goes on by itself when there is room. `render` needs no quality any more.
 - Filming takes about a third of the memory for the encoder. When the disk is full, the message says so and what to do.
 

@@ -1,0 +1,18 @@
+{
+  "picture": "counter",
+  "sign": "THE REAL THING",
+  "screens": [
+    {
+      "file": "waiting.png"
+    },
+    {
+      "file": "dashboard-light.png",
+      "at": 2.6
+    },
+    {
+      "file": "price-card@4x.png",
+      "at": 5.02
+    }
+  ],
+  "sky": "dawn"
+}

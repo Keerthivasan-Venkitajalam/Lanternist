@@ -1,0 +1,59 @@
+{
+  "concepts": [
+    {
+      "id": "last-bus",
+      "sentence": "One person's request for one commit rides through a night town so full of crawler traffic that every road is jammed, until an arched gate lets traffic in by what it costs.",
+      "maps": [
+        {
+          "picture": "A road packed with identical traffic up to a small house with two lit windows",
+          "means": "A small site can only work on a couple of pages at once; expensive pages from crawlers fill that time"
+        },
+        {
+          "picture": "A guard counting number plates and finding every plate new",
+          "means": "A limit per address never triggers when each address appears once or twice"
+        },
+        {
+          "picture": "A barrier that hands out puzzles",
+          "means": "A CAPTCHA or proof of work asks visitors to solve something, and real browsers solve it too"
+        },
+        {
+          "picture": "An arched gate with a scale: what does your page cost",
+          "means": "Each request is charged what its kind of page usually costs"
+        },
+        {
+          "picture": "A short lit waiting bay, four seconds",
+          "means": "A stranger who has to wait gets a plain page that continues by itself"
+        },
+        {
+          "picture": "The open road to the house",
+          "means": "Returning visitors and cheap pages keep flowing"
+        }
+      ],
+      "rule": "One thing travels through every picture. What stops it is what goes wrong today, and what lets it pass is what the program does.",
+      "breaks": "Requests are not cars: nobody drives them one by one, and a waiting request is sent away with a page that asks again, not parked.",
+      "turn": "A single lit card at a great arched gate with a long line of identical grey ones waiting beside the road",
+      "wonder": "A single lit card at a great arched gate with a long line of identical grey ones waiting beside the road",
+      "medium": "poster"
+    },
+    {
+      "id": "bakery",
+      "sentence": "A bakery with two ovens serves the neighbour who wants one roll while a thousand masked customers each order a wedding cake, one cake each.",
+      "maps": [],
+      "rule": "One thing travels through every picture. What stops it is what goes wrong today, and what lets it pass is what the program does.",
+      "breaks": "",
+      "turn": "Two ovens and a queue that leaves the frame",
+      "wonder": "Two ovens and a queue that leaves the frame",
+      "medium": "poster"
+    },
+    {
+      "id": "lighthouse",
+      "sentence": "A harbour with two berths lets the small ferry in while the heavy freighters, each under a new flag, lie off and take turns.",
+      "maps": [],
+      "rule": "One thing travels through every picture. What stops it is what goes wrong today, and what lets it pass is what the program does.",
+      "breaks": "",
+      "turn": "Freighters waiting in a row behind a lit harbour mouth",
+      "wonder": "Freighters waiting in a row behind a lit harbour mouth",
+      "medium": "poster"
+    }
+  ]
+}

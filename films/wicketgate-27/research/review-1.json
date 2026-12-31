@@ -1,0 +1,29 @@
+{
+  "does": "A gate in front of a small site that prices each page by the time it costs and makes dear ones wait their turn when the server is busy.",
+  "does_not": "It does not stop crawlers from reading the site.",
+  "remember": "The WICKETGATE barrier lifting at a red dusk.",
+  "bored": {
+    "scene": "flood",
+    "why": "Fourteen seconds on an almost empty road with one card; no crowd is ever seen."
+  },
+  "advert": "It never asks you to prove you are human.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "flood",
+      "why": "The story is a flood of traffic and the picture is empty.",
+      "change": "a cart that is loaded until the number is on it"
+    },
+    {
+      "scene": "limit",
+      "why": "A sign saying CRAWLERS, still read, is hard to understand in passing.",
+      "change": "say plainly that it does not block them"
+    },
+    {
+      "scene": "open",
+      "why": "A lantern says nothing about reading a commit; the card is tiny.",
+      "change": "show the reader's request large"
+    }
+  ],
+  "by": "myself"
+}

@@ -1,0 +1,30 @@
+{
+  "does": "A gate in front of a small site that prices each page by the time it costs and makes dear ones wait when the server is busy.",
+  "does_not": "It does not block crawlers from reading the site.",
+  "remember": "The WICKETGATE barrier lifting at a red dusk.",
+  "bored": {
+    "scene": "wait",
+    "why": "An hourglass runs while little else happens."
+  },
+  "advert": "It never asks you to prove you are human.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "flood",
+      "why": "The request card hides the cart for the first seconds.",
+      "change": "nothing that the ready picture allows"
+    },
+    {
+      "scene": "wait",
+      "why": "Looks like the other giant scenes.",
+      "change": "show the real waiting page"
+    },
+    {
+      "scene": "limit",
+      "why": "One sign with a terse line.",
+      "change": "a fuller sign"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "Every fact is quoted, the real program is shown, the numbers are labelled as a built-in demo, and nothing measurable is wrong."
+}

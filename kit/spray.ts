@@ -191,7 +191,7 @@ export const print = new THREE.ShaderMaterial({
 export const paperIs = (c: string) => {
   print.uniforms.paper!.value = col(c);
 };
-const mixed = (a: string, b: string, k: number) => `#${col(a).lerp(col(b), k).getHexString(THREE.LinearSRGBColorSpace)}`;
+export const mixed = (a: string, b: string, k: number) => `#${col(a).lerp(col(b), k).getHexString(THREE.LinearSRGBColorSpace)}`;
 /** Three inks out of one colour: its shade is cold and dark, its light is warm. */
 export const three = (c: string, metal = false): Three => [mixed(c, '#070f1a', metal ? 0.72 : 0.62), c, mixed(c, '#fff1d0', metal ? 0.72 : 0.5)];
 /** Everything built from the kit's surfaces is printed with the inks of the press. */

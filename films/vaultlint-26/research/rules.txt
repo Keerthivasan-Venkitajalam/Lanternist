@@ -1,0 +1,26 @@
+FHE-HANDLE-AUTH          high     Encrypted handle accepted without an ACL check
+FHE-ALLOW-THIS           medium   Encrypted state written without FHE.allowThis
+FHE-ACL-GRANT            high     Caller can grant access to another holder's ciphertext
+FHE-BALANCE-DISCLOSED    high     Per-account confidential balance made publicly decryptable
+FHE-UNDERFLOW            high     Encrypted subtraction without an underflow guard
+FHE-OVERFLOW             medium   Caller-controlled encrypted addition stored without an overflow guard
+FHE-DECRYPT-UNVERIFIED   critical Decryption result used without proof verification
+FHE-DECRYPT-HANDLES      high     Decryption proof verified for caller-chosen handles
+FHE-DECRYPT-REPLAY       medium   Verified decryption can be applied more than once
+4626-DONATION            high     Share price follows the raw token balance
+4626-OFFSET              medium   No virtual-share offset (inflation attack mitigation)
+4626-AUTH                critical Anyone can withdraw for any owner
+4626-UNPAID              critical Shares are minted without taking the assets
+4626-NAV                 high     Share price counts tokens anyone can send in, at a quoted price
+4626-UNBURNED            critical Pays out for shares it does not take
+4626-CALLDATA            high     Runs a call the caller wrote
+4626-SPOT                high     Share value read from a pool's current state
+4626-SLIPPAGE            medium   Anyone can make it trade at any price
+4626-INVERTED            high     Inverted price can round down to zero
+4626-ROUNDING            medium   ERC-4626 conversion rounds in the user's favour
+ERC20-UNCHECKED          medium   ERC-20 call return value ignored
+7540-AUTH                critical ERC-7540 request or claim acts for an account without authorisation
+7540-PREVIEW             medium   ERC-7540 asynchronous flow has a preview function that does not revert
+7984-SILENT              critical ERC-7984 transfer result ignored: accounting uses the requested amount
+4626-ORACLE              high     ERC-4626 exchange rate used as a price
+REENTRANCY               medium   State updated after sending value

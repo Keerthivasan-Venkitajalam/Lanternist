@@ -1,0 +1,21 @@
+The draft: <project>\film\build\draft.mp4
+longest standstill 1.2 s, -15.1 LUFS, peak -1.7 dB.
+Nothing measurable is wrong.
+The pictures are at 1.9, 5.0, 8.1, 11.0, 13.8, 16.6, 19.5, 22.4, 25.3, 28.1, 31.0, 33.8, 36.5, 39.2, 42.0, 44.7, 47.8, 51.2, 54.7, 58.1, 61.4, 64.7, 68.0, 71.3, 74.5, 77.6, 80.7, 83.8, 86.9, 89.8, 92.8, 95.6, 98.4, 101.2, 104.1, 107.2, 110.3, 113.4, 116.5, 119.6, 122.7 s.
+
+
+The person asked for this, and it comes before anything on the card: Make a film about this project (vaultlint-fhe: defensive static analysis that reads the Solidity behind a vault and reports the line that drains it), made with lanternist. Short, clear, honest; use real facts from the project files.
+# Step 5 of 6. Watch it as a stranger
+
+The draft is ready. If you can start a fresh agent, give it ONLY the sheets of pictures and `film/film.srt`, not the idea and not your reasons, and let it answer. Otherwise answer yourself, but look at the pictures again first.
+
+{ "does": "What does the product do?", "does_not": "What does it not do?", "remember": "The one picture you would remember", "bored": { "scene": "id", "why": "…" }, "advert": "The sentence that sounds most like advertising", "untrue": "Anything on screen that is not true, or \"none\"", "weakest": [ { "scene": "id", "why": "…", "change": "what to do" }, … three of them ], "by": "a fresh agent" or "myself" }
+
+The three weakest scenes go back once: another picture, better data, a better sentence. After that a new draft is filmed, and from the second review on you can add "good_enough": "why the film can go out as it is". What is still weak is written into film/WHY.md.
+
+Let through so far, and named in film/WHY.md: padlock (1 measured faults); gap (2 measured faults); name (1 measured faults); lever (1 measured faults); line (1 measured faults); coin (1 measured faults); stamp (1 measured faults); letter (1 measured faults); city (1 measured faults); pass (1 measured faults); ways (2 measured faults); depart (1 measured faults); page (1 measured faults).
+
+Pictures: <project>\film\build\looks\draft-1.jpg, <project>\film\build\looks\draft-2.jpg, <project>\film\build\looks\draft-3.jpg
+[picture: open it with Read: <exam>/tool26/pictures/14.jpg]
+[picture: open it with Read: <exam>/tool26/pictures/15.jpg]
+[picture: open it with Read: <exam>/tool26/pictures/16.jpg]

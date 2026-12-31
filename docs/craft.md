@@ -579,4 +579,6 @@ Limits that also appear in part B come from measured values. The others here (ar
 
 What was not taken: its story, its words, its thirteen countries. Films from the ready pictures are cousins of that film, and look like it. That is why a strong model is asked to draw at least three pictures of its own.
 
-One ready picture has another source. `queue`, a row of things as long as their real numbers with somebody stuck among them, comes from [round 27](blind-27/README.md): the film that Claude Sonnet made of Wicketgate without the engine drew the time a page takes as its length, and all four judges said that this was what the engine's film lacked. Any later film about Wicketgate would be tried with a picture taken from its rival, so it would prove nothing.
+Two ready pictures have another source. `queue`, a row of things as long as their real numbers with somebody stuck among them, comes from [round 27](blind-27/README.md): the film that Claude Sonnet made of Wicketgate without the engine drew the time a page takes as its length, and all four judges said that this was what the engine's film lacked. Any later film about Wicketgate would be tried with a picture taken from its rival, so it would prove nothing.
+
+The same goes for `planks` and vaultlint. A wall of real lines with one missing, and gold running out of the gap, was the idea of the film that Claude Sonnet made without the engine in [round 24](blind-24/README.md). It won there and again in [round 26](blind-26/README.md).

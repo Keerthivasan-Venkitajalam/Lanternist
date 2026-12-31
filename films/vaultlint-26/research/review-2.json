@@ -1,0 +1,30 @@
+{
+  "does": "Reads the Solidity behind a vault and reports the line that drains it.",
+  "does_not": "It does not replace an audit, does not read Vyper, and does not generate exploits.",
+  "remember": "The padlock springs open while a stranger calls withdraw.",
+  "bored": {
+    "scene": "ways",
+    "why": "Four format labels in small type on three roads; the words are hard to read at this size."
+  },
+  "advert": "Reads the vault before it ships",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "ways",
+      "why": "The format labels are too small to read on a phone.",
+      "change": "Keep it; the film is 16:9 and the labels are read on a full screen."
+    },
+    {
+      "scene": "page",
+      "why": "The code on the playground screen is too small to read in the picture.",
+      "change": "Keep it; the picture is the project's own page, and the sentence names what it shows."
+    },
+    {
+      "scene": "pass",
+      "why": "The VYPER and EXPLOITS signs are plain text on a stage.",
+      "change": "Keep it; it says what the project does not do, in one breath."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The film says what the project does, names the rule it decides on, shows the case, shows the fix and the whole, and says what it does not do, in 109 s, inside the 60 to 110 s asked for. The three small-type points are the project's own pictures and labels, and they are named above."
+}

@@ -1,0 +1,49 @@
+CRITICAL 4626-AUTH
+         fixtures/HackedPatterns.sol:22  RwaVaultFlawed.withdraw
+         withdraw() takes the shares of "owner" without checking that msg.sender is owner or has an allowance from them. Anyone can withdraw anyone's deposit to themselves.
+
+CRITICAL 4626-AUTH
+         fixtures/HackedPatterns.sol:28  RwaVaultFlawed.redeem
+         redeem() takes the shares of "owner" without checking that msg.sender is owner or has an allowance from them. Anyone can withdraw anyone's deposit to themselves.
+
+CRITICAL 4626-UNPAID
+         fixtures/HackedPatterns.sol:109  StakingFlawed._deposit
+         mint() is still open to anyone and ends up in this _deposit(). It mints shares, but nothing on the way takes the assets from the caller.
+
+CRITICAL 4626-UNBURNED
+         fixtures/HackedPatterns.sol:246  OpenDoorsFlawed.emergencyExit
+         emergencyExit() pays the caller for every share they hold and never takes the shares away. They can call it again, or withdraw as usual afterwards.
+
+CRITICAL 4626-UNPAID
+         fixtures/HackedPatterns.sol:319  BranchFlawed._deposit
+         mint() is still open to anyone and ends up in this _deposit(). It mints shares, but nothing on the way takes the assets from the caller.
+
+HIGH     4626-NAV
+         fixtures/HackedPatterns.sol:132  Holdings.valueOf
+         totalAssets() counts every IERC20(token) the contract holds, valued with getQuote(). Anyone can send some in and lift the share price within one transaction.
+
+HIGH     4626-INVERTED
+         fixtures/HackedPatterns.sol:189  PairFlawed.updateExchangeRate
+         PRECISION divided by getPrices() is zero once the price is larger, and nothing here checks for it. A zero rate makes any loan look covered.
+
+HIGH     4626-SPOT
+         fixtures/HackedPatterns.sol:240  OpenDoorsFlawed.totalAssets
+         totalAssets() takes calc_withdraw_one_coin() from a pool as it is right now. A large trade moves it, and with it the price of a share, for as long as one transaction needs.
+
+HIGH     4626-CALLDATA
+         fixtures/HackedPatterns.sol:255  OpenDoorsFlawed._trade
+         Anyone can call rebalance() and choose the bytes the vault sends here. The call runs as the vault, with whatever it holds or has approved.
+
+MEDIUM   4626-SLIPPAGE
+         fixtures/HackedPatterns.sol:261  OpenDoorsFlawed.harvest
+         Anyone can call harvest(), and this trade accepts any price. Moving the pool first and back afterwards takes the difference from the vault.
+
+MEDIUM   4626-SLIPPAGE
+         fixtures/HackedPatterns.sol:359  HarvestFlawed.harvest
+         Anyone can call harvest(), and this trade accepts any price. Moving the pool first and back afterwards takes the difference from the vault.
+
+MEDIUM   4626-SLIPPAGE
+         fixtures/HackedPatterns.sol:363  HarvestFlawed.compound
+         Anyone can call compound(), and this trade accepts any price. Moving the pool first and back afterwards takes the difference from the vault.
+
+12 findings (5 critical, 4 high, 3 medium, 0 low)

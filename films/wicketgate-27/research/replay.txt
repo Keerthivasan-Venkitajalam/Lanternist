@@ -1,0 +1,21 @@
+$ wicketgate replay access.log --capacity 2
+
+  19,080 requests over 1.0 hours, from 18,006 addresses
+
+Who came
+   100%  of addresses made only one or two requests
+     0%  of requests came from bots that say so
+      6  visitors behaved like a browser
+
+What cost the most                           requests   each   share
+  /*/*/commit/#                                18,000  900ms   100%
+  /*/*                                            360   60ms     0%
+  /assets/logo.svg                                360    1ms     0%
+  /assets/site.css                                360    1ms     0%
+
+With Wicketgate (capacity 2)
+    87%  less work for your site
+    83%  of requests would have been told to wait
+     0%  of pages opened by browser-like visitors would have waited
+
+For comparison, 60 requests a minute per address would have stopped 0% of requests.

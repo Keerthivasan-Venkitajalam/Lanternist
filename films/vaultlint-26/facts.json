@@ -1,0 +1,147 @@
+{
+  "product": "vaultlint",
+  "address": "https://keerthivasan-venkitajalam.github.io/vaultlint/",
+  "mechanism": {
+    "input": "A vault's Solidity file, with its withdraw(assets, receiver, owner) and redeem(shares, receiver, owner) functions",
+    "decision": "Does the code check that the caller is the owner, or was approved by the owner to spend their shares?",
+    "at": "src/detectors.ts:102",
+    "output": "CRITICAL 4626-AUTH at fixtures/HackedPatterns.sol:22, RwaVaultFlawed.withdraw",
+    "usual": "A vault asks who is calling before it pays anyone out of a depositor's shares.",
+    "surprise": "Overrides often drop that check, so anyone can withdraw another depositor's money to themselves.",
+    "verb": "withdraw"
+  },
+  "whole": {
+    "now": "On 28 April 2026 the vault YieldCore lost $399K to this exact mistake.",
+    "does": "Reads the Solidity behind a vault and reports the line that drains it, before it is deployed.",
+    "main": "auth-rule",
+    "trust": "backtest-rerun",
+    "start": "vaultlint audit src/Vault.sol",
+    "can": [
+      "auth-rule",
+      "formats",
+      "invariants",
+      "fix",
+      "caught",
+      "robbed",
+      "start"
+    ]
+  },
+  "facts": [
+    {
+      "id": "auth-rule",
+      "says": "EIP-4626 allows withdrawing someone's shares only for the owner, or for a caller the owner approved.",
+      "file": "src/detectors.ts",
+      "quote": "EIP-4626 allows this only for the owner, or for a caller the owner approved."
+    },
+    {
+      "id": "auth-title",
+      "says": "The critical rule is titled that anyone can withdraw for any owner.",
+      "file": "src/detectors.ts",
+      "quote": "Anyone can withdraw for any owner"
+    },
+    {
+      "id": "auth-fixture",
+      "says": "The test fixture's withdraw() has no such check: nobody asks who is calling.",
+      "file": "fixtures/HackedPatterns.sol",
+      "quote": "4626-AUTH: nobody asks who is calling."
+    },
+    {
+      "id": "yieldcore",
+      "says": "YieldCore lost $399K on 28 April 2026 to this mistake.",
+      "number": "399",
+      "file": "src/explain.ts",
+      "quote": "YieldCore, 28 April 2026, $399K."
+    },
+    {
+      "id": "robbed",
+      "says": "The backtest ran on 28 vaults that were robbed between 2020 and 2026, and 22 that were not.",
+      "number": "28",
+      "file": "README.md",
+      "quote": "vaultlint was run on the exact source of 28 vaults that were robbed between 2020 and 2026, and on 22 that were not."
+    },
+    {
+      "id": "caught",
+      "says": "22 of 28 robbed vaults are caught by today's rules.",
+      "number": "22",
+      "file": "README.md",
+      "quote": "**22 of 28**"
+    },
+    {
+      "id": "backtest-rerun",
+      "says": "Anyone can run the backtest again with one command.",
+      "file": "README.md",
+      "quote": "`npm run backtest` repeats it."
+    },
+    {
+      "id": "donation",
+      "says": "A share price that follows the raw token balance can be pushed by a direct transfer.",
+      "file": "src/detectors.ts",
+      "quote": "totalAssets() returns asset.balanceOf(address(this)), so a direct transfer to the vault changes the share price."
+    },
+    {
+      "id": "formats",
+      "says": "It writes several output formats, from plain text to SARIF and HTML.",
+      "file": "README.md",
+      "quote": "Formats: `text` (default), `compact` (one line per finding, for editors and grep)"
+    },
+    {
+      "id": "invariants",
+      "says": "It writes Foundry property tests for a vault.",
+      "file": "README.md",
+      "quote": "vaultlint invariants --vault MyVault --import ../src/MyVault.sol"
+    },
+    {
+      "id": "fix",
+      "says": "It can apply its suggested fixes to the files.",
+      "file": "src/main.ts",
+      "quote": "apply the suggested fixes to the files, then report what is left"
+    },
+    {
+      "id": "start",
+      "says": "One command audits one file.",
+      "file": "README.md",
+      "quote": "vaultlint audit src/Vault.sol"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "docs/playground-light.png",
+      "shows": "The playground page: the flawed vault source on the left, and '3 issues to review' on the right, with the High 4626-DONATION finding for line 17 and its highlighted line."
+    },
+    {
+      "file": "docs/fix-light.png",
+      "shows": "The suggested fix for 4626-OFFSET: a green block that adds an _decimalsOffset() function returning 6 to the flawed vault."
+    },
+    {
+      "file": "docs/report-light.png",
+      "shows": "The HTML audit report from version 1.2.0: '17 issues to review', with tiles for 1 critical, 7 high, 9 medium and 0 low, and the first finding, FHE-DECRYPT-UNVERIFIED, on line 65."
+    }
+  ],
+  "limits": [
+    {
+      "id": "lim-review",
+      "says": "Findings are review prompts, not proofs.",
+      "file": "README.md",
+      "quote": "Treat findings as review prompts, not proofs."
+    },
+    {
+      "id": "lim-exploits",
+      "says": "It does not generate exploits and does not replace an audit.",
+      "file": "README.md",
+      "quote": "It does not generate exploits, and it does not replace an audit."
+    },
+    {
+      "id": "lim-vyper",
+      "says": "Vyper contracts are not read at all.",
+      "file": "README.md",
+      "quote": "Vyper contracts are not read at all."
+    },
+    {
+      "id": "lim-symbolic",
+      "says": "It does no symbolic execution or economic simulation.",
+      "file": "README.md",
+      "quote": "No symbolic execution or economic simulation."
+    }
+  ],
+  "scene": "withdraw"
+}

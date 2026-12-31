@@ -1,0 +1,58 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:04.580
+A depositor's shares sit in a vault, behind one lock.
+
+00:00:04.660 --> 00:00:08.860
+Then a stranger calls withdraw, and nothing asks who they are.
+
+00:00:09.690 --> 00:00:12.480
+The function takes an owner and pays a receiver.
+
+00:00:12.560 --> 00:00:15.170
+It never checks whether the caller is that owner.
+
+00:00:15.250 --> 00:00:22.690
+YieldCore lost $399K on 28 April 2026 to this mistake.
+
+00:00:23.960 --> 00:00:28.650
+vaultlint reads the Solidity behind a vault and reports the line that drains it.
+
+00:00:29.860 --> 00:00:34.080
+The rule asks the one question the vault forgot: who is calling.
+
+00:00:36.740 --> 00:00:41.040
+The withdraw function looks like any other, and its signature hides nothing.
+
+00:00:41.120 --> 00:00:44.670
+Under the line it pays out the owner's shares to the receiver.
+
+00:00:45.600 --> 00:00:50.810
+A share price that follows the raw token balance can be pushed by a direct transfer.
+
+00:00:53.460 --> 00:00:58.370
+The rule's own help says what to add: a check that msg.sender is the owner.
+
+00:01:01.330 --> 00:01:05.570
+Here is the real program at work, with its findings on the right.
+
+00:01:06.740 --> 00:01:12.610
+The backtest ran on 28 vaults that were robbed between 2020 and 2026.
+
+00:01:12.690 --> 00:01:16.650
+22 of 28 robbed vaults are caught by today's rules.
+
+00:01:16.730 --> 00:01:20.160
+Anyone can run the backtest again with one command.
+
+00:01:21.500 --> 00:01:24.330
+Vyper contracts are not read at all.
+
+00:01:27.890 --> 00:01:32.900
+It writes several output formats, from plain text to SARIF and HTML.
+
+00:01:32.980 --> 00:01:36.699
+It can also write Foundry property tests for a vault.
+
+00:01:40.190 --> 00:01:45.380
+Start with one line: vaultlint audit src/Vault.sol.

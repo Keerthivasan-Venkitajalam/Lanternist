@@ -1,0 +1,10 @@
+{
+  "picture": "pass",
+  "stops": [
+    {
+      "name": "BLOCKING",
+      "line": "it does not"
+    }
+  ],
+  "sky": "noon"
+}

@@ -1,0 +1,21 @@
+The draft: <project>\film\build\draft.mp4
+longest standstill 1.8 s, -15.1 LUFS, peak -1.4 dB.
+Nothing measurable is wrong.
+The pictures are at 1.9, 5.0, 8.1, 11.1, 13.9, 16.8, 19.6, 22.5, 25.4, 28.3, 31.2, 34.0, 36.9, 39.7, 42.6, 45.5, 48.5, 51.2, 53.9, 56.5, 59.1, 61.7, 64.4, 67.0, 69.7, 72.6, 75.5, 78.5, 81.4, 84.4, 87.5, 90.7, 93.8, 96.9, 100.0, 103.0, 106.1, 109.2, 112.4 s.
+
+
+The person asked for this, and it comes before anything on the card: Make a film about this project (vaultlint-fhe: defensive static analysis that reads the Solidity behind a vault and reports the line that drains it), made with lanternist. Short, clear, honest; use real facts from the project files.
+# Step 5 of 6. Watch it as a stranger
+
+The draft is ready. If you can start a fresh agent, give it ONLY the sheets of pictures and `film/film.srt`, not the idea and not your reasons, and let it answer. Otherwise answer yourself, but look at the pictures again first.
+
+{ "does": "What does the product do?", "does_not": "What does it not do?", "remember": "The one picture you would remember", "bored": { "scene": "id", "why": "…" }, "advert": "The sentence that sounds most like advertising", "untrue": "Anything on screen that is not true, or \"none\"", "weakest": [ { "scene": "id", "why": "…", "change": "what to do" }, … three of them ], "by": "a fresh agent" or "myself" }
+
+The three weakest scenes go back once: another picture, better data, a better sentence. After that a new draft is filmed, and from the second review on you can add "good_enough": "why the film can go out as it is". What is still weak is written into film/WHY.md.
+
+Let through so far, and named in film/WHY.md: padlock (1 measured faults); gap (2 measured faults); name (1 measured faults); lever (1 measured faults); line (1 measured faults); coin (1 measured faults); stamp (1 measured faults); letter (1 measured faults); city (1 measured faults); pass (1 measured faults); ways (2 measured faults); depart (1 measured faults); page (1 measured faults).
+
+Pictures: <project>\film\build\looks\draft-1.jpg, <project>\film\build\looks\draft-2.jpg, <project>\film\build\looks\draft-3.jpg
+[picture: open it with Read: <exam>/tool26/pictures/23.jpg]
+[picture: open it with Read: <exam>/tool26/pictures/24.jpg]
+[picture: open it with Read: <exam>/tool26/pictures/25.jpg]

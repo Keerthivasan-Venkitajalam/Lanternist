@@ -1,0 +1,717 @@
+{
+  "title": "One Page Through the Gate",
+  "bpm": 122,
+  "silent": "Crawlers flood a small site from ever new addresses, so a per-address limit sees nothing. Wicketgate weighs each page by what it costs and makes the dear ones take turns. In its demo a typical page went from 10.0 s to 241 ms.",
+  "scenes": [
+    {
+      "id": "open",
+      "beats": 17,
+      "job": "open",
+      "link": "so one request sets out",
+      "sees": "A letter as tall as a tower against the sun: an envelope. It opens at the second sentence",
+      "changes": "One thing as tall as a tower, and something happens to it at sentence 2",
+      "says": [
+        {
+          "at": 0.9,
+          "text": "Someone wants to read one commit on a small code site."
+        },
+        {
+          "at": 4.19,
+          "text": "It is late, and they are not alone on the road."
+        }
+      ],
+      "words": [
+        {
+          "text": "ONE COMMIT",
+          "from": 0.3,
+          "to": 8.360655737704917,
+          "role": "title"
+        },
+        {
+          "text": "one reader asks for one page",
+          "from": 0.45,
+          "to": 8.360655737704917,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 4.19,
+          "sound": "paper",
+          "loud": 0.9
+        }
+      ]
+    },
+    {
+      "id": "flood",
+      "beats": 26,
+      "job": "break",
+      "link": "but the road in front of it is already full",
+      "sees": "A luggage cart under a lamp; REQUESTS, PER ADDRESS, LIMIT fall onto it one after the other",
+      "changes": "A luggage cart",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "A small mirror got 745,104 requests in one day.",
+          "fact": [
+            "mirror"
+          ]
+        },
+        {
+          "at": 6.27,
+          "text": "Each address came once or twice,",
+          "fact": [
+            "mirror"
+          ]
+        },
+        {
+          "at": 8.8,
+          "text": "so a limit per address never noticed.",
+          "fact": [
+            "per-address"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "ONCE OR TWICE",
+          "from": 0.3,
+          "to": 12.786885245901638,
+          "role": "title"
+        },
+        {
+          "text": "one day on a small mirror",
+          "from": 0.45,
+          "to": 12.786885245901638,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 6.77,
+          "sound": "thud",
+          "loud": 0.9,
+          "pitch": 1
+        },
+        {
+          "at": 8.41,
+          "sound": "thud",
+          "loud": 0.9,
+          "pitch": 1.12
+        },
+        {
+          "at": 10.05,
+          "sound": "thud",
+          "loud": 0.9,
+          "pitch": 1.24
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "beats": 23,
+      "job": "name",
+      "link": "so something else has to stand at the gate",
+      "sees": "The way over the border under the sign WICKETGATE: people pass, then the barrier falls in front of the traveller",
+      "changes": "A border",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Wicketgate is a small gate that stands in front of your site.",
+          "fact": [
+            "does"
+          ]
+        },
+        {
+          "at": 3.89,
+          "text": "It learns what each page costs and makes the expensive ones take turns.",
+          "fact": [
+            "does"
+          ]
+        },
+        {
+          "at": 8.11,
+          "text": "It never asks you to prove you are human.",
+          "fact": [
+            "no-puzzle"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "THE GATE",
+          "from": 0.3,
+          "to": 11.311475409836065,
+          "role": "title"
+        },
+        {
+          "text": "asks the price, not who",
+          "from": 0.45,
+          "to": 11.311475409836065,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.6,
+          "sound": "whoosh",
+          "loud": 0.6,
+          "long": 0.5
+        },
+        {
+          "at": 1.02,
+          "sound": "thud",
+          "loud": 1
+        },
+        {
+          "at": 1.02,
+          "sound": "metal",
+          "loud": 0.8
+        },
+        {
+          "at": 3.89,
+          "sound": "metal",
+          "loud": 0.4
+        },
+        {
+          "at": 4.79,
+          "sound": "chime",
+          "loud": 0.5
+        }
+      ]
+    },
+    {
+      "id": "cost",
+      "beats": 18,
+      "job": "part",
+      "link": "so the first thing it does is weigh the page",
+      "sees": "A scales as tall as a tower against the sun: a balance. It tips at the second sentence",
+      "changes": "One thing as tall as a tower, and something happens to it at sentence 2",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Here a page gets weighed by the time it takes your server.",
+          "fact": [
+            "does"
+          ]
+        },
+        {
+          "at": 3.56,
+          "text": "All those commit addresses are one kind of page, with one price.",
+          "fact": [
+            "does"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "WEIGHED",
+          "from": 0.3,
+          "to": 8.852459016393443,
+          "role": "title"
+        },
+        {
+          "text": "by time, not by name",
+          "from": 0.45,
+          "to": 8.852459016393443,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 3.86,
+          "sound": "metal",
+          "loud": 0.5
+        },
+        {
+          "at": 4.36,
+          "sound": "wood",
+          "loud": 0.5
+        }
+      ]
+    },
+    {
+      "id": "turns",
+      "beats": 21,
+      "job": "part",
+      "link": "so when the seconds run out, the price decides the order",
+      "sees": "A departure board high above the travellers, its tiles turn until REGULARS, CHEAP PAGES, STRANGERS stand there",
+      "changes": "A departure board",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Someone already browsing goes first.",
+          "fact": [
+            "does"
+          ]
+        },
+        {
+          "at": 2.95,
+          "text": "A cheap page keeps flowing for everybody.",
+          "fact": [
+            "does"
+          ]
+        },
+        {
+          "at": 5.49,
+          "text": "A stranger asking for a dear one is told to wait a little.",
+          "fact": [
+            "does"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "TAKING TURNS",
+          "from": 0.3,
+          "to": 10.327868852459016,
+          "role": "title"
+        },
+        {
+          "text": "the dear pages wait first",
+          "from": 0.45,
+          "to": 10.327868852459016,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.35,
+          "sound": "tick",
+          "loud": 0.5,
+          "times": 13,
+          "every": 0.045
+        },
+        {
+          "at": 4.24,
+          "sound": "tick",
+          "loud": 0.5,
+          "times": 13,
+          "every": 0.045
+        },
+        {
+          "at": 8.13,
+          "sound": "tick",
+          "loud": 0.5,
+          "times": 13,
+          "every": 0.045
+        }
+      ]
+    },
+    {
+      "id": "wait",
+      "beats": 19,
+      "job": "part",
+      "link": "but a stranger is not turned away",
+      "sees": "A hourglass as tall as a tower against the sun: the sand runs",
+      "changes": "One thing as tall as a tower, and something happens to it at sentence 2",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Waiting is one plain page, with no puzzle and no script.",
+          "fact": [
+            "no-puzzle"
+          ]
+        },
+        {
+          "at": 4.33,
+          "text": "It opens by itself, usually after about four seconds.",
+          "fact": [
+            "wait"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "NO PUZZLE",
+          "from": 0.3,
+          "to": 9.344262295081966,
+          "role": "title"
+        },
+        {
+          "text": "no script, just a short wait",
+          "from": 0.45,
+          "to": 9.344262295081966,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 4.33,
+          "sound": "scratch",
+          "loud": 0.35,
+          "times": 3,
+          "every": 0.6
+        }
+      ]
+    },
+    {
+      "id": "bots",
+      "beats": 14,
+      "job": "part",
+      "link": "so a borrowed name does not help either",
+      "sees": "A glass as tall as a tower against the sun, on it \"GOOGLEBOT?\": a magnifying glass, the words is seen through it",
+      "changes": "One thing as tall as a tower, and something happens to it at sentence 2",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "A false Googlebot is refused when the gate is protecting.",
+          "fact": [
+            "bots"
+          ]
+        },
+        {
+          "at": 3.74,
+          "text": "A git clone or push never waits.",
+          "fact": [
+            "git"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "CHECKED",
+          "from": 0.3,
+          "to": 6.885245901639344,
+          "role": "title"
+        },
+        {
+          "text": "a name is not enough",
+          "from": 0.45,
+          "to": 6.885245901639344,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 3.74,
+          "sound": "chime",
+          "loud": 0.5,
+          "pitch": 2
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "beats": 18,
+      "job": "proof",
+      "link": "so here it is at work, on the built-in demo",
+      "sees": "The real program at work behind the brass counter: waiting.png, dashboard-light.png, price-card@4x.png",
+      "changes": "The real program behind the glass of a booking office: 1 to 6 pictures from film/assets, one after the other with your sentences",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "This is the page a stranger sees."
+        },
+        {
+          "at": 2.6,
+          "text": "The owner sees what is being held back,",
+          "fact": [
+            "turns"
+          ]
+        },
+        {
+          "at": 5.02,
+          "text": "and the price of each kind of page.",
+          "fact": [
+            "does"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "AT THE WINDOW",
+          "from": 0.3,
+          "to": 8.852459016393443,
+          "role": "title"
+        },
+        {
+          "text": "the program, running",
+          "from": 0.45,
+          "to": 8.852459016393443,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.4,
+          "sound": "metal",
+          "loud": 0.4,
+          "pitch": 3
+        },
+        {
+          "at": 2.6,
+          "sound": "clack",
+          "loud": 0.5
+        },
+        {
+          "at": 5.02,
+          "sound": "clack",
+          "loud": 0.5
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "typical",
+      "beats": 20,
+      "job": "proof",
+      "link": "so the difference can be measured",
+      "sees": "A skyline at dusk whose towers are real numbers: WITHOUT, WITH GATE",
+      "changes": "A town that grows out of the ground",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "In the demo, a typical page took ten seconds without the gate.",
+          "fact": [
+            "typical"
+          ]
+        },
+        {
+          "at": 4.79,
+          "text": "With it, 241 milliseconds.",
+          "fact": [
+            "typical"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "PAGES OPENED",
+          "from": 0.3,
+          "to": 9.836065573770492,
+          "role": "title"
+        },
+        {
+          "text": "eight simulated people, built-in demo",
+          "from": 0.45,
+          "to": 9.836065573770492,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.3,
+          "sound": "wood",
+          "loud": 0.5,
+          "times": 5,
+          "every": 0.09,
+          "pitch": 0.8
+        },
+        {
+          "at": 2.51,
+          "sound": "wood",
+          "loud": 0.5,
+          "times": 5,
+          "every": 0.09,
+          "pitch": 0.9
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "whole",
+      "beats": 23,
+      "job": "whole",
+      "link": "but you do not have to trust a demo",
+      "sees": "The way splits: from one line run coloured lines to REPLAY, OBSERVE, AUDIT, ADAPTERS, and one departs on each",
+      "changes": "One line becomes many: the points are set at sentence 2 and the lines run on in their colours to 2 to 7 signs; at sentence 3 everything drives off",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Try it on an old access log first.",
+          "fact": [
+            "replay"
+          ]
+        },
+        {
+          "at": 2.97,
+          "text": "Then let it only watch, or look for leaked secrets.",
+          "fact": [
+            "observe"
+          ]
+        },
+        {
+          "at": 6.52,
+          "text": "An app can also carry the gate inside itself.",
+          "fact": [
+            "adapters"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "YOUR OWN LOG",
+          "from": 0.3,
+          "to": 11.311475409836065,
+          "role": "title"
+        },
+        {
+          "text": "see it before you use it",
+          "from": 0.45,
+          "to": 11.311475409836065,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 3.47,
+          "sound": "switch",
+          "loud": 0.9
+        },
+        {
+          "at": 3.77,
+          "sound": "metal",
+          "loud": 0.9,
+          "pitch": 0.6
+        },
+        {
+          "at": 4.07,
+          "sound": "tick",
+          "loud": 0.6,
+          "times": 4,
+          "every": 0.14
+        },
+        {
+          "at": 6.52,
+          "sound": "motor",
+          "loud": 0.7,
+          "long": 4.5,
+          "pitch": 1
+        }
+      ]
+    },
+    {
+      "id": "limit",
+      "beats": 9,
+      "job": "turn",
+      "link": "but there is one thing it will not do",
+      "sees": "Through a window BLOCKING go by without a stop",
+      "changes": "From a window: 1 to 3 places go by where it does not stop",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "It does not stop crawlers from reading your site.",
+          "fact": [
+            "reads"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "WHAT IT WON'T",
+          "from": 0.3,
+          "to": 4.426229508196721,
+          "role": "title"
+        },
+        {
+          "text": "it limits, it does not block",
+          "from": 0.45,
+          "to": 4.426229508196721,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0,
+          "sound": "motor",
+          "loud": 0.48999999999999994,
+          "long": 4.426229508196721,
+          "pitch": 0.8
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "beats": 21,
+      "job": "return",
+      "link": "so the reader gets through",
+      "sees": "It leaves along its way into the sun under fireworks, and the name stands large above it",
+      "changes": "The end: it leaves with fireworks, and over it stand the name, one line, how to begin and the address",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "So the one commit arrives, and the crowd gets the time left over."
+        },
+        {
+          "at": 4.45,
+          "text": "Start by letting it watch.",
+          "fact": [
+            "observe"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "WICKETGATE",
+          "from": 0.4,
+          "to": 10.327868852459016,
+          "role": "title"
+        },
+        {
+          "text": "expensive pages take turns",
+          "from": 0.4,
+          "to": 10.327868852459016,
+          "role": "line"
+        },
+        {
+          "text": "cargo install --git https://github.com/Keerthivasan-Venkitajalam/Wicketgate",
+          "from": 0.4,
+          "to": 10.327868852459016,
+          "role": "code"
+        },
+        {
+          "text": "github.com/Keerthivasan-Venkitajalam/Wicketgate",
+          "from": 0.4,
+          "to": 10.327868852459016,
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.8,
+          "sound": "motor",
+          "loud": 0.8,
+          "long": 4.5,
+          "pitch": 1
+        },
+        {
+          "at": 1.1,
+          "sound": "burst",
+          "loud": 0.8,
+          "pan": -0.4
+        },
+        {
+          "at": 1.8,
+          "sound": "burst",
+          "loud": 0.7200000000000001,
+          "pan": 0
+        },
+        {
+          "at": 2.7,
+          "sound": "burst",
+          "loud": 0.64,
+          "pan": 0.4
+        },
+        {
+          "at": 3.5,
+          "sound": "burst",
+          "loud": 0.56,
+          "pan": -0.4
+        },
+        {
+          "at": 4.2,
+          "sound": "burst",
+          "loud": 0.48000000000000004,
+          "pan": 0
+        },
+        {
+          "at": 5.1,
+          "sound": "burst",
+          "loud": 0.4,
+          "pan": 0.4
+        }
+      ]
+    }
+  ]
+}

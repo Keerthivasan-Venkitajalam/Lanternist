@@ -74,7 +74,7 @@ Your project becomes a journey. Something real from it, a file, a page, a line o
 | 5 | Draft | A stranger watches it | The three weakest stops go back |
 | 6 | Film | Nothing. It films itself | Loudness, standstill, sharpness |
 
-There are 17 ready pictures (a row in front of a door where every thing is as long as its number, a departure board, a barrier, a city built of numbers or of a code that scans, a page with its source under the water line, a set of points …), 18 things as tall as a house, four ways to travel, seven sets of inks and three presses. The agent writes no times and no code. The engine works out every second from the voice, every noise from the picture, and a tune that each stop plays on its own instrument.
+There are 18 ready pictures (a row in front of a door where every thing is as long as its number, a wall of real lines with one missing, a departure board, a barrier, a city built of numbers or of a code that scans, a page with its source under the water line, a set of points …), 18 things as tall as a house, four ways to travel, seven sets of inks and three presses. The agent writes no times and no code. The engine works out every second from the voice, every noise from the picture, and a tune that each stop plays on its own instrument.
 
 **A small model** fills in data, and that is all it has to be good at.
 

@@ -1,0 +1,190 @@
+{
+  "film": "wicketgate",
+  "seed": 776610231,
+  "step": "review",
+  "tries": {
+    "facts": 1,
+    "script": 4,
+    "review": 2,
+    "seen-flood": 0,
+    "seen-limit": 0,
+    "seen-open": 0
+  },
+  "takes": {
+    "open": [
+      {
+        "n": 1,
+        "hash": "6148f2a795ff-qvfy8i",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "flood": [
+      {
+        "n": 1,
+        "hash": "6148f2a795ff-1p146q9",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "6148f2a795ff-1y4d7r9",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "cost": [
+      {
+        "n": 1,
+        "hash": "6148f2a795ff-yq45qp",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "turns": [
+      {
+        "n": 1,
+        "hash": "6148f2a795ff-1jei4t1",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "wait": [
+      {
+        "n": 1,
+        "hash": "6148f2a795ff-1vww1la",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "6148f2a795ff-jn9h93",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "bots": [
+      {
+        "n": 1,
+        "hash": "6148f2a795ff-e1kzaz",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "6148f2a795ff-jynoz2",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "proof": [
+      {
+        "n": 1,
+        "hash": "6148f2a795ff-q9cxfh",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "6148f2a795ff-e9e8b4",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "6148f2a795ff-7u7ei0",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "typical": [
+      {
+        "n": 1,
+        "hash": "6148f2a795ff-bmdlg8",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "6148f2a795ff-q8zxs9",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "6148f2a795ff-15hqt5c",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "6148f2a795ff-1htyq1l",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "6148f2a795ff-mmuaeg",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "limit": [
+      {
+        "n": 1,
+        "hash": "6148f2a795ff-opg7kw",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "6148f2a795ff-1g7pd4o",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "6148f2a795ff-1b0oag7",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "name": "6148f2a795ff-1y4d7r9",
+    "cost": "6148f2a795ff-yq45qp",
+    "turns": "6148f2a795ff-1jei4t1",
+    "wait": "6148f2a795ff-jn9h93",
+    "bots": "6148f2a795ff-jynoz2",
+    "proof": "6148f2a795ff-7u7ei0",
+    "typical": "6148f2a795ff-q8zxs9",
+    "whole": "6148f2a795ff-mmuaeg",
+    "end": "6148f2a795ff-1b0oag7",
+    "open": "6148f2a795ff-qvfy8i",
+    "flood": "6148f2a795ff-1p146q9",
+    "limit": "6148f2a795ff-opg7kw"
+  },
+  "results": [],
+  "let": [],
+  "wish": "Make a film about this project with lanternist.",
+  "kind": "poster",
+  "concept": "last-bus",
+  "draft": "e175baed9e1f",
+  "weakest": {
+    "flood": "The story is a flood of traffic and the picture is empty. → a cart that is loaded until the number is on it",
+    "limit": "A sign saying CRAWLERS, still read, is hard to understand in passing. → say plainly that it does not block them",
+    "open": "A lantern says nothing about reading a commit; the card is tiny. → show the reader's request large"
+  },
+  "reviewed": "e175baed9e1f",
+  "known": [
+    "flood: The request card hides the cart for the first seconds.",
+    "wait: Looks like the other giant scenes.",
+    "limit: One sign with a terse line."
+  ]
+}

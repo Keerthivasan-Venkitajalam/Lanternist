@@ -1,0 +1,17 @@
+{
+  "picture": "city",
+  "bars": [
+    {
+      "name": "WITHOUT",
+      "value": 56,
+      "show": "56 pages"
+    },
+    {
+      "name": "WITH GATE",
+      "value": 206,
+      "show": "206 pages"
+    }
+  ],
+  "lit": "WITH GATE",
+  "sky": "dawn"
+}

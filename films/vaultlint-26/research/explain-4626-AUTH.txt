@@ -1,0 +1,12 @@
+vaultlint: defensive checks for confidential (fhEVM) and ERC-4626 vaults
+
+  vaultlint audit --address 0x… [--chain ethereum]     check a deployed contract, from its verified source
+  vaultlint audit <file.sol>... [--include node_modules] [--remap prefix=path]
+                  [--format text|json|sarif|html|markdown] [--out report] [--fail-on high]
+                  [--sarif file] [--html file] [--markdown file]   (extra reports from the same run)
+                  [--fix]   apply the suggested fixes to the files, then report what is left
+  vaultlint invariants --vault MyVault --import ../src/MyVault.sol [--decimals 18] [--max-loss-bps 100] [--out test/MyVault.t.sol]
+  vaultlint invariants --async --vault MyVault --import ../src/MyVault.sol --fulfill "v.fulfillRedeem(controller, assets);" [--deploy "new MyVault(asset_, address(this))"]
+  vaultlint rules
+  vaultlint --version
+

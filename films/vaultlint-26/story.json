@@ -1,0 +1,345 @@
+{
+  "title": "Who Is Calling?",
+  "silent": "A vault pays out a depositor's shares, and its withdraw function sometimes never asks who is calling. vaultlint reads the Solidity behind the vault and reports that line before the vault is deployed, and it says what it does not do.",
+  "scenes": [
+    {
+      "id": "padlock",
+      "job": "open",
+      "picture": "giant",
+      "with": {
+        "thing": "padlock",
+        "on": 2,
+        "sky": "dusk"
+      },
+      "title": "WITHDRAW",
+      "line": "Who is calling?",
+      "says": [
+        {
+          "text": "A depositor's shares sit in a vault, behind one lock.",
+          "fact": [
+            "auth-rule"
+          ]
+        },
+        {
+          "text": "Then a stranger calls withdraw, and nothing asks who they are.",
+          "fact": [
+            "auth-rule"
+          ]
+        }
+      ]
+    },
+    {
+      "id": "gap",
+      "job": "break",
+      "picture": "compare",
+      "with": {
+        "says": {
+          "label": "THE CODE",
+          "value": "PAYS OUT"
+        },
+        "real": {
+          "label": "THE CALLER CHECK",
+          "value": "NONE"
+        },
+        "rule": "4626-AUTH",
+        "by": "critical"
+      },
+      "title": "NO GUARD",
+      "line": "The check is missing",
+      "says": [
+        {
+          "text": "The function takes an owner and pays a receiver.",
+          "fact": [
+            "auth-title"
+          ]
+        },
+        {
+          "text": "It never checks whether the caller is that owner.",
+          "fact": [
+            "auth-rule"
+          ]
+        },
+        {
+          "text": "YieldCore lost $399K on 28 April 2026 to this mistake.",
+          "fact": [
+            "yieldcore"
+          ]
+        }
+      ],
+      "link": "but the check is what decides who gets paid"
+    },
+    {
+      "id": "name",
+      "job": "name",
+      "picture": "travel",
+      "with": {
+        "signs": [
+          {
+            "name": "VAULTLINT",
+            "line": "reads the vault"
+          }
+        ],
+        "sky": "dawn"
+      },
+      "title": "VAULTLINT",
+      "line": "Reads the vault before it ships",
+      "says": [
+        {
+          "text": "vaultlint reads the Solidity behind a vault and reports the line that drains it.",
+          "fact": [
+            "start"
+          ]
+        }
+      ],
+      "link": "so the question goes to the code itself"
+    },
+    {
+      "id": "lever",
+      "job": "turn",
+      "picture": "giant",
+      "with": {
+        "thing": "lever",
+        "note": {
+          "head": "4626-AUTH",
+          "text": "critical"
+        },
+        "on": 2,
+        "sky": "dusk"
+      },
+      "title": "STOP ONE",
+      "line": "The rule that decides",
+      "says": [
+        {
+          "text": "The rule asks the one question the vault forgot: who is calling.",
+          "fact": [
+            "auth-rule"
+          ]
+        }
+      ],
+      "link": "so the rule has one question to ask"
+    },
+    {
+      "id": "line",
+      "job": "part",
+      "picture": "under",
+      "with": {
+        "below": "_pay(owner, receiver, assets, shares);",
+        "on": 2,
+        "sky": "noon"
+      },
+      "title": "LOOKS NORMAL",
+      "line": "Under the surface it pays",
+      "says": [
+        {
+          "text": "The withdraw function looks like any other, and its signature hides nothing.",
+          "fact": [
+            "auth-fixture"
+          ]
+        },
+        {
+          "text": "Under the line it pays out the owner's shares to the receiver.",
+          "fact": [
+            "auth-rule"
+          ]
+        }
+      ],
+      "link": "but a stranger with the owner's shares does not need the owner"
+    },
+    {
+      "id": "coin",
+      "job": "turn",
+      "picture": "giant",
+      "with": {
+        "thing": "magnet",
+        "on": 2,
+        "sky": "noon"
+      },
+      "title": "STOP TWO",
+      "line": "A coin sent straight in",
+      "says": [
+        {
+          "text": "A share price that follows the raw token balance can be pushed by a direct transfer.",
+          "fact": [
+            "donation"
+          ]
+        }
+      ],
+      "link": "but the price is only one of the gates"
+    },
+    {
+      "id": "stamp",
+      "job": "turn",
+      "picture": "giant",
+      "with": {
+        "thing": "stamp",
+        "print": "--fix",
+        "on": 2,
+        "sky": "dawn"
+      },
+      "title": "STOP THREE",
+      "line": "Fixes into the files",
+      "says": [
+        {
+          "text": "The rule's own help says what to add: a check that msg.sender is the owner.",
+          "fact": [
+            "auth-rule"
+          ]
+        }
+      ],
+      "link": "so the fix is the same check, written into the file"
+    },
+    {
+      "id": "page",
+      "job": "proof",
+      "picture": "counter",
+      "with": {
+        "screens": [
+          {
+            "file": "playground-light.png"
+          }
+        ]
+      },
+      "title": "THE REAL PROGRAM",
+      "line": "The page, with its own findings",
+      "says": [
+        {
+          "text": "Here is the real program at work, with its findings on the right.",
+          "fact": [
+            "donation"
+          ]
+        }
+      ],
+      "link": "but a picture of a page is not a proof on its own"
+    },
+    {
+      "id": "city",
+      "job": "proof",
+      "picture": "city",
+      "with": {
+        "bars": [
+          {
+            "name": "ROBBED",
+            "value": 28,
+            "show": "28 vaults"
+          },
+          {
+            "name": "CAUGHT",
+            "value": 22,
+            "show": "22 of 28"
+          }
+        ],
+        "lit": "CAUGHT"
+      },
+      "title": "WHY BELIEVE IT",
+      "line": "Checked against real losses",
+      "says": [
+        {
+          "text": "The backtest ran on 28 vaults that were robbed between 2020 and 2026.",
+          "fact": [
+            "robbed"
+          ]
+        },
+        {
+          "text": "22 of 28 robbed vaults are caught by today's rules.",
+          "fact": [
+            "caught"
+          ]
+        },
+        {
+          "text": "Anyone can run the backtest again with one command.",
+          "fact": [
+            "backtest-rerun"
+          ]
+        }
+      ],
+      "link": "so the claim can be checked by anyone"
+    },
+    {
+      "id": "pass",
+      "job": "turn",
+      "picture": "pass",
+      "with": {
+        "stops": [
+          {
+            "name": "VYPER",
+            "line": "not read"
+          },
+          {
+            "name": "EXPLOITS",
+            "line": "not made"
+          }
+        ]
+      },
+      "title": "NOT THIS",
+      "line": "What it does not do",
+      "says": [
+        {
+          "text": "Vyper contracts are not read at all.",
+          "fact": [
+            "lim-vyper"
+          ]
+        }
+      ],
+      "link": "so a finding starts a review and does not end one"
+    },
+    {
+      "id": "ways",
+      "job": "whole",
+      "picture": "points",
+      "with": {
+        "ways": [
+          {
+            "name": "TEXT",
+            "line": "in the terminal"
+          },
+          {
+            "name": "SARIF",
+            "line": "for code scanning"
+          },
+          {
+            "name": "HTML",
+            "line": "one file to share"
+          },
+          {
+            "name": "MARKDOWN",
+            "line": "a table to paste"
+          }
+        ]
+      },
+      "title": "ONE RUN, MANY REPORTS",
+      "line": "Each format from the same check",
+      "says": [
+        {
+          "text": "It writes several output formats, from plain text to SARIF and HTML.",
+          "fact": [
+            "formats"
+          ]
+        },
+        {
+          "text": "It can also write Foundry property tests for a vault.",
+          "fact": [
+            "invariants"
+          ]
+        }
+      ],
+      "link": "but a report is only useful when someone reads it"
+    },
+    {
+      "id": "depart",
+      "job": "return",
+      "picture": "depart",
+      "with": {},
+      "title": "VAULTLINT",
+      "line": "Reads the vault before it ships",
+      "says": [
+        {
+          "text": "Start with one line: vaultlint audit src/Vault.sol.",
+          "fact": [
+            "start"
+          ]
+        }
+      ],
+      "link": "so the vault is checked before anyone deposits"
+    }
+  ]
+}

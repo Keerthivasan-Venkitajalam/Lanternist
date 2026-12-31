@@ -1,0 +1,22 @@
+{
+  "picture": "points",
+  "ways": [
+    {
+      "name": "REPLAY",
+      "line": "your old log"
+    },
+    {
+      "name": "OBSERVE",
+      "line": "just watch"
+    },
+    {
+      "name": "AUDIT",
+      "line": "find leaks"
+    },
+    {
+      "name": "ADAPTERS",
+      "line": "Node, Python"
+    }
+  ],
+  "sky": "noon"
+}

@@ -1,0 +1,2 @@
+[error]
+Filming stopped without a word. Call render again: finished scenes are kept.

@@ -1,0 +1,432 @@
+{
+  "title": "One Page Through the Gate",
+  "silent": "Crawlers flood a small site from ever new addresses, so a per-address limit sees nothing. Wicketgate weighs each page by what it costs and makes the dear ones take turns. In its demo a typical page went from 10.0 s to 241 ms.",
+  "scenes": [
+    {
+      "id": "open",
+      "job": "open",
+      "picture": "giant",
+      "with": {
+        "thing": "letter",
+        "note": {
+          "head": "ONE READER ASKS FOR",
+          "text": "/ada/kernel/commit"
+        },
+        "on": 2,
+        "sky": "night"
+      },
+      "title": "ONE COMMIT",
+      "line": "one reader asks for one page",
+      "says": [
+        {
+          "text": "Someone wants to read one commit on a small code site."
+        },
+        {
+          "text": "It is late, and they are not alone on the road."
+        }
+      ],
+      "link": "so one request sets out"
+    },
+    {
+      "id": "flood",
+      "job": "break",
+      "picture": "load",
+      "with": {
+        "things": [
+          {
+            "thing": "sack",
+            "name": "REQUESTS",
+            "value": "745,104"
+          },
+          {
+            "thing": "box",
+            "name": "PER ADDRESS",
+            "value": "1 or 2"
+          },
+          {
+            "thing": "crate",
+            "name": "LIMIT",
+            "value": "silent"
+          }
+        ],
+        "sky": "night"
+      },
+      "title": "ONCE OR TWICE",
+      "line": "one day on a small mirror",
+      "says": [
+        {
+          "text": "A small mirror got 745,104 requests in one day.",
+          "fact": [
+            "mirror"
+          ]
+        },
+        {
+          "text": "Each address came once or twice,",
+          "fact": [
+            "mirror"
+          ]
+        },
+        {
+          "text": "so a limit per address never noticed.",
+          "fact": [
+            "per-address"
+          ],
+          "wait": 0.3
+        }
+      ],
+      "link": "but the road in front of it is already full"
+    },
+    {
+      "id": "name",
+      "job": "name",
+      "picture": "gate",
+      "with": {
+        "sign": "WICKETGATE",
+        "on": 1,
+        "opens_on": 2,
+        "sky": "dusk"
+      },
+      "title": "THE GATE",
+      "line": "asks the price, not who",
+      "says": [
+        {
+          "text": "Wicketgate is a small gate that stands in front of your site.",
+          "fact": [
+            "does"
+          ]
+        },
+        {
+          "text": "It learns what each page costs and makes the expensive ones take turns.",
+          "fact": [
+            "does"
+          ]
+        },
+        {
+          "text": "It never asks you to prove you are human.",
+          "fact": [
+            "no-puzzle"
+          ]
+        }
+      ],
+      "link": "so something else has to stand at the gate"
+    },
+    {
+      "id": "cost",
+      "job": "part",
+      "picture": "giant",
+      "with": {
+        "thing": "scales",
+        "note": {
+          "head": "ONE KIND OF PAGE",
+          "text": "/*/*/commit/#"
+        },
+        "on": 2,
+        "sky": "dusk"
+      },
+      "title": "WEIGHED",
+      "line": "by time, not by name",
+      "says": [
+        {
+          "text": "Here a page gets weighed by the time it takes your server.",
+          "fact": [
+            "does"
+          ]
+        },
+        {
+          "text": "All those commit addresses are one kind of page, with one price.",
+          "fact": [
+            "does"
+          ]
+        }
+      ],
+      "link": "so the first thing it does is weigh the page"
+    },
+    {
+      "id": "turns",
+      "job": "part",
+      "picture": "board",
+      "with": {
+        "heading": "SHORT OF TIME",
+        "date": "BUSY",
+        "rows": [
+          {
+            "name": "REGULARS",
+            "line": "go first"
+          },
+          {
+            "name": "CHEAP PAGES",
+            "line": "keep flowing"
+          },
+          {
+            "name": "STRANGERS",
+            "line": "wait a little"
+          }
+        ],
+        "sky": "night"
+      },
+      "title": "TAKING TURNS",
+      "line": "the dear pages wait first",
+      "says": [
+        {
+          "text": "Someone already browsing goes first.",
+          "fact": [
+            "does"
+          ]
+        },
+        {
+          "text": "A cheap page keeps flowing for everybody.",
+          "fact": [
+            "does"
+          ]
+        },
+        {
+          "text": "A stranger asking for a dear one is told to wait a little.",
+          "fact": [
+            "does"
+          ]
+        }
+      ],
+      "link": "so when the seconds run out, the price decides the order"
+    },
+    {
+      "id": "wait",
+      "job": "part",
+      "picture": "giant",
+      "with": {
+        "thing": "hourglass",
+        "note": {
+          "head": "ONE MOMENT, PLEASE",
+          "text": "opens by itself"
+        },
+        "on": 2,
+        "sky": "night"
+      },
+      "title": "NO PUZZLE",
+      "line": "no script, just a short wait",
+      "says": [
+        {
+          "text": "Waiting is one plain page, with no puzzle and no script.",
+          "fact": [
+            "no-puzzle"
+          ]
+        },
+        {
+          "text": "It opens by itself, usually after about four seconds.",
+          "fact": [
+            "wait"
+          ]
+        }
+      ],
+      "link": "but a stranger is not turned away"
+    },
+    {
+      "id": "bots",
+      "job": "part",
+      "picture": "giant",
+      "with": {
+        "thing": "glass",
+        "print": "GOOGLEBOT?",
+        "note": {
+          "head": "ADDRESS CHECK",
+          "text": "not this bot's address"
+        },
+        "on": 2,
+        "sky": "dusk"
+      },
+      "title": "CHECKED",
+      "line": "a name is not enough",
+      "says": [
+        {
+          "text": "A false Googlebot is refused when the gate is protecting.",
+          "fact": [
+            "bots"
+          ]
+        },
+        {
+          "text": "A git clone or push never waits.",
+          "fact": [
+            "git"
+          ]
+        }
+      ],
+      "link": "so a borrowed name does not help either"
+    },
+    {
+      "id": "proof",
+      "job": "proof",
+      "picture": "counter",
+      "with": {
+        "sign": "THE REAL THING",
+        "screens": [
+          {
+            "file": "waiting.png"
+          },
+          {
+            "file": "dashboard-light.png",
+            "on": 2
+          },
+          {
+            "file": "price-card@4x.png",
+            "on": 3
+          }
+        ],
+        "sky": "dawn"
+      },
+      "title": "AT THE WINDOW",
+      "line": "the program, running",
+      "says": [
+        {
+          "text": "This is the page a stranger sees."
+        },
+        {
+          "text": "The owner sees what is being held back,",
+          "fact": [
+            "turns"
+          ]
+        },
+        {
+          "text": "and the price of each kind of page.",
+          "fact": [
+            "does"
+          ]
+        }
+      ],
+      "link": "so here it is at work, on the built-in demo"
+    },
+    {
+      "id": "typical",
+      "job": "proof",
+      "picture": "city",
+      "with": {
+        "bars": [
+          {
+            "name": "WITHOUT",
+            "value": 56,
+            "show": "56 pages"
+          },
+          {
+            "name": "WITH GATE",
+            "value": 206,
+            "show": "206 pages"
+          }
+        ],
+        "lit": "WITH GATE",
+        "sky": "dawn"
+      },
+      "title": "PAGES OPENED",
+      "line": "eight simulated people, built-in demo",
+      "says": [
+        {
+          "text": "In the demo, a typical page took ten seconds without the gate.",
+          "fact": [
+            "typical"
+          ]
+        },
+        {
+          "text": "With it, 241 milliseconds.",
+          "fact": [
+            "typical"
+          ],
+          "wait": 0.4
+        }
+      ],
+      "link": "so the difference can be measured"
+    },
+    {
+      "id": "whole",
+      "job": "whole",
+      "picture": "points",
+      "with": {
+        "ways": [
+          {
+            "name": "REPLAY",
+            "line": "your old log"
+          },
+          {
+            "name": "OBSERVE",
+            "line": "just watch"
+          },
+          {
+            "name": "AUDIT",
+            "line": "find leaks"
+          },
+          {
+            "name": "ADAPTERS",
+            "line": "Node, Python"
+          }
+        ],
+        "sky": "noon"
+      },
+      "title": "YOUR OWN LOG",
+      "line": "see it before you use it",
+      "says": [
+        {
+          "text": "Try it on an old access log first.",
+          "fact": [
+            "replay"
+          ]
+        },
+        {
+          "text": "Then let it only watch, or look for leaked secrets.",
+          "fact": [
+            "observe"
+          ]
+        },
+        {
+          "text": "An app can also carry the gate inside itself.",
+          "fact": [
+            "adapters"
+          ]
+        }
+      ],
+      "link": "but you do not have to trust a demo"
+    },
+    {
+      "id": "limit",
+      "job": "turn",
+      "picture": "pass",
+      "with": {
+        "stops": [
+          {
+            "name": "BLOCKING",
+            "line": "it does not"
+          }
+        ],
+        "sky": "noon"
+      },
+      "title": "WHAT IT WON'T",
+      "line": "it limits, it does not block",
+      "says": [
+        {
+          "text": "It does not stop crawlers from reading your site.",
+          "fact": [
+            "reads"
+          ]
+        }
+      ],
+      "link": "but there is one thing it will not do"
+    },
+    {
+      "id": "end",
+      "job": "return",
+      "picture": "depart",
+      "with": {
+        "sky": "dawn"
+      },
+      "title": "WICKETGATE",
+      "line": "expensive pages take turns",
+      "says": [
+        {
+          "text": "So the one commit arrives, and the crowd gets the time left over."
+        },
+        {
+          "text": "Start by letting it watch.",
+          "fact": [
+            "observe"
+          ]
+        }
+      ],
+      "link": "so the reader gets through"
+    }
+  ]
+}
