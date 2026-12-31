@@ -278,6 +278,8 @@ export class Theatre {
     this.page.on('console', (m) => {
       // The shader compiler of Windows talks about its own rounding on every start.
       if (/warning X\d{4}/.test(m.text())) return;
+      // Without a graphics card Chrome remarks that reading a picture back is slow. It is not a fault of the scene.
+      if (/GL Driver Message \(OpenGL, Performance,/.test(m.text())) return;
       if (m.type() === 'error' || m.type() === 'warning') this.problems.push(m.text().slice(0, 500));
     });
     await this.page.goto(at);
