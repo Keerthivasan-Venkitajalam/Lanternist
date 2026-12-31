@@ -370,6 +370,23 @@ it('stands every page in the place of the film, unless it says no: with the exam
   expect(tone(0.3)).toBeLessThan(60);
   expect((await sheet('')).info.laid).toBe('Two words');
   expect((await sheet('w.s.visible = false')).info.laid).toBeUndefined();
+  // An empty table, one with a thing on it, and a headline across a thing that stands up.
+  writeFileSync(
+    world,
+    `export default (kit) => { const table = kit.place(kit.box(14, 0.2, 10, kit.surface('wood')), [0, -0.1, 0]), can = kit.place(kit.box(0.5, 0.6, 0.4, kit.surface('steel')), [0, 0.3, 0]); kit.set('s', table, can); return { can, place: { set: 's', light: 'studio', room: { kind: 'table', colour: '#101820' } } }; };`,
+  );
+  const stands = async (from: string, play = '') => {
+    writeFileSync(
+      shot,
+      `export default { page: { html: '<h2 class="title fixed" style="position:absolute;margin:0;left:700px;top:500px;width:600px;color:#fff">Two words</h2>', views: (w, kit) => kit.see(${from}, { wide: 2, yaw: 0, pitch: 40 }), play(t, p, w) { ${play} } } };`,
+    );
+    await th.load();
+    const { info } = await at(1);
+    return [!!info.bare, info.across];
+  };
+  expect(await stands('[4, 0, 0]')).toEqual([true, undefined]);
+  expect(await stands('[0, 0.3, 0]')).toEqual([false, 'Two words']);
+  expect(await stands('[0, 0.3, 0]', 'w.can.visible = false')).toEqual([true, undefined]);
   writeFileSync(look, JSON.stringify(LOOK));
   writeFileSync(shot, "export default { page: { html: '<p>x</p>', place: false } };");
   await th.load();

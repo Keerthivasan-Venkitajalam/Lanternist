@@ -1,0 +1,30 @@
+{
+  "does": "A small program in front of a site that learns what each page costs the server and makes expensive requests take turns, so people still get pages while crawlers wait.",
+  "does_not": "It asks no CAPTCHA and needs no JavaScript; its speed figures come from a demo and a simulated crowd, not a busy public site.",
+  "remember": "Four identical-looking request lines unrolling to very different lengths, the archive running off the rail.",
+  "bored": {
+    "scene": "watch",
+    "why": "The cost table stands still and small for several seconds."
+  },
+  "advert": "One small program before your site",
+  "untrue": "none. 9.9 s is the demo and 11.1 s is the simulated crowd, each labelled on screen.",
+  "weakest": [
+    {
+      "scene": "watch",
+      "why": "The table is small to read and two sets of timings (9.9 s, then later 11.1 s) can be confused.",
+      "change": "Crop to the two columns that matter and show one timing only."
+    },
+    {
+      "scene": "whole",
+      "why": "Feature list; the torn slip doubles over itself for a moment.",
+      "change": "Show fewer things, land the torn slip without the ghost."
+    },
+    {
+      "scene": "turns",
+      "why": "The real waiting page is shown only as its headline.",
+      "change": "Show the whole page at a size where its sentence reads."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The idea reads with sound off, every number on screen comes from the project and is labelled, and nothing measurable is wrong. The weak points are polish, and the disk has too little room for more drafts."
+}

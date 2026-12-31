@@ -381,7 +381,14 @@ export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Faul
         ),
       );
     if (!real && !/\bbecause\b/i.test(c.sentence)) f.push(fault(c.id, 'The sentence has no "because"', 'X is a Y, because both Z'));
-    if (wordsOf(c.turn).length < 8) f.push(fault(c.id, 'The turn is not described', 'What does the viewer believe, and what do they see when it breaks?'));
+    if (wordsOf(c.turn).length < 8)
+      f.push(
+        fault(
+          c.id,
+          `The turn has ${wordsOf(c.turn).length} words, and that is not enough to see it`,
+          'What does the viewer believe, and what do they see when it breaks?',
+        ),
+      );
     if (
       !real &&
       alike(c.sentence.split(/because/i)[1] ?? '', `${facts.mechanism.decision} ${facts.mechanism.verb} ${facts.mechanism.input} ${facts.mechanism.output}`) <

@@ -1,0 +1,528 @@
+{
+  "title": "What a page costs",
+  "bpm": 96,
+  "silent": "A small code site can get hundreds of thousands of requests a day and a limit per address never catches them. Wicketgate learns what each page costs; dear pages take turns, people get pages again, and it is one small program.",
+  "scenes": [
+    {
+      "id": "flood",
+      "beats": 14,
+      "job": "open",
+      "sees": "A walnut table under a lamp. A brass rail of fixed length. One short till slip lies on the rail; one-line slips rain down around it and pile up.",
+      "changes": "The table fills with identical one-line slips",
+      "says": [
+        {
+          "at": 0.5,
+          "text": "Ines keeps a small code site."
+        },
+        {
+          "at": 3,
+          "text": "Then crawlers came, as they did for one mirror.",
+          "fact": [
+            "mirror"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "745,104 requests",
+          "from": 2.6,
+          "to": 8.4,
+          "at": "top",
+          "role": "display"
+        },
+        {
+          "text": "in 24 hours, at one small code mirror",
+          "from": 3.4,
+          "to": 8.4,
+          "at": "bottom",
+          "role": "small"
+        },
+        {
+          "text": "Ines is made up",
+          "from": 0.5,
+          "to": 3,
+          "at": "bottom-right",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.8,
+          "sound": "paper",
+          "loud": 0.8
+        },
+        {
+          "at": 3,
+          "sound": "paper",
+          "loud": 0.8,
+          "times": 8,
+          "every": 0.3
+        }
+      ]
+    },
+    {
+      "id": "alike",
+      "beats": 16,
+      "link": "but she cannot tell the slips apart or limit them",
+      "job": "break",
+      "sees": "Close on the heap: every slip is one line with an address, each from another network address. A brass counter beside one address reads 1.",
+      "changes": "A limit counter never passes 2 while the heap grows",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "So she limits each address."
+        },
+        {
+          "at": 2.8,
+          "text": "But each one comes only once or twice, so the limit never triggers.",
+          "fact": [
+            "once"
+          ]
+        },
+        {
+          "at": 7.6,
+          "text": "Her readers just wait."
+        }
+      ],
+      "words": [
+        {
+          "text": "A limit per address never triggers",
+          "from": 2.6,
+          "to": 9.6,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.6,
+          "sound": "switch",
+          "loud": 0.8
+        },
+        {
+          "at": 3,
+          "sound": "tick",
+          "loud": 0.8,
+          "times": 6,
+          "every": 0.5
+        },
+        {
+          "at": 7.8,
+          "sound": "wrong",
+          "loud": 0.5
+        }
+      ]
+    },
+    {
+      "id": "name",
+      "beats": 8,
+      "link": "so she puts a gate in front that goes by cost",
+      "job": "name",
+      "sees": "A small grey box, the slip printer, set down at the end of the rail.",
+      "changes": "The box is placed and prints its first slip",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "So she starts Wicketgate, which learns what each page costs.",
+          "fact": [
+            "cost"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Wicketgate learns what pages cost",
+          "from": 0.6,
+          "to": 4.8,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.3,
+          "sound": "thud",
+          "loud": 0.8
+        },
+        {
+          "at": 2.6,
+          "sound": "motor",
+          "loud": 0.5
+        }
+      ]
+    },
+    {
+      "id": "unroll",
+      "beats": 20,
+      "link": "but the slips that looked alike are not alike",
+      "job": "turn",
+      "sees": "Four slips side by side on the table, each one line. They unroll: / to a stub of 34 ms, commit to ten times longer, blame longer, archive runs far past the rail. Beside them a tablet with the real cost table.",
+      "changes": "Four identical slips unroll to four very different lengths",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "Each request looked like one line.",
+          "fact": [
+            "cost"
+          ]
+        },
+        {
+          "at": 7,
+          "text": "But each page costs her server something different.",
+          "fact": [
+            "cost"
+          ]
+        },
+        {
+          "at": 10.2,
+          "text": "An archive runs right off the rail.",
+          "fact": [
+            "cost"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Same line. Very different cost.",
+          "from": 5.8,
+          "to": 12,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "34 ms · 367 ms · 522 ms · 1.5 s",
+          "from": 6.4,
+          "to": 12,
+          "at": "bottom",
+          "role": "code"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.2,
+          "sound": "paper",
+          "loud": 1
+        },
+        {
+          "at": 3.2,
+          "sound": "paper",
+          "loud": 1
+        },
+        {
+          "at": 4.2,
+          "sound": "whoosh",
+          "loud": 0.8
+        },
+        {
+          "at": 5.4,
+          "sound": "chime",
+          "loud": 0.5
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "turns",
+      "beats": 20,
+      "link": "so the long slips take turns and the short ones keep passing",
+      "job": "part",
+      "sees": "The rail holds one second of server time. Short slips slide on; a long one does not fit and lies beside the rail. A tablet shows the real waiting page, large.",
+      "changes": "The long slip waits, then slides on when there is room",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "The rail is her server's time.",
+          "fact": [
+            "cost"
+          ]
+        },
+        {
+          "at": 3.4,
+          "text": "So the expensive pages take turns, and cheap ones keep moving.",
+          "fact": [
+            "short",
+            "cost"
+          ]
+        },
+        {
+          "at": 8.2,
+          "text": "A stranger may wait a few seconds, with nothing to solve.",
+          "fact": [
+            "wait",
+            "nojs"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Expensive pages take turns",
+          "from": 1.5,
+          "to": 12,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "No CAPTCHA. No JavaScript.",
+          "from": 8.6,
+          "to": 12,
+          "at": "bottom",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.2,
+          "sound": "wood",
+          "loud": 0.8
+        },
+        {
+          "at": 2.4,
+          "sound": "wood",
+          "loud": 0.8
+        },
+        {
+          "at": 4,
+          "sound": "thud",
+          "loud": 0.6
+        },
+        {
+          "at": 10,
+          "sound": "chime",
+          "loud": 0.5
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "watch",
+      "beats": 20,
+      "link": "but first she watches, and then she switches the gate on",
+      "job": "part",
+      "sees": "The tablet large on the same table: the real dashboard of the running demo, headline and figures, then the cost table. Slips still lie on the rail beside it.",
+      "changes": "The tablet goes from the headline to the cost table",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "Ines can just watch first, and see who would have waited.",
+          "fact": [
+            "observe"
+          ]
+        },
+        {
+          "at": 4.6,
+          "text": "In the demo, a page took 9.9 seconds without.",
+          "fact": [
+            "demo"
+          ]
+        },
+        {
+          "at": 9.6,
+          "text": "With it, under a quarter of a second.",
+          "fact": [
+            "demo"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "In the demo, people get pages again",
+          "from": 4.6,
+          "to": 12,
+          "at": "top",
+          "role": "title"
+        },
+        {
+          "text": "9.9 s without · 224 ms with",
+          "from": 9.6,
+          "to": 12,
+          "at": "bottom",
+          "role": "code"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.3,
+          "sound": "switch",
+          "loud": 0.8
+        },
+        {
+          "at": 4.4,
+          "sound": "key",
+          "loud": 0.8
+        },
+        {
+          "at": 9.8,
+          "sound": "chime",
+          "loud": 0.6
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "whole",
+      "beats": 18,
+      "link": "so the same little printer does the rest of her chores",
+      "job": "whole",
+      "sees": "One shot from the grey box: out of it come, one after another, a long roll from an old access log that falls into slips of different lengths, a Googlebot slip that tears in two, and slips to the rail. The box stays.",
+      "changes": "Old log slips and a torn impostor slip come out of the one box",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "Feed it last week's log, and it shows what it would save.",
+          "fact": [
+            "replay"
+          ]
+        },
+        {
+          "at": 4.4,
+          "text": "A fake Googlebot gets refused.",
+          "fact": [
+            "bots"
+          ]
+        },
+        {
+          "at": 7.2,
+          "text": "It is all one file of about eight megabytes.",
+          "fact": [
+            "onefile"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "One small program before your site",
+          "from": 0.8,
+          "to": 10.6,
+          "at": "top",
+          "role": "title"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.5,
+          "sound": "motor",
+          "loud": 0.5
+        },
+        {
+          "at": 4.8,
+          "sound": "scratch",
+          "loud": 1
+        },
+        {
+          "at": 7.4,
+          "sound": "thud",
+          "loud": 0.6
+        }
+      ]
+    },
+    {
+      "id": "proof",
+      "beats": 12,
+      "link": "but a demo is one run, so it was also put under siege",
+      "job": "proof",
+      "sees": "Two long paper strips lie parallel on the table, one long marked 11.1 s, one very short marked 0.4 s.",
+      "changes": "The long strip shrinks beside the short one",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "Then a simulated crawler swarm hit it.",
+          "fact": [
+            "siege",
+            "new"
+          ]
+        },
+        {
+          "at": 3.4,
+          "text": "A typical page fell from 11.1 seconds to 0.4.",
+          "fact": [
+            "siege"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "11.1 s → 0.4 s",
+          "from": 1.4,
+          "to": 7,
+          "at": "top",
+          "role": "display"
+        },
+        {
+          "text": "simulated crowd, not yet a busy public site",
+          "from": 1.4,
+          "to": 7,
+          "at": "bottom",
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.2,
+          "sound": "paper",
+          "loud": 0.8
+        },
+        {
+          "at": 3.6,
+          "sound": "chime",
+          "loud": 0.5
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "beats": 14,
+      "link": "so the table is calm again, and Ines can go to bed",
+      "job": "return",
+      "sees": "The first picture again: the rail now holds short slips in a neat row, one long slip waits beside it. The grey box beside the name.",
+      "changes": "The heap is gone, the rail moves calmly",
+      "says": [
+        {
+          "at": 0.4,
+          "text": "Ines goes to bed."
+        },
+        {
+          "at": 2.4,
+          "text": "People keep reading, and crawlers wait.",
+          "fact": [
+            "short"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "Wicketgate",
+          "from": 2,
+          "to": 8.7,
+          "at": "top",
+          "role": "display"
+        },
+        {
+          "text": "Expensive pages take turns",
+          "from": 2.8,
+          "to": 8.7,
+          "at": "bottom",
+          "role": "line"
+        },
+        {
+          "text": "github.com/Keerthivasan-Venkitajalam/Wicketgate",
+          "from": 3.6,
+          "to": 8.7,
+          "at": "bottom",
+          "role": "code"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1,
+          "sound": "wood",
+          "loud": 0.5
+        },
+        {
+          "at": 2,
+          "sound": "stamp",
+          "loud": 0.8
+        }
+      ]
+    }
+  ]
+}

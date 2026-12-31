@@ -1,0 +1,995 @@
+{
+  "concepts": [
+    {
+      "id": "till-roll",
+      "source": "artefact",
+      "sentence": "A request for a page is a slip off a till roll, because both are as long as what they cost, and only so much length fits in one second",
+      "maps": [
+        {
+          "picture": "the printed line on a slip",
+          "means": "the address a visitor asks for"
+        },
+        {
+          "picture": "the slip's length",
+          "means": "how long the server needs for that page"
+        },
+        {
+          "picture": "a brass rail of fixed length",
+          "means": "the server time there is in one second"
+        },
+        {
+          "picture": "slips lying beside the rail",
+          "means": "requests told to wait a few seconds"
+        }
+      ],
+      "data": [
+        {
+          "fact": "cost",
+          "sets": "slip lengths follow 34 ms, 367 ms, 522 ms, 1.5 s from the real table"
+        },
+        {
+          "fact": "siege",
+          "sets": "11.1 s against 0.4 s as two lengths of paper"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "cost",
+          "shown": "each slip unrolls to its own length: front page a stub, commit page ten times longer"
+        },
+        {
+          "fact": "observe",
+          "shown": "slips run past the rail untouched while a pencil mark shows which would have waited"
+        },
+        {
+          "fact": "replay",
+          "shown": "an old log roll is fed through and comes out as slips of different lengths"
+        },
+        {
+          "fact": "nojs",
+          "shown": "the waiting slip is plain paper with words only, nothing to fill in or solve"
+        },
+        {
+          "fact": "bots",
+          "shown": "a slip printed Googlebot from the wrong address is torn in half"
+        },
+        {
+          "fact": "onefile",
+          "shown": "the printer is one small grey box that holds it all"
+        }
+      ],
+      "turn": "All the links look alike, one line each, so they seem equal; unrolled, one kind is forty times longer than another and fills the rail",
+      "wonder": "Identical one-line slips suddenly unroll to wildly different lengths, and the hidden cost of every page lies on the table",
+      "object": {
+        "what": "requests, printed on a till roll",
+        "is": "each slip is one request of the running demo, with its real address and milliseconds",
+        "known": "any shop receipt: more bought, longer paper",
+        "does": "unrolls to its cost; a slip too long for the room left is set aside and comes back when there is room; a liar's slip is torn",
+        "why": "a till roll is the one paper whose length already means what something costs"
+      },
+      "rule": "length means server time, everywhere",
+      "breaks": "paper cannot run in parallel on two cores; the rail stands for both",
+      "first": "a rail on a counter with one short slip and a heap of one-line slips arriving",
+      "limit": "the rail is finite: a new visitor's slip can lie beside it for a while",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "thermal paper",
+        "brass",
+        "dark wood"
+      ]
+    },
+    {
+      "id": "scale",
+      "source": "object",
+      "sentence": "A crawled site is a card rack, because both only care how much room a thing takes, which is what that page costs the server, not who sent it",
+      "maps": [
+        {
+          "picture": "cards",
+          "means": "requests"
+        },
+        {
+          "picture": "weight of a parcel",
+          "means": "server time"
+        },
+        {
+          "picture": "the pan's limit",
+          "means": "capacity"
+        },
+        {
+          "picture": "a shelf beside the scale",
+          "means": "waiting line"
+        }
+      ],
+      "data": [
+        {
+          "fact": "cost",
+          "sets": "needle angles 34 ms to 1.5 s"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "cost",
+          "shown": "heavier parcels for dearer pages"
+        },
+        {
+          "fact": "observe",
+          "shown": "parcels weighed, none held"
+        },
+        {
+          "fact": "replay",
+          "shown": "old parcels from a log weighed"
+        },
+        {
+          "fact": "nojs",
+          "shown": "nothing to sign"
+        },
+        {
+          "fact": "bots",
+          "shown": "a parcel with a false label sent back"
+        },
+        {
+          "fact": "onefile",
+          "shown": "one small scale"
+        }
+      ],
+      "turn": "small parcels look alike; one bends the pan",
+      "wonder": "a tiny envelope slams the needle to the end",
+      "object": {
+        "what": "a letter rack of cards cut to their real length",
+        "is": "the requests of the demo, each card as long as its server milliseconds",
+        "known": "the card rack in any library or hall",
+        "does": "cards too long for the shelf stick out and wait; a forged card is returned",
+        "why": "a card either fits in the slot or it does not"
+      },
+      "rule": "needle means time",
+      "breaks": "weight does not refill",
+      "first": "an empty scale",
+      "limit": "some parcels wait on the shelf",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "brass",
+        "brown paper"
+      ]
+    },
+    {
+      "id": "seed-tray",
+      "source": "object",
+      "sentence": "A server's second is a seed tray, because both have only so many cells and big plants take more of them",
+      "maps": [
+        {
+          "picture": "cells",
+          "means": "slices of server time"
+        },
+        {
+          "picture": "seedlings",
+          "means": "light pages"
+        },
+        {
+          "picture": "root balls",
+          "means": "heavy pages"
+        },
+        {
+          "picture": "a potting bench",
+          "means": "the waiting line"
+        }
+      ],
+      "data": [
+        {
+          "fact": "cost",
+          "sets": "cells per plant follow the milliseconds"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "cost",
+          "shown": "big root balls take many cells"
+        },
+        {
+          "fact": "observe",
+          "shown": "chalk marks only"
+        },
+        {
+          "fact": "replay",
+          "shown": "an old planting diary laid out again"
+        },
+        {
+          "fact": "nojs",
+          "shown": "no labels to fill in"
+        },
+        {
+          "fact": "bots",
+          "shown": "a fake seed packet thrown out"
+        },
+        {
+          "fact": "onefile",
+          "shown": "one tray in the picture"
+        }
+      ],
+      "turn": "all seed packets look equal; one grows enormous",
+      "wonder": "one seedling's roots flood across forty cells",
+      "object": {
+        "what": "plants in a seed tray",
+        "is": "requests by cost of the running demo",
+        "known": "any garden centre",
+        "does": "roots spread to their real size",
+        "why": "space is time, which its make shows"
+      },
+      "rule": "cells filled mean time used",
+      "breaks": "plants do not leave after a second",
+      "first": "an empty tray in a cold greenhouse",
+      "limit": "some pots wait outside",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "soil",
+        "black plastic",
+        "glass"
+      ]
+    },
+    {
+      "id": "typesetter",
+      "source": "trade",
+      "sentence": "A page is a line of lead type, because both take as long to set as they are long, and the compositor takes short jobs while long ones wait",
+      "maps": [
+        {
+          "picture": "composing stick",
+          "means": "one second of capacity"
+        },
+        {
+          "picture": "lines of type",
+          "means": "requests"
+        },
+        {
+          "picture": "long galley",
+          "means": "archive page"
+        },
+        {
+          "picture": "the spike",
+          "means": "refused"
+        }
+      ],
+      "data": [
+        {
+          "fact": "cost",
+          "sets": "line length by ms"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "cost",
+          "shown": "long lines for dear pages"
+        },
+        {
+          "fact": "observe",
+          "shown": "proofed but not held"
+        },
+        {
+          "fact": "replay",
+          "shown": "old galleys re-measured"
+        },
+        {
+          "fact": "nojs",
+          "shown": "plain notice card"
+        },
+        {
+          "fact": "bots",
+          "shown": "a forged order spiked"
+        },
+        {
+          "fact": "onefile",
+          "shown": "one small case of type"
+        }
+      ],
+      "turn": "The viewer believes all order slips are alike, and then sees one set into a line forty times longer than the next",
+      "wonder": "one order slip sets into a metre of lead",
+      "object": {
+        "what": "lines of lead type",
+        "is": "requests of the running demo",
+        "known": "museum print shops",
+        "does": "grow letter by letter to their cost",
+        "why": "length is visible"
+      },
+      "rule": "length is time",
+      "breaks": "type is slow itself",
+      "first": "an empty composing stick",
+      "limit": "the stick is small",
+      "medium": "page",
+      "odds": 0.06,
+      "materials": [
+        "lead",
+        "ink",
+        "wood"
+      ]
+    },
+    {
+      "id": "sorting-night",
+      "source": "place",
+      "sentence": "A small server is a night sorting office with two clerks, because both only have so much time left and what a page costs the server decides what waits",
+      "maps": [
+        {
+          "picture": "two clerks",
+          "means": "two workers"
+        },
+        {
+          "picture": "sacks",
+          "means": "the swarm"
+        },
+        {
+          "picture": "pigeonholes",
+          "means": "page shapes"
+        },
+        {
+          "picture": "blue envelopes",
+          "means": "returning visitors"
+        }
+      ],
+      "data": [
+        {
+          "fact": "mirror",
+          "sets": "745,104 letters counted on the sack tag"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "cost",
+          "shown": "fat envelopes take longer"
+        },
+        {
+          "fact": "observe",
+          "shown": "counted, not held"
+        },
+        {
+          "fact": "replay",
+          "shown": "yesterday's sack re-sorted"
+        },
+        {
+          "fact": "nojs",
+          "shown": "no form to fill"
+        },
+        {
+          "fact": "bots",
+          "shown": "a false postmark refused"
+        },
+        {
+          "fact": "onefile",
+          "shown": "one sorting table"
+        }
+      ],
+      "turn": "sacks look like ordinary mail, each from a new address",
+      "wonder": "hundreds of sacks collapse into three pigeonholes by shape",
+      "object": {
+        "what": "envelopes with page addresses",
+        "is": "requests of the running demo",
+        "known": "any post box from childhood",
+        "does": "fold into their shape and take a turn",
+        "why": "mail waits its turn naturally"
+      },
+      "rule": "blue goes first",
+      "breaks": "clerks tire, servers do not",
+      "first": "two lamps and a mountain of sacks",
+      "limit": "some letters wait till morning",
+      "medium": "page",
+      "odds": 0.25,
+      "materials": [
+        "paper",
+        "canvas",
+        "oak"
+      ]
+    },
+    {
+      "id": "late-link",
+      "source": "case",
+      "person": "someone with a link to a fix and an old phone",
+      "needs": "one page of a volunteer code site",
+      "without": "the page takes ten seconds",
+      "cost": "an evening lost and the fix not found",
+      "with": "it opens in under a quarter second",
+      "sentence": "A traveller needs one page of a small project's site and a crawler swarm stands in the way, so the gate makes the dear pages take turns and her page opens",
+      "maps": [
+        {
+          "picture": "her phone",
+          "means": "the visitor's browser"
+        },
+        {
+          "picture": "the spinner",
+          "means": "a server busy with crawlers"
+        },
+        {
+          "picture": "the waiting page",
+          "means": "being told to take a turn"
+        },
+        {
+          "picture": "the dashboard",
+          "means": "the owner's view"
+        }
+      ],
+      "data": [
+        {
+          "fact": "demo",
+          "sets": "224 ms against 9.9 s as two waits"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "cost",
+          "shown": "her cheap page passes while commit pages queue, seen on her phone"
+        },
+        {
+          "fact": "observe",
+          "shown": "the owner watches first, seen on the spinner"
+        },
+        {
+          "fact": "replay",
+          "shown": "the owner replays last night's log, seen on the waiting page"
+        },
+        {
+          "fact": "nojs",
+          "shown": "her old phone needs no JavaScript, seen on the dashboard"
+        },
+        {
+          "fact": "bots",
+          "shown": "a liar calling itself Googlebot is refused, seen on her phone"
+        },
+        {
+          "fact": "onefile",
+          "shown": "the owner starts one file, seen on the spinner"
+        }
+      ],
+      "turn": "her page looks broken; it is only buried",
+      "wonder": "the spinner's long wait snaps shut into an open page",
+      "object": {
+        "what": "an old phone on the table",
+        "is": "the visitor's browser",
+        "known": "everyone has had one",
+        "does": "shows the real waiting page, then the page",
+        "why": "the person holds it"
+      },
+      "rule": "spinner length is waiting",
+      "breaks": "a phone does not show the server",
+      "first": "a spinner on a dim screen",
+      "limit": "she too may wait four seconds",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "glass",
+        "worn plastic"
+      ]
+    },
+    {
+      "id": "owner-friday",
+      "source": "case",
+      "person": "a volunteer who keeps a small code mirror",
+      "needs": "people able to keep browsing it",
+      "without": "people wait ten seconds and give up",
+      "cost": "a weekend of the volunteer's time and their users",
+      "with": "pages open while crawlers wait",
+      "sentence": "The keeper of a small volunteer code site needs it to stay open and a swarm from thousands of homes eats it, so the gate shares out time by cost",
+      "maps": [
+        {
+          "picture": "the owner's laptop",
+          "means": "their server"
+        },
+        {
+          "picture": "request slips",
+          "means": "requests"
+        },
+        {
+          "picture": "a clock face",
+          "means": "the budget of time"
+        },
+        {
+          "picture": "a bench",
+          "means": "the waiting line"
+        }
+      ],
+      "data": [
+        {
+          "fact": "mirror",
+          "sets": "745,104 as a counter"
+        },
+        {
+          "fact": "once",
+          "sets": "a tally of one or two marks per address"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "cost",
+          "shown": "commit slips long, front page short, seen on the owner's laptop"
+        },
+        {
+          "fact": "observe",
+          "shown": "watches before protecting, seen on request slips"
+        },
+        {
+          "fact": "replay",
+          "shown": "last week's log tells what it would have saved, seen on a clock face"
+        },
+        {
+          "fact": "nojs",
+          "shown": "visitors solve nothing, seen on a bench"
+        },
+        {
+          "fact": "bots",
+          "shown": "the fake Googlebot slip torn, seen on the owner's laptop"
+        },
+        {
+          "fact": "onefile",
+          "shown": "one file copied over, seen on request slips"
+        }
+      ],
+      "turn": "a limit per address is set and nothing changes because each comes once",
+      "wonder": "thousands of different addresses fold into one shape: /*/*/commit/#",
+      "object": {
+        "what": "a till roll of the server's requests",
+        "is": "the access log of the running demo",
+        "known": "shop receipts",
+        "does": "folds into one short list of kinds",
+        "why": "a log is already a strip of paper"
+      },
+      "rule": "same kind, same pile",
+      "breaks": "a log does not wait",
+      "first": "a roll spilling off a table",
+      "limit": "simulated only",
+      "medium": "page",
+      "odds": 0.15,
+      "materials": [
+        "paper",
+        "steel"
+      ]
+    },
+    {
+      "id": "phone-reader",
+      "source": "case",
+      "person": "a reader with an old phone",
+      "needs": "to read one page of documentation",
+      "without": "a puzzle that never finishes",
+      "cost": "they cannot read it at all",
+      "with": "four seconds and the page",
+      "sentence": "A reader on an old phone needs a page and cannot run a puzzle, so the waiting page asks nothing of them but a few seconds",
+      "maps": [
+        {
+          "picture": "old phone",
+          "means": "an old browser"
+        },
+        {
+          "picture": "padlock puzzle",
+          "means": "proof of work"
+        },
+        {
+          "picture": "paper notice",
+          "means": "the waiting page"
+        },
+        {
+          "picture": "a bar filling",
+          "means": "the refresh timer"
+        }
+      ],
+      "data": [
+        {
+          "fact": "cost",
+          "sets": "367 ms page waits, 34 ms passes"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "cost",
+          "shown": "only dear pages ask to wait, seen on old phone"
+        },
+        {
+          "fact": "observe",
+          "shown": "nobody waits in observe, seen on padlock puzzle"
+        },
+        {
+          "fact": "replay",
+          "shown": "log shows who would have, seen on paper notice"
+        },
+        {
+          "fact": "nojs",
+          "shown": "no JavaScript at all, seen on a bar filling"
+        },
+        {
+          "fact": "bots",
+          "shown": "fake bots refused, seen on old phone"
+        },
+        {
+          "fact": "onefile",
+          "shown": "one file in the picture, seen on padlock puzzle"
+        }
+      ],
+      "turn": "a puzzle looks safe but locks the reader out",
+      "wonder": "the puzzle's pieces fall away and only a sentence remains",
+      "object": {
+        "what": "a printed notice on the table",
+        "is": "the waiting page of the running demo",
+        "known": "shop door signs",
+        "does": "flips to the page after four seconds",
+        "why": "nothing to operate"
+      },
+      "rule": "words only means nothing to solve",
+      "breaks": "a sign does not count",
+      "first": "a phone grey with age",
+      "limit": "four seconds",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "paper",
+        "glass"
+      ]
+    },
+    {
+      "id": "comic-1910",
+      "source": "genre",
+      "sentence": "A busy server is a one-clerk counter in a comic strip of 1910, because both serve the quick errand while the man with forty parcels steps aside",
+      "maps": [
+        {
+          "picture": "clerk",
+          "means": "server"
+        },
+        {
+          "picture": "queue",
+          "means": "requests"
+        },
+        {
+          "picture": "parcel stacks",
+          "means": "cost"
+        },
+        {
+          "picture": "a bench",
+          "means": "waiting"
+        }
+      ],
+      "data": [
+        {
+          "fact": "cost",
+          "sets": "stack heights by ms"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "cost",
+          "shown": "stacks show cost"
+        },
+        {
+          "fact": "observe",
+          "shown": "clerk only notes"
+        },
+        {
+          "fact": "replay",
+          "shown": "yesterday's strip redrawn"
+        },
+        {
+          "fact": "nojs",
+          "shown": "no forms in the picture"
+        },
+        {
+          "fact": "bots",
+          "shown": "a false moustache torn off"
+        },
+        {
+          "fact": "onefile",
+          "shown": "one small booth"
+        }
+      ],
+      "turn": "everyone in the queue wears the same hat",
+      "wonder": "one hat-wearer's parcels topple higher than the panel",
+      "object": {
+        "what": "comic panels on the table",
+        "is": "moments of the queue",
+        "known": "newspaper strips",
+        "does": "panels stretch to cost",
+        "why": "wit, which its make shows"
+      },
+      "rule": "panel width is time",
+      "breaks": "comics exaggerate",
+      "first": "a queue out of the frame",
+      "limit": "the bench",
+      "medium": "page",
+      "odds": 0.12,
+      "materials": [
+        "newsprint",
+        "ink"
+      ]
+    },
+    {
+      "id": "tapestry",
+      "source": "genre",
+      "sentence": "A server log is a woven tapestry, because both are thread by thread a record, and the thick threads show which pages cost most",
+      "maps": [
+        {
+          "picture": "threads",
+          "means": "requests"
+        },
+        {
+          "picture": "thread thickness",
+          "means": "cost"
+        },
+        {
+          "picture": "colour",
+          "means": "lane"
+        },
+        {
+          "picture": "loom width",
+          "means": "capacity"
+        }
+      ],
+      "data": [
+        {
+          "fact": "cost",
+          "sets": "thread thickness by ms"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "cost",
+          "shown": "thick threads for dear pages"
+        },
+        {
+          "fact": "observe",
+          "shown": "woven without cutting"
+        },
+        {
+          "fact": "replay",
+          "shown": "an old cloth read again"
+        },
+        {
+          "fact": "nojs",
+          "shown": "no knots to untie"
+        },
+        {
+          "fact": "bots",
+          "shown": "a false colour pulled out"
+        },
+        {
+          "fact": "onefile",
+          "shown": "one loom in the picture"
+        }
+      ],
+      "turn": "cloth looks even until lit from the side",
+      "wonder": "one thick thread turns out to be most of the cloth",
+      "object": {
+        "what": "a tapestry on the table",
+        "is": "the log of the running demo",
+        "known": "museums from childhood",
+        "does": "threads swell to cost",
+        "why": "records over time"
+      },
+      "rule": "thickness is time",
+      "breaks": "cloth is permanent",
+      "first": "a loom in shadow",
+      "limit": "threads wait on spools",
+      "medium": "page",
+      "odds": 0.04,
+      "materials": [
+        "wool",
+        "oak"
+      ]
+    },
+    {
+      "id": "cheese",
+      "source": "trade",
+      "sentence": "A server is a cheese taster with one palate, because both have only so much time left and what each wheel costs to judge decides which wait",
+      "maps": [
+        {
+          "picture": "cheese iron",
+          "means": "measuring"
+        },
+        {
+          "picture": "wheels",
+          "means": "page shapes"
+        },
+        {
+          "picture": "tasting order",
+          "means": "lanes"
+        },
+        {
+          "picture": "cellar shelf",
+          "means": "waiting"
+        }
+      ],
+      "data": [
+        {
+          "fact": "cost",
+          "sets": "wheel sizes by ms"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "cost",
+          "shown": "cored for cost"
+        },
+        {
+          "fact": "observe",
+          "shown": "tasted but not moved"
+        },
+        {
+          "fact": "replay",
+          "shown": "old ledger recosted"
+        },
+        {
+          "fact": "nojs",
+          "shown": "no stamp needed"
+        },
+        {
+          "fact": "bots",
+          "shown": "a false rind rejected"
+        },
+        {
+          "fact": "onefile",
+          "shown": "one iron in the picture"
+        }
+      ],
+      "turn": "The viewer believes same labels, very different wheels, and then sees that it is not so",
+      "wonder": "a small label hides a wheel the size of a table",
+      "object": {
+        "what": "cheese wheels on the table",
+        "is": "page shapes of the running demo",
+        "known": "markets from childhood",
+        "does": "are cored and sized",
+        "why": "cost measured by sampling"
+      },
+      "rule": "size is time",
+      "breaks": "cheese does not repeat",
+      "first": "a cellar",
+      "limit": "shelf space",
+      "medium": "page",
+      "odds": 0.03,
+      "materials": [
+        "rind",
+        "wood"
+      ]
+    },
+    {
+      "id": "darkroom",
+      "source": "place",
+      "sentence": "A request is a print in a developer tray, because both take their own time to come out and the tray holds only two",
+      "maps": [
+        {
+          "picture": "trays",
+          "means": "two workers"
+        },
+        {
+          "picture": "negatives",
+          "means": "requests"
+        },
+        {
+          "picture": "developing time",
+          "means": "cost"
+        },
+        {
+          "picture": "a drying line",
+          "means": "served"
+        }
+      ],
+      "data": [
+        {
+          "fact": "cost",
+          "sets": "timer by ms"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "cost",
+          "shown": "slow negatives for dear pages, seen on trays"
+        },
+        {
+          "fact": "observe",
+          "shown": "timed, none held, seen on negatives"
+        },
+        {
+          "fact": "replay",
+          "shown": "old contact sheets retimed, seen on developing time"
+        },
+        {
+          "fact": "nojs",
+          "shown": "nothing to press, seen on a drying line"
+        },
+        {
+          "fact": "bots",
+          "shown": "a fogged fake binned, seen on trays"
+        },
+        {
+          "fact": "onefile",
+          "shown": "one enlarger in the picture, seen on negatives"
+        }
+      ],
+      "turn": "The viewer believes negatives look equal until developing, and then sees that it is not so",
+      "wonder": "one frame takes forty times as long, the clock spinning",
+      "object": {
+        "what": "photographs in trays",
+        "is": "requests of the running demo",
+        "known": "old family photos",
+        "does": "appear at their own speed",
+        "why": "time is visible, which its make shows"
+      },
+      "rule": "time on a clock",
+      "breaks": "serial only",
+      "first": "red light and a clock",
+      "limit": "the other negatives wait",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "water",
+        "film",
+        "enamel"
+      ]
+    },
+    {
+      "id": "dashboard-table",
+      "source": "artefact",
+      "sentence": "The cost table of the dashboard is the gate itself, because both decide by what that page costs the server and whether there is time left",
+      "maps": [
+        {
+          "picture": "a table row",
+          "means": "one kind of page"
+        },
+        {
+          "picture": "the bar in a row",
+          "means": "its share of the server's work"
+        },
+        {
+          "picture": "the column Each",
+          "means": "what one page costs"
+        },
+        {
+          "picture": "the waiting row",
+          "means": "a request told to wait"
+        }
+      ],
+      "data": [
+        {
+          "fact": "cost",
+          "sets": "bar widths 46, 16, 10 percent"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "cost",
+          "shown": "each row's bar grows to its real cost"
+        },
+        {
+          "fact": "observe",
+          "shown": "the table row only counts, none waits"
+        },
+        {
+          "fact": "replay",
+          "shown": "old log rows fill the same table"
+        },
+        {
+          "fact": "nojs",
+          "shown": "a waiting row needs only words"
+        },
+        {
+          "fact": "bots",
+          "shown": "a row for a false Googlebot struck out"
+        },
+        {
+          "fact": "onefile",
+          "shown": "the table is inside the one file"
+        }
+      ],
+      "turn": "the viewer believes the most opened page is the most work, and then sees that it is not so",
+      "wonder": "one kind of address swallows half of the whole bar",
+      "object": {
+        "what": "the cost table, printed huge",
+        "is": "the real table of the running demo",
+        "known": "any price list on a wall",
+        "does": "rows swell to their share of the work",
+        "why": "it is the project's own output"
+      },
+      "rule": "bar width is share of work",
+      "breaks": "a table does not move in time",
+      "first": "a bare table with no bars",
+      "limit": "simulated traffic is named",
+      "medium": "page",
+      "odds": 0.09,
+      "materials": [
+        "paper",
+        "ink"
+      ]
+    }
+  ],
+  "out": []
+}

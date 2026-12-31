@@ -9,7 +9,7 @@ And it has to go WRONG, not only be less nice. A bus notice that was read as one
 A WORLD. A place in which the rule of the product can be SEEN happening. Not a decoration: every thing in the picture is a real part of the mechanism. A world is right when nobody can see the fault as it is, because it happens inside a machine.
 
 Worlds that worked:
-- A queue of paper tickets with one blue one, for a gate that lets crawlers wait. The program really hands out places in a line.
+- A cook who imagines a pie before it is baked, for a network that guesses what a program will give back. One of its real test programs shares apples among pies.
 - Banknotes under an ultraviolet lamp, for a tool that finds faults in contracts that look fine. In daylight nothing shows.
 - A web page taken apart into its real layers in a dark studio, for four reviewers who each look at another layer.
 What failed: pages pinned on a wall and marked with pencils. Marking was the result, not the rule, and nothing surprising could happen.

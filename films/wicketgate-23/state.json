@@ -1,0 +1,735 @@
+{
+  "film": "wicketgate",
+  "seed": 1586617781,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 2,
+    "look": 1,
+    "script": 0,
+    "world": 3,
+    "seen-name": 1,
+    "seen-whole": 1,
+    "seen-proof": 1,
+    "seen-alike": 1,
+    "seen-flood": 0,
+    "seen-unroll": 1,
+    "seen-end": 1,
+    "seen-watch": 1,
+    "review": 2,
+    "seen-turns": 1
+  },
+  "takes": {
+    "flood": [
+      {
+        "n": 1,
+        "hash": "56bd9f38d293",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "alike": [
+      {
+        "n": 1,
+        "hash": "8804022caf24",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "9d9040d25c8a",
+        "hard": 5,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "01258b49fc8e",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "3cecdacdeb5a",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "d50b804ff481",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "98394bf3423c",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "f6c61b505644",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "unroll": [
+      {
+        "n": 1,
+        "hash": "f0e9c87d9280",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "cff95a4efe7b",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "c40e73544a49",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "685bd8f74be3",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "a8dd7ebbf3a1",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "30999c332000",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 7,
+        "hash": "2a43d08180c2",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 8,
+        "hash": "682d305288ec",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "turns": [
+      {
+        "n": 1,
+        "hash": "633dac1be849",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "2928f8c0795a",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "805e4a95f7c1",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "825512d5b04c",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "56219fc652d8",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "739f18fe1162",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 7,
+        "hash": "7be7b83326e7",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 8,
+        "hash": "eeb3728b17f8",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "watch": [
+      {
+        "n": 1,
+        "hash": "e31c44827b3e",
+        "hard": 5,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "cb889fe42364",
+        "hard": 4,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "f3c82eb701ca",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "a6c7f13b72aa",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "7c3e4e15f94a",
+        "hard": 3,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "4f309baf9057",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 7,
+        "hash": "139b44fca2d4",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 8,
+        "hash": "6e5e4f689331",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 9,
+        "hash": "139b44fca2d4",
+        "hard": 0,
+        "soft": 1
+      },
+      {
+        "n": 10,
+        "hash": "68e46f45ed91",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 11,
+        "hash": "c0f09a2ac106",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "82306edde17f",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "add9adf55ec2",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "7cc9bdcfd8dc",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "proof": [
+      {
+        "n": 1,
+        "hash": "65cff3d8778b",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "cdec33e67c64",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "0d0e4b4f47b3",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "b3685f536bc3",
+        "hard": 1,
+        "soft": 1
+      }
+    ]
+  },
+  "kept": {
+    "alike": "3cecdacdeb5a",
+    "name": "f6c61b505644",
+    "unroll": "682d305288ec",
+    "proof": "cdec33e67c64",
+    "end": "b3685f536bc3",
+    "watch": "c0f09a2ac106",
+    "flood": "56bd9f38d293",
+    "whole": "add9adf55ec2",
+    "turns": "805e4a95f7c1"
+  },
+  "results": [
+    {
+      "a": "till-roll",
+      "b": "scale",
+      "winner": "till-roll",
+      "why": "length is cost itself; the card rack is a prop"
+    },
+    {
+      "a": "seed-tray",
+      "b": "scale",
+      "winner": "scale",
+      "why": "plants do not take turns; cards at least wait and return"
+    },
+    {
+      "a": "seed-tray",
+      "b": "typesetter",
+      "winner": "typesetter",
+      "why": "type length follows work; a plant is a mood"
+    },
+    {
+      "a": "sorting-night",
+      "b": "typesetter",
+      "winner": "sorting-night",
+      "why": "addressed letters waiting in turn are closer to requests than lead"
+    },
+    {
+      "a": "sorting-night",
+      "b": "late-link",
+      "winner": "late-link",
+      "why": "one person with one page is felt"
+    },
+    {
+      "a": "owner-friday",
+      "b": "late-link",
+      "winner": "owner-friday",
+      "why": "the log strip folding into shapes is the mechanism itself"
+    },
+    {
+      "a": "owner-friday",
+      "b": "phone-reader",
+      "winner": "owner-friday",
+      "why": "the turn shows cost, which is the main ability"
+    },
+    {
+      "a": "comic-1910",
+      "b": "phone-reader",
+      "winner": "phone-reader",
+      "why": "the real waiting page beats a comic counter"
+    },
+    {
+      "a": "comic-1910",
+      "b": "tapestry",
+      "winner": "comic-1910",
+      "why": "parcels toppling read without words; cloth does not"
+    },
+    {
+      "a": "cheese",
+      "b": "tapestry",
+      "winner": "tapestry",
+      "why": "threads are at least the log; cheese is a borrowed metaphor"
+    },
+    {
+      "a": "cheese",
+      "b": "darkroom",
+      "winner": "darkroom",
+      "why": "developing time is visibly time"
+    },
+    {
+      "a": "dashboard-table",
+      "b": "darkroom",
+      "winner": "dashboard-table",
+      "why": "it is the real output with real numbers"
+    },
+    {
+      "a": "dashboard-table",
+      "b": "till-roll",
+      "winner": "till-roll",
+      "why": "slips unrolling is a wonder, a table filling is not"
+    },
+    {
+      "a": "typesetter",
+      "b": "till-roll",
+      "winner": "till-roll",
+      "why": "a till roll is known to everyone and unrolls at once"
+    },
+    {
+      "a": "scale",
+      "b": "sorting-night",
+      "winner": "sorting-night",
+      "why": "sacks folding into three holes is a picture"
+    },
+    {
+      "a": "late-link",
+      "b": "seed-tray",
+      "winner": "late-link",
+      "why": "somebody loses their evening; nobody cares about seedlings"
+    },
+    {
+      "a": "typesetter",
+      "b": "owner-friday",
+      "winner": "owner-friday",
+      "why": "the owner's log is real and felt"
+    },
+    {
+      "a": "phone-reader",
+      "b": "sorting-night",
+      "winner": "phone-reader",
+      "why": "a stranger follows the sign without a word"
+    },
+    {
+      "a": "late-link",
+      "b": "comic-1910",
+      "winner": "late-link",
+      "why": "real page, real person"
+    },
+    {
+      "a": "tapestry",
+      "b": "owner-friday",
+      "winner": "owner-friday",
+      "why": "the fold of thousands into one shape is truthful"
+    }
+  ],
+  "let": [
+    {
+      "where": "name",
+      "says": "The camera never goes close to the real thing: at its nearest the letters are 47 pixels high",
+      "why": "none was given"
+    },
+    {
+      "where": "turns",
+      "says": "waiting.png is a picture of a whole window: its letters are about 23 pixels high here",
+      "why": "The camera does go close to the part that matters in this scene: from the whole waiting page to its headline, photographed alone as moment@5x.png with the photograph tool, edge to edge."
+    }
+  ],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "till-roll",
+  "dealt": [
+    {
+      "row": "words",
+      "not": "set",
+      "but": "shutter"
+    },
+    {
+      "row": "music",
+      "not": "song",
+      "but": "canon"
+    }
+  ],
+  "worldShown": "6d6fdced1dbf",
+  "numbers": {
+    "flood": [
+      "745,104 requests",
+      "in 24 hours, at one small code mirror"
+    ],
+    "alike": [],
+    "name": [],
+    "unroll": [
+      "34 ms · 367 ms · 522 ms · 1.5 s"
+    ],
+    "turns": [],
+    "watch": [
+      "9.9 s without · 224 ms with",
+      "In the demo, a page took 9.9 seconds without."
+    ],
+    "whole": [],
+    "proof": [
+      "11.1 s → 0.4 s",
+      "A typical page fell from 11.1 seconds to 0.4."
+    ],
+    "end": []
+  },
+  "away": [],
+  "grounds": {
+    "flood": "rgb(32, 23, 16)",
+    "alike": "rgb(32, 23, 16)",
+    "name": "rgb(32, 23, 16)",
+    "unroll": "rgb(32, 23, 16)",
+    "turns": "rgb(32, 23, 16)",
+    "watch": "rgb(32, 23, 16)",
+    "whole": "rgb(32, 23, 16)",
+    "proof": "rgb(32, 23, 16)",
+    "end": "rgb(32, 23, 16)"
+  },
+  "deep": {
+    "flood": false,
+    "alike": false,
+    "name": false,
+    "unroll": false,
+    "turns": false,
+    "watch": false,
+    "whole": false,
+    "proof": false,
+    "end": false
+  },
+  "frames": {},
+  "lit": {
+    "flood": false,
+    "alike": false,
+    "name": false,
+    "unroll": false,
+    "turns": false,
+    "watch": false,
+    "whole": false,
+    "proof": false,
+    "end": false
+  },
+  "did": {
+    "flood": [
+      "room",
+      "object"
+    ],
+    "alike": [
+      "room"
+    ],
+    "name": [
+      "room",
+      "object"
+    ],
+    "unroll": [
+      "room",
+      "object"
+    ],
+    "turns": [
+      "room",
+      "object"
+    ],
+    "watch": [
+      "room"
+    ],
+    "whole": [
+      "room"
+    ],
+    "proof": [
+      "room"
+    ],
+    "end": [
+      "room",
+      "object"
+    ]
+  },
+  "shapes": {},
+  "plans": {
+    "alike": false,
+    "name": false,
+    "unroll": false,
+    "proof": false,
+    "end": false,
+    "flood": false,
+    "watch": false,
+    "whole": false,
+    "turns": false
+  },
+  "product": {
+    "flood": 0,
+    "alike": 0,
+    "name": 0,
+    "unroll": 0,
+    "turns": 1.0810303623713857,
+    "watch": 1.0215866125812316,
+    "whole": 0,
+    "proof": 0,
+    "end": 0
+  },
+  "close": {
+    "flood": 0,
+    "alike": 0,
+    "name": 0,
+    "unroll": 0,
+    "turns": 58.58487125109445,
+    "watch": 34.041629933285336,
+    "whole": 0,
+    "proof": 0,
+    "end": 0
+  },
+  "bright": {
+    "alike": [
+      0.3822332175925948,
+      0.2505515500181488,
+      0.1440517429193712
+    ],
+    "name": [
+      0.3256500544662373,
+      0.19307719453521752,
+      0.11660412127811769
+    ],
+    "unroll": [
+      0.40468914533404027,
+      0.25831678921568396,
+      0.14837818854393564
+    ],
+    "proof": [
+      0.3478268200798844,
+      0.19343965595497703,
+      0.10284966185545015
+    ],
+    "end": [
+      0.35314290577342317,
+      0.21145070806097457,
+      0.12383779275596844
+    ],
+    "flood": [
+      0.37812301425199163,
+      0.2315418709150238,
+      0.1305328953340479
+    ],
+    "watch": [
+      0.6628234045932528,
+      0.5684519675926093,
+      0.4948062477306138
+    ],
+    "whole": [
+      0.364981288580248,
+      0.21865883714596515,
+      0.1229776007625168
+    ],
+    "turns": [
+      0.4110699437182303,
+      0.2638024350944042,
+      0.16174752632531914
+    ]
+  },
+  "views": {
+    "alike": {
+      "yaw": -0.2610179253385656,
+      "pitch": 75.6905076729693,
+      "wide": 3.3,
+      "at": [
+        -7,
+        0,
+        0.5
+      ],
+      "set": "counter"
+    },
+    "name": {
+      "yaw": -9.828096789894312,
+      "pitch": 20.050460213206332,
+      "wide": 2.5475373995303405,
+      "at": [
+        2.2999989882486784,
+        0.32194334376845507,
+        -0.2499997470621696
+      ],
+      "set": "counter"
+    },
+    "unroll": {
+      "yaw": -5.3819467951134845,
+      "pitch": 70.5947126960784,
+      "wide": 5.205745776345235,
+      "at": [
+        -0.018556127288537394,
+        0,
+        0.7185561272885373
+      ],
+      "set": "counter"
+    },
+    "proof": {
+      "yaw": -7.980208732053833,
+      "pitch": 53.96459744586664,
+      "wide": 4.6,
+      "at": [
+        0,
+        0,
+        6.2
+      ],
+      "set": "counter"
+    },
+    "end": {
+      "yaw": 5.8673143224886175,
+      "pitch": 39.81011139920328,
+      "wide": 4.9,
+      "at": [
+        0.3,
+        0.1,
+        0
+      ],
+      "set": "counter"
+    },
+    "flood": {
+      "yaw": -0.1326856775113826,
+      "pitch": 65.81011139920328,
+      "wide": 6.599999999999999,
+      "at": [
+        0,
+        0,
+        0.55
+      ],
+      "set": "counter"
+    },
+    "watch": {
+      "yaw": -0.3509271612794675,
+      "pitch": 87.68777159758045,
+      "wide": 2.55,
+      "at": [
+        -4.6,
+        0,
+        -0.9
+      ],
+      "set": "counter"
+    },
+    "whole": {
+      "yaw": -2.543422454284235,
+      "pitch": 63.047878854747346,
+      "wide": 2.8173182138516015,
+      "at": [
+        0.357394734594744,
+        0.027575703109949043,
+        3.1845457813403057
+      ],
+      "set": "counter"
+    },
+    "turns": {
+      "yaw": -0.3509271612794675,
+      "pitch": 87.68777159758045,
+      "wide": 1.8987907116965943,
+      "at": [
+        4.6,
+        0,
+        4.2
+      ],
+      "set": "counter"
+    }
+  },
+  "draft": "7d196cf5af88",
+  "weakest": {},
+  "reviewed": "7d196cf5af88",
+  "known": [
+    "watch: The table is small to read and two sets of timings (9.9 s, then later 11.1 s) can be confused.",
+    "whole: Feature list; the torn slip doubles over itself for a moment.",
+    "turns: The real waiting page is shown only as its headline."
+  ]
+}

@@ -101,7 +101,7 @@ writeFileSync(
 <div class="words"><h1>Point it at a project. Get a film.</h1><div><p>An MCP server for your coding agent. You say one sentence. It reads the code, finds the story, builds the set, films it and scores it.</p><p class="go"><a class="big" href="#use">Add it to your agent</a><a href="#films">Watch the films</a></p></div></div>
 <p class="desk"><span>On screen: <a class="now" href="#${reel[0].id}">${esc(reel[0].title)}</a></span><button type="button" class="stop">Pause the reel</button></p></div></div>
 <main>
-<section class="films" id="films" style="--tone:${tone(FIRST)}"><div class="intro"><h2>${films.length} films. Pull the strip.</h2><p>The first eight were made by hand, and their steps became the server. ${films.filter((f) => f.engine).length} came out of the engine, three rivals were made without it. Flops stay in, because they wrote most of the rules.</p></div>
+<section class="films" id="films" style="--tone:${tone(FIRST)}"><div class="intro"><h2>${films.length} films. Pull the strip.</h2><p>The first eight were made by hand, and their steps became the server. ${films.filter((f) => f.engine).length} came out of the engine, four rivals were made without it. Flops stay in, because they wrote most of the rules.</p></div>
 <div class="strip"><ol>${films
     .map((f, i) => {
       const { w, h } = SIZES[f.id];

@@ -95,7 +95,7 @@ async function find(page: Page, what: string) {
     page.getByRole('link', { name: what }),
     page.getByLabel(what),
     page.getByText(what),
-    ...(/[.#[>:]|^[a-z]+$/.test(what) ? [page.locator(what)] : []),
+    ...(/[.#[>:]|^[a-z][a-z0-9]*$/.test(what) ? [page.locator(what)] : []),
   ];
   for (const x of tries) {
     const n = await x.count().catch(() => 0);
@@ -172,7 +172,7 @@ export async function photograph(film: Film, raw: Asked) {
     await page.evaluate(() => document.fonts.ready.then(() => true));
     mkdirSync(film.path('assets'), { recursive: true });
     const small: Buffer[] = [],
-      made: { file: string; shows: string }[] = [];
+      made: { file: string; shows: string; size: string }[] = [];
     let wrong: string | undefined;
     for (const x of ask.pictures) {
       try {
@@ -202,7 +202,11 @@ export async function photograph(film: Film, raw: Asked) {
             });
           await to.detach();
           writeFileSync(film.path('assets', `${x.name}@${many}x.png`), Buffer.from(data, 'base64'));
-          made.push({ file: `film/assets/${x.name}@${many}x.png`, shows: x.shows });
+          made.push({
+            file: `film/assets/${x.name}@${many}x.png`,
+            shows: x.shows,
+            size: `${Math.round(w * many)} x ${Math.round((b.height + air * 2) * many)}`,
+          });
           continue;
         } catch (e) {
           wrong = `"${x.name}": ${(e as Error).message.split('\n')[0]}`;
@@ -210,7 +214,7 @@ export async function photograph(film: Film, raw: Asked) {
         }
       }
       writeFileSync(film.path('assets', `${x.name}.png`), await page.screenshot({ type: 'png' }));
-      made.push({ file: `film/assets/${x.name}.png`, shows: x.shows });
+      made.push({ file: `film/assets/${x.name}.png`, shows: x.shows, size: `${ask.width * 3} x ${ask.height * 3}` });
     }
     return { made, wrong, names: await names(page), jpeg: await sheet(small, Math.min(2, small.length), 1600), size: [ask.width * 3, ask.height * 3] as const };
   } finally {

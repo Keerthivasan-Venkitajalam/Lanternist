@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.500 --> 00:00:02.900
+Ines keeps a small code site.
+
+00:00:03.000 --> 00:00:06.619
+Then crawlers came, as they did for one mirror.
+
+00:00:09.150 --> 00:00:11.430
+So she limits each address.
+
+00:00:11.550 --> 00:00:16.270
+But each one comes only once or twice, so the limit never triggers.
+
+00:00:16.350 --> 00:00:18.190
+Her readers just wait.
+
+00:00:19.150 --> 00:00:23.620
+So she starts Wicketgate, which learns what each page costs.
+
+00:00:24.150 --> 00:00:26.580
+Each request looked like one line.
+
+00:00:30.750 --> 00:00:33.870
+But each page costs her server something different.
+
+00:00:33.950 --> 00:00:36.560
+An archive runs right off the rail.
+
+00:00:36.650 --> 00:00:38.920
+The rail is her server's time.
+
+00:00:39.650 --> 00:00:44.230
+So the expensive pages take turns, and cheap ones keep moving.
+
+00:00:44.450 --> 00:00:48.750
+A stranger may wait a few seconds, with nothing to solve.
+
+00:00:49.150 --> 00:00:53.090
+Ines can just watch first, and see who would have waited.
+
+00:00:53.350 --> 00:00:57.460
+In the demo, a page took 9.9 seconds without.
+
+00:00:58.350 --> 00:01:01.260
+With it, under a quarter of a second.
+
+00:01:01.650 --> 00:01:05.570
+Feed it last week's log, and it shows what it would save.
+
+00:01:05.650 --> 00:01:08.140
+A fake Googlebot gets refused.
+
+00:01:08.450 --> 00:01:11.580
+It is all one file of about eight megabytes.
+
+00:01:12.900 --> 00:01:15.640
+Then a simulated crawler swarm hit it.
+
+00:01:15.900 --> 00:01:20.320
+A typical page fell from 11.1 seconds to 0.4.
+
+00:01:20.400 --> 00:01:22.179
+Ines goes to bed.
+
+00:01:22.400 --> 00:01:25.490
+People keep reading, and crawlers wait.

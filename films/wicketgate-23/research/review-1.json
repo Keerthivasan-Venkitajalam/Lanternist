@@ -1,0 +1,29 @@
+{
+  "does": "A small program in front of a website that learns how long each kind of page takes and makes the slow ones wait their turn, so people still get pages.",
+  "does_not": "It is only shown against a simulated crowd, not a busy public site; it does not say that it cannot stop crawlers from reading.",
+  "remember": "Four identical one-line slips unrolling to very different lengths under an empty brass rail.",
+  "bored": {
+    "scene": "whole",
+    "why": "Small slips scattered on a large empty table; the torn Googlebot slip cannot be read."
+  },
+  "advert": "One small program before your site",
+  "untrue": "none; 28 slips stand for 745,104 requests, and the voice says every one of these",
+  "weakest": [
+    {
+      "scene": "flood",
+      "why": "The word crawler is not said or shown until late, so nobody knows who sends the slips; every one of these is wrong for 28 slips.",
+      "change": "Say in the voice that crawlers sent them."
+    },
+    {
+      "scene": "whole",
+      "why": "Torn slip and log are too small or cut off.",
+      "change": "Go close to the torn slip when it tears."
+    },
+    {
+      "scene": "turns",
+      "why": "The waiting page slides over the headline on its way in.",
+      "change": "Take the headline away before the page arrives."
+    }
+  ],
+  "by": "myself"
+}

@@ -51,6 +51,8 @@ export const BEST = {
   'invoice-21': 34,
   'chat2pdf-22': 24,
   'plain-chat2pdf': 22,
+  'wicketgate-23': 32,
+  'plain-wicketgate': 25,
   'plain-invoice': 20,
   'plain-cleartag': 30,
 };

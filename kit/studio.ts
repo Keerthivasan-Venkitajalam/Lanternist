@@ -14,6 +14,8 @@ export interface Room {
   wall?: string;
   every?: number;
 }
+/** How much of a part of the picture is taken: by something printed, by a thing that stands up, or by any thing at all. */
+export type Cover = (b: { x: number; y: number; w: number; h: number }, what: 'printed' | 'high' | 'any') => number;
 export interface Finish {
   grain: number;
   vignette: number;
@@ -645,7 +647,7 @@ export class Studio {
     };
   }
   /** How much of a part of the picture (in pixels of the page) is taken by things with something printed on them. */
-  lettered(view: Full, W: number): (b: { x: number; y: number; w: number; h: number }) => number {
+  lettered(view: Full, W: number): Cover {
     const s = stand(view, W / 1080),
       c = new THREE.PerspectiveCamera(s.fov, W / 1080, 0.01, 500),
       ray = new THREE.Raycaster();
@@ -658,16 +660,31 @@ export class Studio {
     this.root.traverseVisible((o) => {
       if ((o as THREE.Mesh).isMesh) seen.push(o);
     });
-    if (!seen.some((o) => o.userData.printed)) return () => 0;
-    return (b) => {
+    // The table, the floor and the walls are the place. Everything smaller is a thing.
+    const box = new THREE.Box3(),
+      size = new THREE.Vector3(),
+      kinds = new Map<THREE.Object3D, 'place' | 'flat' | 'high'>(),
+      kind = (o: THREE.Object3D) => {
+        let k = kinds.get(o);
+        if (!k) {
+          box.setFromObject(o).getSize(size);
+          k = Math.max(size.x, size.y, size.z) > 6 ? 'place' : size.y > 0.14 ? 'high' : 'flat';
+          kinds.set(o, k);
+        }
+        return k;
+      };
+    return (b, what) => {
+      // Whether there is any thing at all needs a closer look: a slip of paper is narrow.
+      const [wide, high] = what === 'any' ? [16, 9] : [9, 3];
       let n = 0;
-      for (let i = 0; i < 27; i++) {
-        const x = b.x + (b.w * ((i % 9) + 0.5)) / 9,
-          y = b.y + (b.h * (Math.floor(i / 9) + 0.5)) / 3;
+      for (let i = 0; i < wide * high; i++) {
+        const x = b.x + (b.w * ((i % wide) + 0.5)) / wide,
+          y = b.y + (b.h * (Math.floor(i / wide) + 0.5)) / high;
         ray.setFromCamera(new THREE.Vector2((x / W) * 2 - 1, 1 - y / 540), c);
-        if (ray.intersectObjects(seen, false)[0]?.object.userData.printed) n++;
+        const hit = ray.intersectObjects(seen, false)[0]?.object;
+        if (hit && (what === 'printed' ? hit.userData.printed : what === 'high' ? !hit.userData.printed && kind(hit) === 'high' : kind(hit) !== 'place')) n++;
       }
-      return n / 27;
+      return n / (wide * high);
     };
   }
 }

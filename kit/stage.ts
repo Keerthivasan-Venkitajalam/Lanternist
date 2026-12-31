@@ -373,6 +373,8 @@ export interface Ask {
   frame?: number;
   quality?: number;
   measure?: boolean;
+  /** Only what stands where: the place is not drawn. */
+  blind?: boolean;
   words?: boolean;
 }
 export interface Info {
@@ -402,6 +404,10 @@ export interface Info {
   stood?: number;
   /** A headline that lies on the object. */
   laid?: string;
+  /** A headline across a thing that stands up. */
+  across?: string;
+  /** Nothing is there but the table. */
+  bare?: boolean;
   /** Words that lie on something printed. */
   over?: string;
   /** A card or a window of html that floats in front of a real place. */
@@ -496,6 +502,7 @@ function alone(thing: THREE.Object3D, yaw: number, pitch: number, lit: number, s
   };
 }
 /** Where the camera of the place stood in the picture before, and how far it still has to come from there: from scene to scene it travels, and nobody sees a cut. */
+let blind = false;
 let stands: Full | undefined, leaves: { from: Full; k: number } | undefined;
 /** The whole room of the film behind a page: a real place, real light, a camera that travels. */
 function around(path: Path | View, t: number, how: Behind, w: number, h: number) {
@@ -521,11 +528,14 @@ function around(path: Path | View, t: number, how: Behind, w: number, h: number)
     const bright = ((o as THREE.Mesh).material as THREE.Material | undefined)?.userData?.bright;
     if (bright) bright.value = 1 / light.exposure;
   });
-  studio.begin(w, h);
-  studio.glazed = true;
-  studio.expose(v, light, n, w, h);
-  studio.glazed = false;
-  studio.develop({ ...look.finish, film: true, grain: 0, vignette: 0.6, bloom: 0.3, cut: 2.6 }, light, 0, Math.round(t * 30), w, h);
+  // To know what stands there, nothing has to be drawn.
+  if (!blind) {
+    studio.begin(w, h);
+    studio.glazed = true;
+    studio.expose(v, light, n, w, h);
+    studio.glazed = false;
+    studio.develop({ ...look.finish, film: true, grain: 0, vignette: 0.6, bloom: 0.3, cut: 2.6 }, light, 0, Math.round(t * 30), w, h);
+  }
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;
@@ -568,6 +578,7 @@ function around(path: Path | View, t: number, how: Behind, w: number, h: number)
 }
 /** A page is not drawn here: it is laid out and stands in the window, and the browser is photographed from outside. */
 function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }; info: Info } {
+  blind = !!ask.blind;
   const w = ask.width,
     h = Math.round((w * 1080) / film.W / 2) * 2,
     // A page is glass and light, not paper dolls: it always moves smoothly.
@@ -684,6 +695,8 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     if (r.shape) info.shape = r.shape;
     if (r.covered) info.covered = r.covered;
     if (r.over) info.over = r.over;
+    if (r.across) info.across = r.across;
+    if (r.bare) info.bare = true;
     if (r.boxed) info.boxed = r.boxed;
     if (r.pasted) info.pasted = r.pasted;
     if (r.view) info.view = r.view;

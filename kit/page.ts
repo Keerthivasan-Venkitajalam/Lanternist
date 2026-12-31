@@ -2,6 +2,7 @@
 // A shot gives the html once. Before every picture the page is put back as it was, so `play` only says how it is at second t.
 import * as air from './air.ts';
 import { glass, type P3, type Part } from './glass.ts';
+import type { Cover } from './studio.ts';
 import { arrive, chance, clamp, ease, mix, smooth } from './time.ts';
 
 const linear = (v: number) => (v <= 10 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4),
@@ -131,13 +132,13 @@ export class Page {
   ) => {
     picture: HTMLCanvasElement;
     at: (p: never) => [number, number];
-    printed: (b: Rect) => number;
+    printed: Cover;
     box: (o: never) => Rect;
     view: Seen;
     photos: () => { file: string; sharp: number; wide: number; near?: number }[];
   };
   /** How much of a part of the picture is taken by printed things of the place. */
-  private printed?: (b: Rect) => number;
+  private printed?: Cover;
   private seenFrom?: Seen;
   private shows?: () => { file: string; sharp: number; wide: number; near?: number }[];
   /** The place of the film: what world.mjs gives back as `place`. */
@@ -989,7 +990,7 @@ export class Page {
     if (!this.printed) return;
     for (const e of this.stage.querySelectorAll<HTMLElement>('[data-voice], [data-word], h1, h2, h3, .title, .display')) {
       const b = this.inked(e);
-      if (b) e.style.opacity = String(come * (1 - clamp(this.printed(b) / 0.2)) * Number(getComputedStyle(e).opacity));
+      if (b) e.style.opacity = String(come * (1 - clamp(this.printed(b, 'printed') / 0.2)) * Number(getComputedStyle(e).opacity));
     }
   }
   /** Words in front of a real place: behind them it gets a little calmer, without an edge anywhere. The engine calls it for every page. */
@@ -1342,12 +1343,22 @@ export class Page {
       )?.text;
     }
     // In a real place everything that has something printed on it is in the way, not only the one object.
-    let over: string | undefined;
+    let over: string | undefined, across: string | undefined;
     if (this.printed)
       for (const e of this.stage.querySelectorAll<HTMLElement>('[data-voice], h1, h2, h3, .title, .display')) {
         const b = seen(e) > 0.5 ? this.inked(e) : undefined;
-        if (b && this.printed(b) > 0.08) over ??= e.textContent!.trim().slice(0, 60);
+        if (b && this.printed(b, 'printed') > 0.08) over ??= e.textContent!.trim().slice(0, 60);
+        if (b && !e.dataset.voice && this.printed(b, 'high') > 0.05) across ??= e.textContent!.trim().slice(0, 60);
       }
+    // An empty table with a sentence under it. A hundred looks, a little away from the edges, find anything that is there.
+    const bare =
+      !!this.printed &&
+      this.printed({ x: this.W * 0.04, y: 60, w: this.W * 0.92, h: 960 }, 'any') === 0 &&
+      !texts.some((q) => q.head && q.k > 0.5 && q.size >= 140) &&
+      ![...this.stage.querySelectorAll('img, svg:not(.marks), .marks *, canvas:not(.place), .huge, .sheet, .glass, .window, .panel')].some((e) => {
+        const b = e.getBoundingClientRect();
+        return b.width > 40 && b.height > 40 && seen(e) > 0.5;
+      });
     const h = this.stage.querySelector('[data-hero]')?.getBoundingClientRect(),
       hero = h && {
         w: Math.max(0, Math.min(h.right, o.right) - Math.max(h.left, o.left)) / o.width,
@@ -1379,6 +1390,8 @@ export class Page {
       stood: this.stood ? Math.round(this.stood * 100) / 100 : undefined,
       laid,
       over,
+      across,
+      bare,
       boxed: this.boxed(o),
       view: this.seenFrom,
       pasted: this.pasted(o),

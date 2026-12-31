@@ -1,0 +1,67 @@
+{
+  "chords": [
+    1,
+    6,
+    4,
+    5
+  ],
+  "scenes": {
+    "flood": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "alike": {
+      "play": [
+        "felt"
+      ],
+      "energy": 0
+    },
+    "name": {
+      "play": [
+        "kalimba"
+      ],
+      "energy": 1
+    },
+    "unroll": {
+      "play": [
+        "kalimba"
+      ],
+      "energy": 2
+    },
+    "turns": {
+      "play": [
+        "kalimba",
+        "felt"
+      ],
+      "energy": 2
+    },
+    "watch": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "whole": {
+      "play": [
+        "kalimba",
+        "felt"
+      ],
+      "energy": 3
+    },
+    "proof": {
+      "play": [
+        "kalimba"
+      ],
+      "energy": 1
+    },
+    "end": {
+      "play": [
+        "kalimba",
+        "felt"
+      ],
+      "energy": 2
+    }
+  }
+}

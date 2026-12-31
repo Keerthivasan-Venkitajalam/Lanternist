@@ -170,7 +170,13 @@ export function checkFacts(project: string, f: Facts): Fault[] {
   )
     out.push(fault('mechanism.decision', `"${c[0]}" is the name of a category`, 'Say what happens: "when time runs out, visitors take a number"'));
   if (f.whole.main && !f.whole.can.includes(f.whole.main))
-    out.push(fault('whole.main', `"${f.whole.main}" is not in whole.can`, 'The id of the ability the project exists for'));
+    out.push(
+      fault(
+        'whole.main',
+        `"${f.whole.main}" is not in whole.can`,
+        'The ability the project exists for is one of the abilities: put its id into whole.can as well',
+      ),
+    );
   if (f.whole.trust && !f.facts.some((x) => x.id === f.whole.trust))
     out.push(fault('whole.trust', `There is no fact "${f.whole.trust}"`, `Known: ${f.facts.map((x) => x.id).join(', ')}`));
   if (!f.whole.trust)

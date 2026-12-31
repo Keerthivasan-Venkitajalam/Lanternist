@@ -130,6 +130,8 @@ export interface Info {
   stood?: number;
   laid?: string;
   over?: string;
+  across?: string;
+  bare?: boolean;
   boxed?: string;
   pasted?: string;
   /** Where the thing of the film stands in the picture, in shares of it. */
@@ -143,6 +145,8 @@ interface Drawn {
   info: Info;
 }
 export interface Shoot {
+  /** Only the numbers, no picture. */
+  blind?: boolean;
   times: number[];
   width: number;
   samples: number;
@@ -368,7 +372,7 @@ export class Theatre {
           throw new Error(this.clean(e));
         })
         .finally(() => clearTimeout(wait));
-      if (r?.dom) return this.photograph(ask, r);
+      if (r?.dom) return ask.blind ? { jpeg: Buffer.alloc(0), info: r.info } : this.photograph(ask, r);
       if (r) return { jpeg: Buffer.from(r.url.slice(r.url.indexOf(',') + 1), 'base64'), info: r.info };
       if (slow && (ask.measure || tries)) {
         await this.close();
@@ -380,6 +384,18 @@ export class Theatre {
       await this.close();
       await this.open();
     }
+  }
+  /** When there is nothing to see but the empty place, for more than a moment. A few pictures of a scene fall beside it. */
+  async empty(from: number, to: number): Promise<number[]> {
+    const out: number[] = [],
+      step = 0.2;
+    let before = false;
+    for (let t = from; t < to; t += step) {
+      const { info } = await this.shoot({ times: [t], width: 320, samples: 1, measure: true, blind: true });
+      if (info.bare && before) out.push(t);
+      before = !!info.bare;
+    }
+    return out;
   }
   /** A page of html stands in the window. It is photographed as it is, and measured on the photographs. */
   private async photograph(ask: Shoot, r: Drawn): Promise<Picture> {

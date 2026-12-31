@@ -323,6 +323,18 @@ export const guide = (topic: string): Answer => {
   return guides[name] ? ok(guides[name]()) : refuse(`There is no guide "${topic}". There are: ${TOPICS.join(', ')}`);
 };
 /** Two grounds that look like one. A dark green and a dark red are close in numbers and far apart for the eye, so the tint is compared too. */
+/** ffmpeg calls a full disk "malloc failed", and then people look for the fault in their film. */
+const full = (film: Film) => {
+  try {
+    const d = statfsSync(film.dir),
+      free = Math.round((d.bavail * d.bsize) / 1e6);
+    return free < 400
+      ? `\nThis disk has ${free} MB left, and a film needs about 400 while it is made. Make room and call render again: finished scenes are kept.`
+      : '';
+  } catch {
+    return '';
+  }
+};
 export const sameGround = (a: number[], b: number[]) => {
   const tint = (c: number[]) => c.map((v) => v / Math.max(24, ...c));
   return Math.max(...a.map((v, i) => Math.abs(v - b[i]!))) < 40 && Math.max(...tint(a).map((v, i) => Math.abs(v - tint(b)[i]!))) < 0.3;
@@ -1004,13 +1016,16 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
   s.takes[me.id] ??= [];
   const takes = s.takes[me.id]!,
     h = hash(file);
-  let pictures: Picture[], problems: string[];
+  let pictures: Picture[],
+    problems: string[],
+    gone: number[] = [];
   try {
     const { th } = await theatre(film),
       n = me.seconds < 4 ? 4 : 6;
     pictures = [];
     for (let i = 0; i < n; i++)
       pictures.push(await th.shoot({ times: [me.start + 0.12 + ((me.seconds - 0.24) * i) / (n - 1)], width: 960, samples: 40, measure: true }));
+    if (film.look.medium === 'page') gone = await th.empty(me.start + 0.5, me.start + me.seconds - 0.1);
     problems = th.problems;
   } catch (e) {
     return refuse(`The scene does not run:\n${(e as Error).message}\n\nCorrect it and submit again. guide("kit") has every function.`);
@@ -1269,6 +1284,24 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           `${me.id}, "${over.info.over}"`,
           `At ${(over.info.t - me.start).toFixed(1)} s these words lie on something that has words of its own`,
           'Move the camera, not the words, and put nothing behind them: { side: 0.2 } holds the things to the right, { lift: 0.12 } holds them higher and leaves the lowest 170 pixels to the voice, { lift: -0.12 } lower and leaves the top to a headline, a smaller `fill` or a larger `wide` gives more table around them. Or leave the headline out for this shot',
+        ),
+      );
+    const across = pages.find((x) => x.info.across && !x.info.over);
+    if (across)
+      f.push(
+        fault(
+          `${me.id}, "${across.info.across}"`,
+          `At ${(across.info.t - me.start).toFixed(1)} s this headline lies across a thing that stands there`,
+          'More empty table above it: { lift: -0.12 } holds the thing lower, { side: 0.2 } further to the right. Or let the camera arrive later than the words leave',
+        ),
+      );
+    // An empty table while the voice explains what it is all about: wood has a grain, and measured by its lines it looked like a picture.
+    if (gone.length)
+      f.push(
+        fault(
+          me.id,
+          `At ${gone.map((x) => `${(x - me.start).toFixed(1)} s`).join(', ')} nothing is there but the empty table`,
+          'What the sentence says has to happen there at that moment. Bring the next thing in before the last one goes, or let the camera arrive before the voice begins',
         ),
       );
     const boxed = pages.find((x) => x.info.boxed);
@@ -1568,9 +1601,9 @@ export async function photograph(project: string, ask: Asked): Promise<Answer> {
   if (existsSync(film.path('facts.json')) && got.made.length) {
     const all = facts(film),
       old = (all.pictures ?? []).filter((x) => !got.made.some((q) => basename(q.file) === basename(x.file)));
-    film.write('facts.json', { ...all, pictures: [...old, ...got.made] });
+    film.write('facts.json', { ...all, pictures: [...old, ...got.made.map(({ file, shows }) => ({ file, shows }))] });
   }
-  const text = `${got.wrong ? `It stopped at ${got.wrong}. The last picture shows where.\n` : ''}${got.made.length ? `Saved, ${got.size.join(' x ')} pixels: ${got.made.map((x) => x.file).join(', ')}. ${existsSync(film.path('facts.json')) ? 'They are in the pictures of the film now' : 'Name them in "pictures" when you hand in the facts'}: kit.tablet(['${basename(got.made[0]!.file)}'], 1.6).\n` : ''}On the page now: ${got.names.join(', ') || 'nothing that can be used'}`,
+  const text = `${got.wrong ? `It stopped at ${got.wrong}. The last picture shows where.\n` : ''}${got.made.length ? `Saved: ${got.made.map((x) => `${x.file} (${x.size})`).join(', ')}. ${existsSync(film.path('facts.json')) ? 'They are in the pictures of the film now' : 'Name them in "pictures" when you hand in the facts'}: kit.tablet(['${basename(got.made[0]!.file)}'], 1.6).\n` : ''}On the page now: ${got.names.join(', ') || 'nothing that can be used'}`,
     p = keep(film, 'program.jpg', got.jpeg);
   return got.wrong ? refuse(text, [p]) : ok(text, [p]);
 }
@@ -1794,7 +1827,7 @@ export async function status(project: string, wait = 30): Promise<Answer> {
     s = loadState(film);
   if (!j) return ok(`Nothing was filmed yet.\n\n${card(film, s)}`);
   if (j.state === 'working' && !runs(film, j)) return refuse('Filming stopped without a word. Call render again: finished scenes are kept.');
-  if (j.state === 'failed') return refuse(`Filming stopped: ${j.error}`);
+  if (j.state === 'failed') return refuse(`Filming stopped: ${j.error}${full(film)}`);
   if (j.state === 'working') return ok(`${j.what}, ${Math.round(j.share * 100)} %${j.left ? `, about ${j.left} s left` : ''}. Ask again.`);
   if (!j.files?.length || !existsSync(j.files[0]!)) return refuse(`The ${j.quality} is not there any more. Call render with quality "${j.quality}" again.`);
   const file = j.files[0]!,

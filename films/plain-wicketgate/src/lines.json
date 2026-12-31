@@ -1,0 +1,16 @@
+[
+ {"id":"l1","text":"This is a person, opening a page on your site. It costs sixty milliseconds of work."},
+ {"id":"l2","text":"This is a crawler, asking for old commits. Blame views. Whole archives."},
+ {"id":"l3","text":"Your small server can work on two things at once."},
+ {"id":"l4","text":"Then the swarm arrives. A new address every time. An ordinary browser's name."},
+ {"id":"l5","text":"And the person is still there, way back here. Waiting ten seconds for that little page."},
+ {"id":"l6","text":"You can't tell who is who. So don't try."},
+ {"id":"l7","text":"Look at the one thing they can't fake. What each page costs."},
+ {"id":"l8","text":"This is Wicket gate."},
+ {"id":"l9","text":"It stands in front of your site, and learns how long each kind of page takes."},
+ {"id":"l10","text":"When time runs short, the expensive pages take turns. Returning visitors go first. Cheap pages keep flowing."},
+ {"id":"l11","text":"A stranger may wait a few seconds, on a plain page that opens by itself. No captcha. No JavaScript. No account."},
+ {"id":"l12","text":"In its own simulation, a typical page fell from ten seconds to under half a second. And eight people opened almost four times as many pages."},
+ {"id":"l13","text":"Crawlers still get in. They just get the time that's left over."},
+ {"id":"l14","text":"Wicket gate. One Rust program, free and open source. Start by just watching."}
+]

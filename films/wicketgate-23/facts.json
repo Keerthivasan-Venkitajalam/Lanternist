@@ -1,0 +1,165 @@
+{
+  "product": "Wicketgate",
+  "address": "github.com/Keerthivasan-Venkitajalam/Wicketgate",
+  "mechanism": {
+    "input": "a request for a page, while crawlers are asking for thousands",
+    "decision": "what that page costs the server to make, and whether there is time left for it",
+    "at": "wicketgate-core/src/gate.rs:217",
+    "output": "the page now, or a plain page that says one moment and opens by itself",
+    "usual": "a limit per address, or a puzzle to prove you are human",
+    "surprise": "it never asks who is human; expensive pages take turns",
+    "verb": "take turns"
+  },
+  "whole": {
+    "now": "Crawlers now use a new home address and a believable browser name for every request, so small sites drown in them",
+    "does": "Wicketgate stands in front of a small site and makes its expensive pages take turns, so people keep browsing",
+    "main": "cost",
+    "trust": "siege",
+    "can": [
+      "cost",
+      "observe",
+      "replay",
+      "nojs",
+      "bots",
+      "onefile"
+    ]
+  },
+  "facts": [
+    {
+      "id": "cost",
+      "says": "It learns what each kind of page costs your server and makes the expensive ones take turns",
+      "file": "README.md",
+      "quote": "One Rust program that learns what each page costs your server and makes the expensive ones take turns"
+    },
+    {
+      "id": "mirror",
+      "says": "One small code mirror got 745,104 requests in 24 hours, each address once or twice",
+      "number": "745104",
+      "file": "README.md",
+      "quote": "One small Forgejo mirror got [745,104 requests and 175 GB of traffic in 24 hours]"
+    },
+    {
+      "id": "once",
+      "says": "A limit per address never triggered",
+      "file": "README.md",
+      "quote": "Each address appeared once or twice, so a limit per address never triggered."
+    },
+    {
+      "id": "nohuman",
+      "says": "It does not try to guess who is human",
+      "file": "README.md",
+      "quote": "It does not try to guess who is human."
+    },
+    {
+      "id": "short",
+      "says": "When time runs short, visitors already browsing go first and strangers wait a few seconds",
+      "file": "README.md",
+      "quote": "visitors who are already browsing go first, strangers wait a few seconds on a plain HTML page, and cheap pages keep flowing for everybody"
+    },
+    {
+      "id": "siege",
+      "says": "In a simulation with about six times more crawler work than the site can do, a typical page went from 11.1 s to 0.4 s",
+      "number": "0.4",
+      "file": "README.md",
+      "quote": "a typical page went from **11.1 s to 0.4 s** and people opened three times as many"
+    },
+    {
+      "id": "demo",
+      "says": "In the demo here, a typical page took 224 ms with the gate and 9.9 s without",
+      "number": "224",
+      "file": "film/research/demo.txt",
+      "quote": "People: a typical page takes                       9.9 s      224 ms"
+    },
+    {
+      "id": "opened",
+      "says": "In the demo, people opened 208 pages with the gate and 56 without",
+      "number": "208",
+      "file": "film/research/demo.txt",
+      "quote": "People: pages opened                                  56         208"
+    },
+    {
+      "id": "observe",
+      "says": "It starts by only watching: everything passes and the dashboard shows who would have waited",
+      "file": "README.md",
+      "quote": "Wicketgate starts in **observe** mode: everything passes, and the dashboard shows who *would* have waited."
+    },
+    {
+      "id": "replay",
+      "says": "Give it an access log and it says what it would have saved, with nothing installed",
+      "file": "README.md",
+      "quote": "Nothing to install in front of your site. Give it an access log:"
+    },
+    {
+      "id": "nojs",
+      "says": "No CAPTCHA, no JavaScript, no account, no cloud",
+      "file": "README.md",
+      "quote": "No CAPTCHA, no JavaScript, no account, no cloud."
+    },
+    {
+      "id": "bots",
+      "says": "A false Googlebot is refused when protecting",
+      "file": "README.md",
+      "quote": "When protecting, a false Googlebot is refused."
+    },
+    {
+      "id": "onefile",
+      "says": "One file of about 8 MB with the dashboard inside",
+      "number": "8",
+      "file": "README.md",
+      "quote": "The program is one file of about 8 MB with the dashboard inside."
+    },
+    {
+      "id": "free",
+      "says": "MIT licence",
+      "file": "README.md",
+      "quote": "MIT licence. [Third-party notices](THIRD_PARTY_NOTICES.md)."
+    }
+  ],
+  "pictures": [
+    {
+      "file": "film/assets/waiting.png",
+      "shows": "The real waiting page: One moment, please, opens by itself in about 4 seconds"
+    },
+    {
+      "file": "film/assets/costs@3x.png",
+      "shows": "What your pages cost: a commit page 367 ms, the front page 34 ms, learned from traffic"
+    },
+    {
+      "file": "film/assets/tiles@3x.png",
+      "shows": "97% of 2,949 addresses made only one or two requests; a limit per address never sees them"
+    },
+    {
+      "file": "film/assets/headline@3x.png",
+      "shows": "The dashboard headline: holding back requests every second, gate and waiting dots"
+    },
+    {
+      "file": "film/assets/dashboard.png",
+      "shows": "The whole dashboard of the running demo"
+    },
+    {
+      "file": "film/assets/moment@5x.png",
+      "shows": "The words One moment, please, from the real waiting page"
+    }
+  ],
+  "limits": [
+    {
+      "id": "notstop",
+      "says": "It does not stop crawlers from reading the site",
+      "file": "README.md",
+      "quote": "**It does not stop crawlers from reading your site.** It limits how much of your server they can use."
+    },
+    {
+      "id": "new",
+      "says": "Tested with simulated crowds, not yet on a busy public site",
+      "file": "README.md",
+      "quote": "not yet on a busy public site. Start in observe mode."
+    },
+    {
+      "id": "wait",
+      "says": "Someone new can wait while the site is under load",
+      "file": "README.md",
+      "quote": "**Someone new can wait while the site is under load,** usually about four seconds and sometimes longer."
+    }
+  ],
+  "scene": "A small code site at night: requests arrive at an arched gate with a blue door; one person with a link to one page wants in while a crowd of machines asks for the expensive pages."
+}

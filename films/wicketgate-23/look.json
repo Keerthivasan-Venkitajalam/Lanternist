@@ -1,0 +1,55 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "page",
+  "colours": {
+    "walnut": "#3b2a1e",
+    "paper": "#f3f1ea",
+    "brass": "#b8955a",
+    "door": "#3f8be8",
+    "stripe": "#d8563f"
+  },
+  "ink": "#f6f1e6",
+  "quiet": "#cdbfa8",
+  "accent": "#3f8be8",
+  "ground": "#201710",
+  "fonts": {
+    "head": "Bricolage Grotesque",
+    "body": "Atkinson Hyperlegible Next",
+    "code": "IBM Plex Mono"
+  },
+  "weights": {
+    "head": 700,
+    "body": 450
+  },
+  "light": "lamp",
+  "room": {
+    "kind": "table",
+    "colour": "#201710",
+    "surface": "wood"
+  },
+  "materials": [
+    "thermal paper",
+    "brass",
+    "walnut"
+  ],
+  "hero": "One till receipt printer's paper: slips torn off a roll with a saw-tooth edge, curled a little at the ends, each as long as the milliseconds of its page, black dot-matrix address printed on it",
+  "rule": "Length means server time, everywhere: a longer slip is a dearer page",
+  "instruments": [
+    "kalimba",
+    "felt"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "dorian"
+  },
+  "way": {
+    "picture": "film",
+    "lens": "long",
+    "clock": "smooth",
+    "camera": "still",
+    "words": "shutter",
+    "music": "canon",
+    "size": "real"
+  }
+}
