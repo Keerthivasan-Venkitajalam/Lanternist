@@ -1,0 +1,30 @@
+{
+  "does": "Turns an AI chat into a typeset PDF, Word file or web page on your own computer.",
+  "does_not": "The film does not say that live sites are untested or that shared links are unsupported.",
+  "remember": "The missing first line of the chat sliding back onto the wall.",
+  "bored": {
+    "scene": "read",
+    "why": "The wall only gains a small sign over about eight seconds."
+  },
+  "advert": "Your chats, typeset on your own machine.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "read",
+      "why": "The light running over the planks cannot be seen in the sheets.",
+      "change": "Keep; the next scene completes it."
+    },
+    {
+      "scene": "name",
+      "why": "A stamp and two small figures say little about the product.",
+      "change": "Keep it as it is now."
+    },
+    {
+      "scene": "lost",
+      "why": "The missing plank reads as an empty orange frame rather than a gap.",
+      "change": "Keep it as it is now."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "Nothing measured is wrong, every claim has a quotation, and the problem and its repair are visible without sound."
+}

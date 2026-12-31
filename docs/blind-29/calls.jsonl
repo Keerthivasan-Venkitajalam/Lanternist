@@ -1,0 +1,66 @@
+{"name":"start","ms":2001,"error":false,"letters":6456,"first":"A new film, in <project>\\film\nThe person can follow it in a browser: <home>\\AppData"}
+{"name":"photograph","ms":5159,"error":false,"letters":976,"first":"Saved: film/assets/page-top.png (2700 x 3000), film/assets/formula@5x.png (2980 x 299), film/assets/table@5x.png (2820 x 196), film/assets/header@4x.png (2470 x"}
+{"name":"photograph","ms":22836,"error":false,"letters":855,"first":"Saved: film/assets/table@4x.png (2446 x 652). Name them in \"pictures\" when you hand in the facts. The picture \"counter\" shows them large.\nOn the page now: link "}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":97,"error":true,"letters":524,"first":"[error]\nNot yet. 3 things to change:\n✗ sites: \"6\" is not in the quotation. → Quote the words around the number\n✗ formats: \"6\" is not in the quotation. → Quote t"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":52,"error":true,"letters":153,"first":"[error]\nNot yet. 1 thing to change:\n✗ share: The quotation is not in README.md. → Copy it word for word, or drop the fact\n\nChange these and submit again."}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":74,"error":false,"letters":4980,"first":"Every quotation was found. 12 facts, 3 limits.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanter"}
+{"name":"submit","step":["ideas","pick","why","stops"],"ms":38,"error":false,"letters":17803,"first":"The route is set.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 3 of 6. The film"}
+{"name":"submit","step":["title","silent","scenes"],"ms":17,"error":true,"letters":276,"first":"[error]\nNot yet. The data of these pictures:\n✗ all, points: ways.1.line: at most 20 letters fit there, this has 22. → \"with\" of points: { \"ways\": [{ \"name\": \"PD"}
+{"name":"submit","step":["title","silent","scenes"],"ms":80,"error":true,"letters":802,"first":"[error]\nNot yet. 4 things to change:\n✗ name: \"This is Chat2PDF.\": It has a number and no fact. → Name the fact it comes from, or leave the number out\n✗ name: \"A"}
+{"name":"submit","step":["title","silent","scenes"],"ms":5823,"error":false,"letters":2060,"first":"The story holds: seconds 75, scenes 8, words 185, wordsPerSecond 2.47, talking 71 %, medianSentence 9, longPauses 7.\n\nopen, lost, name, read, whole-again, real,"}
+{"name":"photograph","ms":1792,"error":false,"letters":849,"first":"Saved: film/assets/fraction@12x.png (2278 x 718). They are in the pictures of the film now. The picture \"counter\" shows them large.\nOn the page now: link \"Skip "}
+{"name":"submit","step":["change"],"ms":13,"error":true,"letters":335,"first":"[error]\nNot yet. The data of these pictures:\n✗ read: It is another wall than the first time. → Leave out \"code\" here: the wall is taken over from the first scen"}
+{"name":"submit","step":["change"],"ms":12,"error":true,"letters":218,"first":"[error]\nNot yet. The data of these pictures:\n✗ whole-again: It is another wall than the first time. → Leave out \"code\" here: the wall is taken over from the fir"}
+{"name":"submit","step":["change"],"ms":2547,"error":false,"letters":2071,"first":"Changed: open, lost, read, real, whole-again. seconds 75, scenes 8, words 185, wordsPerSecond 2.47, talking 71 %, medianSentence 9, longPauses 7\nopen, lost, rea"}
+{"name":"look","ms":794,"error":false,"letters":292,"first":"real 7.5 s, real 8.8 s, real 10.0 s, row by row.\n\nPicture: <project>\\film\\build\\looks\\look-"}
+{"name":"photograph","ms":1816,"error":false,"letters":705,"first":"Saved: film/assets/narrow-table@6x.png (2469 x 978). They are in the pictures of the film now. The picture \"counter\" shows them large.\nOn the page now: link \"Sk"}
+{"name":"submit","step":["change","seen"],"ms":1033,"error":false,"letters":1745,"first":"Changed: open, real. seconds 75, scenes 8, words 185, wordsPerSecond 2.47, talking 71 %, medianSentence 9, longPauses 7\nopen, real: three moments each, one scen"}
+{"name":"look","ms":455,"error":false,"letters":268,"first":"real 7.6 s, row by row.\n\nPicture: <project>\\film\\build\\looks\\look-real.jpg\n[picture: open i"}
+{"name":"submit","step":["seen"],"ms":12542,"error":false,"letters":866,"first":"Every scene is kept. The voice is the voice of this computer. It is heard in the finished film unless a recording is handed in. All pictures follow it, and the "}
+{"name":"status","ms":30442,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":9258,"error":false,"letters":1973,"first":"The draft: <project>\\film\\build\\draft.mp4\nlongest standstill 3.8 s, -15 LUFS, peak -1.5 dB."}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":33,"error":false,"letters":1873,"first":"Measured on the draft, and to be put right first:\n✗ film: Nothing moves for 3.8 s, from 59.3 s on. → Let the camera breathe\nThree scenes go back to the bench.\n\n"}
+{"name":"submit","step":["change"],"ms":3876,"error":false,"letters":2265,"first":"Changed: name, read, all. seconds 75.5, scenes 8, words 187, wordsPerSecond 2.48, talking 72 %, medianSentence 9, longPauses 7\nStayed in \"with\" as it was: read:"}
+{"name":"submit","step":["seen"],"ms":11642,"error":false,"letters":866,"first":"Every scene is kept. The voice is the voice of this computer. It is heard in the finished film unless a recording is handed in. All pictures follow it, and the "}
+{"name":"status","ms":30412,"error":false,"letters":45,"first":"filming end, 88 %, about 4 s left. Ask again."}
+{"name":"status","ms":21114,"error":false,"letters":1928,"first":"The draft: <project>\\film\\build\\draft.mp4\nlongest standstill 1.8 s, -15 LUFS, peak -1.6 dB."}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":31,"error":true,"letters":1196,"first":"[error]\n✗ weakest.2.change: too short, it needs at least 12 letters. Say it so that a stranger understands it\n\n# Step 10 of 10. Watch it as a stranger\n\nThe draf"}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":107,"error":false,"letters":627,"first":"This is the film. The weak places that are left will stand in film/WHY.md.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film ab"}
+{"name":"status","ms":30458,"error":false,"letters":47,"first":"filming open, 9 %, about 288 s left. Ask again."}
+{"name":"status","ms":30471,"error":false,"letters":48,"first":"filming lost, 17 %, about 302 s left. Ask again."}
+{"name":"status","ms":30418,"error":false,"letters":48,"first":"filming name, 25 %, about 278 s left. Ask again."}
+{"name":"status","ms":30378,"error":false,"letters":48,"first":"filming read, 34 %, about 237 s left. Ask again."}
+{"name":"status","ms":30431,"error":false,"letters":55,"first":"filming whole-again, 42 %, about 216 s left. Ask again."}
+{"name":"status","ms":30412,"error":false,"letters":48,"first":"filming real, 49 %, about 194 s left. Ask again."}
+{"name":"status","ms":30399,"error":false,"letters":48,"first":"filming real, 57 %, about 166 s left. Ask again."}
+{"name":"status","ms":30377,"error":false,"letters":47,"first":"filming all, 63 %, about 145 s left. Ask again."}
+{"name":"status","ms":30423,"error":false,"letters":47,"first":"filming all, 72 %, about 109 s left. Ask again."}
+{"name":"status","ms":30452,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":30342,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":10482,"error":false,"letters":2157,"first":"The film is written, but it measures worse than the draft in one place. Repair what is marked ✗ and render the final once more; finished scenes are kept:\nC:\\Use"}
+{"name":"submit","step":["change"],"ms":2408,"error":false,"letters":1894,"first":"Changed: all. seconds 71.9, scenes 8, words 175, wordsPerSecond 2.43, talking 70 %, medianSentence 9, longPauses 7\nall: three moments each, one scene a row, in "}
+{"name":"submit","step":["seen"],"ms":11409,"error":false,"letters":866,"first":"Every scene is kept. The voice is the voice of this computer. It is heard in the finished film unless a recording is handed in. All pictures follow it, and the "}
+{"name":"status","ms":30424,"error":false,"letters":45,"first":"filming all, 76 %, about 9 s left. Ask again."}
+{"name":"status","ms":24823,"error":false,"letters":1967,"first":"The draft: <project>\\film\\build\\draft.mp4\nlongest standstill 3.3 s, -15 LUFS, peak -1.4 dB."}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":25,"error":true,"letters":142,"first":"[error]\n\"read\" is called weak for the same reason, word for word, as in the last review. Look at the new draft and say what is weak in it now."}
+{"name":"submit","step":["change","seen"],"ms":2032,"error":false,"letters":1894,"first":"Changed: all. seconds 69.3, scenes 8, words 163, wordsPerSecond 2.35, talking 68 %, medianSentence 9, longPauses 7\nall: three moments each, one scene a row, in "}
+{"name":"submit","step":["seen"],"ms":11184,"error":false,"letters":866,"first":"Every scene is kept. The voice is the voice of this computer. It is heard in the finished film unless a recording is handed in. All pictures follow it, and the "}
+{"name":"status","ms":30468,"error":false,"letters":45,"first":"filming end, 82 %, about 7 s left. Ask again."}
+{"name":"status","ms":16948,"error":false,"letters":1955,"first":"The draft: <project>\\film\\build\\draft.mp4\nlongest standstill 3.8 s, -15 LUFS, peak -1.5 dB."}
+{"name":"submit","step":["change"],"ms":3531,"error":false,"letters":1894,"first":"Changed: all. seconds 67.8, scenes 8, words 163, wordsPerSecond 2.41, talking 69 %, medianSentence 9, longPauses 7\nall: three moments each, one scene a row, in "}
+{"name":"submit","step":["seen"],"ms":11074,"error":false,"letters":866,"first":"Every scene is kept. The voice is the voice of this computer. It is heard in the finished film unless a recording is handed in. All pictures follow it, and the "}
+{"name":"status","ms":30424,"error":false,"letters":45,"first":"filming all, 77 %, about 9 s left. Ask again."}
+{"name":"status","ms":16131,"error":false,"letters":1910,"first":"The draft: <project>\\film\\build\\draft.mp4\nlongest standstill 0.7 s, -15 LUFS, peak -1.5 dB."}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":103,"error":false,"letters":627,"first":"This is the film. The weak places that are left will stand in film/WHY.md.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film ab"}
+{"name":"status","ms":30412,"error":false,"letters":48,"first":"filming lost, 10 %, about 256 s left. Ask again."}
+{"name":"status","ms":30432,"error":false,"letters":48,"first":"filming name, 22 %, about 256 s left. Ask again."}
+{"name":"status","ms":30419,"error":false,"letters":48,"first":"filming read, 35 %, about 207 s left. Ask again."}
+{"name":"status","ms":30459,"error":false,"letters":55,"first":"filming whole-again, 46 %, about 179 s left. Ask again."}
+{"name":"status","ms":30409,"error":false,"letters":48,"first":"filming real, 54 %, about 151 s left. Ask again."}
+{"name":"status","ms":30449,"error":false,"letters":48,"first":"filming real, 64 %, about 120 s left. Ask again."}
+{"name":"status","ms":30437,"error":false,"letters":46,"first":"filming all, 75 %, about 85 s left. Ask again."}
+{"name":"status","ms":30440,"error":false,"letters":46,"first":"filming end, 88 %, about 42 s left. Ask again."}
+{"name":"status","ms":30368,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30394,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":30319,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":22621,"error":false,"letters":1941,"first":"Finished:\n<project>\\film\\out\\chat2pdf.mp4\n<home>\\AppData\\Local\\Temp\\claude\\s\\098155"}

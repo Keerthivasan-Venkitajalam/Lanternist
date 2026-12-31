@@ -1,0 +1,18 @@
+{
+  "picture": "travel",
+  "signs": [
+    {
+      "name": "PDF",
+      "line": "five looks"
+    },
+    {
+      "name": "WORD",
+      "line": "editable equations"
+    },
+    {
+      "name": "WEB PAGE",
+      "line": "one file"
+    }
+  ],
+  "sky": "noon"
+}

@@ -1,0 +1,22 @@
+{
+  "picture": "counter",
+  "sign": "REAL OUTPUT",
+  "screens": [
+    {
+      "file": "pdf-1.jpg"
+    },
+    {
+      "file": "fraction@12x.png",
+      "at": 2.53
+    },
+    {
+      "file": "narrow-table@6x.png",
+      "at": 7.29
+    },
+    {
+      "file": "popup.jpg",
+      "at": 10.31
+    }
+  ],
+  "sky": "noon"
+}

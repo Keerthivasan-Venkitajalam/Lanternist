@@ -1,0 +1,280 @@
+{
+  "title": "The Whole Chat",
+  "silent": "Printing a long AI chat can lose its beginning. Chat2PDF reads the chat's data and typesets it on your own computer, so the whole chat becomes a real document.",
+  "scenes": [
+    {
+      "id": "open",
+      "job": "open",
+      "picture": "load",
+      "with": {
+        "things": [
+          {
+            "thing": "case",
+            "name": "QUESTION",
+            "value": "softmax"
+          },
+          {
+            "thing": "books",
+            "name": "FORMULAS",
+            "value": "LaTeX"
+          },
+          {
+            "thing": "crate",
+            "name": "CODE",
+            "value": "Python"
+          }
+        ],
+        "sky": "night"
+      },
+      "title": "WORTH KEEPING",
+      "line": "A student asked, and got a good answer",
+      "says": [
+        {
+          "text": "A student asked ChatGPT to explain softmax and check some code."
+        },
+        {
+          "text": "The answer was good enough to keep."
+        }
+      ]
+    },
+    {
+      "id": "lost",
+      "job": "break",
+      "picture": "planks",
+      "with": {
+        "state": "wrong",
+        "code": "Is it numerically stable?\n## What softmax does\nNo. `np.exp(1000)` overflows\n1. Subtract the maximum logit first.\n2. Exponentiate.\n3. Normalise.",
+        "line": 1,
+        "gap": true,
+        "fix": "Explain the softmax function",
+        "loses": "THE QUESTION",
+        "note": {
+          "head": "printed page",
+          "text": "start missing"
+        },
+        "on": 2,
+        "sky": "night"
+      },
+      "title": "THE START IS GONE",
+      "line": "Printing can lose the beginning",
+      "says": [
+        {
+          "text": "A long chat loads in pieces."
+        },
+        {
+          "text": "So printing the page can lose the beginning, and the question goes with it."
+        }
+      ],
+      "link": "but printing it can lose the start"
+    },
+    {
+      "id": "name",
+      "job": "name",
+      "picture": "giant",
+      "with": {
+        "thing": "stamp",
+        "print": "TYPESET",
+        "on": 2,
+        "sky": "dawn"
+      },
+      "title": "CHAT2PDF",
+      "line": "A chat in, a typeset document out",
+      "says": [
+        {
+          "text": "This is Chat2PDF.",
+          "say": "This is Chat to P D F.",
+          "fact": [
+            "typeset"
+          ]
+        },
+        {
+          "text": "A chat goes in and is typeset on your computer.",
+          "fact": [
+            "typeset"
+          ]
+        },
+        {
+          "text": "A real document comes out."
+        }
+      ],
+      "link": "so there is a tool that does not print the page"
+    },
+    {
+      "id": "read",
+      "job": "turn",
+      "picture": "planks",
+      "with": {
+        "state": "found",
+        "code": "Is it numerically stable?\n## What softmax does\nNo. `np.exp(1000)` overflows\n1. Subtract the maximum logit first.\n2. Exponentiate.\n3. Normalise.",
+        "line": 1,
+        "gap": true,
+        "fix": "Explain the softmax function",
+        "note": {
+          "head": "found in the data",
+          "text": "the question"
+        },
+        "on": 2,
+        "sky": "dawn"
+      },
+      "title": "NOT THE SCREEN",
+      "line": "It reads what the page reads",
+      "says": [
+        {
+          "text": "It does not photograph the screen.",
+          "fact": [
+            "typeset"
+          ]
+        },
+        {
+          "text": "It asks for the same data the chat page uses, and finds what was not loaded.",
+          "fact": [
+            "whole-chat"
+          ]
+        }
+      ],
+      "link": "so it goes past the screen to the data"
+    },
+    {
+      "id": "whole-again",
+      "job": "part",
+      "picture": "planks",
+      "with": {
+        "state": "mended",
+        "code": "Is it numerically stable?\n## What softmax does\nNo. `np.exp(1000)` overflows\n1. Subtract the maximum logit first.\n2. Exponentiate.\n3. Normalise.",
+        "line": 1,
+        "gap": true,
+        "fix": "Explain the softmax function",
+        "note": {
+          "head": "cover",
+          "text": "All messages"
+        },
+        "on": 2,
+        "sky": "noon"
+      },
+      "title": "NOTHING CUT OFF",
+      "line": "The question is back at the top",
+      "says": [
+        {
+          "text": "The question goes back where it was."
+        },
+        {
+          "text": "The cover counts the messages, so you can tell it is complete.",
+          "fact": [
+            "count"
+          ]
+        }
+      ],
+      "link": "so the missing start comes back"
+    },
+    {
+      "id": "real",
+      "job": "proof",
+      "picture": "counter",
+      "with": {
+        "sign": "REAL OUTPUT",
+        "screens": [
+          {
+            "file": "pdf-1.jpg"
+          },
+          {
+            "file": "fraction@12x.png",
+            "on": 2
+          },
+          {
+            "file": "narrow-table@6x.png",
+            "on": 3
+          },
+          {
+            "file": "popup.jpg",
+            "on": 4
+          }
+        ],
+        "sky": "noon"
+      },
+      "title": "SET AS TYPE",
+      "line": "Formulas, code and tables stay themselves",
+      "says": [
+        {
+          "text": "Here is that chat as a PDF."
+        },
+        {
+          "text": "The formula is set as mathematics, not left as symbols and slashes.",
+          "fact": [
+            "typeset"
+          ]
+        },
+        {
+          "text": "The table still says where the simple code breaks."
+        },
+        {
+          "text": "Behind it stand two hundred and thirty-one tests.",
+          "fact": [
+            "tests"
+          ]
+        }
+      ],
+      "link": "so you can see what comes out"
+    },
+    {
+      "id": "all",
+      "job": "whole",
+      "picture": "travel",
+      "with": {
+        "signs": [
+          {
+            "name": "PDF",
+            "line": "five looks"
+          },
+          {
+            "name": "WORD",
+            "line": "editable equations"
+          },
+          {
+            "name": "WEB PAGE",
+            "line": "one file"
+          }
+        ],
+        "sky": "noon"
+      },
+      "title": "MORE THAN PDF",
+      "line": "Word and web pages too",
+      "says": [
+        {
+          "text": "It writes more than PDFs.",
+          "fact": [
+            "formats"
+          ]
+        },
+        {
+          "text": "Word, web pages and Markdown too.",
+          "fact": [
+            "formats"
+          ]
+        },
+        {
+          "text": "It reads ChatGPT, Claude, Gemini, Perplexity, Grok and DeepSeek.",
+          "fact": [
+            "sites"
+          ]
+        }
+      ],
+      "link": "so the same goes for other chats and formats"
+    },
+    {
+      "id": "end",
+      "job": "return",
+      "picture": "depart",
+      "with": {
+        "sky": "dawn"
+      },
+      "title": "CHAT2PDF",
+      "line": "Your chats, typeset on your own machine",
+      "says": [
+        {
+          "text": "Open a chat, click the icon, and press Export."
+        }
+      ],
+      "link": "so all that is left is to begin"
+    }
+  ]
+}

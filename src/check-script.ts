@@ -69,7 +69,8 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[], poster = f
       for (const id of p.fact ?? []) if (!ids.has(id)) f.push(fault(`${x.id}: "${p.text}"`, `There is no fact "${id}"`, `Known: ${[...ids].join(', ')}`));
       if (
         !p.fact?.length &&
-        (/\d/.test(p.text) ||
+        // Chat2PDF is a name and claims nothing.
+        (/\d/.test(p.text.replaceAll(name, '')) ||
           /\b(two|three|four|five|six|seven|eight|nine|ten|eleven|twelve|twenty|thirty|forty|fifty|hundred|thousand|million|percent|half|twice)\b/i.test(
             p.text,
           ))

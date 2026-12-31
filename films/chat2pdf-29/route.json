@@ -1,0 +1,50 @@
+{
+  "ideas": [
+    {
+      "id": "night-train",
+      "sentence": "A student's chat takes the night train to become a document, and has to arrive whole: every one of its messages, its formula still a formula.",
+      "best": "A tall page standing on a platform at night, a barrier with a counter stopped at three in front of it"
+    },
+    {
+      "id": "harbour",
+      "sentence": "A chat is cargo that other exporters ship abroad to be printed; this one is typeset on the quay it starts from.",
+      "best": "A crate of pages held back from a ship by a customs chain"
+    },
+    {
+      "id": "mountain",
+      "sentence": "A long chat climbs a pass where the lower half of the road vanishes in cloud behind it, and only the whole road counts.",
+      "best": "A road whose start is swallowed by cloud"
+    }
+  ],
+  "pick": "night-train",
+  "why": "A train is the thing that must arrive with every carriage, in order, which is what the project promises about a long chat; its barriers are daily limits, other people's servers and lost beginnings.",
+  "stops": [
+    {
+      "picture": "A signal at red where the first carriages are missing from the train",
+      "means": "Printing the page loses the start of a long chat that has not been loaded"
+    },
+    {
+      "picture": "A customs barrier that only lets flat photographs through",
+      "means": "A screenshot or printout is not a real document: no selectable text, no real math"
+    },
+    {
+      "picture": "A ticket gate whose counter is stopped at three",
+      "means": "The largest exporters cap free PDFs at three a day"
+    },
+    {
+      "picture": "A closed toll tower that takes the parcel inside",
+      "means": "The chat is sent to somebody else's server to be rendered"
+    }
+  ],
+  "breaks": "Nothing really travels anywhere: the whole conversion happens on the person's own computer.",
+  "aspect": "16:9",
+  "journey": "rail",
+  "palette": "midnight",
+  "press": "spray",
+  "letters": "Big Shoulders",
+  "traveller": {
+    "kind": "paper",
+    "file": "page-top.png",
+    "is": "the student's chat with ChatGPT about softmax"
+  }
+}

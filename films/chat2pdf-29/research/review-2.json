@@ -1,0 +1,30 @@
+{
+  "does": "Turns an AI chat into a typeset document on your own computer.",
+  "does_not": "The film does not say that live sites are untested or that shared links are unsupported.",
+  "remember": "The missing first line of the chat sliding back onto the wall.",
+  "bored": {
+    "scene": "all",
+    "why": "The same four tracks stay on screen for a long stretch."
+  },
+  "advert": "Your chats, typeset on your own machine.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "all",
+      "why": "Signs at the top are clipped when the trains drive off, and the picture changes little.",
+      "change": "Keep as is; the engine places the signs."
+    },
+    {
+      "scene": "read",
+      "why": "The wall barely changes.",
+      "change": "Keep; the next scene completes it."
+    },
+    {
+      "scene": "name",
+      "why": "A simple stamp.",
+      "change": "Keep it as it is now."
+    }
+  ],
+  "by": "myself",
+  "good_enough": "Nothing measured is wrong, every claim has a quotation, and the problem and its repair are visible without sound."
+}

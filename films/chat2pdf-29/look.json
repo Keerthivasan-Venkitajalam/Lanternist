@@ -1,0 +1,58 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "poster",
+  "poster": {
+    "journey": "rail",
+    "palette": "midnight",
+    "press": "spray",
+    "traveller": {
+      "kind": "paper",
+      "file": "page-top.png"
+    }
+  },
+  "colours": {
+    "iron": "#1d3a50",
+    "brass": "#dca94a",
+    "red": "#c8402b",
+    "wood": "#7a3a1e",
+    "body": "#173049",
+    "gold": "#f2c766"
+  },
+  "ink": "#0c1826",
+  "quiet": "#1d3a50",
+  "accent": "#c8402b",
+  "ground": "#efe3c8",
+  "fonts": {
+    "head": "Big Shoulders",
+    "body": "Jost",
+    "code": "Courier Prime"
+  },
+  "light": "studio",
+  "room": {
+    "kind": "none",
+    "colour": "#efe3c8"
+  },
+  "materials": [
+    "printing ink",
+    "paper"
+  ],
+  "hero": "the student's chat with ChatGPT about softmax, on its way",
+  "rule": "A tall page standing on a platform at night, a barrier with a counter stopped at three in front of it",
+  "instruments": [
+    "reed",
+    "marimba",
+    "pluck",
+    "rhodes",
+    "glass",
+    "organ",
+    "flute"
+  ],
+  "key": {
+    "root": "A",
+    "mode": "minor"
+  },
+  "way": {
+    "music": "theme"
+  }
+}

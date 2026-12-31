@@ -2,14 +2,14 @@
 // node site/loops.mjs            everything that is missing
 // node site/loops.mjs critwall   one of them again
 import { spawn } from 'node:child_process';
-import { existsSync, writeFileSync } from 'node:fs';
+import { existsSync, readFileSync, writeFileSync } from 'node:fs';
 import { FILMS } from './films.mjs';
 const only = process.argv[2],
   file = (f) => (f.from && existsSync(`../${f.from}`) ? `../${f.from}` : `films/${f.id}/film.mp4`),
   of = (id) => file(FILMS.find((f) => f.id === id)),
-  run = (args) =>
+  run = (args, tool = 'ffmpeg') =>
     new Promise((ok, no) => {
-      const p = spawn('ffmpeg', ['-v', 'error', '-y', '-threads', '4', ...args], { stdio: ['ignore', 'pipe', 'inherit'] }),
+      const p = spawn(tool, tool === 'ffmpeg' ? ['-v', 'error', '-y', '-threads', '4', ...args] : args, { stdio: ['ignore', 'pipe', 'inherit'] }),
         out = [];
       p.stdout.on('data', (d) => out.push(d));
       p.on('close', (c) => (c ? no(new Error(args.join(' '))) : ok(Buffer.concat(out))));
@@ -17,6 +17,7 @@ const only = process.argv[2],
   X = (crf) => ['-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart'];
 // Where each film is best, in seconds.
 export const BEST = {
+  'chat2pdf-29': 36,
   'hgc-jepa-28': 9,
   'plain-hgc': 8,
   'vaultlint-26': 1,
@@ -131,5 +132,14 @@ if (process.argv[1]?.replace(/\\/g, '/').endsWith('site/loops.mjs')) {
     const [r, g, b] = await run(['-i', `site/loops/${f.id}.mp4`, '-frames:v', '1', '-vf', 'scale=1:1:flags=area', '-f', 'rawvideo', '-pix_fmt', 'rgb24', '-']);
     tones[f.id] = [r, g, b];
   }
+  // How large and how long each film is.
+  const sizes = JSON.parse(readFileSync('site/sizes.json', 'utf8'));
+  for (const f of FILMS.filter((x) => !sizes[x.id] || x.id === only)) {
+    const d = JSON.parse(
+      await run(['-v', 'error', '-select_streams', 'v', '-show_entries', 'stream=width,height:format=duration', '-of', 'json', file(f)], 'ffprobe'),
+    );
+    sizes[f.id] = { w: d.streams[0].width, h: d.streams[0].height, s: Math.round(d.format.duration) };
+  }
+  writeFileSync('site/sizes.json', `${JSON.stringify(sizes)}\n`);
   writeFileSync('site/tones.json', `${JSON.stringify(tones)}\n`);
 }

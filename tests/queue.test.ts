@@ -77,7 +77,9 @@ describe('the wall', () => {
     expect(read(wall('a', { state: 'wrong', code: CODE, line: 9 })).faults).toHaveLength(1);
   });
   it('stays the same wall', () => {
-    expect(read(wall('a', { state: 'wrong', code: CODE, line: 2 }), wall('b', { state: 'found', code: `${CODE}\nmore: 1` })).faults).toHaveLength(1);
+    const { story, faults } = read(wall('a', { state: 'wrong', code: CODE, line: 2 }), wall('b', { state: 'found', code: `${CODE}\nmore: 1`, line: 5 }));
+    expect(faults).toEqual([]);
+    expect(story.scenes[1]!.with).toMatchObject({ code: CODE, line: 2 });
   });
 });
 

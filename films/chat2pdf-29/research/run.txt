@@ -1,0 +1,6 @@
+$ node film/research/run.mjs
+chat: Softmax, charts and a quick literature check
+messages: 6
+web page written: 39841 bytes, 10 formulas
+pasted key, after export: OPENAI_API_KEY=[hidden secret] secret]
+secrets hidden: 2

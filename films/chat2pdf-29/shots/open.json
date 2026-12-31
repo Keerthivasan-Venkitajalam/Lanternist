@@ -1,0 +1,21 @@
+{
+  "picture": "load",
+  "things": [
+    {
+      "thing": "case",
+      "name": "QUESTION",
+      "value": "softmax"
+    },
+    {
+      "thing": "books",
+      "name": "FORMULAS",
+      "value": "LaTeX"
+    },
+    {
+      "thing": "crate",
+      "name": "CODE",
+      "value": "Python"
+    }
+  ],
+  "sky": "night"
+}

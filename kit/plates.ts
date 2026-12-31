@@ -1250,12 +1250,13 @@ const planks: Make<{
           up = 0.6 + lot(i, 2) * 1.4,
           H = y(m) - 0.1,
           land = (up + Math.sqrt(up * up + 19.6 * H)) / 9.8;
-        if (a < 0 || born > until) o3.scale.setScalar(0.0001);
+        if (!d.loses || a < 0 || born > until) o3.scale.setScalar(0.0001);
         else {
           const f = Math.min(a, land),
             roll = Math.max(0, Math.min(a - land, 0.8)),
             spin = f * (4 + lot(i, 3) * 7);
-          o3.scale.setScalar(1);
+          // When it holds again, what ran out is cleared away.
+          o3.scale.setScalar(mended ? Math.max(0.0001, 1 - ease(t, at + 1 + lot(i, 6) * 0.6, at + 1.5 + lot(i, 6) * 0.6)) : 1);
           o3.position.set(x + (lot(i, 4) - 0.5) * (f + roll), Math.max(0.1, H + up * f - 4.9 * f * f), z0 + 0.45 + v * f + (roll - (roll * roll) / 1.6) * 1.4);
           o3.rotation.set(a > land ? 0 : spin, lot(i, 5) * 6, a > land ? 0 : spin * 0.6);
         }

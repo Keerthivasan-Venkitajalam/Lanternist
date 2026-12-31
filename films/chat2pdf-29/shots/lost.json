@@ -1,0 +1,15 @@
+{
+  "picture": "planks",
+  "state": "wrong",
+  "code": "Is it numerically stable?\n## What softmax does\nNo. `np.exp(1000)` overflows\n1. Subtract the maximum logit first.\n2. Exponentiate.\n3. Normalise.",
+  "line": 1,
+  "gap": true,
+  "fix": "Explain the softmax function",
+  "loses": "THE QUESTION",
+  "note": {
+    "head": "printed page",
+    "text": "start missing"
+  },
+  "at": 2.44,
+  "sky": "night"
+}

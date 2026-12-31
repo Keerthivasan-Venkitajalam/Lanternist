@@ -1,0 +1,22 @@
+// The project's own code on its own example chat (tests/fixtures). Bundled with rolldown read from a finished copy; nothing installed.
+import { readFileSync, writeFileSync } from 'node:fs';
+import { parseConversation } from '../../src/adapters/chatgpt/parse';
+import { renderHtml } from '../../src/export/html';
+import { renderText } from '../../src/export/data';
+import { filterConversation } from '../../src/model/filter';
+import { redactConversation } from '../../src/model/redact';
+import { DEFAULT_OPTIONS } from '../../src/model/types';
+const raw = JSON.parse(readFileSync('tests/fixtures/chatgpt-conversation.json', 'utf8'));
+const conv = parseConversation(raw, 'https://chatgpt.com/c/68ee1d2a-1111-4c2b-9a77-0f0f0f0f0f0f');
+const o = { ...DEFAULT_OPTIONS, includeReasoning: false };
+const c = filterConversation(conv, o);
+const html = renderHtml(c, o);
+writeFileSync('film/research/softmax.html', html);
+writeFileSync('film/research/softmax.txt', renderText(c, o));
+const pasted = { ...conv, assets: {}, messages: [{ id: 'u', role: 'user', blocks: [{ type: 'markdown', text: 'Why does this fail?\nOPENAI_API_KEY=sk-proj-Test1234Test1234Test1234Test' }] }] };
+const r = redactConversation(pasted);
+console.log(`chat: ${conv.title}`);
+console.log(`messages: ${conv.messages.length}`);
+console.log(`web page written: ${html.length} bytes, ${new TextDecoder().decode(html).split('<math').length - 1} formulas`);
+console.log(`pasted key, after export: ${r.conversation.messages[0].blocks[0].text.split('\n')[1]}`);
+console.log(`secrets hidden: ${r.count}`);

@@ -1,0 +1,66 @@
+{
+  "chords": [
+    1,
+    1,
+    4,
+    4,
+    1,
+    5,
+    6,
+    5
+  ],
+  "scenes": {
+    "open": {
+      "play": [
+        "reed"
+      ],
+      "energy": 1
+    },
+    "lost": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 1
+    },
+    "name": {
+      "play": [
+        "pluck"
+      ],
+      "energy": 2
+    },
+    "read": {
+      "play": [
+        "rhodes"
+      ],
+      "energy": 2
+    },
+    "whole-again": {
+      "play": [
+        "glass"
+      ],
+      "energy": 2
+    },
+    "real": {
+      "play": [
+        "organ"
+      ],
+      "energy": 2
+    },
+    "all": {
+      "play": [
+        "flute",
+        "reed",
+        "marimba"
+      ],
+      "energy": 3
+    },
+    "end": {
+      "play": [
+        "reed",
+        "marimba",
+        "pluck"
+      ],
+      "energy": 3
+    }
+  }
+}

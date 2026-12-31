@@ -1,0 +1,75 @@
+1
+00:00:00,900 --> 00:00:05,410
+A student asked ChatGPT to explain softmax and check some code.
+
+2
+00:00:05,490 --> 00:00:07,880
+The answer was good enough to keep.
+
+3
+00:00:09,140 --> 00:00:11,150
+A long chat loads in pieces.
+
+4
+00:00:11,230 --> 00:00:15,840
+So printing the page can lose the beginning, and the question goes with it.
+
+5
+00:00:16,900 --> 00:00:18,760
+This is Chat2PDF.
+
+6
+00:00:18,840 --> 00:00:21,780
+A chat goes in and is typeset on your computer.
+
+7
+00:00:21,860 --> 00:00:23,950
+A real document comes out.
+
+8
+00:00:25,180 --> 00:00:27,270
+It does not photograph the screen.
+
+9
+00:00:27,350 --> 00:00:32,530
+It asks for the same data the chat page uses, and finds what was not loaded.
+
+10
+00:00:33,450 --> 00:00:35,740
+The question goes back where it was.
+
+11
+00:00:35,820 --> 00:00:40,070
+The cover counts the messages, so you can tell it is complete.
+
+12
+00:00:41,210 --> 00:00:43,310
+Here is that chat as a PDF.
+
+13
+00:00:43,390 --> 00:00:48,070
+The formula is set as mathematics, not left as symbols and slashes.
+
+14
+00:00:48,150 --> 00:00:51,090
+The table still says where the simple code breaks.
+
+15
+00:00:51,170 --> 00:00:54,690
+Behind it stand two hundred and thirty-one tests.
+
+16
+00:00:55,690 --> 00:00:57,700
+It writes more than PDFs.
+
+17
+00:00:57,780 --> 00:01:00,480
+Word, web pages and Markdown too.
+
+18
+00:01:00,560 --> 00:01:07,130
+It reads ChatGPT, Claude, Gemini, Perplexity, Grok and DeepSeek.
+
+19
+00:01:08,110 --> 00:01:12,360
+Open a chat, click the icon, and press Export.

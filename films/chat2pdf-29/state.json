@@ -1,0 +1,160 @@
+{
+  "film": "chat2pdf",
+  "seed": 593654722,
+  "step": "done",
+  "tries": {
+    "facts": 2,
+    "script": 1,
+    "review": 3,
+    "seen-read": 0,
+    "seen-all": 0,
+    "seen-name": 0
+  },
+  "takes": {
+    "open": [
+      {
+        "n": 1,
+        "hash": "e9669c1314b0-dukaqe",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e9669c1314b0-18lb2v0",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "e9669c1314b0-1c6axuc",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "lost": [
+      {
+        "n": 1,
+        "hash": "e9669c1314b0-1g9ulkv",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e9669c1314b0-1yykf0z",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "e9669c1314b0-1hffh8m",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "read": [
+      {
+        "n": 1,
+        "hash": "e9669c1314b0-sr5mvy",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "whole-again": [
+      {
+        "n": 1,
+        "hash": "e9669c1314b0-jk6nku",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e9669c1314b0-lmlevi",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "real": [
+      {
+        "n": 1,
+        "hash": "e9669c1314b0-eej946",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e9669c1314b0-y4t5gq",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "e9669c1314b0-1b1xhi",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "all": [
+      {
+        "n": 1,
+        "hash": "e9669c1314b0-4t3hlr",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "e9669c1314b0-1a2gdz2",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "e9669c1314b0-r721fo",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "e9669c1314b0-ufnqsf",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "e9669c1314b0-71zc4n",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "lost": "e9669c1314b0-1yykf0z",
+    "whole-again": "e9669c1314b0-lmlevi",
+    "end": "e9669c1314b0-71zc4n",
+    "open": "e9669c1314b0-1c6axuc",
+    "real": "e9669c1314b0-1b1xhi",
+    "name": "e9669c1314b0-1hffh8m",
+    "read": "e9669c1314b0-sr5mvy",
+    "all": "e9669c1314b0-ufnqsf"
+  },
+  "results": [],
+  "let": [],
+  "wish": "Make a film about this project with lanternist.",
+  "kind": "poster",
+  "concept": "night-train",
+  "draft": "caa50782f07e",
+  "weakest": {
+    "read": "Nothing visible changes and the sign does not say what was found. → The sign names what was found: the question, in the data.",
+    "all": "Nothing moves for 3.8 s and the last sentence overstates privacy. → Start with a short sentence, state privacy as what the tool does not do.",
+    "name": "A stamp leaves only the name that already stands at the foot. → The stamp leaves what is done to the chat: TYPESET."
+  },
+  "reviewed": "caa50782f07e",
+  "known": [
+    "read: The light running over the planks cannot be seen in the sheets.",
+    "name: A stamp and two small figures say little about the product.",
+    "lost: The missing plank reads as an empty orange frame rather than a gap."
+  ]
+}

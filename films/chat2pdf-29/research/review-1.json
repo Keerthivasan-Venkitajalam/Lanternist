@@ -1,0 +1,29 @@
+{
+  "does": "Turns an AI chat into a typeset PDF or other document on your own computer.",
+  "does_not": "The film does not say what it cannot do; shared links and live-site testing are left out.",
+  "remember": "A wall of chat lines with the missing first line sliding back in.",
+  "bored": {
+    "scene": "read",
+    "why": "Three identical frames of the same wall with a small sign."
+  },
+  "advert": "Your chats, typeset on your own machine.",
+  "untrue": "'No server ever sees the chat' goes too far: the chat already lives on the chat site's servers.",
+  "weakest": [
+    {
+      "scene": "read",
+      "why": "Nothing visible changes and the sign does not say what was found.",
+      "change": "The sign names what was found: the question, in the data."
+    },
+    {
+      "scene": "all",
+      "why": "Nothing moves for 3.8 s and the last sentence overstates privacy.",
+      "change": "Start with a short sentence, state privacy as what the tool does not do."
+    },
+    {
+      "scene": "name",
+      "why": "A stamp leaves only the name that already stands at the foot.",
+      "change": "The stamp leaves what is done to the chat: TYPESET."
+    }
+  ],
+  "by": "myself"
+}

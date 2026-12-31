@@ -1,0 +1,586 @@
+{
+  "title": "The Whole Chat",
+  "bpm": 116,
+  "silent": "Printing a long AI chat can lose its beginning. Chat2PDF reads the chat's data and typesets it on your own computer, so the whole chat becomes a real document.",
+  "scenes": [
+    {
+      "id": "open",
+      "beats": 17,
+      "job": "open",
+      "sees": "A luggage cart under a lamp; QUESTION, FORMULAS, CODE fall onto it one after the other",
+      "changes": "A luggage cart",
+      "says": [
+        {
+          "at": 0.9,
+          "text": "A student asked ChatGPT to explain softmax and check some code."
+        },
+        {
+          "at": 5.49,
+          "text": "The answer was good enough to keep."
+        }
+      ],
+      "words": [
+        {
+          "text": "WORTH KEEPING",
+          "from": 0.3,
+          "to": 8.793103448275863,
+          "role": "title"
+        },
+        {
+          "text": "A student asked, and got a good answer",
+          "from": 0.45,
+          "to": 8.793103448275863,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 5.99,
+          "sound": "thud",
+          "loud": 0.9,
+          "pitch": 1
+        },
+        {
+          "at": 6.56,
+          "sound": "thud",
+          "loud": 0.9,
+          "pitch": 1.12
+        },
+        {
+          "at": 7.13,
+          "sound": "thud",
+          "loud": 0.9,
+          "pitch": 1.24
+        }
+      ]
+    },
+    {
+      "id": "lost",
+      "beats": 15,
+      "job": "break",
+      "link": "but printing it can lose the start",
+      "sees": "A wall whose planks are real lines, and one is missing: what it should hold runs out",
+      "changes": "ONE THING WITH A FAULT IN IT, SEEN",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "A long chat loads in pieces."
+        },
+        {
+          "at": 2.44,
+          "text": "So printing the page can lose the beginning, and the question goes with it."
+        }
+      ],
+      "words": [
+        {
+          "text": "THE START IS GONE",
+          "from": 0.3,
+          "to": 7.758620689655173,
+          "role": "title"
+        },
+        {
+          "text": "Printing can lose the beginning",
+          "from": 0.45,
+          "to": 7.758620689655173,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.44,
+          "sound": "wood",
+          "loud": 0.9
+        },
+        {
+          "at": 3.14,
+          "sound": "drop",
+          "loud": 0.55
+        },
+        {
+          "at": 3.36,
+          "sound": "drop",
+          "loud": 0.51
+        },
+        {
+          "at": 3.58,
+          "sound": "drop",
+          "loud": 0.47000000000000003
+        },
+        {
+          "at": 3.8,
+          "sound": "drop",
+          "loud": 0.43000000000000005
+        },
+        {
+          "at": 4.02,
+          "sound": "drop",
+          "loud": 0.39
+        },
+        {
+          "at": 4.24,
+          "sound": "drop",
+          "loud": 0.35000000000000003
+        },
+        {
+          "at": 4.46,
+          "sound": "drop",
+          "loud": 0.31000000000000005
+        },
+        {
+          "at": 4.68,
+          "sound": "drop",
+          "loud": 0.27
+        },
+        {
+          "at": 3.84,
+          "sound": "clack",
+          "loud": 0.6
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "name",
+      "beats": 16,
+      "job": "name",
+      "link": "so there is a tool that does not print the page",
+      "sees": "A stamp as tall as a tower against the sun, on it \"TYPESET\": a rubber stamp. It comes down at the second sentence and leaves the words",
+      "changes": "One thing as tall as a tower, and something happens to it at sentence 2",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "This is Chat2PDF.",
+          "say": "This is Chat to P D F.",
+          "fact": [
+            "typeset"
+          ]
+        },
+        {
+          "at": 2.29,
+          "text": "A chat goes in and is typeset on your computer.",
+          "fact": [
+            "typeset"
+          ]
+        },
+        {
+          "at": 5.31,
+          "text": "A real document comes out."
+        }
+      ],
+      "words": [
+        {
+          "text": "CHAT2PDF",
+          "from": 0.3,
+          "to": 8.275862068965518,
+          "role": "title"
+        },
+        {
+          "text": "A chat in, a typeset document out",
+          "from": 0.45,
+          "to": 8.275862068965518,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.59,
+          "sound": "stamp",
+          "loud": 1
+        },
+        {
+          "at": 2.59,
+          "sound": "thud",
+          "loud": 0.9
+        }
+      ]
+    },
+    {
+      "id": "read",
+      "beats": 16,
+      "job": "turn",
+      "link": "so it goes past the screen to the data",
+      "sees": "A wall whose planks are real lines, and one is missing: a light goes down the lines and stops at the fault",
+      "changes": "ONE THING WITH A FAULT IN IT, SEEN",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "It does not photograph the screen.",
+          "fact": [
+            "typeset"
+          ]
+        },
+        {
+          "at": 2.52,
+          "text": "It asks for the same data the chat page uses, and finds what was not loaded.",
+          "fact": [
+            "whole-chat"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "NOT THE SCREEN",
+          "from": 0.3,
+          "to": 8.275862068965518,
+          "role": "title"
+        },
+        {
+          "text": "It reads what the page reads",
+          "from": 0.45,
+          "to": 8.275862068965518,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.5,
+          "sound": "whoosh",
+          "loud": 0.35,
+          "long": 2.02
+        },
+        {
+          "at": 2.62,
+          "sound": "bell",
+          "loud": 0.7
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "whole-again",
+      "beats": 15,
+      "job": "part",
+      "link": "so the missing start comes back",
+      "sees": "A wall whose planks are real lines, and one is missing: the right line slides in and it holds",
+      "changes": "ONE THING WITH A FAULT IN IT, SEEN",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "The question goes back where it was."
+        },
+        {
+          "at": 2.72,
+          "text": "The cover counts the messages, so you can tell it is complete.",
+          "fact": [
+            "count"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "NOTHING CUT OFF",
+          "from": 0.3,
+          "to": 7.758620689655173,
+          "role": "title"
+        },
+        {
+          "text": "The question is back at the top",
+          "from": 0.45,
+          "to": 7.758620689655173,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 2.82,
+          "sound": "whoosh",
+          "loud": 0.6,
+          "long": 0.7
+        },
+        {
+          "at": 3.44,
+          "sound": "thud",
+          "loud": 1
+        },
+        {
+          "at": 4.02,
+          "sound": "chime",
+          "loud": 0.6
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "real",
+      "beats": 28,
+      "job": "proof",
+      "link": "so you can see what comes out",
+      "sees": "The real program at work behind the brass counter: pdf-1.jpg, fraction@12x.png, narrow-table@6x.png, popup.jpg",
+      "changes": "The real program behind the glass of a booking office: 1 to 6 pictures from film/assets, one after the other with your sentences",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Here is that chat as a PDF."
+        },
+        {
+          "at": 2.53,
+          "text": "The formula is set as mathematics, not left as symbols and slashes.",
+          "fact": [
+            "typeset"
+          ]
+        },
+        {
+          "at": 7.29,
+          "text": "The table still says where the simple code breaks."
+        },
+        {
+          "at": 10.31,
+          "text": "Behind it stand two hundred and thirty-one tests.",
+          "fact": [
+            "tests"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "SET AS TYPE",
+          "from": 0.3,
+          "to": 14.482758620689657,
+          "role": "title"
+        },
+        {
+          "text": "Formulas, code and tables stay themselves",
+          "from": 0.45,
+          "to": 14.482758620689657,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0.4,
+          "sound": "metal",
+          "loud": 0.4,
+          "pitch": 3
+        },
+        {
+          "at": 2.53,
+          "sound": "clack",
+          "loud": 0.5
+        },
+        {
+          "at": 7.29,
+          "sound": "clack",
+          "loud": 0.5
+        },
+        {
+          "at": 10.31,
+          "sound": "clack",
+          "loud": 0.5
+        }
+      ],
+      "proof": true
+    },
+    {
+      "id": "all",
+      "beats": 24,
+      "job": "whole",
+      "link": "so the same goes for other chats and formats",
+      "sees": "It travels through open country past the signs PDF, WORD, WEB PAGE",
+      "changes": "Along with it, out in the open; 0 to 3 signs come up and go by",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "It writes more than PDFs.",
+          "fact": [
+            "formats"
+          ]
+        },
+        {
+          "at": 2.44,
+          "text": "Word, web pages and Markdown too.",
+          "fact": [
+            "formats"
+          ]
+        },
+        {
+          "at": 5.22,
+          "text": "It reads ChatGPT, Claude, Gemini, Perplexity, Grok and DeepSeek.",
+          "fact": [
+            "sites"
+          ]
+        }
+      ],
+      "words": [
+        {
+          "text": "MORE THAN PDF",
+          "from": 0.3,
+          "to": 12.413793103448278,
+          "role": "title"
+        },
+        {
+          "text": "Word and web pages too",
+          "from": 0.45,
+          "to": 12.413793103448278,
+          "role": "line"
+        }
+      ],
+      "cues": [
+        {
+          "at": 0,
+          "sound": "clack",
+          "loud": 0.4,
+          "times": 20,
+          "every": 0.6,
+          "pitch": 0.4
+        },
+        {
+          "at": 0.13,
+          "sound": "clack",
+          "loud": 0.27999999999999997,
+          "times": 20,
+          "every": 0.6,
+          "pitch": 0.5
+        },
+        {
+          "at": 0.2,
+          "sound": "wind",
+          "loud": 0.4,
+          "long": 4
+        }
+      ]
+    },
+    {
+      "id": "end",
+      "beats": 16,
+      "job": "return",
+      "link": "so all that is left is to begin",
+      "sees": "It leaves along its way into the sun under fireworks, and the name stands large above it",
+      "changes": "The end: it leaves with fireworks, and over it stand the name, one line, how to begin and the address",
+      "says": [
+        {
+          "at": 0.35,
+          "text": "Open a chat, click the icon, and press Export."
+        }
+      ],
+      "words": [
+        {
+          "text": "CHAT2PDF",
+          "from": 0.4,
+          "to": 8.275862068965518,
+          "role": "title"
+        },
+        {
+          "text": "Your chats, typeset on your own machine",
+          "from": 0.4,
+          "to": 8.275862068965518,
+          "role": "line"
+        },
+        {
+          "text": "Open a conversation, click the Chat2PDF icon, press Export",
+          "from": 0.4,
+          "to": 8.275862068965518,
+          "role": "code"
+        },
+        {
+          "text": "github.com/Keerthivasan-Venkitajalam/chat2pdf",
+          "from": 0.4,
+          "to": 8.275862068965518,
+          "role": "small"
+        }
+      ],
+      "cues": [
+        {
+          "at": 1.2,
+          "sound": "whistle",
+          "loud": 0.6400000000000001
+        },
+        {
+          "at": 1.7,
+          "sound": "chuff",
+          "loud": 0.8
+        },
+        {
+          "at": 2.18,
+          "sound": "chuff",
+          "loud": 0.7200000000000001
+        },
+        {
+          "at": 2.6,
+          "sound": "chuff",
+          "loud": 0.6480000000000001
+        },
+        {
+          "at": 2.95,
+          "sound": "chuff",
+          "loud": 0.5832
+        },
+        {
+          "at": 3.26,
+          "sound": "chuff",
+          "loud": 0.5248800000000001
+        },
+        {
+          "at": 3.51,
+          "sound": "chuff",
+          "loud": 0.4723920000000001
+        },
+        {
+          "at": 3.72,
+          "sound": "chuff",
+          "loud": 0.42515280000000005
+        },
+        {
+          "at": 3.89,
+          "sound": "chuff",
+          "loud": 0.38263752000000006
+        },
+        {
+          "at": 4.03,
+          "sound": "chuff",
+          "loud": 0.3443737680000001
+        },
+        {
+          "at": 4.14,
+          "sound": "chuff",
+          "loud": 0.3099363912000001
+        },
+        {
+          "at": 4.22,
+          "sound": "chuff",
+          "loud": 0.2789427520800001
+        },
+        {
+          "at": 4.27,
+          "sound": "chuff",
+          "loud": 0.25104847687200005
+        },
+        {
+          "at": 1.5,
+          "sound": "burst",
+          "loud": 0.8,
+          "pan": -0.4
+        },
+        {
+          "at": 2.2,
+          "sound": "burst",
+          "loud": 0.7200000000000001,
+          "pan": 0
+        },
+        {
+          "at": 3.1,
+          "sound": "burst",
+          "loud": 0.64,
+          "pan": 0.4
+        },
+        {
+          "at": 3.9,
+          "sound": "burst",
+          "loud": 0.56,
+          "pan": -0.4
+        },
+        {
+          "at": 4.6,
+          "sound": "burst",
+          "loud": 0.48000000000000004,
+          "pan": 0
+        },
+        {
+          "at": 5.5,
+          "sound": "burst",
+          "loud": 0.4,
+          "pan": 0.4
+        }
+      ]
+    }
+  ]
+}

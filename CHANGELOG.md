@@ -16,6 +16,8 @@
 - The world of a film of posters has the same tools as its scenes, and every picture of one's own counts as a kind of its own.
 - `photograph` takes `index.html#/a-place`.
 - One picture stays through a film, and the others are few. Until now the engine asked for many. [Round 28](docs/blind-28/README.md) shows why that was wrong.
+- The real program has to be seen in the first half of a film. That is what [round 29](docs/blind-29/README.md) was lost by.
+- A product with a digit in its name is not asked for a source any more, and a wall or a row that comes back is given once.
 - `queue`: a row of real things, each as long as its real number, that jams, is read, and is sorted. It comes from the film that beat ours in [round 27](docs/blind-27/README.md).
 - `planks`: a wall of real lines of a file with one of them wrong or missing, that is found and put right. It comes from the film that beat ours in [round 26](docs/blind-26/README.md).
 - Text on the thing that travels fills its card.

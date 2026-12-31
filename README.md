@@ -69,7 +69,7 @@ Your project becomes a journey. Something real from it, a file, a page, a line o
 |---|---|---|---|
 | 1 | Facts | Reads the code, runs the program | Each fact with a quotation that is really in a file of your project |
 | 2 | Route | Chooses who travels, how, and in which inks | Something real stands on the traveller, and the look is not the one of your last film |
-| 3 | Story | Picks a picture for each stop and fills it with real data | No number without a source, no picture twice, no advertising words, the real program on screen |
+| 3 | Story | Picks the picture that stays and a few others, and fills them with real data | One picture of the problem stays through the film. No number without a source, no advertising words, the real program on screen |
 | 4 | Posters | Looks at three moments of every stop | What cannot be read, what is hidden, what is cut off |
 | 5 | Draft | A stranger watches it | The three weakest stops go back |
 | 6 | Film | Nothing. It films itself | Loudness, standstill, sharpness |
@@ -91,6 +91,7 @@ It is measured against the same model without lanternist: same project, same req
 <!-- rounds: written by scripts/rounds.mjs -->
 | Round | A film about a | Made by | Votes for lanternist, of 24 | Would publish it, of 4 |
 |--:|---|---|--:|--:|
+| [29](docs/blind-29/README.md) | chat exporter | Sonnet | 8 | 0 |
 | [28](docs/blind-28/README.md) | research project | Opus, against Opus | 9 | 1 |
 | [27](docs/blind-27/README.md) | gate for crawlers | Sonnet | 6 | 0 |
 | [26](docs/blind-26/README.md) | checker for contracts | Haiku, against Sonnet | 2 | 0 |
@@ -128,9 +129,9 @@ It is measured against the same model without lanternist: same project, same req
 </details>
 <!-- /rounds -->
 
-A win is more than 12 votes and at least three judges who would publish it. There is one so far, on the project the engine had been tuned on for 17 films.
+A win is more than 12 votes and at least three judges who would publish it. There is one so far, on the project the engine had been tuned on for 17 films. The eight rounds after it are lost, on five other projects.
 
-What repeats itself: films made with it have the more original idea and are remembered in most rounds up to 24, and they look less finished than what the same model makes alone. On projects it has never seen, one picture that is the problem itself beats a row of good comparisons. That is the lesson of rounds 25 to 27, and the last thing that was changed.
+What repeats itself: films made with it have the more original idea and are remembered in most rounds up to 24, and they look less finished than what the same model makes alone. On projects it has never seen, one picture that is the problem itself beats a row of good comparisons. That is the lesson of rounds 25 to 28, and until then the engine itself had asked for many pictures. Round 29 was the first with one that stays. All four judges called that film the more original one, and would publish the other, because ours showed the program too late. Now it has to be seen in the first half. No film has tested that yet.
 
 The judges are language models that see stills and read the words, which is weaker than people watching. [Every film that was made on the way, also the flops, is on the website](https://keerthivasan-venkitajalam.github.io/Lanternist/), step by step.
 

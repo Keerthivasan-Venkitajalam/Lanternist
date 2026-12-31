@@ -1965,7 +1965,7 @@ export async function status(project: string, wait = 30): Promise<Answer> {
   if (j.quality === 'final' && !f.some((x) => x.hard)) rmSync(film.path('build', 'scenes'), { recursive: true, force: true });
   if (j.quality === 'final')
     return (fl.length ? refuse : ok)(
-      `${f.some((x) => x.hard) ? 'The film is written, but it measures worse than the draft in one place. Repair what is marked ✗ and render the final once more; finished scenes are kept' : 'Finished'}:\n${j.files!.join('\n')}\n${film.path('WHY.md')}\n\n${numbers}${f.length ? `\n${show(f)}` : ''}\n\nThis is the end. Tell the person, short: where the film is and where the pictures are, in one sentence what the film shows, and what was let through (film/WHY.md). Show the pictures if you can. If they want a person's voice instead of the computer's: film/voice.txt is the text to record, and the recording goes in with submit ${film.look.medium === 'poster' ? '{ "voice": "path/to/recording.mp3" }' : '{ "back": "sound" }'}.`,
+      `${f.some((x) => x.hard) ? 'The film is written, but it measures worse than the draft in one place. Repair what is marked ✗ and render the final once more; finished scenes are kept' : 'Finished'}:\n${j.files!.join('\n')}\n${film.path('WHY.md')}\n\n${numbers}${f.length ? `\n${show(f)}` : ''}\n\n${f.some((x) => x.hard) ? 'If it cannot be repaired, this is the end' : 'This is the end'}. Tell the person, short: where the film is and where the pictures are, in one sentence what the film shows, and what was let through (film/WHY.md). Show the pictures if you can. If they want a person's voice instead of the computer's: film/voice.txt is the text to record, and the recording goes in with submit ${film.look.medium === 'poster' ? '{ "voice": "path/to/recording.mp3" }' : '{ "back": "sound" }'}.`,
       j.files!.filter((x) => x.endsWith('.jpg') && existsSync(x)).map((file) => ({ file, jpeg: readFileSync(file) })),
     );
   // Two pictures a scene, at least one every four seconds: that is what a stranger sees when somebody shows them the film quickly.
@@ -2012,7 +2012,7 @@ export function why(film: Film): string {
 ## The idea
 ${c.sentence}
 
-${c.maps.map((m) => `- ${m.picture}: ${m.means}`).join('\n')}
+${l.medium === 'poster' ? 'The way as it was planned at the start. The film itself is further down.\n\n' : ''}${c.maps.map((m) => `- ${m.picture}: ${m.means}`).join('\n')}
 
 ${l.medium === 'poster' ? 'The picture it was planned around' : 'The picture to remember'}: ${c.wonder ?? c.turn}
 The rule for the eye: ${c.rule}

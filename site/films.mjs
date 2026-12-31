@@ -1053,6 +1053,37 @@ export const FILMS = [
     ],
   },
   {
+    id: 'chat2pdf-29',
+    engine: 29,
+    name: 'The first line is missing',
+    about: 'A long chat loses its first question. Printed posters by Claude Sonnet, one sentence and 76 seconds',
+    day: '1 Jan',
+    verdict: 'lost',
+    paper: 'blue',
+    blind: 29,
+    lesson: '8 votes of 24. Four of four would remember it. Nobody would publish it, because the program came too late.',
+    slides: [
+      [
+        16,
+        'A wall of real lines',
+        'The chat stands there as planks, and the top one is gone. The discs mean nothing at all.',
+        'They fall only when the film says what is lost.',
+      ],
+      [
+        38,
+        'It slides back in',
+        'Chat2PDF found the question in the data of the page. Same wall, now complete.',
+        'One picture that stays. Four of four called it the more original film.',
+      ],
+      [
+        46,
+        'There it is, after more than half',
+        'The real formula out of the real program. Until here the film had shown only comparisons.',
+        'The program has to be seen in the first half now.',
+      ],
+    ],
+  },
+  {
     id: 'hgc-jepa-28',
     engine: 28,
     name: 'The eleventh guard',
@@ -1305,12 +1336,12 @@ export const STEPS = [
 ];
 // How four judges voted, engine to plain film. From docs/blind-*.
 export const VOTES = [
-  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4, 4, 0, 0, 3, 2, 0, 0, 4]],
-  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4, 4, 4, 4, 4, 0, 1, 1, 0]],
-  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0]],
-  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4, 4, 3, 1, 2, 0, 0, 1, 0]],
-  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1, 1, 0, 0, 0, 0, 0, 4, 4]],
-  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0, 1, 0, 0, 0, 1]],
+  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4, 4, 0, 0, 3, 2, 0, 0, 4, 0]],
+  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4, 4, 4, 4, 4, 0, 1, 1, 0, 4]],
+  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0]],
+  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4, 4, 3, 1, 2, 0, 0, 1, 0, 4]],
+  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1, 1, 0, 0, 0, 0, 0, 4, 4, 0]],
+  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0, 1, 0, 0, 0, 1, 0]],
 ];
 // The pictures that went with the films and the posts: file, repository, what is on it.
 export const STILLS = [
@@ -1351,6 +1382,7 @@ export const ROUNDS = [
   'vaultlint 2',
   'Wicketgate 2',
   'hgc-jepa 1',
+  'Chat2PDF 2',
 ];
 // The film that stands in the gate first.
 export const FIRST = 'invoice-21';
@@ -1366,5 +1398,5 @@ export const JURY = {
   round: 21,
   said: 'Three of four judges would publish the one made with lanternist. All four found the other one more finished.',
   after:
-    'These two are from round 21, the first the engine won, after 17 films about this one project. Then came three projects it had never made a film about, and it lost them all: 7 votes to 17, 5 to 19, and 11 to 13.',
+    'These two are from round 21, the first the engine won, after 17 films about this one project. Then came five other projects in eight rounds, and it lost them all. The closest was 11 votes to 13, the worst 2 to 22.',
 };
