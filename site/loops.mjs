@@ -53,6 +53,8 @@ export const BEST = {
   'plain-chat2pdf': 22,
   'wicketgate-23': 32,
   'plain-wicketgate': 25,
+  'vaultlint-24': 33,
+  'plain-vaultlint': 14,
   'plain-invoice': 20,
   'plain-cleartag': 30,
 };

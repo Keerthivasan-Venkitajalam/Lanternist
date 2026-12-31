@@ -1,0 +1,160 @@
+{
+  "product": "vaultlint",
+  "address": "npmjs.com/package/vaultlint-fhe",
+  "mechanism": {
+    "input": "the Solidity of a vault",
+    "decision": "if a function burns the shares of an owner and never asks whether the caller is that owner or was allowed by them, it is reported",
+    "at": "src/vaults.ts:131",
+    "output": "the line that lets a stranger take the deposit",
+    "usual": "one expects a vault to pay out only to the person who put the money in",
+    "surprise": "a single missing line lets anyone name somebody else as owner and themselves as receiver",
+    "verb": "ask"
+  },
+  "whole": {
+    "now": "a vault lost $399K in April 2026 because its withdraw never asked who was calling",
+    "does": "vaultlint reads the Solidity behind a vault and reports the line that drains it, before it is deployed or in CI",
+    "main": "reads",
+    "trust": "backtest",
+    "can": [
+      "reads",
+      "deployed",
+      "ci",
+      "fixes",
+      "tests",
+      "kinds"
+    ]
+  },
+  "facts": [
+    {
+      "id": "reads",
+      "says": "Reads the Solidity behind a vault and reports the line that drains it",
+      "file": "README.md",
+      "quote": "Reads the Solidity behind a vault and reports the line that drains it: ERC-4626, ERC-7540 and Zama fhEVM contracts"
+    },
+    {
+      "id": "loss",
+      "says": "YieldCore's vault was robbed of $399K in April 2026",
+      "number": "$399K",
+      "file": "docs/BACKTEST.md",
+      "quote": "| 2026-04-28 | [YieldCore, RWAVault](https://www.darknavy.org/web3/exploits/yieldcore-rwavault-unauthorized-withdrawal/) | $399K |"
+    },
+    {
+      "id": "cause",
+      "says": "Its withdraw and redeem never asked whether the caller may spend the shares",
+      "file": "backtest/cases.json",
+      "quote": "withdraw() and redeem() never asked whether the caller may spend the owner's shares."
+    },
+    {
+      "id": "finding",
+      "says": "On a vault with that mistake it says: anyone can withdraw anyone's deposit to themselves",
+      "file": "film/research/before.txt",
+      "quote": "Anyone can withdraw anyone's deposit to themselves."
+    },
+    {
+      "id": "fixed",
+      "says": "After the fix, the audit of VaultFixed.sol gives no findings",
+      "file": "film/research/after.txt",
+      "quote": "$ node dist/cli.mjs audit film/research/case/VaultFixed.sol\nNo findings."
+    },
+    {
+      "id": "backtest",
+      "says": "Run on robbed vaults with today's rules it catches 22 of 28; those rules learned from these cases",
+      "number": "22 of 28",
+      "file": "README.md",
+      "quote": "| All hacks, with the rules as they are today and the chain read at the block before each | **22 of 28** |"
+    },
+    {
+      "id": "unseen",
+      "says": "On hacks its frozen rules had never seen it caught 2 of 19",
+      "number": "2 of 19",
+      "file": "README.md",
+      "quote": "| Hacks the rules had never seen, rules frozen beforehand | **2 of 19** |"
+    },
+    {
+      "id": "deployed",
+      "says": "It can check a vault that is already deployed, from its verified source",
+      "file": "README.md",
+      "quote": "# a deployed vault, from its verified source"
+    },
+    {
+      "id": "ci",
+      "says": "Runs in CI as a GitHub action: uses vaultlint",
+      "file": "README.md",
+      "quote": "uses: Keerthivasan-Venkitajalam/vaultlint@v1.5.0"
+    },
+    {
+      "id": "fixes",
+      "says": "Where the repair is mechanical, a finding comes with a patch",
+      "file": "README.md",
+      "quote": "Where the repair is mechanical, a finding comes with a patch"
+    },
+    {
+      "id": "tests",
+      "says": "It writes Foundry property tests for your vault",
+      "file": "README.md",
+      "quote": "### Property tests for your vault"
+    },
+    {
+      "id": "kinds",
+      "says": "Covers ERC-4626, ERC-7540 and Zama fhEVM vaults",
+      "number": "4626",
+      "file": "README.md",
+      "quote": "ERC-4626, ERC-7540 and Zama fhEVM contracts, in your repository or already deployed"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "film/assets/finding@3x.png",
+      "shows": "The finding: CRITICAL, anyone can withdraw for any owner, with the withdraw function highlighted"
+    },
+    {
+      "file": "film/assets/report.png",
+      "shows": "The report on the vault: 1 issue to review, one critical"
+    },
+    {
+      "file": "film/assets/fixed.png",
+      "shows": "The report after the fix: nothing to review"
+    },
+    {
+      "file": "film/assets/report-near.png",
+      "shows": "The report on the vault, near: 1 issue to review, one critical"
+    },
+    {
+      "file": "film/assets/finding-near@4x.png",
+      "shows": "The one finding: anyone can withdraw for any owner, line 14"
+    },
+    {
+      "file": "film/assets/fixed-near.png",
+      "shows": "The same vault after the added line: no findings"
+    },
+    {
+      "file": "film/assets/issue@5x.png",
+      "shows": "The report heading alone: 1 issue to review, one finding rated critical or high"
+    },
+    {
+      "file": "film/assets/clean@5x.png",
+      "shows": "The report heading alone: No findings after the added line"
+    }
+  ],
+  "limits": [
+    {
+      "id": "noaudit",
+      "says": "It does not replace an audit",
+      "file": "README.md",
+      "quote": "it does not replace an audit"
+    },
+    {
+      "id": "heur",
+      "says": "Findings are review prompts, not proofs",
+      "file": "README.md",
+      "quote": "Treat findings as review prompts, not proofs."
+    },
+    {
+      "id": "vyper",
+      "says": "Vyper contracts are not read",
+      "file": "README.md",
+      "quote": "Vyper contracts are not read at all."
+    }
+  ],
+  "scene": "A vault counter where a stranger asks for somebody else's money and nobody asks who they are"
+}

@@ -1,0 +1,30 @@
+In April, one vault lost $399K.
+Its code never asked who was calling.
+
+Priya writes a vault, and Sam saves in it.
+A stranger fills in a slip: pay me, from Sam.
+It never asks, and the money is gone.
+
+vaultlint reads the code before anyone else.
+
+It reads the function line by line.
+Anyone can withdraw anyone's deposit.
+
+This is its real report on that code.
+One critical finding, on the withdraw line.
+
+So Priya adds one line that asks.
+It runs again and finds nothing.
+
+It also checks vaults that are already deployed.
+It runs as a GitHub action on every change.
+Some findings come with a patch.
+And it writes property tests for your vault.
+Encrypted and delayed vaults too.
+
+On robbed vaults it knows, it catches 22 of 28.
+On ones it had never seen: two of nineteen.
+So read it as a warning, not a proof.
+
+Priya ships, and Sam keeps the money.
+Ask who is calling.

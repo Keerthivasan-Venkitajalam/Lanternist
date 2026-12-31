@@ -1,0 +1,30 @@
+{
+  "does": "It reads the code of a vault and shows the missing check that lets a stranger withdraw somebody else's money.",
+  "does_not": "It gives no proof of safety; on hacks it had never seen it caught two of nineteen.",
+  "remember": "The withdrawal slip parting between two lines of code, with a red gap",
+  "bored": {
+    "scene": "trust",
+    "why": "Twelve seconds of small identical slips"
+  },
+  "advert": "Reads your vault before a stranger does",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "trust",
+      "why": "The stubs are too small to read",
+      "change": "Nothing more; the count and colour carry it"
+    },
+    {
+      "scene": "name",
+      "why": "Only the name arrives while the slip rests",
+      "change": "Could go nearer"
+    },
+    {
+      "scene": "ask",
+      "why": "The filled blanks are small on a phone",
+      "change": "Could go nearer to the blanks"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "The story reads with the sound off, the gap and the added line are clear, every number matches its source, and the weak spots left are size only"
+}

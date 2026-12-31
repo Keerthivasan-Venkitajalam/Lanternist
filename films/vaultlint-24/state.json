@@ -1,0 +1,709 @@
+{
+  "film": "vaultlint-fhe",
+  "seed": 94755351,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "concepts": 1,
+    "look": 1,
+    "script": 1,
+    "world": 2,
+    "seen-open": 1,
+    "seen-name": 1,
+    "seen-ask": 1,
+    "seen-tear": 1,
+    "seen-trust": 1,
+    "seen-whole": 1,
+    "seen-return": 0,
+    "sound": 1,
+    "review": 2
+  },
+  "takes": {
+    "open": [
+      {
+        "n": 1,
+        "hash": "08283aac94a6",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "a5f03103c6dd",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "ask": [
+      {
+        "n": 1,
+        "hash": "c77167a6bb5a",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "4a3cfe8cae76",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "f34db2815c9f",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "165f75d012d0",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "tear": [
+      {
+        "n": 1,
+        "hash": "ff4dd7f48e72",
+        "hard": 2,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "e25e737fe19e",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "f2f1a056fe96",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "e140d610d25f",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "report": [
+      {
+        "n": 1,
+        "hash": "2efd696dbf69",
+        "hard": 6,
+        "soft": 2
+      },
+      {
+        "n": 2,
+        "hash": "3fde8e2fb5d4",
+        "hard": 5,
+        "soft": 1
+      },
+      {
+        "n": 3,
+        "hash": "6f5364924d03",
+        "hard": 2,
+        "soft": 1
+      },
+      {
+        "n": 4,
+        "hash": "7d9c7e44d0d4",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "8635c2310380",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 6,
+        "hash": "e29166241d4a",
+        "hard": 1,
+        "soft": 1
+      }
+    ],
+    "fix": [
+      {
+        "n": 1,
+        "hash": "a16233216dc5",
+        "hard": 4,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "a536e2e0eeb9",
+        "hard": 4,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "0f45ecf3eb78",
+        "hard": 3,
+        "soft": 2
+      },
+      {
+        "n": 4,
+        "hash": "933260d5b07c",
+        "hard": 3,
+        "soft": 1
+      },
+      {
+        "n": 5,
+        "hash": "c5acd1b1d09d",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "483a20c95423",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 7,
+        "hash": "78dde70a1415",
+        "hard": 3,
+        "soft": 0
+      }
+    ],
+    "whole": [
+      {
+        "n": 1,
+        "hash": "99edf7d33b24",
+        "hard": 2,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "aa9ea56331ae",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "72e3f4a4d013",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 4,
+        "hash": "617c5db14a78",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 5,
+        "hash": "43630cee02ee",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 6,
+        "hash": "97d50fa6c9c0",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "trust": [
+      {
+        "n": 1,
+        "hash": "034a4cc5875e",
+        "hard": 1,
+        "soft": 1
+      },
+      {
+        "n": 2,
+        "hash": "e236111dea9f",
+        "hard": 0,
+        "soft": 1
+      }
+    ],
+    "return": [
+      {
+        "n": 1,
+        "hash": "96fcffb6150d",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "open": "a5f03103c6dd",
+    "tear": "e140d610d25f",
+    "whole": "97d50fa6c9c0",
+    "return": "96fcffb6150d",
+    "report": "e29166241d4a",
+    "fix": "78dde70a1415",
+    "ask": "4a3cfe8cae76",
+    "name": "165f75d012d0",
+    "trust": "e236111dea9f"
+  },
+  "results": [
+    {
+      "a": "slip",
+      "b": "cheque",
+      "winner": "slip",
+      "why": "The slip has the three arguments as its three blanks, and the missing line is where a signature belongs."
+    },
+    {
+      "a": "claimcheck",
+      "b": "cheque",
+      "winner": "cheque",
+      "why": "An unsigned cheque that pays is a loss a stranger feels, and the missing corner is the fault itself."
+    },
+    {
+      "a": "claimcheck",
+      "b": "pattern",
+      "winner": "claimcheck",
+      "why": "Handing a coat to the wrong person needs no words, a split seam has to be explained."
+    },
+    {
+      "a": "envelope",
+      "b": "pattern",
+      "winner": "pattern",
+      "why": "The seam opening and coins pouring is at least a picture that happens."
+    },
+    {
+      "a": "envelope",
+      "b": "lifeguard",
+      "winner": "envelope",
+      "why": "The blank shape becoming the line of code stays closer to the mechanism than a pool."
+    },
+    {
+      "a": "weigh",
+      "b": "lifeguard",
+      "winner": "weigh",
+      "why": "A tag that says whose a thing is maps to the owner argument, a lifeguard is only mood."
+    },
+    {
+      "a": "weigh",
+      "b": "stamps",
+      "winner": "weigh",
+      "why": "Goods leaving under a wrong name is a loss, a stamp perforation is obscure."
+    },
+    {
+      "a": "report",
+      "b": "stamps",
+      "winner": "report",
+      "why": "It is the real output with the real line, stamps are a borrowed prop."
+    },
+    {
+      "a": "report",
+      "b": "deadline",
+      "winner": "report",
+      "why": "The highlighted line 14 is the proof; a checklist card is a generic prop."
+    },
+    {
+      "a": "saver",
+      "b": "deadline",
+      "winner": "saver",
+      "why": "Somebody losing savings is felt more than a grey button."
+    },
+    {
+      "a": "saver",
+      "b": "waits",
+      "winner": "saver",
+      "why": "A receipt emptying in the hand is visible, a swallowed yes is not."
+    },
+    {
+      "a": "silent",
+      "b": "waits",
+      "winner": "silent",
+      "why": "The teller who never looks up is the fault seen with the sound off."
+    },
+    {
+      "a": "silent",
+      "b": "name",
+      "winner": "silent",
+      "why": "A teller paying strangers is the fault, a lint roller is a pun."
+    },
+    {
+      "a": "codecut",
+      "b": "name",
+      "winner": "codecut",
+      "why": "It is the real code and the coins fall through the gap."
+    },
+    {
+      "a": "codecut",
+      "b": "slip",
+      "winner": "slip",
+      "why": "Everyone has held a slip with a signature line and the call has exactly these blanks."
+    },
+    {
+      "a": "pattern",
+      "b": "slip",
+      "winner": "slip",
+      "why": "The slip is understood without a word, a sewing pattern needs translation."
+    },
+    {
+      "a": "cheque",
+      "b": "envelope",
+      "winner": "cheque",
+      "why": "Money leaving unsigned is felt at once."
+    },
+    {
+      "a": "lifeguard",
+      "b": "claimcheck",
+      "winner": "claimcheck",
+      "why": "Claim tickets are about ownership, pools are not."
+    },
+    {
+      "a": "pattern",
+      "b": "weigh",
+      "winner": "weigh",
+      "why": "The tag naming the wrong person is nearer the decision."
+    },
+    {
+      "a": "stamps",
+      "b": "envelope",
+      "winner": "envelope",
+      "why": "The missing piece is nearer a missing line than a perforation."
+    },
+    {
+      "a": "lifeguard",
+      "b": "report",
+      "winner": "report",
+      "why": "The real report beats a metaphor."
+    },
+    {
+      "a": "deadline",
+      "b": "weigh",
+      "winner": "deadline",
+      "why": "A person with a deploy tonight has something to lose."
+    },
+    {
+      "a": "stamps",
+      "b": "saver",
+      "winner": "saver",
+      "why": "Losing savings matters; the stamp sheet does not."
+    }
+  ],
+  "let": [
+    {
+      "where": "tear",
+      "says": "The camera stands where it stood in \"ask\" and \"fix\"",
+      "why": "none was given"
+    },
+    {
+      "where": "report, \"The real report\"",
+      "says": "At 1.8 s these words lie on the object",
+      "why": "In the frame at 1.8 s the headline stands alone at the top left over bare wood; the sheet is well below it and nothing is covered"
+    },
+    {
+      "where": "fix at 4.5 s",
+      "says": "56 % of it is full of small detail, most of it middle centre",
+      "why": "The close-up is full of code because the added line is the point of the scene and must be readable; the headline at 2.3 s stands over the table above the slip"
+    },
+    {
+      "where": "fix at 6.7 s",
+      "says": "58 % of it is full of small detail, most of it middle left",
+      "why": "The close-up is full of code because the added line is the point of the scene and must be readable; the headline at 2.3 s stands over the table above the slip"
+    },
+    {
+      "where": "fix, \"One line asks first\"",
+      "says": "At 2.3 s these words lie on the object",
+      "why": "The close-up is full of code because the added line is the point of the scene and must be readable; the headline at 2.3 s stands over the table above the slip"
+    }
+  ],
+  "wish": "Make a film about this project with lanternist.",
+  "concept": "slip",
+  "dealt": [
+    {
+      "row": "music",
+      "not": "song",
+      "but": "answer"
+    },
+    {
+      "row": "words",
+      "not": "set",
+      "but": "fade"
+    }
+  ],
+  "worldShown": "6d837ce91673",
+  "numbers": {
+    "open": [
+      "$399K",
+      "lost, April 2026",
+      "In April, one vault lost $399K."
+    ],
+    "ask": [],
+    "name": [],
+    "tear": [],
+    "report": [],
+    "fix": [],
+    "whole": [],
+    "trust": [
+      "22 of 28",
+      "On robbed vaults it knows, it catches 22 of 28."
+    ],
+    "return": []
+  },
+  "away": [],
+  "grounds": {
+    "open": "rgb(12, 28, 26)",
+    "ask": "rgb(12, 28, 26)",
+    "name": "rgb(12, 28, 26)",
+    "tear": "rgb(12, 28, 26)",
+    "report": "rgb(12, 28, 26)",
+    "fix": "rgb(12, 28, 26)",
+    "whole": "rgb(12, 28, 26)",
+    "trust": "rgb(12, 28, 26)",
+    "return": "rgb(12, 28, 26)"
+  },
+  "deep": {
+    "open": false,
+    "ask": false,
+    "name": false,
+    "tear": false,
+    "report": false,
+    "fix": false,
+    "whole": false,
+    "trust": false,
+    "return": false
+  },
+  "frames": {},
+  "lit": {
+    "open": false,
+    "ask": false,
+    "name": false,
+    "tear": false,
+    "report": false,
+    "fix": false,
+    "whole": false,
+    "trust": false,
+    "return": false
+  },
+  "did": {
+    "open": [
+      "room",
+      "object"
+    ],
+    "ask": [
+      "room",
+      "object",
+      "mood"
+    ],
+    "name": [
+      "room",
+      "object"
+    ],
+    "tear": [
+      "room",
+      "object",
+      "mood"
+    ],
+    "report": [
+      "room",
+      "object"
+    ],
+    "fix": [
+      "mood",
+      "room",
+      "object"
+    ],
+    "whole": [
+      "room",
+      "object"
+    ],
+    "trust": [
+      "room"
+    ],
+    "return": [
+      "room",
+      "object"
+    ]
+  },
+  "shapes": {},
+  "plans": {
+    "open": false,
+    "tear": false,
+    "return": false,
+    "report": false,
+    "ask": false,
+    "name": false,
+    "trust": false,
+    "fix": false,
+    "whole": false
+  },
+  "product": {
+    "open": 0,
+    "ask": 0,
+    "name": 0,
+    "tear": 0,
+    "report": 0.9914552829430602,
+    "fix": 0.5437252255342363,
+    "whole": 0,
+    "trust": 0,
+    "return": 0
+  },
+  "close": {
+    "open": 0,
+    "ask": 0,
+    "name": 0,
+    "tear": 0,
+    "report": 71.12195916404025,
+    "fix": 0,
+    "whole": 0,
+    "trust": 0,
+    "return": 0
+  },
+  "bright": {
+    "open": [
+      0.22868041938996453,
+      0.21826786038490062,
+      0.17339515250545798
+    ],
+    "tear": [
+      0.31011399328252554,
+      0.23952505446622796,
+      0.18749625544662943
+    ],
+    "return": [
+      0.2005020197893744,
+      0.17637492057009987,
+      0.13774506399782505
+    ],
+    "report": [
+      0.5506739628722094,
+      0.5192903617465757,
+      0.49052111701164364
+    ],
+    "ask": [
+      0.3266235021786615,
+      0.30650112336600616,
+      0.24704101988017949
+    ],
+    "name": [
+      0.20653781998909101,
+      0.18421187363835076,
+      0.15687357026144425
+    ],
+    "trust": [
+      0.25175719408131586,
+      0.22365787263979728,
+      0.17383620415760895
+    ],
+    "fix": [
+      0.3034650281408964,
+      0.315774010530173,
+      0.24568731844588299
+    ],
+    "whole": [
+      0.2383711419752859,
+      0.20890568264343387,
+      0.1669092342955876
+    ]
+  },
+  "views": {
+    "open": {
+      "yaw": -8.253712095206597,
+      "pitch": 49.93567022967862,
+      "wide": 4.361674038484515,
+      "at": [
+        0.029926897994272172,
+        0.05100999677479257,
+        -0.002092703251901029
+      ],
+      "set": "counter"
+    },
+    "tear": {
+      "yaw": 0.5281939323064267,
+      "pitch": 81.88859568006487,
+      "wide": 4.337926090927771,
+      "at": [
+        0.03690254536868465,
+        0.05100999677479254,
+        0.07369913998019506
+      ],
+      "set": "counter"
+    },
+    "return": {
+      "yaw": -5.971761121347014,
+      "pitch": 41.97976447696085,
+      "wide": 5.43150433499859,
+      "at": [
+        0.03690254536868465,
+        0.05100999677479254,
+        0.06177961516784464
+      ],
+      "set": "counter"
+    },
+    "report": {
+      "yaw": -0.13268567751138255,
+      "pitch": 88.80670302216285,
+      "wide": 2.2797224481157365,
+      "at": [
+        6.589774868878713,
+        0.010306816741042342,
+        0.09999999999999998
+      ],
+      "set": "counter"
+    },
+    "ask": {
+      "yaw": 2.6384863188138343,
+      "pitch": 79.69824423539892,
+      "wide": 3.1007923071845496,
+      "at": [
+        0.27,
+        0,
+        -0.3
+      ],
+      "set": "counter"
+    },
+    "name": {
+      "yaw": 5.91469785634434,
+      "pitch": 37.43640483027676,
+      "wide": 4.7564607655751985,
+      "at": [
+        0.029926897994272172,
+        0.05100999677479257,
+        -0.008618148811496362
+      ],
+      "set": "counter"
+    },
+    "trust": {
+      "yaw": -0.3509271612794675,
+      "pitch": 72.72634181707272,
+      "wide": 6.379520275561325,
+      "at": [
+        -8.14,
+        0,
+        -0.12532141849576897
+      ],
+      "set": "counter"
+    },
+    "fix": {
+      "yaw": -0.3373662054883118,
+      "pitch": 87.6660476011351,
+      "wide": 2.3,
+      "at": [
+        0.4984547553423777,
+        0.0009802462149979397,
+        0.2879724390701589
+      ],
+      "set": "counter"
+    },
+    "whole": {
+      "yaw": -0.5084580533492895,
+      "pitch": 71.85321249357253,
+      "wide": 4.189688130074721,
+      "at": [
+        0.18245840562992732,
+        0,
+        3.5
+      ],
+      "set": "counter"
+    }
+  },
+  "draft": "d61c62a2bd3a",
+  "weakest": {},
+  "reviewed": "d61c62a2bd3a",
+  "known": [
+    "trust: The stubs are too small to read",
+    "name: Only the name arrives while the slip rests",
+    "ask: The filled blanks are small on a phone"
+  ]
+}

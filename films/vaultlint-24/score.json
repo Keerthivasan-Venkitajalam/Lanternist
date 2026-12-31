@@ -1,0 +1,67 @@
+{
+  "chords": [
+    1,
+    4,
+    6,
+    5
+  ],
+  "scenes": {
+    "open": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "ask": {
+      "play": [
+        "pluck"
+      ],
+      "energy": 1
+    },
+    "name": {
+      "play": [
+        "felt"
+      ],
+      "energy": 2
+    },
+    "tear": {
+      "play": [
+        "pluck"
+      ],
+      "energy": 1
+    },
+    "report": {
+      "play": [
+        "felt",
+        "pluck"
+      ],
+      "energy": 2
+    },
+    "fix": {
+      "play": [
+        "felt"
+      ],
+      "energy": 2
+    },
+    "whole": {
+      "play": [
+        "pluck",
+        "felt"
+      ],
+      "energy": 3
+    },
+    "trust": {
+      "play": [
+        "felt"
+      ],
+      "energy": 1
+    },
+    "return": {
+      "play": [
+        "felt",
+        "pluck"
+      ],
+      "energy": 2
+    }
+  }
+}

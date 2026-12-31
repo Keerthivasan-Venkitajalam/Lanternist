@@ -970,6 +970,31 @@ export const FILMS = [
     ],
   },
   {
+    id: 'vaultlint-24',
+    engine: 24,
+    name: 'vaultlint, the withdrawal slip',
+    about: 'Looks for faults in contracts that hold money. Made by Claude Sonnet with the engine, from one sentence',
+    day: '31 Dec',
+    verdict: 'lost',
+    paper: 'green',
+    blind: 24,
+    lesson: '11 votes of 24, on a project it had never seen. The first judge ever to call one of ours more finished.',
+    slides: [
+      [
+        15,
+        'Pay a stranger, from Sam',
+        'The function withdraw, printed as a bank slip. It gets paid, and nobody asked Sam.',
+        'All four found it more original. Three of four understood it better without sound.',
+      ],
+      [
+        38,
+        'The line that is missing',
+        'The slip comes apart where the check should be.',
+        'Three of four named the empty frames, and two the muddy red light. In the next version white paper stays white.',
+      ],
+    ],
+  },
+  {
     id: 'plain-invoice',
     name: 'eu-einvoice, without the engine',
     about: 'The same model, the same project, no lanternist',
@@ -1058,6 +1083,29 @@ export const FILMS = [
       ],
     ],
   },
+  {
+    id: 'plain-vaultlint',
+    name: 'vaultlint, without the engine',
+    about: 'The same model, the same project, no lanternist',
+    day: '31 Dec',
+    verdict: 'rival',
+    paper: 'pink',
+    lesson: 'One picture so strong that it carries the rest.',
+    slides: [
+      [
+        15,
+        'Gold through the gap',
+        'A vault built of its own code. Where a line is missing, the money pours out.',
+        'Two judges called it the strongest picture in either film.',
+      ],
+      [
+        45,
+        'Words on words',
+        '“Point it at your repository”, printed across code that can still be read.',
+        'All four named it as a fault. Three of four would still rather publish this film.',
+      ],
+    ],
+  },
 ];
 // The ten steps, and the lesson that put each of them there.
 export const STEPS = [
@@ -1074,12 +1122,12 @@ export const STEPS = [
 ];
 // How four judges voted, engine to plain film. From docs/blind-*.
 export const VOTES = [
-  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4, 4, 0, 0]],
-  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4, 4, 4, 4]],
-  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0]],
-  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4, 4, 3, 1]],
-  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1, 1, 0, 0]],
-  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0]],
+  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4, 4, 0, 0, 3]],
+  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4, 4, 4, 4, 4]],
+  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1]],
+  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4, 4, 3, 1, 2]],
+  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1, 1, 0, 0, 0]],
+  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0, 1]],
 ];
 // The pictures that went with the films and the posts: file, repository, what is on it.
 export const STILLS = [
@@ -1115,6 +1163,7 @@ export const ROUNDS = [
   'Invoice 17',
   'Chat2PDF 1',
   'Wicketgate 1',
+  'vaultlint 1',
 ];
 // The film that stands in the gate first.
 export const FIRST = 'invoice-21';
@@ -1132,5 +1181,5 @@ export const JURY = {
   round: 21,
   said: 'Three of four judges would publish the one made with lanternist. All four found the other one more finished.',
   after:
-    'These two are from round 21, the first the engine won, after 17 films about this one project. Then came two projects it had never made a film about, and it lost both: 7 votes to 17, and 5 to 19.',
+    'These two are from round 21, the first the engine won, after 17 films about this one project. Then came three projects it had never made a film about, and it lost them all: 7 votes to 17, 5 to 19, and 11 to 13.',
 };

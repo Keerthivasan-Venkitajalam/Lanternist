@@ -1,0 +1,1209 @@
+{
+  "concepts": [
+    {
+      "id": "slip",
+      "source": "object",
+      "sentence": "The withdraw function is a bank withdrawal slip, because both pay out only when the caller is asked whether they are the owner of the shares",
+      "maps": [
+        {
+          "picture": "the blank AMOUNT",
+          "means": "assets"
+        },
+        {
+          "picture": "the blank PAY TO",
+          "means": "receiver"
+        },
+        {
+          "picture": "the blank FROM THE ACCOUNT OF",
+          "means": "owner"
+        },
+        {
+          "picture": "the empty signature line that nobody looks at",
+          "means": "no check of msg.sender"
+        },
+        {
+          "picture": "the PAID stamp",
+          "means": "safeTransfer to the receiver"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "a reading lamp travels down the slip line by line and stops at the missing line"
+        },
+        {
+          "fact": "deployed",
+          "shown": "a slip fetched from the post box, already in use, goes under the same lamp"
+        },
+        {
+          "fact": "ci",
+          "shown": "a turnstile of slips on the counter, each new one passes the lamp before it is filed"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the missing line is typed into the slip and the stamp changes"
+        },
+        {
+          "fact": "tests",
+          "shown": "a stack of practice slips is stamped over and over to try the clerk"
+        },
+        {
+          "fact": "kinds",
+          "shown": "three slip pads in three colours, one per vault standard"
+        }
+      ],
+      "turn": "A stranger writes the name of someone else in FROM and their own in PAY TO, and the stamp says PAID. It looks like any ordinary slip.",
+      "wonder": "The lamp passes down the slip and the paper splits open along the line that is not there: a gap glows where the signature should be, and one typed line slides in and closes it",
+      "object": {
+        "what": "a bank withdrawal slip, printed on perforated counterfoil paper",
+        "is": "withdraw(assets, receiver, owner) of the vault, with its real lines 14 to 17 printed on it",
+        "known": "anyone who has seen a parent take money out at a bank counter",
+        "does": "gets stamped PAID for a stranger; under the lamp it tears along the missing line and a typed strip closes it",
+        "why": "a slip is exactly three blanks and a signature, and the function has the three blanks and lacks the signature"
+      },
+      "rule": "What is taken is red, what is asked is green",
+      "breaks": "A real slip is checked by a clerk at the moment; the tool reads the code beforehand",
+      "first": "A blank withdrawal slip on a wooden counter under a lamp",
+      "limit": "A second slip pad written in Vyper stays closed: the lamp does not read it",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "paper",
+        "wood",
+        "brass lamp"
+      ]
+    },
+    {
+      "id": "cheque",
+      "source": "object",
+      "sentence": "The vault call is a cheque that the bank cashes unsigned, because both pay out only when the caller is asked whether they are the owner of the shares",
+      "maps": [
+        {
+          "picture": "payee line",
+          "means": "receiver"
+        },
+        {
+          "picture": "account holder",
+          "means": "owner"
+        },
+        {
+          "picture": "signature corner",
+          "means": "the missing caller check"
+        },
+        {
+          "picture": "the cash drawer",
+          "means": "the vault balance"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "a magnifier reads the cheque"
+        },
+        {
+          "fact": "deployed",
+          "shown": "an already cashed cheque is pulled from the file and read"
+        },
+        {
+          "fact": "ci",
+          "shown": "a sorting tray refuses unread cheques"
+        },
+        {
+          "fact": "fixes",
+          "shown": "a signature strip is pasted on"
+        },
+        {
+          "fact": "tests",
+          "shown": "specimen cheques are run through the drawer"
+        },
+        {
+          "fact": "kinds",
+          "shown": "three cheque books"
+        }
+      ],
+      "turn": "The cheque has every field filled and still goes through without a signature",
+      "wonder": "The empty signature corner lights and the whole drawer of coins stops mid-fall",
+      "object": {
+        "what": "a printed cheque with a tear-off stub",
+        "is": "the withdraw call with its owner and receiver",
+        "known": "in films and at home",
+        "does": "is cashed into coins; with the check it bounces back stamped",
+        "why": "a cheque is the known thing whose point is the signature"
+      },
+      "rule": "Coins move only toward a signed cheque",
+      "breaks": "Contracts sign nothing; the check is on the caller",
+      "first": "A cheque sliding under a grille",
+      "limit": "One cheque in a foreign script stays unread",
+      "medium": "page",
+      "odds": 0.35,
+      "materials": [
+        "paper",
+        "wood",
+        "brass lamp"
+      ]
+    },
+    {
+      "id": "claimcheck",
+      "source": "place",
+      "sentence": "A vault is a cloakroom, because both hand back what was left there and must ask whose ticket it is",
+      "maps": [
+        {
+          "picture": "coats on hooks",
+          "means": "deposits"
+        },
+        {
+          "picture": "numbered tickets",
+          "means": "shares"
+        },
+        {
+          "picture": "the attendant",
+          "means": "withdraw()"
+        },
+        {
+          "picture": "the missing glance at the ticket",
+          "means": "the missing caller check"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "an inspector walks the rail reading the rule pinned at each hook"
+        },
+        {
+          "fact": "deployed",
+          "shown": "a cloakroom already open for guests is inspected from the door"
+        },
+        {
+          "fact": "ci",
+          "shown": "a turnstile before opening time"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the rule card is rewritten"
+        },
+        {
+          "fact": "tests",
+          "shown": "decoy guests try to take coats"
+        },
+        {
+          "fact": "kinds",
+          "shown": "three rails, plain, delayed and sealed bags"
+        }
+      ],
+      "turn": "A man points at a coat that is not his and gets it",
+      "wonder": "All coats slide toward the stranger at once, then stop as one card drops",
+      "object": {
+        "what": "a brass cloakroom ticket on a hook",
+        "is": "the shares of a depositor",
+        "known": "at theatres and schools",
+        "does": "is taken by anyone; with the check it stays locked to its twin",
+        "why": "a ticket proves ownership only if someone looks"
+      },
+      "rule": "Things move only when a pair of tickets matches",
+      "breaks": "Shares are numbers, not coats",
+      "first": "One coat and one ticket",
+      "limit": "Sealed bags the inspector cannot open",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "brass",
+        "cloth",
+        "wood"
+      ]
+    },
+    {
+      "id": "pattern",
+      "source": "object",
+      "sentence": "The contract is a sewing pattern, because both pay out only when the caller is asked whether they are the owner of the shares",
+      "maps": [
+        {
+          "picture": "tissue pattern pieces",
+          "means": "functions"
+        },
+        {
+          "picture": "a seam line",
+          "means": "the check"
+        },
+        {
+          "picture": "the scissors",
+          "means": "a transaction"
+        },
+        {
+          "picture": "the garment with an open side",
+          "means": "a deposit paid to a stranger"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "a tracing wheel runs every seam"
+        },
+        {
+          "fact": "deployed",
+          "shown": "a finished garment is unpicked and its pattern traced"
+        },
+        {
+          "fact": "ci",
+          "shown": "each new sheet passes the wheel"
+        },
+        {
+          "fact": "fixes",
+          "shown": "a missing seam is drawn in"
+        },
+        {
+          "fact": "tests",
+          "shown": "muslin trials are sewn"
+        },
+        {
+          "fact": "kinds",
+          "shown": "three envelopes of patterns"
+        }
+      ],
+      "turn": "The sheet looks complete until it is cut and one side falls open",
+      "wonder": "The finished coat opens down one side and coins pour out of the missing seam",
+      "object": {
+        "what": "a tissue paper sewing pattern unfolded from its envelope",
+        "is": "the source of the vault with its real lines",
+        "known": "in any grandmother drawer",
+        "does": "a missing seam splits open when pulled",
+        "why": "a pattern is instructions that are obeyed blindly, as a contract is"
+      },
+      "rule": "A seam is a solid line; a hole is a dotted one",
+      "breaks": "Code runs, it is not sewn",
+      "first": "An envelope opening",
+      "limit": "One piece is in another measure and is left aside",
+      "medium": "page",
+      "odds": 0.05,
+      "materials": [
+        "tissue paper",
+        "thread",
+        "chalk"
+      ]
+    },
+    {
+      "id": "envelope",
+      "source": "genre",
+      "sentence": "vaultlint is a sewing-pattern envelope that shows the finished vault and names the piece left out, because both pay out only when the caller is asked whether they are the owner of the shares",
+      "maps": [
+        {
+          "picture": "front drawing",
+          "means": "what the vault promises"
+        },
+        {
+          "picture": "piece list",
+          "means": "functions"
+        },
+        {
+          "picture": "a blank space in the layout",
+          "means": "the missing check"
+        },
+        {
+          "picture": "cut line",
+          "means": "the reported line"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "the envelope back is read piece by piece"
+        },
+        {
+          "fact": "deployed",
+          "shown": "a shop sample is laid on the envelope"
+        },
+        {
+          "fact": "ci",
+          "shown": "a stamp at the door of the shop"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the missing piece is slipped in"
+        },
+        {
+          "fact": "tests",
+          "shown": "a fitting on a dummy"
+        },
+        {
+          "fact": "kinds",
+          "shown": "three sizes printed"
+        }
+      ],
+      "turn": "The front shows a perfect coat and the back lacks a piece",
+      "wonder": "The blank shape in the layout lifts out of the paper and becomes the line of code",
+      "object": {
+        "what": "a printed pattern envelope",
+        "is": "the audit report",
+        "known": "in craft drawers",
+        "does": "opens and unfolds into pieces",
+        "why": "the envelope lists what must be there"
+      },
+      "rule": "Every piece has a number; the missing one is white",
+      "breaks": "No pattern checks itself",
+      "first": "Envelope on a table",
+      "limit": "A piece marked not included",
+      "medium": "page",
+      "odds": 0.07,
+      "materials": [
+        "printed paper",
+        "pins",
+        "tape measure"
+      ]
+    },
+    {
+      "id": "lifeguard",
+      "source": "trade",
+      "sentence": "vaultlint is a lifeguard reading the water, because both look for the one quiet thing that will drown somebody and ask who is in",
+      "maps": [
+        {
+          "picture": "the flags",
+          "means": "severity"
+        },
+        {
+          "picture": "the whistle",
+          "means": "a finding"
+        },
+        {
+          "picture": "the lane rope",
+          "means": "the check"
+        },
+        {
+          "picture": "the swimmers",
+          "means": "depositors"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "the whistle reads the water"
+        },
+        {
+          "fact": "deployed",
+          "shown": "the flags are checked on a pool already deployed"
+        },
+        {
+          "fact": "ci",
+          "shown": "the flags go up again each morning"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the lane rope is strung as the fix"
+        },
+        {
+          "fact": "tests",
+          "shown": "the swimmers are drilled with a dummy as tests"
+        },
+        {
+          "fact": "kinds",
+          "shown": "three kinds of flags for three pools"
+        }
+      ],
+      "turn": "The calm water looks safe to the swimmers, and then it parts and shows an open drain pulling their coins down",
+      "wonder": "The water parts to show the drain open at the bottom, and a grate drops on it",
+      "object": {
+        "what": "a red and yellow flag on a pole",
+        "is": "severity of a finding",
+        "known": "on any beach",
+        "does": "in this film, turns red",
+        "why": "a flag is a warning at a glance"
+      },
+      "rule": "Red flag means stop",
+      "breaks": "A lifeguard acts during, the tool before",
+      "first": "Empty water",
+      "limit": "Murky water not judged",
+      "medium": "page",
+      "odds": 0.12,
+      "materials": [
+        "sand",
+        "cloth",
+        "rope"
+      ]
+    },
+    {
+      "id": "weigh",
+      "source": "place",
+      "sentence": "A vault is a freight yard that hands goods to whoever is named, because both pay out only when the caller is asked whether they are the owner of the shares",
+      "maps": [
+        {
+          "picture": "lorry",
+          "means": "receiver"
+        },
+        {
+          "picture": "printed ticket",
+          "means": "the transfer"
+        },
+        {
+          "picture": "gate",
+          "means": "the check"
+        },
+        {
+          "picture": "load",
+          "means": "deposit"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "the ticket roll is read"
+        },
+        {
+          "fact": "deployed",
+          "shown": "a running bridge is read from its tickets"
+        },
+        {
+          "fact": "ci",
+          "shown": "no lorry leaves before the ticket is read"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the gate arm is fitted"
+        },
+        {
+          "fact": "tests",
+          "shown": "a test lorry drives on"
+        },
+        {
+          "fact": "kinds",
+          "shown": "shown again: three gates"
+        }
+      ],
+      "turn": "The load leaves in a lorry that did not bring it",
+      "wonder": "The barrier drops between the lorry and its load",
+      "object": {
+        "what": "a claim tag on a rope, printed on manila card",
+        "is": "the owner argument of withdraw, lines 14 to 17",
+        "known": "on luggage and parcels everywhere",
+        "does": "tears from its string when a stranger is named, and holds when the check is there",
+        "why": "a tag says whose thing it is"
+      },
+      "rule": "Gate down unless names match",
+      "breaks": "Chains have no lorries",
+      "first": "A barrier and a scale",
+      "limit": "An unreadable plate waits",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "steel",
+        "gravel",
+        "paper"
+      ]
+    },
+    {
+      "id": "stamps",
+      "source": "trade",
+      "sentence": "vaultlint is a stamp dealer with a loupe, because both pay out only when the caller is asked whether they are the owner of the shares",
+      "maps": [
+        {
+          "picture": "stamp sheet",
+          "means": "contract"
+        },
+        {
+          "picture": "one perforation missing",
+          "means": "missing check"
+        },
+        {
+          "picture": "loupe",
+          "means": "reader"
+        },
+        {
+          "picture": "album",
+          "means": "report"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "loupe crosses the sheet"
+        },
+        {
+          "fact": "deployed",
+          "shown": "a posted stamp is steamed off and read"
+        },
+        {
+          "fact": "ci",
+          "shown": "sheets pass a tray"
+        },
+        {
+          "fact": "fixes",
+          "shown": "a perforation is punched"
+        },
+        {
+          "fact": "tests",
+          "shown": "a trial cancel"
+        },
+        {
+          "fact": "kinds",
+          "shown": "three albums"
+        }
+      ],
+      "turn": "All holes look alike until one is absent",
+      "wonder": "The sheet tears wrong and takes the neighbour stamp with it",
+      "object": {
+        "what": "a sheet of stamps",
+        "is": "in this film, the functions",
+        "known": "in a drawer album",
+        "does": "tears along holes, or through a neighbour",
+        "why": "perforation is the line that keeps yours yours"
+      },
+      "rule": "Tear along what is checked",
+      "breaks": "Code is not perforated",
+      "first": "One sheet under a loupe",
+      "limit": "A stamp in an unknown alphabet",
+      "medium": "page",
+      "odds": 0.06,
+      "materials": [
+        "paper",
+        "brass loupe",
+        "felt"
+      ]
+    },
+    {
+      "id": "report",
+      "source": "artefact",
+      "sentence": "The audit report is the film, because its highlighted line is exactly the line that lets the stranger in",
+      "maps": [
+        {
+          "picture": "the red CRITICAL label",
+          "means": "severity"
+        },
+        {
+          "picture": "the yellow line 14",
+          "means": "the flaw"
+        },
+        {
+          "picture": "the words anyone can withdraw",
+          "means": "the consequence"
+        },
+        {
+          "picture": "the empty report after the fix",
+          "means": "no findings"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "the CRITICAL label is read from the page"
+        },
+        {
+          "fact": "deployed",
+          "shown": "a deployed address fills the empty report"
+        },
+        {
+          "fact": "ci",
+          "shown": "the CRITICAL label stops the pull request"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the yellow line 14 gets its missing line"
+        },
+        {
+          "fact": "tests",
+          "shown": "the empty report is printed after tests"
+        },
+        {
+          "fact": "kinds",
+          "shown": "three kinds of report with the same label"
+        }
+      ],
+      "turn": "The code compiles and looks tidy, then one line turns yellow",
+      "wonder": "Line 14 lifts off the page, large, and the missing line is written under it",
+      "object": {
+        "what": "the printed audit report",
+        "is": "the HTML report of the run",
+        "known": "as a school report card",
+        "does": "one line of it lights",
+        "why": "it is what the tool really gives"
+      },
+      "rule": "Yellow is the fault",
+      "breaks": "A report is read, not acted",
+      "first": "The code alone, no colour",
+      "limit": "A page footnote: review prompt, not proof",
+      "medium": "page",
+      "odds": 0.4,
+      "materials": [
+        "paper",
+        "desk",
+        "lamp"
+      ]
+    },
+    {
+      "id": "deadline",
+      "source": "case",
+      "person": "a developer about to deploy a vault",
+      "needs": "to know only owners can take money out",
+      "without": "the vault is deployed and a stranger withdraws the deposits",
+      "cost": "the depositors money and the developer name",
+      "with": "the report names line 14 before deploy, one line is added and the second run finds nothing",
+      "sentence": "A developer who deploys tonight needs to know the vault pays only its owners, and one forgotten line stands in the way",
+      "maps": [
+        {
+          "picture": "the clock at 23:40",
+          "means": "deploy tonight"
+        },
+        {
+          "picture": "the vault code on the desk",
+          "means": "Vault.sol"
+        },
+        {
+          "picture": "a stranger request with another name",
+          "means": "withdraw with someone else as owner"
+        },
+        {
+          "picture": "the red finding",
+          "means": "4626-AUTH"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "the file is read on the desk"
+        },
+        {
+          "fact": "deployed",
+          "shown": "the address of a live vault is checked too"
+        },
+        {
+          "fact": "ci",
+          "shown": "the pull request is stopped"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the line is added"
+        },
+        {
+          "fact": "tests",
+          "shown": "property tests are written"
+        },
+        {
+          "fact": "kinds",
+          "shown": "the other two vault kinds"
+        }
+      ],
+      "turn": "Tests pass and the code looks done, then the report says anyone can withdraw anyone deposit",
+      "wonder": "The finished deploy button stays grey while line 14 glows, then one line is typed and it turns",
+      "object": {
+        "what": "a deploy checklist card with tick boxes",
+        "is": "the release of the vault",
+        "known": "any to-do list",
+        "does": "a ticked box unticks itself",
+        "why": "the one box nobody had"
+      },
+      "rule": "Red until the line is there",
+      "breaks": "It is not an audit",
+      "first": "A clock and a card",
+      "limit": "A box marked human audit stays open",
+      "medium": "page",
+      "odds": 0.3,
+      "materials": [
+        "card",
+        "desk",
+        "clock"
+      ]
+    },
+    {
+      "id": "saver",
+      "source": "case",
+      "person": "a saver with money in a vault",
+      "needs": "the deposit to stay theirs",
+      "without": "a stranger names the saver as owner and themselves as receiver",
+      "cost": "the saver loses all the savings put in the vault",
+      "with": "the report names line 14 before deploy, one line is added and the second run finds nothing",
+      "sentence": "A saver who trusts what is written needs their deposit to stay theirs, and a vault that never asks who is calling stands in the way",
+      "maps": [
+        {
+          "picture": "the deposit receipt with the saver name",
+          "means": "shares"
+        },
+        {
+          "picture": "a stranger writing that name on a slip",
+          "means": "owner parameter"
+        },
+        {
+          "picture": "the coins sliding to the stranger",
+          "means": "transfer to receiver"
+        },
+        {
+          "picture": "the lamp stopping at line 14",
+          "means": "the finding"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "the vault code is read before the saver arrives"
+        },
+        {
+          "fact": "deployed",
+          "shown": "a live vault is read from its address"
+        },
+        {
+          "fact": "ci",
+          "shown": "each change is read again"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the line is added"
+        },
+        {
+          "fact": "tests",
+          "shown": "tests replay the stranger"
+        },
+        {
+          "fact": "kinds",
+          "shown": "three kinds of vault"
+        }
+      ],
+      "turn": "The receipt says it is yours, and it is taken anyway",
+      "wonder": "The receipt empties while the saver holds it",
+      "object": {
+        "what": "a paper deposit receipt",
+        "is": "shares of the vault",
+        "known": "from a bank or a pawn shop",
+        "does": "its printed amount fades when the stranger is paid",
+        "why": "a receipt is trusted"
+      },
+      "rule": "The name on the paper must be the hand that takes",
+      "breaks": "The saver never runs the tool; the builder does",
+      "first": "A receipt held in light",
+      "limit": "No receipt is refunded after the fact",
+      "medium": "page",
+      "odds": 0.2,
+      "materials": [
+        "paper",
+        "wood",
+        "brass lamp"
+      ]
+    },
+    {
+      "id": "waits",
+      "source": "case",
+      "person": "a builder with a depositor on the phone",
+      "needs": "to hear whether their money is safe",
+      "without": "the builder says it is safe and it is not",
+      "cost": "the depositor loses savings and the builder loses their trust",
+      "with": "the report names line 14 before deploy, one line is added and the second run finds nothing",
+      "sentence": "A customer on the phone waits to hear whether the money is safe, and the builder cannot say until the code has been read for who may take it",
+      "maps": [
+        {
+          "picture": "the phone off the hook",
+          "means": "the depositor asking"
+        },
+        {
+          "picture": "the source on a screen",
+          "means": "vault"
+        },
+        {
+          "picture": "the finding card",
+          "means": "4626-AUTH"
+        },
+        {
+          "picture": "the fixed file",
+          "means": "No findings"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "the source on the screen is read while the phone is off the hook"
+        },
+        {
+          "fact": "deployed",
+          "shown": "the deployed address is typed onto the screen"
+        },
+        {
+          "fact": "ci",
+          "shown": "every new source is read before the phone rings"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the fixed file takes the missing line"
+        },
+        {
+          "fact": "tests",
+          "shown": "the phone rings with practice calls as tests"
+        },
+        {
+          "fact": "kinds",
+          "shown": "three kinds of finding card"
+        }
+      ],
+      "turn": "The builder is about to say yes on the phone, and then line 14 glows on the screen and the yes is swallowed",
+      "wonder": "The yes is swallowed back as the line glows",
+      "object": {
+        "what": "a black desk telephone with a coiled cord",
+        "is": "in this film, the depositor",
+        "known": "in old films",
+        "does": "its cord goes taut",
+        "why": "it is the person waiting"
+      },
+      "rule": "The cord slackens when the line is in",
+      "breaks": "Contracts have no phones",
+      "first": "A ringing phone",
+      "limit": "The builder cannot promise all",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "bakelite",
+        "paper",
+        "lamp"
+      ]
+    },
+    {
+      "id": "silent",
+      "source": "genre",
+      "sentence": "A silent film of a teller who never looks up, because both pay whoever pushes a slip through without asking who they are",
+      "maps": [
+        {
+          "picture": "the teller eyeshade",
+          "means": "withdraw"
+        },
+        {
+          "picture": "title card NOBODY ASKS",
+          "means": "the flaw"
+        },
+        {
+          "picture": "the villain slip",
+          "means": "the call"
+        },
+        {
+          "picture": "the raised eyes",
+          "means": "the added line"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "the teller eyeshade lifts as the slip is read"
+        },
+        {
+          "fact": "deployed",
+          "shown": "a teller already deployed at a bank is visited"
+        },
+        {
+          "fact": "ci",
+          "shown": "every new slip pushed by the villain is read again"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the title card writes the added line"
+        },
+        {
+          "fact": "tests",
+          "shown": "the villain slip is replayed as a test"
+        },
+        {
+          "fact": "kinds",
+          "shown": "three kinds of teller with the same eyeshade"
+        }
+      ],
+      "turn": "The teller is polite and quick and that is the fault",
+      "wonder": "The teller looks up, once, and the whole queue freezes",
+      "object": {
+        "what": "a flicker title card",
+        "is": "the finding text",
+        "known": "in this film, old films",
+        "does": "in this film, cuts in",
+        "why": "states it in plain words"
+      },
+      "rule": "Eyes down means paid",
+      "breaks": "Code has no eyes",
+      "first": "A teller window",
+      "limit": "A customer in mask not judged",
+      "medium": "page",
+      "odds": 0.09,
+      "materials": [
+        "card",
+        "wood",
+        "lamp"
+      ]
+    },
+    {
+      "id": "name",
+      "source": "name",
+      "sentence": "vaultlint is the lint roller over a vault, because both pay out only when the caller is asked whether they are the owner of the shares",
+      "maps": [
+        {
+          "picture": "roller",
+          "means": "reader"
+        },
+        {
+          "picture": "dark coat",
+          "means": "code"
+        },
+        {
+          "picture": "white fleck",
+          "means": "missing check"
+        },
+        {
+          "picture": "the sheet torn off",
+          "means": "report"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "roller passes"
+        },
+        {
+          "fact": "deployed",
+          "shown": "a worn coat from the street"
+        },
+        {
+          "fact": "ci",
+          "shown": "a roller by the door"
+        },
+        {
+          "fact": "fixes",
+          "shown": "the loose thread is sewn"
+        },
+        {
+          "fact": "tests",
+          "shown": "shown again: brush test"
+        },
+        {
+          "fact": "kinds",
+          "shown": "shown again: three coats"
+        }
+      ],
+      "turn": "The dark coat looks perfectly clean to everyone, and then the lamp shows one white fleck shaped like a missing line",
+      "wonder": "Under the light the single fleck is a key",
+      "object": {
+        "what": "a lint roller",
+        "is": "in this film, the tool",
+        "known": "every hallway",
+        "does": "in this film, picks up",
+        "why": "in this film, the name"
+      },
+      "rule": "What sticks is a finding",
+      "breaks": "The fault is absent, not stuck",
+      "first": "A dark coat",
+      "limit": "Some threads stay",
+      "medium": "page",
+      "odds": 0.25,
+      "materials": [
+        "cloth",
+        "plastic",
+        "lamp"
+      ]
+    },
+    {
+      "id": "codecut",
+      "source": "artefact",
+      "sentence": "The source file is a ticket strip that pays a stranger, because both pay out only when the caller is asked whether they are the owner of the shares",
+      "maps": [
+        {
+          "picture": "the printed strip of source lines",
+          "means": "Vault.sol"
+        },
+        {
+          "picture": "a gap between line 14 and 15",
+          "means": "the missing check"
+        },
+        {
+          "picture": "the coins at the end of the strip",
+          "means": "the deposit"
+        },
+        {
+          "picture": "the typed patch of paper",
+          "means": "the added line"
+        }
+      ],
+      "data": [
+        {
+          "fact": "loss",
+          "sets": "the amount written on the thing: $399K"
+        },
+        {
+          "fact": "backtest",
+          "sets": "22 of 28 pieces marked, 6 left blank"
+        }
+      ],
+      "carries": [
+        {
+          "fact": "reads",
+          "shown": "the printed strip is read line by line"
+        },
+        {
+          "fact": "deployed",
+          "shown": "a strip pulled from a deployed address is read"
+        },
+        {
+          "fact": "ci",
+          "shown": "each new strip is read before it joins"
+        },
+        {
+          "fact": "fixes",
+          "shown": "a typed patch of paper fills the gap"
+        },
+        {
+          "fact": "tests",
+          "shown": "coins are dropped on the strip as tests"
+        },
+        {
+          "fact": "kinds",
+          "shown": "three strips for three kinds of vault"
+        }
+      ],
+      "turn": "The strip of source looks complete and compiles, and then the coins run straight through it to a stranger",
+      "wonder": "The strip of code is pulled apart at the place where nothing is, coins fall through the gap, and a typed patch seals it",
+      "object": {
+        "what": "the source file printed on a long paper strip",
+        "is": "Vault.sol with its real lines 14 to 17",
+        "known": "from shop receipts and till rolls",
+        "does": "splits where a line is missing and is patched",
+        "why": "code is read line by line, like a strip"
+      },
+      "rule": "Yellow is the fault",
+      "breaks": "A report is read, not acted",
+      "first": "A long printed strip of source on a desk",
+      "limit": "A page footnote: review prompt, not proof",
+      "medium": "page",
+      "odds": 0.08,
+      "materials": [
+        "paper",
+        "desk",
+        "lamp"
+      ]
+    }
+  ],
+  "out": []
+}

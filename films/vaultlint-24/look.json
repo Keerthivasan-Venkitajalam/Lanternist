@@ -1,0 +1,68 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "page",
+  "colours": {
+    "counter": "#0c1c1a",
+    "slip": "#dfe9df",
+    "slipink": "#17241f",
+    "brass": "#b08d4a",
+    "red": "#e2533f",
+    "green": "#3fae72"
+  },
+  "ink": "#f2f4ee",
+  "quiet": "#b9cbc4",
+  "accent": "#e2533f",
+  "ground": "#0c1c1a",
+  "fonts": {
+    "head": "Rokkitt",
+    "body": "Atkinson Hyperlegible Next",
+    "code": "IBM Plex Mono"
+  },
+  "weights": {
+    "head": 700,
+    "body": 450
+  },
+  "light": {
+    "from": "lamp",
+    "key": {
+      "yaw": -38,
+      "pitch": 48,
+      "size": 0.3,
+      "power": 1.4,
+      "colour": "#fff0d6"
+    },
+    "sky": {
+      "power": 0.45
+    },
+    "exposure": 1
+  },
+  "room": {
+    "kind": "table",
+    "colour": "#0c1c1a",
+    "surface": "wood"
+  },
+  "materials": [
+    "perforated slip paper",
+    "dark counter wood",
+    "brass"
+  ],
+  "hero": "A bank withdrawal slip, about 20 by 11 cm, pale mint security paper with a perforated counterfoil on the left, slightly curled at the right corner and lying a few degrees askew; printed with the real lines of withdraw() and three filled blanks, with a brass lamp's light on it",
+  "rule": "What is taken is red, what is asked is green",
+  "instruments": [
+    "pluck",
+    "felt"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "dorian"
+  },
+  "way": {
+    "lens": "long",
+    "clock": "smooth",
+    "camera": "still",
+    "words": "fade",
+    "music": "answer",
+    "size": "real"
+  }
+}

@@ -1,0 +1,103 @@
+{"name":"start","ms":232,"error":false,"letters":5521,"first":"A new film, in <project>\\film\nThe person can follow it in a browser: <home>\\AppData"}
+{"name":"photograph","ms":3895,"error":false,"letters":523,"first":"Saved: film/assets/report.png (3300 x 2700), film/assets/finding@3x.png (2916 x 1550). Name them in \"pictures\" when you hand in the facts: kit.tablet(['report.p"}
+{"name":"photograph","ms":1775,"error":false,"letters":411,"first":"Saved: film/assets/fixed.png (3300 x 2100). Name them in \"pictures\" when you hand in the facts: kit.tablet(['fixed.png'], 1.6).\nOn the page now: nothing that ca"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":46,"error":true,"letters":1006,"first":"[error]\nNot yet. 5 things to change:\n✗ fixed: The quotation is too short to prove anything. → Quote the entire sentence or line\n✗ ci: The quotation is too short"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":41,"error":false,"letters":9025,"first":"Every quotation was found. 12 facts, 3 limits.\n· backtest: \"Run on robbed vaults with today's rules it catches 22 of 28; those rules learned from these cases\" s"}
+{"name":"submit","step":["concepts"],"ms":8,"error":true,"letters":1544,"first":"[error]\n✗ concepts.5.carries.5.shown: too short, it needs at least 12 letters. Say it so that a stranger understands it\n✗ concepts.5.object.does: too short, it "}
+{"name":"submit","step":["concepts"],"ms":15,"error":true,"letters":3838,"first":"[error]\nNot yet. 12 things to change:\n✗ concepts: Only 1 from \"artefact\". → At least 2 from each: object, trade, place, genre, artefact\n✗ lifeguard: reads, depl"}
+{"name":"submit","step":["concepts"],"ms":14,"error":false,"letters":23494,"first":"15 concepts go into the contest.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 3"}
+{"name":"submit","step":["results","pick"],"ms":16,"error":false,"letters":8188,"first":"Chosen by hand: The withdraw function is a bank withdrawal slip, because both pay out only when the caller is asked whether they are the owner of the shares\n\n\nT"}
+{"name":"submit","step":["aspect","fps","medium","colours"],"ms":13,"error":true,"letters":266,"first":"[error]\nNot yet. 2 things to change:\n✗ look: accent: 2.6 : 1 on the ground. → At least 3 : 1\n✗ look: ground: #1f4a46 is a painted wall, not a dark room. → Light"}
+{"name":"submit","step":["aspect","fps","medium","colours"],"ms":12,"error":false,"letters":17066,"first":"The look is written.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 6 of 10. The "}
+{"name":"guide","ms":2,"error":false,"letters":21957,"first":"# The kit\n\nOne unit is one metre. The floor is y = 0. x is right, y is up, z comes towards the camera.\n\n## World\nkit.add(thing, …)              put things in th"}
+{"name":"submit","step":["title","bpm","silent","scenes"],"ms":23,"error":true,"letters":1264,"first":"[error]\nNot yet. 5 things to change:\n✗ open: \"In April, one vault lost 399,000 dollars.\": 399000 is not in loss. → Name the fact whose quotation has this number"}
+{"name":"submit","step":["title","bpm","silent","scenes"],"ms":21,"error":false,"letters":8336,"first":"The script holds: seconds 95, scenes 9, words 162, wordsPerSecond 1.71, talking 50 %, medianSentence 7, longPauses 14.\nThe words to be read aloud are in film/vo"}
+{"name":"guide","ms":1,"error":false,"letters":2961,"first":"# Recipes. Each one runs. Take the idea, change the thing.\n\n## A stack that is as high as a number\nconst sheets = many(box(0.5, 0.008, 0.35, surface('paper'), 0"}
+{"name":"submit","ms":7629,"error":false,"letters":920,"first":"First the place from far and from near, without any words. The things, from left to right, row by row:\n1. hero: 50 parts, 3.05 m\n2. lamp: 4 parts, 1.68 m\n3. bul"}
+{"name":"submit","step":["seen"],"ms":2202,"error":false,"letters":920,"first":"First the place from far and from near, without any words. The things, from left to right, row by row:\n1. hero: 50 parts, 3.05 m\n2. lamp: 4 parts, 1.68 m\n3. bul"}
+{"name":"submit","step":["seen"],"ms":1157,"error":false,"letters":7346,"first":"First the place from far and from near, without any words. The things, from left to right, row by row:\n1. hero: 50 parts, 3.05 m\n2. lamp: 4 parts, 1.68 m\n3. bul"}
+{"name":"submit","step":["scenes"],"ms":22348,"error":false,"letters":5140,"first":"NOT YET. ## open\nTake 1 of \"open\", at 0.1 s, 1.6 s, 3.0 s, 4.5 s, 5.9 s, 7.4 s. Nothing measurable is wrong.\n\nIt should show: A blank withdrawal slip lies on a "}
+{"name":"submit","step":["scenes"],"ms":17910,"error":false,"letters":4093,"first":"NOT YET. ## open\nTake 2 of \"open\", at 0.1 s, 1.6 s, 3.0 s, 4.5 s, 5.9 s, 7.4 s. Nothing measurable is wrong.\n\nIt should show: A blank withdrawal slip lies on a "}
+{"name":"submit","step":["scenes"],"ms":16801,"error":false,"letters":1949,"first":"## tear\nTake 3 of \"tear\", at 0.1 s, 2.8 s, 5.5 s, 8.2 s, 10.9 s, 13.6 s. Nothing measurable is wrong.\n\nIt should show: The slip with the real lines of withdraw "}
+{"name":"submit","step":["scenes"],"ms":21722,"error":false,"letters":8285,"first":"NOT YET. ## report\nTake 1 of \"report\", at 0.1 s, 1.8 s, 3.5 s, 5.2 s, 6.9 s, 8.6 s. Measured:\n· report at 5.2 s: It is flat: nothing is really dark or really li"}
+{"name":"photograph","ms":3353,"error":false,"letters":529,"first":"Saved: film/assets/report-near.png (1920 x 1320), film/assets/finding-near@4x.png (2791 x 2185). They are in the pictures of the film now: kit.tablet(['report-n"}
+{"name":"photograph","ms":1955,"error":false,"letters":412,"first":"Saved: film/assets/fixed-near.png (1920 x 1320). They are in the pictures of the film now: kit.tablet(['fixed-near.png'], 1.6).\nOn the page now: nothing that ca"}
+{"name":"submit","step":["scenes"],"ms":22850,"error":false,"letters":8033,"first":"NOT YET. ## tear\nNOT KEPT YET: the file has changed, so these pictures are new. Look at them now, then say what they show.\nTake 4 of \"tear\", at 0.1 s, 2.8 s, 5."}
+{"name":"submit","step":["scenes"],"ms":18889,"error":false,"letters":5591,"first":"NOT YET. ## name\nNOT KEPT YET: the file has changed, so these pictures are new. Look at them now, then say what they show.\nTake 3 of \"name\", at 0.1 s, 1.1 s, 2."}
+{"name":"photograph","ms":2337,"error":false,"letters":475,"first":"Saved: film/assets/issue@5x.png (2600 x 185). They are in the pictures of the film now: kit.tablet(['issue@5x.png'], 1.6).\nOn the page now: input \"1critical\", i"}
+{"name":"photograph","ms":2075,"error":false,"letters":386,"first":"NOT YET. It stopped at \"clean\": Nothing on the page is called \"header\". The last picture shows where.\nOn the page now: nothing that can be used\n\nPicture: C:\\Use"}
+{"name":"photograph","ms":2205,"error":false,"letters":475,"first":"Saved: film/assets/issue@5x.png (2840 x 264). They are in the pictures of the film now: kit.tablet(['issue@5x.png'], 1.6).\nOn the page now: input \"1critical\", i"}
+{"name":"photograph","ms":2106,"error":false,"letters":407,"first":"Saved: film/assets/clean@5x.png (2840 x 264). They are in the pictures of the film now: kit.tablet(['clean@5x.png'], 1.6).\nOn the page now: nothing that can be "}
+{"name":"submit","step":["scenes"],"ms":18631,"error":false,"letters":6703,"first":"NOT YET. ## report\nTake 4 of \"report\", at 0.1 s, 1.8 s, 3.5 s, 5.2 s, 6.9 s, 8.6 s. Measured:\n· report at 5.2 s: 48 % of it is full of small detail, most of it "}
+{"name":"submit","step":["scenes"],"ms":18252,"error":false,"letters":5496,"first":"NOT YET. ## report\nTake 5 of \"report\", at 0.1 s, 1.8 s, 3.5 s, 5.2 s, 6.9 s, 8.6 s. Measured:\n· report at 5.2 s: 48 % of it is full of small detail, most of it "}
+{"name":"submit","step":["scenes"],"ms":18903,"error":false,"letters":4881,"first":"NOT YET. ## report\nTake 6 of \"report\", at 0.1 s, 1.8 s, 3.5 s, 5.2 s, 6.9 s, 8.6 s. Measured:\n· report at 5.2 s: 50 % of it is full of small detail, most of it "}
+{"name":"submit","step":["scenes"],"ms":18420,"error":false,"letters":1220,"first":"## name\n\"name\" is kept.\n\n## whole\n\"whole\" is kept.\n\n## trust\n\"trust\" is kept.\n\n## return\n\"return\" is kept.\n\nStill open: report, fix. Hand in what you changed to"}
+{"name":"submit","step":["seen","because"],"ms":3622,"error":false,"letters":3878,"first":"\"report\" is kept.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One sce"}
+{"name":"submit","step":["seen","because"],"ms":5254,"error":false,"letters":1894,"first":"\"fix\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Ste"}
+{"name":"submit","step":["score","voice"],"ms":2608,"error":true,"letters":417,"first":"[error]\nThe voice is the voice of this computer, for timing only. 22 phrases, the last ends at 90.5 s of 95.0 s.\nNot yet. 1 thing to change:\n✗ open: \"Its code n"}
+{"name":"submit","step":["score","voice"],"ms":16729,"error":false,"letters":971,"first":"The voice is the voice of this computer, for timing only. 22 phrases, the last ends at 90.5 s of 95.0 s.\nThe mix: -15.1 LUFS, peak -1.6 dB, in film/build/sound."}
+{"name":"status","ms":30520,"error":false,"letters":48,"first":"filming name, 22 %, about 104 s left. Ask again."}
+{"name":"status","ms":30545,"error":false,"letters":50,"first":"filming report, 39 %, about 103 s left. Ask again."}
+{"name":"status","ms":30640,"error":false,"letters":47,"first":"filming fix, 45 %, about 117 s left. Ask again."}
+{"name":"status","ms":30599,"error":false,"letters":49,"first":"filming whole, 56 %, about 104 s left. Ask again."}
+{"name":"status","ms":30573,"error":false,"letters":48,"first":"filming trust, 69 %, about 72 s left. Ask again."}
+{"name":"status","ms":30644,"error":false,"letters":48,"first":"filming trust, 72 %, about 74 s left. Ask again."}
+{"name":"status","ms":30567,"error":false,"letters":49,"first":"filming return, 84 %, about 44 s left. Ask again."}
+{"name":"status","ms":30748,"error":false,"letters":49,"first":"filming return, 89 %, about 32 s left. Ask again."}
+{"name":"status","ms":31982,"error":false,"letters":2917,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 34 %, calm 47 %, 2 families of colour, longe"}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":22,"error":true,"letters":304,"first":"[error]\nSomething untrue must go before anything else: The CI slip says v1.5.0 while the report on the same film was made by 1.4.0\nCorrect it in the script, the"}
+{"name":"submit","step":["scenes"],"ms":18,"error":true,"letters":1688,"first":"[error]\n✗ does: Invalid input: expected string, received undefined\n✗ does_not: Invalid input: expected string, received undefined\n✗ remember: Invalid input: exp"}
+{"name":"render","ms":1905,"error":false,"letters":223,"first":"Filming began, 95 s of film.There are only 0.7 GB free on this disk. The draft fits; the final film will need about 0.7 GB. Tell the person now.\n Ask status. A "}
+{"name":"status","ms":30586,"error":false,"letters":47,"first":"filming ask, 18 %, about 151 s left. Ask again."}
+{"name":"status","ms":30697,"error":false,"letters":48,"first":"filming name, 22 %, about 217 s left. Ask again."}
+{"name":"status","ms":30600,"error":false,"letters":50,"first":"filming report, 42 %, about 136 s left. Ask again."}
+{"name":"status","ms":30603,"error":false,"letters":47,"first":"filming fix, 48 %, about 140 s left. Ask again."}
+{"name":"status","ms":30671,"error":false,"letters":49,"first":"filming whole, 55 %, about 133 s left. Ask again."}
+{"name":"status","ms":30650,"error":false,"letters":49,"first":"filming whole, 63 %, about 121 s left. Ask again."}
+{"name":"status","ms":30630,"error":false,"letters":48,"first":"filming trust, 72 %, about 90 s left. Ask again."}
+{"name":"status","ms":30649,"error":false,"letters":48,"first":"filming trust, 78 %, about 73 s left. Ask again."}
+{"name":"status","ms":30587,"error":false,"letters":49,"first":"filming return, 86 %, about 46 s left. Ask again."}
+{"name":"status","ms":15927132,"error":true,"letters":84,"first":"[error]\nFilming stopped without a word. Call render again: finished scenes are kept."}
+{"name":"status","ms":5,"error":true,"letters":84,"first":"[error]\nFilming stopped without a word. Call render again: finished scenes are kept."}
+{"name":"status","ms":2,"error":true,"letters":213,"first":"[error]\nFilming stopped: A photograph of the page took longer than 30 seconds. Is there a loop that never ends, or a hundred thousand things? If not, this compu"}
+{"name":"render","ms":1858,"error":false,"letters":223,"first":"Filming began, 95 s of film.There are only 0.6 GB free on this disk. The draft fits; the final film will need about 0.7 GB. Tell the person now.\n Ask status. A "}
+{"name":"status","ms":28488,"error":false,"letters":2917,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 34 %, calm 49 %, 2 families of colour, longe"}
+{"name":"submit","step":["scenes"],"ms":38,"error":true,"letters":525,"first":"[error]\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 10 of 10. The draft\n\nCall `"}
+{"name":"render","ms":2091,"error":false,"letters":223,"first":"Filming began, 95 s of film.There are only 0.5 GB free on this disk. The draft fits; the final film will need about 0.7 GB. Tell the person now.\n Ask status. A "}
+{"name":"status","ms":30463,"error":false,"letters":49,"first":"filming return, 73 %, about 10 s left. Ask again."}
+{"name":"status","ms":18650,"error":false,"letters":2917,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 34 %, calm 47 %, 2 families of colour, longe"}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":35,"error":false,"letters":3986,"first":"Three scenes go back to the bench. \"good_enough\" does not count in the first review: its three weakest scenes are always made better once.\n\n\nThe person asked fo"}
+{"name":"submit","step":["scenes"],"ms":13950,"error":false,"letters":3680,"first":"NOT YET. ## ask\nTake 1 of \"ask\", at 0.1 s, 2.3 s, 4.5 s, 6.7 s, 8.9 s, 11.1 s. Measured:\n✗ ask, \"Priya writes a vault, and Sam saves in it.\": At 2.3 s these wor"}
+{"name":"submit","step":["scenes"],"ms":9225,"error":false,"letters":3060,"first":"## ask\nTake 2 of \"ask\", at 0.1 s, 2.3 s, 4.5 s, 6.7 s, 8.9 s, 11.1 s. Nothing measurable is wrong.\n\nIt should show: The same slip, seen from above; its blanks f"}
+{"name":"submit","step":["scenes"],"ms":11312,"error":false,"letters":2713,"first":"NOT YET. ## ask\n\"ask\" is kept.\n\n## name\n\"name\" is kept.\n\n## trust\n\"trust\" is kept.\n\n## fix\nTake 7 of \"fix\", at 0.1 s, 2.3 s, 4.5 s, 6.7 s, 8.9 s, 11.1 s. Measur"}
+{"name":"submit","step":["seen","because"],"ms":2690,"error":false,"letters":4275,"first":"\"fix\" is kept.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 8 of 10. One scene "}
+{"name":"submit","step":["scenes"],"ms":3286,"error":false,"letters":1164,"first":"## whole\nTake 6 of \"whole\", at 0.1 s, 3.1 s, 6.0 s, 9.0 s, 11.9 s, 14.9 s. Nothing measurable is wrong.\n\nIt should show: Out of the slip come more slips of the "}
+{"name":"submit","step":["seen"],"ms":4859,"error":false,"letters":1120,"first":"\"whole\" is kept. All scenes are done.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# S"}
+{"name":"status","ms":30397,"error":false,"letters":48,"first":"filming trust, 64 %, about 18 s left. Ask again."}
+{"name":"status","ms":28356,"error":false,"letters":3069,"first":"The draft: <project>\\film\\build\\draft.mp4\nBusy 34 %, calm 46 %, 2 families of colour, longe"}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":66,"error":false,"letters":1005,"first":"This is the film. The weak places that are left will stand in film/WHY.md.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film ab"}
+{"name":"status","ms":30487,"error":false,"letters":46,"first":"filming ask, 7 %, about 431 s left. Ask again."}
+{"name":"status","ms":30459,"error":false,"letters":47,"first":"filming ask, 14 %, about 389 s left. Ask again."}
+{"name":"status","ms":30398,"error":false,"letters":48,"first":"filming name, 21 %, about 368 s left. Ask again."}
+{"name":"status","ms":30419,"error":false,"letters":48,"first":"filming tear, 27 %, about 343 s left. Ask again."}
+{"name":"status","ms":30416,"error":false,"letters":48,"first":"filming tear, 32 %, about 330 s left. Ask again."}
+{"name":"status","ms":30523,"error":false,"letters":50,"first":"filming report, 36 %, about 333 s left. Ask again."}
+{"name":"status","ms":30469,"error":false,"letters":50,"first":"filming report, 41 %, about 324 s left. Ask again."}
+{"name":"status","ms":30496,"error":false,"letters":47,"first":"filming fix, 44 %, about 317 s left. Ask again."}
+{"name":"status","ms":30533,"error":false,"letters":47,"first":"filming fix, 48 %, about 300 s left. Ask again."}
+{"name":"status","ms":30506,"error":false,"letters":47,"first":"filming fix, 53 %, about 282 s left. Ask again."}
+{"name":"status","ms":30497,"error":false,"letters":49,"first":"filming whole, 57 %, about 263 s left. Ask again."}
+{"name":"status","ms":30522,"error":false,"letters":49,"first":"filming whole, 61 %, about 245 s left. Ask again."}
+{"name":"status","ms":30599,"error":false,"letters":49,"first":"filming whole, 65 %, about 224 s left. Ask again."}
+{"name":"status","ms":30615,"error":false,"letters":49,"first":"filming whole, 69 %, about 198 s left. Ask again."}
+{"name":"status","ms":30481,"error":false,"letters":49,"first":"filming trust, 72 %, about 179 s left. Ask again."}
+{"name":"status","ms":30499,"error":false,"letters":49,"first":"filming trust, 76 %, about 155 s left. Ask again."}
+{"name":"status","ms":30510,"error":false,"letters":49,"first":"filming trust, 78 %, about 142 s left. Ask again."}
+{"name":"status","ms":30545,"error":false,"letters":49,"first":"filming trust, 80 %, about 132 s left. Ask again."}
+{"name":"status","ms":30519,"error":false,"letters":50,"first":"filming return, 84 %, about 108 s left. Ask again."}
+{"name":"status","ms":30486,"error":false,"letters":49,"first":"filming return, 88 %, about 82 s left. Ask again."}
+{"name":"status","ms":31347,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":31411,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30854,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":30547,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":15152,"error":false,"letters":2020,"first":"Finished:\n<project>\\film\\out\\vaultlint-fhe.mp4\n<home>\\AppData\\Local\\Temp\\claude\\s\\0"}

@@ -1,0 +1,7 @@
+$ node dist/cli.mjs audit film/research/case/Vault.sol
+CRITICAL 4626-AUTH
+         film/research/case/Vault.sol:14  Vault.withdraw
+         withdraw() takes the shares of "owner" without checking that msg.sender is owner or has an allowance from them. Anyone can withdraw anyone's deposit to themselves.
+
+1 findings (1 critical, 0 high, 0 medium, 0 low)
+exit 1

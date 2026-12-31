@@ -1,0 +1,497 @@
+{
+ "title": "Ask who is calling",
+ "bpm": 96,
+ "silent": "A vault lost $399K. A slip lets anyone name someone else, and it is paid. vaultlint reads the code, the missing check tears open, the report names it, one line fixes it. It also covers deployed vaults, CI, patches and tests. It catches 22 of 28 known robberies it learned from.",
+ "scenes": [
+  {
+   "id": "open",
+   "beats": 12,
+   "job": "open",
+   "sees": "A blank withdrawal slip lies on a dark counter under a brass lamp, seen from fairly near, the words standing left",
+   "changes": "The camera comes slowly nearer",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "In April, one vault lost $399K.",
+     "fact": [
+      "loss"
+     ]
+    },
+    {
+     "at": 5.0,
+     "text": "Its code never asked who was calling.",
+     "fact": [
+      "cause"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "$399K",
+     "from": 0.3,
+     "to": 7.4,
+     "at": "left",
+     "role": "display"
+    },
+    {
+     "text": "lost, April 2026",
+     "from": 1.2,
+     "to": 7.4,
+     "at": "bottom-left",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "sound": "paper",
+     "loud": 0.8
+    }
+   ]
+  },
+  {
+   "id": "ask",
+   "beats": 18,
+   "link": "but in her own case the slip asks nothing",
+   "job": "break",
+   "sees": "The same slip, seen from above; its blanks fill in: pay to a stranger, from the account of Sam; a red PAID stamp comes down",
+   "changes": "The blanks fill and the stamp falls",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "Priya writes a vault, and Sam saves in it."
+    },
+    {
+     "at": 3.5,
+     "text": "A stranger fills in a slip: pay me, from Sam."
+    },
+    {
+     "at": 7.4,
+     "text": "It never asks, and the money is gone.",
+     "fact": [
+      "cause"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "Anyone can name anyone",
+     "from": 3.5,
+     "to": 11,
+     "at": "top-left",
+     "role": "title"
+    },
+    {
+     "text": "Priya and Sam are made up",
+     "from": 0.5,
+     "to": 11,
+     "at": "bottom-left",
+     "role": "small"
+    }
+   ],
+   "cues": [
+    {
+     "at": 4.2,
+     "sound": "scratch",
+     "loud": 0.6
+    },
+    {
+     "at": 5.6,
+     "sound": "scratch",
+     "loud": 0.6
+    },
+    {
+     "at": 8.2,
+     "sound": "stamp",
+     "loud": 1
+    },
+    {
+     "at": 9.2,
+     "sound": "coin",
+     "loud": 0.8
+    }
+   ]
+  },
+  {
+   "id": "name",
+   "beats": 8,
+   "link": "so Priya runs vaultlint",
+   "job": "name",
+   "sees": "The slip with its PAID stamp at rest under the lamp; a brass lamp head moves over it",
+   "changes": "The lamp comes to the top of the slip",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "vaultlint reads the code before anyone else.",
+     "fact": [
+      "reads"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "vaultlint",
+     "from": 0.3,
+     "to": 4.8,
+     "at": "left",
+     "role": "display"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "sound": "switch",
+     "loud": 0.7
+    }
+   ]
+  },
+  {
+   "id": "tear",
+   "beats": 22,
+   "link": "so the lamp goes down the slip",
+   "job": "turn",
+   "sees": "The slip with the real lines of withdraw printed on it; a band of lamp light goes down it line by line, the paper splits open where the check should be and a red gap glows",
+   "changes": "The paper splits at line 15 and the gap glows red",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "It reads the function line by line.",
+     "fact": [
+      "reads"
+     ]
+    },
+    {
+     "at": 8.6,
+     "text": "Anyone can withdraw anyone's deposit.",
+     "fact": [
+      "finding",
+      "reads"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "The check that is missing",
+     "from": 5,
+     "to": 13.4,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 2.6,
+     "sound": "tick",
+     "loud": 0.6
+    },
+    {
+     "at": 3.4,
+     "sound": "tick",
+     "loud": 0.6
+    },
+    {
+     "at": 4.6,
+     "sound": "page",
+     "loud": 1
+    },
+    {
+     "at": 5,
+     "sound": "thud",
+     "loud": 0.8
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "report",
+   "beats": 14,
+   "link": "so the report names the line",
+   "job": "proof",
+   "sees": "A tablet lies beside the slip with the real report on it; the camera goes close to the screen and then the finding alone fills the picture",
+   "changes": "The camera goes from the tablet into the one finding",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "This is its real report on that code.",
+     "fact": [
+      "reads"
+     ]
+    },
+    {
+     "at": 4.2,
+     "text": "One critical finding, on the withdraw line.",
+     "fact": [
+      "finding",
+      "reads"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "The real report",
+     "from": 0.3,
+     "to": 4,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.2,
+     "sound": "switch",
+     "loud": 0.6
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "fix",
+   "beats": 18,
+   "link": "so one line goes in",
+   "job": "proof",
+   "sees": "The slip with the gap; a typed paper strip with the added line slides into the gap, the gap closes, the red stamp turns into a green one, then the tablet shows the empty report",
+   "changes": "The typed strip slides in and the red turns green",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "So Priya adds one line that asks."
+    },
+    {
+     "at": 3.8,
+     "text": "It runs again and finds nothing.",
+     "fact": [
+      "fixed",
+      "reads"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "One line asks first",
+     "from": 0.3,
+     "to": 3.6,
+     "at": "top-left",
+     "role": "title"
+    },
+    {
+     "text": "No findings",
+     "from": 6.8,
+     "to": 11,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1.6,
+     "sound": "clack",
+     "loud": 1
+    },
+    {
+     "at": 2.3,
+     "sound": "chime",
+     "loud": 0.7
+    },
+    {
+     "at": 6.6,
+     "sound": "switch",
+     "loud": 0.6
+    }
+   ],
+   "proof": true
+  },
+  {
+   "id": "whole",
+   "beats": 24,
+   "link": "so the same reading reaches further",
+   "job": "whole",
+   "sees": "Out of the slip come more slips of the same paper, one after another, each with its name and real lines: a deployed address, a GitHub action, a patch, a property test, three vault standards",
+   "changes": "Slips slide out one by one and lie in a row",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "It also checks vaults that are already deployed.",
+     "fact": [
+      "deployed"
+     ]
+    },
+    {
+     "at": 3.7,
+     "text": "It runs as a GitHub action on every change.",
+     "fact": [
+      "ci"
+     ]
+    },
+    {
+     "at": 7.1,
+     "text": "Some findings come with a patch.",
+     "fact": [
+      "fixes"
+     ]
+    },
+    {
+     "at": 9.8,
+     "text": "And it writes property tests for your vault.",
+     "fact": [
+      "tests"
+     ]
+    },
+    {
+     "at": 12.2,
+     "text": "Encrypted and delayed vaults too.",
+     "fact": [
+      "kinds"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "The same lamp, everywhere",
+     "from": 0.3,
+     "to": 13.4,
+     "at": "top-left",
+     "role": "title"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.5,
+     "sound": "paper",
+     "loud": 0.6
+    },
+    {
+     "at": 3.7,
+     "sound": "paper",
+     "loud": 0.6
+    },
+    {
+     "at": 7.1,
+     "sound": "paper",
+     "loud": 0.6
+    },
+    {
+     "at": 9.8,
+     "sound": "paper",
+     "loud": 0.6
+    }
+   ]
+  },
+  {
+   "id": "trust",
+   "beats": 20,
+   "link": "but how far can Priya trust it",
+   "job": "proof",
+   "sees": "Twenty eight small slip stubs lie in rows on the counter; a green stamp comes down on twenty two of them and six stay blank",
+   "changes": "The stubs are stamped one after another",
+   "says": [
+    {
+     "at": 0.3,
+     "text": "On robbed vaults it knows, it catches 22 of 28.",
+     "fact": [
+      "backtest"
+     ]
+    },
+    {
+     "at": 5.2,
+     "text": "On ones it had never seen: two of nineteen.",
+     "fact": [
+      "unseen"
+     ]
+    },
+    {
+     "at": 9.2,
+     "text": "So read it as a warning, not a proof.",
+     "fact": [
+      "heur"
+     ]
+    }
+   ],
+   "words": [
+    {
+     "text": "22 of 28",
+     "from": 1,
+     "to": 7,
+     "at": "top-left",
+     "role": "display"
+    },
+    {
+     "text": "its rules learned from these cases",
+     "from": 1.6,
+     "to": 7.6,
+     "at": "bottom-left",
+     "role": "line"
+    }
+   ],
+   "cues": [
+    {
+     "at": 1,
+     "sound": "stamp",
+     "loud": 0.6
+    },
+    {
+     "at": 1.6,
+     "sound": "stamp",
+     "loud": 0.6
+    },
+    {
+     "at": 2.2,
+     "sound": "stamp",
+     "loud": 0.6
+    },
+    {
+     "at": 2.8,
+     "sound": "stamp",
+     "loud": 0.6
+    }
+   ]
+  },
+  {
+   "id": "return",
+   "beats": 16,
+   "link": "so the slip is safe again",
+   "job": "return",
+   "sees": "The first slip at rest, now with the typed line and a green stamp, on the right; on the left the shield mark, the name, one line and the address",
+   "changes": "The name and the address come one after another",
+   "says": [
+    {
+     "at": 0.6,
+     "text": "Priya ships, and Sam keeps the money."
+    },
+    {
+     "at": 4.4,
+     "text": "Ask who is calling."
+    }
+   ],
+   "words": [
+    {
+     "text": "vaultlint",
+     "from": 0.6,
+     "to": 10,
+     "at": "left",
+     "role": "display"
+    },
+    {
+     "text": "Reads your vault before a stranger does",
+     "from": 2,
+     "to": 10,
+     "at": "left",
+     "role": "line"
+    },
+    {
+     "text": "npmjs.com/package/vaultlint-fhe",
+     "from": 3.4,
+     "to": 10,
+     "at": "bottom-left",
+     "role": "code"
+    }
+   ],
+   "cues": [
+    {
+     "at": 0.6,
+     "sound": "chime",
+     "loud": 0.6
+    }
+   ]
+  }
+ ]
+}

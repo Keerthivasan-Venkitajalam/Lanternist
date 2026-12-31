@@ -1,0 +1,100 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="generator" content="vaultlint 1.4.0">
+<title>vaultlint report · no findings</title>
+<style>
+:root{--bg:#fbfbfd;--card:#fff;--fg:#1d1d1f;--muted:#6e6e73;--faint:#aeaeb2;--hair:rgba(0,0,0,.08);--fill:rgba(118,118,128,.1);
+--critical:#d70015;--high:#e0570b;--medium:#b07800;--low:#0071e3;--ok:#1d8a3a;
+--code:#f5f5f7;--hit:rgba(255,204,0,.18);--hitbar:#ffb000;--k:#ad3da4;--t:#3a7d8c;--s:#c41a16;--n:#1c00cf;--c:#6c7986;--f:#0b5cad;
+--shadow:0 1px 2px rgba(0,0,0,.04),0 8px 28px rgba(0,0,0,.06);color-scheme:light dark}
+@media (prefers-color-scheme:dark){:root{--bg:#000;--card:#1c1c1e;--fg:#f5f5f7;--muted:#98989d;--faint:#636366;--hair:rgba(255,255,255,.1);--fill:rgba(118,118,128,.24);
+--critical:#ff453a;--high:#ff9f0a;--medium:#ffd60a;--low:#0a84ff;--ok:#30d158;--code:#0e0e10;--hit:rgba(255,214,10,.12);--hitbar:#ffd60a;
+--k:#ff7ab2;--t:#acf2e4;--s:#ff8170;--n:#d9c97c;--c:#7f8c98;--f:#6bdfff;--shadow:none}}
+*{box-sizing:border-box}html{-webkit-font-smoothing:antialiased}
+body{margin:0;background:var(--bg);color:var(--fg);font:16px/1.5 -apple-system,BlinkMacSystemFont,"SF Pro Text","Inter","Segoe UI Variable Text","Segoe UI",system-ui,sans-serif;letter-spacing:-.01em}
+main{max-width:920px;margin:0 auto;padding:72px 24px 96px}
+.brand{display:flex;align-items:center;gap:10px;color:var(--muted);font-size:14px;font-weight:600;margin:0 0 28px}
+.brand svg{flex:none}
+h1{font:700 48px/1.08 -apple-system,BlinkMacSystemFont,"SF Pro Display","Inter","Segoe UI Variable Display","Segoe UI",system-ui,sans-serif;letter-spacing:-.035em;margin:0}
+.lede{font-size:19px;line-height:1.42;color:var(--muted);max-width:640px;margin:14px 0 0}
+.meta{display:flex;flex-wrap:wrap;gap:6px 18px;margin:22px 0 0;padding:0;list-style:none;color:var(--muted);font-size:13px}
+.meta b{color:var(--fg);font-weight:600}
+.bar{display:flex;gap:3px;height:8px;margin:36px 0 14px;border-radius:99px;overflow:hidden}
+.bar span{border-radius:2px}.bar .critical{background:var(--critical)}.bar .high{background:var(--high)}.bar .medium{background:var(--medium)}.bar .low{background:var(--low)}
+.tiles{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin:14px 0 0}
+.tile{position:relative;background:var(--card);border-radius:16px;padding:16px 18px;box-shadow:var(--shadow);cursor:pointer;transition:opacity .2s,transform .2s}
+.tile input{position:absolute;opacity:0;inset:0;margin:0;cursor:pointer}
+.tile b{display:block;font-size:34px;line-height:1;letter-spacing:-.03em;font-variant-numeric:tabular-nums}
+.tile span{display:block;margin-top:6px;font-size:13px;color:var(--muted);text-transform:capitalize}
+.tile.critical b{color:var(--critical)}.tile.high b{color:var(--high)}.tile.medium b{color:var(--medium)}.tile.low b{color:var(--low)}
+.tile.zero{cursor:default}.tile.zero b{color:var(--faint)}
+.tile:has(input:not(:checked)){opacity:.4}
+.tile:has(input:focus-visible){outline:3px solid color-mix(in srgb,var(--low) 45%,transparent)}
+h2{font-size:28px;letter-spacing:-.025em;margin:72px 0 18px}
+.finding{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:22px 24px 18px;margin:0 0 16px;scroll-margin-top:24px}
+.finding:target{box-shadow:0 0 0 2px var(--low),var(--shadow)}
+.finding header{display:flex;align-items:center;gap:10px}
+.pill{display:inline-block;font:600 11px/1 -apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;text-transform:uppercase;letter-spacing:.06em;padding:5px 9px;border-radius:99px;color:#fff}
+.pill.critical{background:var(--critical)}.pill.high{background:var(--high)}.pill.medium{background:var(--medium)}.pill.low{background:var(--low)}
+@media (prefers-color-scheme:dark){.pill.medium,.pill.high{color:#000}}
+.rule{font:600 13px ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;letter-spacing:0;color:var(--muted)}
+.anchor{margin-left:auto;color:var(--faint);text-decoration:none;font-size:13px}.anchor:hover{color:var(--low)}
+.finding h3{font-size:21px;letter-spacing:-.02em;margin:12px 0 4px}
+.loc{margin:0;color:var(--muted);font-size:14px}.loc .file{font-family:ui-monospace,"SF Mono","JetBrains Mono",Menlo,Consolas,monospace;font-size:13px;color:var(--fg)}.sep{margin:0 8px;color:var(--faint)}
+.msg{margin:12px 0 0}
+.code{margin:16px -24px 0;padding:12px 0;background:var(--code);font:13px/1.65 ui-monospace,"SF Mono","JetBrains Mono","Cascadia Code",Menlo,Consolas,monospace;overflow-x:auto;letter-spacing:0}
+.ln{display:flex;min-width:max-content;padding-right:24px}
+.ln .no{flex:none;width:56px;padding-right:16px;text-align:right;color:var(--faint);user-select:none}
+.ln code{font:inherit;white-space:pre}
+.ln.hit{background:var(--hit);box-shadow:inset 3px 0 0 var(--hitbar)}.ln.hit .no{color:var(--fg)}
+.fix{margin-top:18px}.fixhead{margin:0 0 10px;font-size:14px;color:var(--muted)}.fixhead code{font-size:12.5px;color:var(--fg)}
+.badge{display:inline-block;margin-right:8px;padding:3px 8px;border-radius:99px;font-size:11px;font-weight:600;letter-spacing:.04em;text-transform:uppercase;color:#fff;background:var(--ok)}
+@media (prefers-color-scheme:dark){.badge{color:#000}}
+.diff{margin-top:0}.diff .mk{flex:none;width:18px;color:var(--faint);user-select:none}
+.diff .add{background:color-mix(in srgb,var(--ok) 13%,transparent)}.diff .add .mk{color:var(--ok)}
+.diff .del{background:color-mix(in srgb,var(--critical) 11%,transparent)}.diff .del .mk{color:var(--critical)}
+.diff .del code{text-decoration:line-through;text-decoration-color:color-mix(in srgb,var(--critical) 55%,transparent)}
+.diff .gap{height:10px}
+.k{color:var(--k)}.t{color:var(--t)}.s{color:var(--s)}.n{color:var(--n)}.c{color:var(--c);font-style:italic}.f{color:var(--f);font-weight:600}
+details{margin-top:14px;font-size:15px}
+summary{cursor:pointer;color:var(--low);font-weight:500;list-style:none}summary::-webkit-details-marker{display:none}
+summary::before{content:"";display:inline-block;width:6px;height:6px;margin:0 10px 2px 2px;border-right:1.6px solid currentColor;border-bottom:1.6px solid currentColor;transform:rotate(-45deg);transition:transform .2s}
+details[open] summary::before{transform:rotate(45deg)}
+details p{margin:10px 0 0;color:var(--muted);line-height:1.55}
+.empty{background:var(--card);border-radius:18px;box-shadow:var(--shadow);padding:40px;text-align:center;color:var(--muted)}
+.rules{list-style:none;margin:0;padding:0;background:var(--card);border-radius:18px;box-shadow:var(--shadow);overflow:hidden}
+.rules li{display:grid;grid-template-columns:18px 190px 1fr auto 78px;align-items:center;gap:12px;padding:12px 20px;font-size:14px}
+.rules li+li{border-top:.5px solid var(--hair)}
+.rules .mark{color:var(--ok);font-size:13px;text-align:center}.rules .hit .mark{color:var(--critical);font-size:10px}
+.rules .title{color:var(--muted)}.rules .hit .title{color:var(--fg)}
+.rules .count{color:var(--muted);font-size:13px;font-variant-numeric:tabular-nums}.rules .hit .count{color:var(--fg);font-weight:600}
+.rules .pill{justify-self:end;font-size:10px;padding:4px 7px;opacity:.85}
+footer{margin-top:64px;padding-top:18px;border-top:.5px solid var(--hair);color:var(--muted);font-size:13px}
+@media (max-width:720px){h1{font-size:34px}.tiles{grid-template-columns:repeat(2,1fr)}.rules li{grid-template-columns:18px 1fr auto}.rules .title,.rules li>.pill{display:none}}
+@media print{body{background:#fff}.finding,.tile,.rules{box-shadow:none;border:1px solid #ddd;break-inside:avoid}.tile input{display:none}details{display:block}details>*{display:block}.anchor{display:none}}
+@media (prefers-reduced-motion:reduce){*{transition:none!important}}
+</style>
+</head>
+<body>
+<main>
+<p class="brand"><svg width="22" height="22" viewBox="0 0 24 24" aria-hidden="true"><path d="M12 2 4 5v6c0 5 3.4 9.4 8 11 4.6-1.6 8-6 8-11V5l-8-3z" fill="var(--ok)"/><path d="m8.5 12 2.4 2.4 4.6-4.8" fill="none" stroke="#fff" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"/></svg>vaultlint 1.4.0 · audit report</p>
+<h1>No findings</h1><p class="lede">26 rules checked across 1 file. Static analysis prompts review; it is not a proof of safety.</p>
+<ul class="meta"><li><b>1 file</b> film/research/case/VaultFixed.sol</li><li><b>Compiler</b> 0.8.37+commit.f401782d.Emscripten.clang</li><li><b>Generated</b> 31 Dec 2026, 03:33 UTC</li></ul>
+
+
+<h2>Findings</h2>
+<div class="empty">Every rule passed. Keep the property tests (<code>vaultlint invariants</code>) running too: static checks see one contract at a time.</div>
+<h2>Rules</h2>
+<ul class="rules"><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">FHE-DECRYPT-UNVERIFIED</span><span class="title">Decryption result used without proof verification</span><span class="count">passed</span><span class="pill critical">critical</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">4626-AUTH</span><span class="title">Anyone can withdraw for any owner</span><span class="count">passed</span><span class="pill critical">critical</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">4626-UNPAID</span><span class="title">Shares are minted without taking the assets</span><span class="count">passed</span><span class="pill critical">critical</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">4626-UNBURNED</span><span class="title">Pays out for shares it does not take</span><span class="count">passed</span><span class="pill critical">critical</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">7540-AUTH</span><span class="title">ERC-7540 request or claim acts for an account without authorisation</span><span class="count">passed</span><span class="pill critical">critical</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">7984-SILENT</span><span class="title">ERC-7984 transfer result ignored: accounting uses the requested amount</span><span class="count">passed</span><span class="pill critical">critical</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">FHE-HANDLE-AUTH</span><span class="title">Encrypted handle accepted without an ACL check</span><span class="count">passed</span><span class="pill high">high</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">FHE-ACL-GRANT</span><span class="title">Caller can grant access to another holder&#39;s ciphertext</span><span class="count">passed</span><span class="pill high">high</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">FHE-BALANCE-DISCLOSED</span><span class="title">Per-account confidential balance made publicly decryptable</span><span class="count">passed</span><span class="pill high">high</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">FHE-UNDERFLOW</span><span class="title">Encrypted subtraction without an underflow guard</span><span class="count">passed</span><span class="pill high">high</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">FHE-DECRYPT-HANDLES</span><span class="title">Decryption proof verified for caller-chosen handles</span><span class="count">passed</span><span class="pill high">high</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">4626-DONATION</span><span class="title">Share price follows the raw token balance</span><span class="count">passed</span><span class="pill high">high</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">4626-NAV</span><span class="title">Share price counts tokens anyone can send in, at a quoted price</span><span class="count">passed</span><span class="pill high">high</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">4626-CALLDATA</span><span class="title">Runs a call the caller wrote</span><span class="count">passed</span><span class="pill high">high</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">4626-SPOT</span><span class="title">Share value read from a pool&#39;s current state</span><span class="count">passed</span><span class="pill high">high</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">4626-INVERTED</span><span class="title">Inverted price can round down to zero</span><span class="count">passed</span><span class="pill high">high</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">4626-ORACLE</span><span class="title">ERC-4626 exchange rate used as a price</span><span class="count">passed</span><span class="pill high">high</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">FHE-ALLOW-THIS</span><span class="title">Encrypted state written without FHE.allowThis</span><span class="count">passed</span><span class="pill medium">medium</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">FHE-OVERFLOW</span><span class="title">Caller-controlled encrypted addition stored without an overflow guard</span><span class="count">passed</span><span class="pill medium">medium</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">FHE-DECRYPT-REPLAY</span><span class="title">Verified decryption can be applied more than once</span><span class="count">passed</span><span class="pill medium">medium</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">4626-OFFSET</span><span class="title">No virtual-share offset (inflation attack mitigation)</span><span class="count">passed</span><span class="pill medium">medium</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">4626-SLIPPAGE</span><span class="title">Anyone can make it trade at any price</span><span class="count">passed</span><span class="pill medium">medium</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">4626-ROUNDING</span><span class="title">ERC-4626 conversion rounds in the user&#39;s favour</span><span class="count">passed</span><span class="pill medium">medium</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">ERC20-UNCHECKED</span><span class="title">ERC-20 call return value ignored</span><span class="count">passed</span><span class="pill medium">medium</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">7540-PREVIEW</span><span class="title">ERC-7540 asynchronous flow has a preview function that does not revert</span><span class="count">passed</span><span class="pill medium">medium</span></li><li class="pass"><span class="mark" aria-hidden="true">✓</span><span class="rule">REENTRANCY</span><span class="title">State updated after sending value</span><span class="count">passed</span><span class="pill medium">medium</span></li></ul>
+<footer>vaultlint is a defensive static analyser. Findings are prompts for review, not proofs: guards elsewhere can make a finding a false positive, and flaws spread across contracts can be missed.</footer>
+</main>
+<script>
+for (const box of document.querySelectorAll('.tile input')) box.addEventListener('change', () => {
+  for (const card of document.querySelectorAll('.finding[data-sev="' + box.dataset.sev + '"]')) card.hidden = !box.checked;
+});
+</script>
+</body>
+</html>

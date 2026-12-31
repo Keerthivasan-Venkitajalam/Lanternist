@@ -1,0 +1,3 @@
+$ node dist/cli.mjs audit film/research/case/VaultFixed.sol
+No findings.
+exit 0

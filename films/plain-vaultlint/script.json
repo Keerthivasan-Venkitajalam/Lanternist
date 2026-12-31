@@ -1,0 +1,12 @@
+[
+{"id":"v1","rate":"0.94","say":"A vault is made of code. <break time='250ms'/> Line after line, holding other people's money."},
+{"id":"v2","rate":"0.96","say":"This one is missing a line. <break time='350ms'/> Withdraw takes the owner's shares, <break time='100ms'/> and never asks who is calling."},
+{"id":"v3","rate":"0.94","say":"So anyone can walk out with anyone's deposit."},
+{"id":"v4","rate":"0.98","say":"It keeps happening. <break time='200ms'/> Six million dollars. <break time='200ms'/> Thirty three million. <break time='200ms'/> A hundred and thirty million. <break time='300ms'/> Each came down to a few lines."},
+{"id":"v5","rate":"0.98","say":"Vault lint reads the Solidity behind a vault, with the real compiler, <break time='150ms'/> and reports the line that drains it."},
+{"id":"v6","rate":"0.96","say":"Five critical. Four high. Three medium. <break time='250ms'/> Each with its file, its line, and what goes wrong."},
+{"id":"v7","rate":"0.92","say":"Ask who is calling, <break time='250ms'/> and the hole closes."},
+{"id":"v8","rate":"0.98","say":"Point it at your repository, <break time='100ms'/> or at a vault that is already live. <break time='350ms'/> One block before Yearn's Y U S D T was robbed, it reads the settings, <break time='150ms'/> and finds a lending market built for a different coin."},
+{"id":"v9","rate":"0.97","say":"It is not an audit. <break time='250ms'/> Of hacks it had never seen, it caught two in nineteen. <break time='350ms'/> With what it has learned since, it would now stop twenty two of twenty eight."},
+{"id":"v10","rate":"0.9","say":"Vault lint. <break time='450ms'/> Find the line, <break time='150ms'/> before someone else does."}
+]

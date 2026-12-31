@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.300 --> 00:00:04.920
+In April, one vault lost $399K.
+
+00:00:05.000 --> 00:00:07.540
+Its code never asked who was calling.
+
+00:00:07.800 --> 00:00:10.920
+Priya writes a vault, and Sam saves in it.
+
+00:00:11.000 --> 00:00:14.820
+A stranger fills in a slip: pay me, from Sam.
+
+00:00:14.900 --> 00:00:18.010
+It never asks, and the money is gone.
+
+00:00:19.050 --> 00:00:22.220
+vaultlint reads the code before anyone else.
+
+00:00:24.050 --> 00:00:26.560
+It reads the function line by line.
+
+00:00:32.350 --> 00:00:35.110
+Anyone can withdraw anyone's deposit.
+
+00:00:37.800 --> 00:00:40.390
+This is its real report on that code.
+
+00:00:41.700 --> 00:00:44.990
+One critical finding, on the withdraw line.
+
+00:00:46.550 --> 00:00:49.340
+So Priya adds one line that asks.
+
+00:00:50.050 --> 00:00:52.480
+It runs again and finds nothing.
+
+00:00:57.800 --> 00:01:01.030
+It also checks vaults that are already deployed.
+
+00:01:01.200 --> 00:01:04.360
+It runs as a GitHub action on every change.
+
+00:01:04.599 --> 00:01:07.009
+Some findings come with a patch.
+
+00:01:07.300 --> 00:01:09.620
+And it writes property tests for your vault.
+
+00:01:09.700 --> 00:01:12.100
+Encrypted and delayed vaults too.
+
+00:01:12.800 --> 00:01:17.289
+On robbed vaults it knows, it catches 22 of 28.
+
+00:01:17.700 --> 00:01:21.199
+On ones it had never seen: two of nineteen.
+
+00:01:21.700 --> 00:01:24.750
+So read it as a warning, not a proof.
+
+00:01:25.600 --> 00:01:28.729
+Priya ships, and Sam keeps the money.
+
+00:01:29.400 --> 00:01:31.100
+Ask who is calling.
