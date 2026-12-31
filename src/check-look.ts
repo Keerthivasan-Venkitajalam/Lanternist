@@ -43,6 +43,7 @@ export const signature = (l: LookFile, film: string, sentence: string): Past => 
   instruments: l.instruments,
   materials: l.materials,
   way: wayOf(l.way),
+  ...(l.poster ? { poster: { journey: l.poster.journey, palette: String(l.poster.palette), press: l.poster.press ?? 'spray' } } : {}),
 });
 export const shelf = () => process.env.LANTERNIST_HOME ?? join(homedir(), '.lanternist');
 /** The films made before, on this computer. A new one must not look like them. */

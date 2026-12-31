@@ -17,7 +17,7 @@ const HELP = `lanternist: a film about your project, made by your coding agent
   lanternist mcp                                               the server itself
 
 The same steps by hand:
-  lanternist start <project> ["what you want"]
+  lanternist start <project> ["what you want"] [--free] [--form posters|pages|solid|print]
   lanternist next <project>
   lanternist submit <project> [answer.json] [--scene id] [--seen "…"] [--because "…"]
   lanternist look <project> [--scene id] [--film] [seconds …]
@@ -56,8 +56,12 @@ async function main() {
       if (!CLIENTS.includes(c)) throw new Error(`One of: ${CLIENTS.join(', ')}`);
       return console.log(connect(c, fileURLToPath(import.meta.url)));
     }
-    case 'start':
-      return print(flow.start(folder(), rest[1]));
+    case 'start': {
+      const hand = has('free') ? ('free' as const) : undefined,
+        form = flag('form') as flow.How['form'];
+      if (form && !['posters', 'pages', 'solid', 'print'].includes(form)) throw new Error('--form is one of: posters, pages, solid, print');
+      return print(flow.start(folder(), rest[1], false, { ...(hand ? { hand } : {}), ...(form ? { form } : {}) }));
+    }
     case 'next':
       return print(flow.next(folder()));
     case 'submit': {

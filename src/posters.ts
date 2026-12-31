@@ -37,11 +37,39 @@ async function best(film: Film, th: Theatre): Promise<{ t: number; shown: Pictur
     };
   return list.map((x, i) => ({ ...x, s: score(i) })).sort((a, b) => b.s - a.s)[0]!;
 }
+/** A film of posters has its pictures already. The best stop is printed once more in the other shapes, with the name of the project at its foot. */
+async function printed(film: Film, th: Theatre, name: string, product: string): Promise<string[]> {
+  const out: string[] = [],
+    all = film.scenes(),
+    asked = film.has('poster.json') ? film.read<{ scene?: string; second?: number }>('poster.json') : {},
+    kind = (id: string) => (film.shotFile(id).endsWith('.json') ? film.read<{ picture: string }>(film.shotFile(id)).picture : 'own'),
+    rank = ['own', 'giant', 'points', 'under', 'city', 'load', 'gate', 'travel', 'sectors', 'board', 'depart'],
+    good = all
+      .filter((s) => s.job !== 'break' && rank.includes(kind(s.id)))
+      .sort((a, b) => rank.indexOf(kind(a.id)) - rank.indexOf(kind(b.id)) || (a.job === 'turn' ? -1 : 0) - (b.job === 'turn' ? -1 : 0)),
+    s = all.find((x) => x.id === asked.scene) ?? good[0] ?? all[0]!,
+    at = Math.min(asked.second ?? Math.max((s.says[1]?.at ?? s.seconds * 0.5) + 1.6, s.seconds * 0.6), s.seconds - 0.3),
+    line = all.at(-1)!.words.find((w) => w.role === 'line')?.text ?? '';
+  for (const [shape, w, h] of [
+    ['wide', 1200, 630],
+    ['tall', 1080, 1350],
+  ] as const) {
+    await th.load({
+      W: (1080 * w) / h,
+      words: { [s.id]: [{ text: product, from: 0, to: s.seconds, role: 'title' }, ...(line ? [{ text: line, from: 0, to: s.seconds, role: 'line' }] : [])] },
+    });
+    const f = film.path('out', `${name}-${shape}.jpg`);
+    writeFileSync(f, (await th.shoot({ times: [s.start + at], width: w, samples: 96 })).jpeg);
+    out.push(f);
+  }
+  return out;
+}
 export async function posters(film: Film, name: string, product: string): Promise<string[]> {
   const th = new Theatre(film),
     out: string[] = [];
   await th.open();
   try {
+    if (film.look.medium === 'poster') return await printed(film, th, name, product);
     const { t, shown } = await best(film, th),
       page = !!shown.info.boxes.length && !shown.info.triangles,
       last = film.script.scenes.at(-1)!.words.map((w) => w.text),

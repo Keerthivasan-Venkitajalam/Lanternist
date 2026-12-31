@@ -22,7 +22,7 @@ it('offers seven tools, each with a description', async () => {
 });
 it('walks: a card comes back, and a wrong answer is an error with the reason', async () => {
   const a = (await client.callTool({ name: 'start', arguments: { project: dir } })) as R;
-  expect(a.content[0]!.text).toContain('Step 1 of 10');
+  expect(a.content[0]!.text).toContain('Step 1 of 6');
   const b = (await client.callTool({ name: 'submit', arguments: { project: dir, data: { product: 'x' } } })) as R;
   expect(b.isError).toBe(true);
   expect(b.content[0]!.text).toContain('mechanism');
@@ -37,7 +37,7 @@ it('needs nothing but the folder the agent works in, and takes an object that wa
   writeFileSync(join(at, 'a.js'), 'export const a = 1;\n');
   await c.connect(new StdioClientTransport({ command: process.execPath, args: [resolve('dist/cli.mjs'), 'mcp'], cwd: at }));
   const a = (await c.callTool({ name: 'start', arguments: { wish: 'one minute' } })) as R;
-  expect(a.content[0]!.text).toContain('Step 1 of 10');
+  expect(a.content[0]!.text).toContain('Step 1 of 6');
   expect(existsSync(join(at, 'film', 'state.json'))).toBe(true);
   const b = (await c.callTool({ name: 'submit', arguments: { data: '```json\n{ "product": "x" }\n```' } })) as R;
   expect(b.content[0]!.text).toContain('mechanism');

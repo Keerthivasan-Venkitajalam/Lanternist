@@ -9,7 +9,7 @@ import { fileURLToPath } from 'node:url';
 import { chromium, type Browser, type CDPSession, type Page } from 'playwright-core';
 import FONTS from './fonts.json' with { type: 'json' };
 import { browsers, noBrowser } from './tools.ts';
-import { ASPECT, forStage, type Film } from './film.ts';
+import { ASPECT, forStage, type Film, type SceneFile } from './film.ts';
 import { said } from './voice.ts';
 
 const TYPES: Record<string, string> = {
@@ -291,16 +291,24 @@ export class Theatre {
     return this.load();
   }
   /** Reads the film again, after a file changed. */
-  async load() {
+  async load(as: { W?: number; words?: Record<string, SceneFile['words']> } = {}) {
     this.problems = [];
     const f = this.film,
       look = f.look,
-      scenes = f.scenes().map(({ id, start, seconds, words, says }) => ({ id, start, seconds, words: words ?? [], said: said(f, id, start, seconds, says) }));
-    const missing = scenes.filter((s) => !f.has(`shots/${s.id}.mjs`)).map((s) => s.id);
-    if (!f.has('world.mjs')) throw new Error('film/world.mjs is not there yet');
+      scenes = f.scenes().map(({ id, start, seconds, words, says }) => ({
+        id,
+        start,
+        seconds,
+        words: as.words?.[id] ?? words ?? [],
+        said: said(f, id, start, seconds, says),
+        ...(f.shotFile(id).endsWith('.json') ? { data: true } : {}),
+      })),
+      own = f.has('world.mjs');
+    const missing = scenes.filter((s) => !f.has(f.shotFile(s.id))).map((s) => s.id);
+    if (!own && look.medium !== 'poster') throw new Error('film/world.mjs is not there yet');
     const there = scenes.filter((s) => !missing.includes(s.id));
     if (!there.length) throw new Error('There is no shot yet. Write film/shots/<scene id>.mjs');
-    const ask = { base: '/film/', W: ASPECT[look.aspect], scenes: there, look: forStage(look), stamp: Date.now() };
+    const ask = { base: '/film/', W: as.W ?? ASPECT[look.aspect], scenes: there, look: forStage(look), stamp: Date.now(), world: own };
     let r: { gpu: string; world: string[]; sets: string[] };
     try {
       r = (await within(
@@ -319,7 +327,12 @@ export class Theatre {
     const f = this.film,
       files = [
         'world.mjs',
-        ...(f.has('script.json') ? f.scenes().map((s) => `shots/${s.id}.mjs`) : []),
+        ...(f.has('script.json')
+          ? f
+              .scenes()
+              .map((s) => f.shotFile(s.id))
+              .filter((x) => x.endsWith('.mjs'))
+          : []),
         ...f.sources().filter((x) => /\.m?js$/.test(x)),
       ].filter((x) => f.has(x));
     for (const x of files) {

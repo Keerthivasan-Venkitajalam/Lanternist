@@ -39,15 +39,18 @@ const digest = (film: Film, id: string, before: string | null, q: Quality, frame
   add('look.json');
   for (const f of film.sources()) add(f);
   add('world.mjs');
-  add(`shots/${id}.mjs`);
+  add(film.shotFile(id));
+  // A wall of posters shows the other scenes, and a picture of one's own may do so too.
+  if (film.look.medium === 'poster' && /"wall"|shoot/.test(film.has(film.shotFile(id)) ? readFileSync(film.path(film.shotFile(id)), 'utf8') : ''))
+    for (const s of film.script.scenes) add(film.shotFile(s.id));
   if (before) {
-    add(`shots/${before}.mjs`);
+    add(film.shotFile(before));
     h.update(JSON.stringify(film.script.scenes.find((s) => s.id === before)?.beats));
   }
   const s = film.script,
     me = s.scenes.find((x) => x.id === id)!;
   h.update(JSON.stringify([s.bpm, me.beats, me.words, q, frames]));
-  if (film.look.medium === 'page') {
+  if (['page', 'poster'].includes(film.look.medium)) {
     h.update(JSON.stringify(me.says));
     add('build/voice-times.json');
   }
@@ -129,7 +132,7 @@ export async function filmScenes(film: Film, q: Quality, tell: (share: number, w
         a = Math.round(j.s.start * q.fps),
         n = frames(j),
         last = j.s.start + j.s.seconds - 1e-4;
-      const poses = film.look.medium === 'page' ? 0 : (POSES[wayOf(film.look.way).clock] ?? 0);
+      const poses = film.look.medium === 'page' || film.look.medium === 'poster' ? 0 : (POSES[wayOf(film.look.way).clock] ?? 0);
       // A draft on the processor alone: a third of the pictures, each shown three times. Enough to judge, and it gets done.
       const hold = th.soft && q.samples <= DRAFT.samples ? 3 : 1;
       let pose = -1,

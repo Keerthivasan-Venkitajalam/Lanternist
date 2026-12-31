@@ -112,6 +112,18 @@ export function spelled(s: string) {
   end();
   return out;
 }
+/** "two point eight nine" and "four and a half" as a voice says them, back in figures. */
+export const figured = (s: string) => {
+  const one = `(?:${WORDS.join('|')})`,
+    value = (w: string) => WORDS.indexOf(w.toLowerCase());
+  return s
+    .replace(/\ba (?=(hundred|thousand|million)\b)/gi, 'one ')
+    .replace(new RegExp(`\\b(${one}|\\d+) point ((?:${one}|\\d+)(?:[ -](?:${one}|\\d+))*)`, 'gi'), (_, a: string, b: string) => {
+      const n = (w: string) => (/^\d/.test(w) ? w : String(value(w)));
+      return `${n(a)}.${b.split(/[ -]/).map(n).join('')}`;
+    })
+    .replace(new RegExp(`\\b(${one}|\\d+) and a half\\b`, 'gi'), (_, a: string) => `${/^\d/.test(a) ? a : value(a)}.5`);
+};
 const CATEGORY = /\b(tool|platform|framework|library|app|application|service|engine|system|solution|software|server|proxy|plugin|extension|sdk|api|cli)\b/i;
 export function checkFacts(project: string, f: Facts): Fault[] {
   const out: Fault[] = [],

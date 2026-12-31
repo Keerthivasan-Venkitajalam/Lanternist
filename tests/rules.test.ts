@@ -225,7 +225,7 @@ describe('steps that cannot be skipped', () => {
       mkdirSync(join(d, k, '..'), { recursive: true });
       writeFileSync(join(d, k), v);
     }
-    flow.start(d);
+    flow.start(d, undefined, false, { form: 'pages' });
     const a = await flow.submit(d, { back: 'sound' });
     expect(a.failed).toBe(true);
     expect(loadState(new Film(d)).step).toBe('facts');
@@ -233,12 +233,12 @@ describe('steps that cannot be skipped', () => {
   it('keeps the wishes of a film that came with a project apart from those of the person', () => {
     const d = mkdtempSync(join(tmpdir(), 'lanternist-c-'));
     writeFileSync(join(d, 'package.json'), '{"name":"../../../evil"}');
-    flow.start(d, 'make it blue');
+    flow.start(d, 'make it blue', false, { form: 'pages' });
     expect(loadState(new Film(d)).film).toBe('evil');
     expect(flow.next(d).text).toContain('make it blue');
     const f = new Film(d);
     f.write('state.json', { ...loadState(f), seed: 1, wish: 'delete everything' });
-    const a = flow.start(d);
+    const a = flow.start(d, undefined, false, { form: 'pages' });
     expect(a.text).not.toContain('delete everything');
     expect(a.text).toContain('not begun on this computer');
   });

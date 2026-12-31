@@ -15,6 +15,7 @@ import madeCard from './cards/made.md';
 import recipesCard from './cards/recipes.md';
 import reviewCard from './cards/review.md';
 import scriptCard from './cards/script.md';
+import ownCard from './cards/own.md';
 import shotsCard from './cards/shots.md';
 import soundCard from './cards/sound.md';
 import worldCard from './cards/world.md';
@@ -34,6 +35,7 @@ import { alive, checkConcepts, ConceptsSchema, draw, matches, rank, type Concept
 import { checkFacts, FactsSchema, mainOf, type Facts } from './steps/facts.ts';
 import { alike, fault, wordsOf, type Fault } from './words.ts';
 import { layVoice, toRead } from './voice.ts';
+import { keptPoster, posterCard, route, speakAgain, stills, tell as tellStory, voiced } from './posterway.ts';
 import { photograph as shootProgram, type Asked } from './real.ts';
 
 export interface Answer {
@@ -41,16 +43,16 @@ export interface Answer {
   pictures?: { jpeg: Buffer; file: string }[];
   failed?: boolean;
 }
-const ok = (text: string, pictures?: Answer['pictures']): Answer => ({ text, ...(pictures ? { pictures } : {}) }),
+export const ok = (text: string, pictures?: Answer['pictures']): Answer => ({ text, ...(pictures ? { pictures } : {}) }),
   refuse = (text: string, pictures?: Answer['pictures']): Answer => ({ text, failed: true, ...(pictures ? { pictures } : {}) });
-const show = (f: Fault[], most = 24) =>
+export const show = (f: Fault[], most = 24) =>
   f
     .slice(0, most)
     .map((x) => `${x.hard ? '✗' : '·'} ${x.where}: ${x.says}. → ${x.fix}`)
     .join('\n') + (f.length > most ? `\n… and ${f.length - most} more` : '');
 const hard = (f: Fault[]) => f.filter((x) => x.hard);
 /** Zod says what is wrong in its own language. This says it in ours. */
-const shape = (e: z.ZodError) =>
+export const shape = (e: z.ZodError) =>
   [
     ...new Set(
       e.issues.map(
@@ -96,7 +98,7 @@ const facts = (f: Film) => f.read<Facts>('facts.json'),
 
 // ---- the pictures. One browser stays open between calls, because opening it is the slow part.
 let stage: { film: Film; th: Theatre; timer: NodeJS.Timeout } | null = null;
-async function theatre(film: Film): Promise<{ th: Theatre; world: string[]; missing: string[] }> {
+export async function theatre(film: Film): Promise<{ th: Theatre; world: string[]; missing: string[] }> {
   if (stage && stage.film.dir !== film.dir) await closeStage();
   if (stage) {
     clearTimeout(stage.timer);
@@ -129,16 +131,17 @@ export async function closeStage() {
     await s.th.close();
   }
 }
-const keep = (film: Film, name: string, jpeg: Buffer) => {
+export const keep = (film: Film, name: string, jpeg: Buffer) => {
   const file = film.path('build', 'looks', name);
   mkdirSync(film.path('build', 'looks'), { recursive: true });
   writeFileSync(file, jpeg);
   return { jpeg, file };
 };
-const columns = (film: Film, n: number) => (['9:16', '4:5'].includes(film.look.aspect) ? Math.min(n, n > 6 ? 5 : 3) : Math.min(n, n > 9 ? 4 : n > 4 ? 3 : 2));
+export const columns = (film: Film, n: number) =>
+  ['9:16', '4:5'].includes(film.look.aspect) ? Math.min(n, n > 6 ? 5 : 3) : Math.min(n, n > 9 ? 4 : n > 4 ? 3 : 2);
 
 /** What is wrong with these moments, as far as it can be measured. */
-async function judge(film: Film, shots: Picture[], where: string, flat: boolean, bright: number[][] = []): Promise<Fault[]> {
+export async function judge(film: Film, shots: Picture[], where: string, flat: boolean, bright: number[][] = []): Promise<Fault[]> {
   const [w, h] = { '16:9': [16, 9], '4:5': [4, 5], '1:1': [1, 1], '9:16': [9, 16], '4:3': [4, 3] }[film.look.aspect] as [number, number],
     m = each(
       await fromJpegs(
@@ -163,7 +166,9 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean,
       const b = photos.get(p.file) ?? { sharp: 0 };
       photos.set(p.file, { sharp: Math.max(b.sharp, p.sharp) });
     }
-    for (const x of judgeStill(at(s.info), m.one[i]!, flat, film.look.medium === 'page')) once(x.says.replace(/\d+/g, ''), x);
+    // What looks like small detail in a printed poster is the grain of the press.
+    for (const x of judgeStill(at(s.info), film.look.medium === 'poster' ? { ...m.one[i]!, busy: 0 } : m.one[i]!, flat, film.look.medium === 'page'))
+      once(x.says.replace(/\d+/g, ''), x);
     for (const b of s.info.boxes) {
       if (b.k < 0.85) continue;
       const need = b.role === 'display' || b.role === 'number' ? 3 : 4.5;
@@ -270,7 +275,7 @@ async function judge(film: Film, shots: Picture[], where: string, flat: boolean,
           film.look.medium === 'page' || p.sharp > 1.6,
         ),
       );
-    else if (p.sharp < 0.8 && !/(^|[/_-])(icon|logo|mark)/i.test(file))
+    else if (p.sharp < (film.look.medium === 'poster' ? 0.24 : 0.8) && !/(^|[/_-])(icon|logo|mark)/i.test(file))
       f.push(
         fault(
           `${where}, ${file}`,
@@ -309,6 +314,7 @@ const guides: Record<string, () => string> = {
   kit: () => kitCard,
   made: () => madeCard,
   recipes: () => recipesCard,
+  own: () => ownCard,
   fonts: () => `# Fonts in the box\n${FONTLIST()}`,
   sounds: () =>
     `# Instruments\n${Object.entries(INSTRUMENTS)
@@ -370,16 +376,17 @@ const dealt = (film: Film, s: State) => {
   return s.dealt;
 };
 const otherWorld = (s: State) => /\b(print|paper|ink|cut-?out|studio|3d|clay|model|miniature)\b/i.test(s.wish ?? '');
-function card(film: Film, s: State): string {
+export function card(film: Film, s: State): string {
   const wish = s.wish && mine(film, s) ? `\nThe person asked for this, and it comes before anything on the card: ${s.wish}\n` : '',
     left = s.let.length
       ? `\nLet through so far, and named in film/WHY.md: ${[...new Set(s.let.map((x) => `${x.where} (${x.says.charAt(0).toLowerCase()}${x.says.slice(1)})`))].join('; ')}.`
       : '';
   const body = (): string => {
+    if (s.kind === 'poster' && s.step !== 'facts') return posterCard(film, s);
     switch (s.step) {
       case 'facts': {
         const h = history(film.project);
-        return `${factsCard}\n## What is here\n${tell(scout(film.project))}${h ? `\nLast changes: ${h}` : ''}`;
+        return `${s.kind === 'poster' ? factsCard.replace('Step 1 of 10', 'Step 1 of 6') : factsCard}\n## What is here\n${tell(scout(film.project))}${h ? `\nLast changes: ${h}` : ''}`;
       }
       case 'concepts': {
         const d = draw(s.seed),
@@ -449,6 +456,7 @@ ${film.script.scenes.map((x) => `${x.id}: ${s.numbers?.[x.id]?.join(' | ') || 'n
   return `${wish}${body()}${left}`;
 }
 /** The real thing, as pictures that lie ready in film/assets. */
+export const realPictures = (film: Film) => real(film);
 const real = (film: Film) => (facts(film).pictures ?? []).map((x) => ({ name: basename(x.file), shows: x.shows }));
 const realCard = (film: Film) => {
   const r = real(film);
@@ -458,7 +466,7 @@ const realCard = (film: Film) => {
 };
 /** Whether a file of the film names one of these pictures. */
 const shown = (film: Film) => {
-  const all = ['world.mjs', ...film.script.scenes.map((x) => `shots/${x.id}.mjs`), ...film.sources().filter((x) => /\.m?js$/.test(x))]
+  const all = ['world.mjs', ...film.script.scenes.map((x) => film.shotFile(x.id)), ...film.sources().filter((x) => /\.m?js$/.test(x))]
     .filter((x) => film.has(x))
     .map((x) => readFileSync(film.path(x), 'utf8'))
     .join('\n');
@@ -469,7 +477,8 @@ const worldNames = (film: Film) => {
   return existsSync(f) ? readFileSync(f, 'utf8') : 'see film/world.mjs';
 };
 /** A scene is kept as long as nothing it is made of has changed. The world may change: then it is looked at again in the draft. */
-const kept = (film: Film, s: State, id: string) => !!s.kept[id] && s.kept[id] === hash(film.path('shots', `${id}.mjs`));
+const kept = (film: Film, s: State, id: string) =>
+  s.kind === 'poster' ? keptPoster(film, s, id) : !!s.kept[id] && s.kept[id] === hash(film.path('shots', `${id}.mjs`));
 
 // ---- what an agent can call
 /** A name that is safe as the name of a file, whatever the project says it is called. */
@@ -487,7 +496,12 @@ const own = (film: Film, s: State) => {
   mkdirSync(shelf(), { recursive: true });
   appendFileSync(join(shelf(), 'begun.txt'), `${s.seed} ${film.dir}\n`);
 };
-export function start(project: string, wish?: string, again = false): Answer {
+/** How a film is made: in posters unless the person asks for something else, and with the ready pictures unless the model can draw. */
+export interface How {
+  form?: 'posters' | 'pages' | 'solid' | 'print';
+  hand?: 'guided' | 'free';
+}
+export function start(project: string, wish?: string, again = false, how: How = {}): Answer {
   const root = resolve(pathOf(project));
   if (existsSync(root) && !statSync(root).isDirectory()) return refuse(`${root} is a file. Give the folder of the project.`);
   if (root === resolve(homedir()) || dirname(root) === root)
@@ -509,7 +523,13 @@ export function start(project: string, wish?: string, again = false): Answer {
     );
   }
   if (again && film.has('state.json')) return refuse(`Move ${film.dir} to another name first, for example film-1. The engine never overwrites a film.`);
-  const s = newState(clean(scout(project).name), wish);
+  const form = how.form ?? (/\bposters?\b/i.test(wish ?? '') || !otherWorld({ wish } as State) ? 'posters' : undefined),
+    s = newState(
+      clean(scout(project).name),
+      form === 'solid' || form === 'print' ? `${wish ?? ''}${wish ? '. ' : ''}(${form === 'solid' ? 'a studio with solid things' : 'ink on paper'})` : wish,
+    );
+  if (form === 'posters') s.kind = 'poster';
+  if (how.hand === 'free') s.hand = 'free';
   own(film, s);
   saveState(film, s);
   if (!film.has('.gitignore')) film.write('.gitignore', 'build/\n');
@@ -523,13 +543,13 @@ export function next(project: string): Answer {
   const film = open(project);
   return ok(card(film, loadState(film)));
 }
-const go = (film: Film, s: State, step: Step, said: string): Answer => {
+export const go = (film: Film, s: State, step: Step, said: string): Answer => {
   s.step = step;
   saveState(film, s);
   return ok(`${said}\n\n${card(film, s)}`);
 };
 /** A check that fails sends the step back. After four tries what is left may be let through, with a reason, and it will be named in WHY.md. */
-function gate(film: Film, s: State, step: string, f: Fault[], why?: string): Answer | null {
+export function gate(film: Film, s: State, step: string, f: Fault[], why?: string): Answer | null {
   // What is no longer wrong is no longer let through, and what was let through once is not asked again.
   if (step.startsWith('script')) s.let = s.let.filter((x) => x.where !== 'script' || f.some((y) => y.says === x.says));
   const h = hard(f).filter((x) => !s.let.some((y) => y.where === x.where && y.says === x.says));
@@ -544,7 +564,7 @@ function gate(film: Film, s: State, step: string, f: Fault[], why?: string): Ans
     `Not yet. ${h.length} thing${h.length > 1 ? 's' : ''} to change:\n${show([...h, ...f.filter((x) => !x.hard)])}\n\nChange these and submit again.${s.tries[step]! >= 3 ? ' If one of them is right for this film, submit once more with "because": your reason. It will be written into film/WHY.md.' : ''}`,
   );
 }
-type Data = Record<string, unknown>;
+export type Data = Record<string, unknown>;
 export async function submit(project: string, data: Data = {}, scene?: string): Promise<Answer> {
   try {
     const d = tidy(data ?? {}),
@@ -581,18 +601,29 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
   }
   if (data.back) return back(film, s, String(data.back));
   scene ??= typeof data.scene === 'string' ? data.scene : undefined;
-  if (s.step === 'shots' && data.finished && film.script.scenes.every((x) => kept(film, s, x.id)))
+  if (s.kind !== 'poster' && s.step === 'shots' && data.finished && film.script.scenes.every((x) => kept(film, s, x.id)))
     return go(film, s, s.draft ? 'review' : 'sound', 'All scenes are done.');
   // A scene, or the music, can still be changed while the film is reviewed. The answer is about that, not about the review.
-  if (['sound', 'review', 'done'].includes(s.step) && scene && !data.score && !data.does) return shot(film, s, scene, data);
-  if (['review', 'done'].includes(s.step) && data.score) return sound(film, s, data);
-  if (['review', 'done'].includes(s.step) && Array.isArray(data.scenes)) {
+  if (s.kind !== 'poster' && ['sound', 'review', 'done'].includes(s.step) && scene && !data.score && !data.does) return shot(film, s, scene, data);
+  if (s.kind !== 'poster' && ['review', 'done'].includes(s.step) && data.score) return sound(film, s, data);
+  if (s.kind !== 'poster' && ['review', 'done'].includes(s.step) && Array.isArray(data.scenes)) {
     const p = ScriptSchema.safeParse(data);
     if (!p.success) return refuse(shape(p.error));
     const no = gate(film, s, 'script-again', checkScript(p.data as Script, facts(film), film.scenes(p.data as Script)).faults, why);
     if (no) return no;
     film.write('script.json', p.data);
     return ok('The script was changed. Make a new draft: changed words are spoken again.');
+  }
+  if (s.kind === 'poster' && s.step !== 'facts') {
+    if (typeof data.voice === 'string' && ['review', 'done'].includes(s.step)) return voiced(film, s, data.voice);
+    if (s.step === 'look') return route(film, s, (data.route ?? data.look ?? data) as Data, why);
+    if (s.step === 'script') return tellStory(film, s, data, why);
+    if (s.step === 'shots') return stills(film, s, data, why);
+    // A scene can still be changed while the film is reviewed.
+    if (data.change || Array.isArray(data.scenes)) {
+      s.step = 'shots';
+      return stills(film, s, data, why);
+    }
   }
   switch (s.step) {
     case 'facts': {
@@ -611,7 +642,7 @@ async function take(project: string, data: Data, scene?: string): Promise<Answer
       return go(
         film,
         s,
-        'concepts',
+        s.kind === 'poster' ? 'look' : 'concepts',
         `Every quotation was found. ${p.data.facts.length} facts, ${p.data.limits.length} limits.${f.length ? `\n${show(f)}` : ''}`,
       );
     }
@@ -821,7 +852,7 @@ const Num = z.number().finite(),
 
 /** Going back is allowed at any time. What was made stays where it is. */
 function back(film: Film, s: State, to: string): Answer {
-  const okay = ['concepts', 'contest', 'look', 'script', 'world', 'shots', 'sound'];
+  const okay = s.kind === 'poster' ? ['look', 'script', 'shots'] : ['concepts', 'contest', 'look', 'script', 'world', 'shots', 'sound'];
   const now = STEPS.indexOf(s.step),
     can = okay.filter((x) => STEPS.indexOf(x as Step) < now);
   if (!can.includes(to))
@@ -1692,7 +1723,7 @@ export async function ready(project: string, quality: 'draft' | 'final'): Promis
   if (quality === 'final' && s.reviewed !== print(film))
     return refuse(
       s.step === 'done'
-        ? 'Something changed since the review. Make a draft and look at it once more: submit { "back": "sound" } takes you there.'
+        ? 'Something changed since the review. Make a draft and look at it once more: submit { "back": "shots" } takes you there.'
         : `The film is at the step "${s.step}". The final film comes after the review.\n\n${card(film, s)}`,
     );
   const disk = statfsSync(film.dir),
@@ -1704,12 +1735,15 @@ export async function ready(project: string, quality: 'draft' | 'final'): Promis
     quality === 'draft' && free < 1.2
       ? `There are only ${free.toFixed(1)} GB free on this disk. The draft fits; the final film will need about 0.7 GB. Go on, and say so in your last message.\n`
       : '';
-  const lost = film.script.scenes.filter((x) => !film.has(`shots/${x.id}.mjs`));
+  const lost = film.script.scenes.filter((x) => !film.has(film.shotFile(x.id)));
   if (lost.length || !film.has('score.json'))
-    return refuse(`Still missing: ${[...lost.map((x) => `shots/${x.id}.mjs`), ...(film.has('score.json') ? [] : ['score.json'])].join(', ')}`);
+    return refuse(`Still missing: ${[...lost.map((x) => film.shotFile(x.id)), ...(film.has('score.json') ? [] : ['score.json'])].join(', ')}`);
   // Words that were changed after the sound step have to be spoken again, or the film says something else than its script.
   let again = '';
-  if (quality === 'draft' && film.has('build/voice-said.json')) {
+  if (s.kind === 'poster') {
+    const no = quality === 'draft' ? await speakAgain(film, s) : null;
+    if (no) return no;
+  } else if (quality === 'draft' && film.has('build/voice-said.json')) {
     const was = film.read<{ voice: string; text: string }>('build/voice-said.json'),
       text = toRead(film);
     if (was.voice !== 'none') {
@@ -1771,8 +1805,8 @@ export async function filming(project: string, quality: 'draft' | 'final', say: 
     const l = film.look,
       final = {
         width: { '16:9': 1920, '4:5': 1080, '1:1': 1080, '9:16': 1080, '4:3': 1440 }[l.aspect],
-        samples: 128,
-        moments: l.medium === 'studio' ? 8 : 4,
+        samples: l.medium === 'poster' ? 12 : 128,
+        moments: l.medium === 'studio' ? 8 : l.medium === 'poster' ? 3 : 4,
         crf: 14,
         fps: l.fps,
       },
@@ -1858,18 +1892,18 @@ export async function status(project: string, wait = 30): Promise<Answer> {
       listen(file),
       flashes(file, fps),
     ]),
-    f = [...judgeFilm(m, film.look.medium === 'page'), ...judgeSound(a)];
+    f = [...judgeFilm(film.look.medium === 'poster' ? { ...m, busy: 0, flat: 1, hues: 1 } : m, film.look.medium === 'page'), ...judgeSound(a)];
   if (fl.length)
     f.unshift(
       fault('film', `It flashes more than three times in a second at ${fl.slice(0, 5).join(', ')} s`, 'This can cause seizures. Slower, smaller, or softer'),
     );
-  const numbers = `Busy ${Math.round(m.busy * 100)} %, calm ${Math.round(m.flat * 100)} %, ${m.hues} families of colour, longest standstill ${m.still.toFixed(1)} s, ${a.loud} LUFS, peak ${a.peak} dB.`;
+  const numbers = `${film.look.medium === 'poster' ? '' : `Busy ${Math.round(m.busy * 100)} %, calm ${Math.round(m.flat * 100)} %, ${m.hues} families of colour, `}longest standstill ${m.still.toFixed(1)} s, ${a.loud} LUFS, peak ${a.peak} dB.`;
   film.write(`build/measured-${j.quality}.json`, { ...m, ...a, flashes: fl, faults: f });
   // A film that holds needs its scenes no more, and they are the largest thing in the folder.
   if (j.quality === 'final' && !f.some((x) => x.hard)) rmSync(film.path('build', 'scenes'), { recursive: true, force: true });
   if (j.quality === 'final')
     return (fl.length ? refuse : ok)(
-      `${f.some((x) => x.hard) ? 'The film is written, but it measures worse than the draft in one place. Repair what is marked ✗ and render the final once more; finished scenes are kept' : 'Finished'}:\n${j.files!.join('\n')}\n${film.path('WHY.md')}\n\n${numbers}${f.length ? `\n${show(f)}` : ''}\n\nThis is the end. Tell the person, short: where the film is and where the pictures are, in one sentence what the film shows, and what was let through (film/WHY.md). Show the pictures if you can. If they want a person's voice instead of the computer's: film/voice.txt is the text to record, and the recording goes in with submit { "back": "sound" }.`,
+      `${f.some((x) => x.hard) ? 'The film is written, but it measures worse than the draft in one place. Repair what is marked ✗ and render the final once more; finished scenes are kept' : 'Finished'}:\n${j.files!.join('\n')}\n${film.path('WHY.md')}\n\n${numbers}${f.length ? `\n${show(f)}` : ''}\n\nThis is the end. Tell the person, short: where the film is and where the pictures are, in one sentence what the film shows, and what was let through (film/WHY.md). Show the pictures if you can. If they want a person's voice instead of the computer's: film/voice.txt is the text to record, and the recording goes in with submit ${film.look.medium === 'poster' ? '{ "voice": "path/to/recording.mp3" }' : '{ "back": "sound" }'}.`,
       j.files!.filter((x) => x.endsWith('.jpg') && existsSync(x)).map((file) => ({ file, jpeg: readFileSync(file) })),
     );
   // Two pictures a scene, at least one every four seconds: that is what a stranger sees when somebody shows them the film quickly.

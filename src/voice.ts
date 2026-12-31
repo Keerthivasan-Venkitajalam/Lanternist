@@ -165,11 +165,10 @@ export interface VoiceResult {
   faults: Fault[];
   how: string;
 }
-export async function layVoice(film: Film, file?: string): Promise<VoiceResult> {
-  const list = phrases(film),
-    long = film.length(),
-    out = new Float32Array(Math.round(long * RATE)),
-    faults: Fault[] = [],
+/** `fit` is told how long every phrase really is, before it is laid down: a film whose times are worked out can follow the voice. */
+export async function layVoice(film: Film, file?: string, follow?: (seconds: number[]) => void): Promise<VoiceResult> {
+  let list = phrases(film);
+  const faults: Fault[] = [],
     placed: VoiceResult['phrases'] = [];
   let parts: Float32Array[] = [];
   if (file) {
@@ -204,6 +203,12 @@ export async function layVoice(film: Film, file?: string): Promise<VoiceResult> 
       }),
     );
   }
+  if (follow) {
+    follow(parts.map((x) => +(x.length / RATE).toFixed(3)));
+    list = phrases(film);
+  }
+  const long = film.length(),
+    out = new Float32Array(Math.round(long * RATE));
   let end = 0;
   list.forEach((p, i) => {
     // A breath too early is put right here. More than that is a matter for the script.

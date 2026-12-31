@@ -5,6 +5,7 @@ import { PRESSES } from './press.ts';
 import { Ink, type C2 } from './ink.ts';
 import { makeKit, type Kit } from './kit.ts';
 import { develops } from './materials.ts';
+import { Posters, type PosterLook } from './poster.ts';
 import { Page, type Behind, type PageShot, type Rect, type Said } from './page.ts';
 import { ALONE, LIGHTS, Studio, type Finish, type Light, type Room } from './studio.ts';
 import { clamp, ease } from './time.ts';
@@ -43,6 +44,8 @@ export interface Scene {
   seconds: number;
   words?: Text[];
   said?: Said;
+  /** The shot is data in a .json file. */
+  data?: boolean;
 }
 export interface Look {
   inks: Inks;
@@ -53,6 +56,8 @@ export interface Look {
   way: { picture: string; lens: string; clock: string; camera: string; words: string; size: string };
   /** The film is made of pages in front of one place. */
   page?: boolean;
+  /** The film is a journey through printed posters. */
+  poster?: PosterLook;
   fps: number;
 }
 interface Film {
@@ -61,6 +66,8 @@ interface Film {
   scenes: Scene[];
   look: Look;
   stamp: number;
+  /** false: the film has no world.mjs, everything comes from the ready pictures. */
+  world?: boolean;
 }
 
 const HOLD = ['visible'] as const;
@@ -192,6 +199,7 @@ const mixed = (a: Light, b: Light, k: number): Light => {
   };
 };
 
+let posters: Posters | undefined;
 let film: Film, studio: Studio, kit: Kit, world: World, shots: Map<string, Shot>, pages: Map<string, Page>, restore: Kept, views: Map<string, [number, Full][]>;
 const paper = document.createElement('canvas'),
   page = document.createElement('canvas'),
@@ -225,18 +233,33 @@ async function load(f: Film) {
   for (const n of new Set(fonts)) if (!document.fonts.check(`64px "${n}"`)) throw new Error(`The font "${n}" did not load`);
   develops.white = !!look.page;
   kit = makeKit(studio, look, f.W, f.base, look.page);
+  posters = undefined;
   // Now and then a computer that is busy does not get a file across the first time. A file with a mistake in it says something else, and is not asked for twice.
   const bring = async (p: string) => {
     for (let n = 0; ; n++)
       try {
-        return await import(`${f.base}${p}?${f.stamp}${n ? `.${n}` : ''}`);
+        const at = `${f.base}${p}?${f.stamp}${n ? `.${n}` : ''}`;
+        if (!p.endsWith('.json')) return await import(at);
+        const r = await fetch(at).catch(() => null);
+        if (!r?.ok) throw new Error(`Failed to fetch dynamically ${p}`);
+        return { default: await r.json() };
       } catch (e) {
         // Windows can say for a moment that a file it has just written is not there. So a 404 is not believed at once either.
         if (!/Failed to fetch dynamically/.test((e as Error).message) || n > 8) throw e;
         await new Promise((ok) => setTimeout(ok, 200 * (n + 1)));
       }
   };
-  world = ((await (await bring('world.mjs')).default(kit)) ?? {}) as World;
+  world = (f.world === false ? {} : ((await (await bring('world.mjs')).default(kit)) ?? {})) as World;
+  if (look.poster) {
+    shots = new Map();
+    pages = new Map();
+    views = new Map();
+    const p = new Posters(studio.renderer, f, look.poster, look.inks),
+      data = new Set(f.scenes.filter((s) => s.data).map((s) => s.id));
+    await p.load(kit, bring, (id) => data.has(id), world);
+    posters = p;
+    return { gpu: studio.gpu, sets: [], world: Object.keys(world) };
+  }
   // A table of its own stands on the floor of the room. Both at the same height, and they flicker through each other.
   deep.clear();
   studio.root.updateMatrixWorld(true);
@@ -836,7 +859,39 @@ async function poster(p: {
   head.style.fontSize = `${Math.max(size, wide ? 52 : 84)}px`;
   if (size < (wide ? 52 : 84)) Object.assign(head.style, { whiteSpace: 'normal', width: 'auto' });
 }
+/** A moment of a poster film. */
+function printing(ask: Ask, p: Posters): { url: string; info: Info } {
+  const w = ask.width,
+    h = Math.round((w * 1080) / film.W / 2) * 2,
+    r = p.shoot(ask.blind ? ask.times.slice(0, 1) : ask.times, w, ask.samples, !!ask.measure, ask.words !== false),
+    boxes = r.boxes as Info['boxes'];
+  if (paper.width !== w || paper.height !== h) Object.assign(paper, { width: w, height: h });
+  const c = paper.getContext('2d', { alpha: false, willReadFrequently: true }) as C2;
+  c.setTransform(1, 0, 0, 1, 0, 0);
+  c.globalAlpha = 1;
+  c.drawImage(r.picture, 0, 0);
+  if (ask.measure) {
+    const d = c.getImageData(0, 0, w, h).data;
+    for (const b of boxes) {
+      b.contrast = contrast(d, b, w, h, w / film.W);
+      // Every word lies on a plate or a band of its own.
+      b.over = b.near = 0;
+    }
+  }
+  return {
+    url: paper.toDataURL('image/jpeg', ask.quality ?? 0.95),
+    info: {
+      t: ask.times[0]!,
+      scene: r.scene,
+      boxes,
+      did: [r.name],
+      triangles: studio.renderer.info.render.triangles,
+      ...(r.photos.length ? { photos: r.photos } : {}),
+    },
+  };
+}
 async function render(ask: Ask): Promise<{ url: string; dom?: { w: number; h: number }; info: Info }> {
+  if (posters) return printing(ask, posters);
   if (shots.get(sceneAt(ask.times[0]!).id)!.page) return lay(ask, ask.words !== false);
   studio.renderer.domElement.style.display = '';
   glass.style.display = night.style.display = 'none';

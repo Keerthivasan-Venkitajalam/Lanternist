@@ -44,7 +44,14 @@ export interface Script {
 export interface LookFile {
   aspect: '16:9' | '4:5' | '1:1' | '9:16' | '4:3';
   fps: number;
-  medium: 'studio' | 'print' | 'page';
+  medium: 'studio' | 'print' | 'page' | 'poster';
+  /** Only for medium "poster": the way it travels, the inks and who travels. */
+  poster?: {
+    journey: 'rail' | 'sea' | 'road' | 'air';
+    palette: string | Record<string, unknown>;
+    press?: 'spray' | 'stone' | 'cut';
+    traveller: { kind: 'paper' | 'parcel' | 'letter' | 'card' | 'person' | 'own'; file?: string; text?: string };
+  };
   colours: Record<string, string>;
   ink: string;
   quiet: string;
@@ -78,7 +85,9 @@ export function folderOf(project: string) {
   if (!statSync(at).isDirectory()) return OTHER;
   // What an agent may have put there before the film began does not count.
   return readdirSync(at).every((x) =>
-    /^((facts|concepts|look|script|score|poster|review)\.json|\.gitignore|world\.mjs|WHY\.md|voice\.txt|assets|research|build|shots|out|board\.html)$/.test(x),
+    /^((facts|concepts|route|story|look|script|score|poster|review)\.json|\.gitignore|world\.mjs|WHY\.md|voice\.txt|assets|research|build|shots|out|board\.html)$/.test(
+      x,
+    ),
   )
     ? MINE
     : OTHER;
@@ -162,6 +171,10 @@ export class Film {
       return o;
     });
   }
+  /** The file of a scene: data for a ready picture, or a picture of your own. */
+  shotFile(id: string) {
+    return this.has(`shots/${id}.json`) && !this.has(`shots/${id}.mjs`) ? `shots/${id}.json` : `shots/${id}.mjs`;
+  }
   length(script = this.script) {
     return this.scenes(script).reduce((a, s) => a + s.seconds, 0);
   }
@@ -194,6 +207,7 @@ export function forStage(l: LookFile) {
     way: wayOf(l.way),
     fps: l.fps,
     page: l.medium === 'page',
+    ...(l.medium === 'poster' && l.poster ? { poster: l.poster } : {}),
     // Grain, dark corners and glow are choices, not a coat of varnish over every film.
     finish: { grain: l.medium === 'studio' ? 0.15 : 0, vignette: 0, bloom: 0.25, contrast: 1, colour: 1, ...l.finish, film: l.medium === 'studio' },
   };

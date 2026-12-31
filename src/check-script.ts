@@ -1,6 +1,6 @@
 // Holds the script and the timeline against the limits, before a single picture is made.
 import type { Script } from './film.ts';
-import { mainOf, numbers, spelled, type Facts } from './steps/facts.ts';
+import { figured, mainOf, numbers, spelled, type Facts } from './steps/facts.ts';
 import { NOISES } from './sound.ts';
 import { alike, bag, fault, plain, quantile, shared, speech, sweeping, tone, wordsOf, type Fault } from './words.ts';
 
@@ -10,7 +10,10 @@ export interface Timed {
   seconds: number;
 }
 /** Every number in a text, also those of a time (7:05) and small ones written as words. */
-const figures = (s: string) => [...numbers(s.replace(/(\d):(\d)/g, '$1 $2')), ...spelled(s)];
+const figures = (s: string) => {
+  const q = figured(s);
+  return [...numbers(q.replace(/(\d):(\d)/g, '$1 $2')), ...spelled(q)];
+};
 export const JOBS = ['open', 'break', 'name', 'whole', 'part', 'proof', 'turn', 'limits', 'return'] as const;
 /** What somebody without sound reads. Code, labels and small print do not count. */
 export const headlines = (s: Script) =>
@@ -20,13 +23,21 @@ export const headlines = (s: Script) =>
       .filter((w) => !['code', 'small', 'label', 'number'].includes(w.role ?? 'line') && wordsOf(w.text).length > 1)
       .map((w) => ({ id: x.id, text: w.text })),
   );
-export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults: Fault[]; numbers: Record<string, number | string> } {
+/** `poster`: a journey through posters. Its times are worked out, so nothing is said about them, and it has more stops. */
+export function checkScript(s: Script, facts: Facts, scenes: Timed[], poster = false): { faults: Fault[]; numbers: Record<string, number | string> } {
   const f: Fault[] = [],
     total = scenes.reduce((a, x) => a + x.seconds, 0),
     name = facts.product,
     ids = new Set([...facts.facts, ...facts.limits].map((x) => x.id));
   const said: { at: number; end: number; text: string; scene: string }[] = [];
-  if (total < 25 || total > 95) f.push(fault('script', `The film is ${total.toFixed(0)} s long`, '45 to 90 s. Take away the scene nobody would miss'));
+  if (total < (poster ? 40 : 25) || total > (poster ? 140 : 95))
+    f.push(
+      fault(
+        'script',
+        `The film is ${total.toFixed(0)} s long`,
+        poster ? '60 to 110 s, at most 140. Fewer stops, or fewer sentences' : '45 to 90 s. Take away the scene nobody would miss',
+      ),
+    );
   // "Some findings come with a patch" tells nobody what the project is. Somewhere one sentence has to say it all: what goes in, what is done with it, what comes out.
   const does = bag(facts.whole.does),
     breath = s.scenes
@@ -42,7 +53,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
     seen.add(x.id);
     if (!/^[a-z][a-z0-9-]*$/.test(x.id)) f.push(fault(x.id, 'The id is also a file name', 'Small letters, digits and hyphens'));
     if (!JOBS.includes(x.job as never)) f.push(fault(x.id, `"${x.job}" is not a job`, `One of: ${JOBS.join(', ')}`));
-    if (t.seconds < 2.4) f.push(fault(x.id, `It lasts ${t.seconds.toFixed(1)} s`, 'At least 2.5 s'));
+    if (!poster && t.seconds < 2.4) f.push(fault(x.id, `It lasts ${t.seconds.toFixed(1)} s`, 'At least 2.5 s'));
     if (t.seconds > 30) f.push(fault(x.id, `It lasts ${t.seconds.toFixed(0)} s`, 'Split it: at most 30 s'));
     for (const p of x.says) {
       const at = t.start + p.at,
@@ -51,7 +62,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
       f.push(...tone(`${x.id}: "${p.text}"`, p.text, name));
       const n = wordsOf(p.text).length;
       // One breath that says what it is may be longer than the others.
-      const most = p.text === breath ? 20 : 14;
+      const most = p.text === breath ? 20 : poster ? 16 : 14;
       if (n > most) f.push(fault(`${x.id}: "${p.text}"`, `${n} words`, `At most ${most}, better 7. Make two sentences`));
       for (const id of p.fact ?? []) if (!ids.has(id)) f.push(fault(`${x.id}: "${p.text}"`, `There is no fact "${id}"`, `Known: ${[...ids].join(', ')}`));
       if (
@@ -97,8 +108,9 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
         f.push(fault(`${x.id}, on screen: "${w.text}"`, 'It is outside the scene', `The scene is ${t.seconds.toFixed(1)} s long`));
       void j;
     }
-    if (!x.sees || wordsOf(x.sees).length < 8) f.push(fault(x.id, 'It does not say what is seen', 'Describe the picture so that somebody else could draw it'));
-    if (!x.changes) f.push(fault(x.id, 'It does not say what changes', 'One thing changes in a scene. Name it'));
+    if (!poster && (!x.sees || wordsOf(x.sees).length < 8))
+      f.push(fault(x.id, 'It does not say what is seen', 'Describe the picture so that somebody else could draw it'));
+    if (!poster && !x.changes) f.push(fault(x.id, 'It does not say what changes', 'One thing changes in a scene. Name it'));
     for (const c of x.cues) {
       if (!NOISES[c.sound]) f.push(fault(x.id, `There is no sound "${c.sound}"`, `One of: ${Object.keys(NOISES).join(', ')}`));
       if (c.at > t.seconds) f.push(fault(x.id, `The ${c.sound} at ${c.at} s is after the end`, `The scene is ${t.seconds.toFixed(1)} s long`));
@@ -113,7 +125,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
   });
   const talk = said.reduce((a, x) => a + x.end - x.at, 0) / total,
     words = wordsOf(voice).length;
-  if (talk > 0.72)
+  if (talk > (poster ? 0.8 : 0.72))
     f.push(fault('script', `Somebody talks for ${Math.round(talk * 100)} % of the film`, 'At most 65 %. Cut sentences that the picture already says'));
   if (talk < 0.3)
     f.push(fault('script', `Somebody talks for only ${Math.round(talk * 100)} % of the film`, 'Shorten scenes, or say what cannot be seen', false));
@@ -128,9 +140,9 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
       ),
     );
   const big = gaps.filter((g) => g >= 1.2).length;
-  if (said.length > 5 && big < 3)
+  if (!poster && said.length > 5 && big < 3)
     f.push(fault('script', `There are ${big} pauses of more than a second`, 'At least 3. After something surprising, let the picture work alone'));
-  if (said.length > 5 && quantile(gaps, 0.9) < 1.8 * Math.max(0.2, quantile(gaps, 0.2)))
+  if (!poster && said.length > 5 && quantile(gaps, 0.9) < 1.8 * Math.max(0.2, quantile(gaps, 0.2)))
     f.push(fault('script', 'All pauses are the same length', 'Some sentences follow at once, others wait'));
   if (!breath)
     f.push(
@@ -181,7 +193,9 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
       fault(
         'script',
         `The real thing is on screen for ${Math.round(part('proof') * 100)} % of the film`,
-        'At least 20 %: mark scenes that show it with "proof": true',
+        poster
+          ? 'At least 20 %: show it in one more scene, with "counter", "under", or "points" with "code", or let such a scene last longer'
+          : 'At least 20 %: mark scenes that show it with "proof": true',
       ),
     );
   const own = new Set(facts.limits.map((x) => x.id)),
@@ -207,7 +221,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
   // Small words in many corners are what makes a film look like slides.
   const talks = s.scenes.filter((x) => x.words.some((w) => w.role !== 'code' && wordsOf(w.text).length > 1)),
     small = talks.filter((x) => !x.words.some((w) => ['title', 'display'].includes(w.role ?? 'line')));
-  if (small.length > talks.length * 0.4)
+  if (!poster && small.length > talks.length * 0.4)
     f.push(
       fault(
         'script',
@@ -229,9 +243,13 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
     );
   const at = (j: string) => s.scenes.findIndex((x) => x.job === j);
   const mid = s.scenes.filter((x) => x.job === 'part');
-  if (mid.length > 4)
+  if (mid.length > (poster ? 8 : 4))
     f.push(
-      fault('script', `${mid.length} scenes with the job "part"`, 'Three, four at most. Put together what belongs together, and leave out what is only true'),
+      fault(
+        'script',
+        `${mid.length} scenes with the job "part"`,
+        `Three, ${poster ? 'eight' : 'four'} at most. Put together what belongs together, and leave out what is only true`,
+      ),
     );
   const whole = s.scenes.filter((x) => x.job === 'whole'),
     heads = whole.flatMap((x) => x.words.filter((w) => ['title', 'display'].includes(w.role ?? 'line')));
@@ -269,7 +287,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
       );
     // The second half of a film is where the list used to be. After everything has been named, only the last page is left to show.
     const behind = s.scenes.length - 2 - s.scenes.findLastIndex((x) => x.job === 'whole');
-    if (behind > 1)
+    if (behind > (poster ? 3 : 1))
       f.push(
         fault(
           'script',
@@ -277,7 +295,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
           'One at most: why it can be believed. What goes deeper into the case belongs before it, where it is still a story. In the last test every judge called the second half a list',
         ),
       );
-    if (part('whole') > 0.22)
+    if (part('whole') > (poster ? 0.35 : 0.22))
       f.push(
         fault(
           'script',
@@ -321,7 +339,7 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
   // Most people watch without sound. What stands on the screen has to be a story by itself.
   const lines = headlines(s),
     mute = s.scenes.filter((x) => !lines.some((l) => l.id === x.id));
-  if (mute.length > s.scenes.length * 0.25)
+  if (!poster && mute.length > s.scenes.length * 0.25)
     f.push(
       fault(
         'script',
@@ -374,9 +392,9 @@ export function checkScript(s: Script, facts: Facts, scenes: Timed[]): { faults:
   if (s.scenes.at(-1)?.job !== 'return') f.push(fault('script', 'The last scene is not "return"', 'End on the first picture, changed'));
   const lens = scenes.map((x) => x.seconds),
     m = quantile(lens);
-  if (lens.length > 4 && lens.filter((l) => Math.abs(l - m) < m * 0.12).length / lens.length > 0.7)
+  if (!poster && lens.length > 4 && lens.filter((l) => Math.abs(l - m) < m * 0.12).length / lens.length > 0.7)
     f.push(fault('script', 'Nearly all scenes have the same length', 'Short for a fact, long for something to look at'));
-  if (new Set(s.scenes.map((x) => plain(x.sees).split(' ').slice(0, 4).join(' '))).size < s.scenes.length * 0.7)
+  if (!poster && new Set(s.scenes.map((x) => plain(x.sees).split(' ').slice(0, 4).join(' '))).size < s.scenes.length * 0.7)
     f.push(fault('script', 'Several scenes begin with the same picture', 'Each scene shows something new'));
   return {
     faults: f,

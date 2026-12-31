@@ -15,6 +15,10 @@ export interface Take {
   soft: number;
 }
 export interface State {
+  /** A film of posters goes a shorter way. Films from before have no kind. */
+  kind?: 'poster';
+  /** guided: ready pictures and data. free: also pictures of its own. */
+  hand?: 'guided' | 'free';
   film: string;
   seed: number;
   step: Step;
@@ -94,7 +98,7 @@ export const hash = (...files: string[]) => {
 export const print = (f: Film) =>
   hash(
     ...['look.json', 'script.json', 'score.json', 'world.mjs'].map((x) => f.path(x)),
-    ...f.script.scenes.map((s) => f.path('shots', `${s.id}.mjs`)),
+    ...f.script.scenes.map((s) => f.path(f.shotFile(s.id))),
     ...f.sources().map((x) => f.path(x)),
     f.path('build', 'voice.wav'),
   );

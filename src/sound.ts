@@ -637,6 +637,151 @@ export const NOISES: Record<string, { make: Noise; long: number; says: string }>
     says: 'it worked, it is found; always in tune with the music',
     make: (m, at, c) => INSTRUMENTS.glass!.play(m, at, 69 + 12 * Math.log2(c.pitch), 1, 0.09 * c.loud, c.pan),
   },
+  bell: {
+    long: 4,
+    says: 'a large bell, an hour that strikes',
+    make: hit(
+      [
+        [196, 1, 0.9],
+        [98, 0.7, 0.7],
+        [233, 0.35, 1.6],
+        [392, 0.5, 1.8],
+        [541, 0.25, 3],
+        [1058, 0.12, 6],
+      ],
+      0.12,
+      160,
+      4,
+    ),
+  },
+  ring: {
+    long: 1.8,
+    says: 'a wheel or a glass that is struck and is good',
+    make: hit(
+      [
+        [440, 1, 2.4],
+        [1214, 0.6, 4],
+        [2376, 0.35, 7],
+        [3929, 0.2, 12],
+      ],
+      0.35,
+      180,
+      1.8,
+    ),
+  },
+  whistle: {
+    long: 1.1,
+    says: 'a steam whistle, two calls',
+    make: (m, at, c) => {
+      for (const [from, long] of [
+        [0, 0.4],
+        [0.55, 0.9],
+      ] as const)
+        for (const n of [76, 79, 83, 86]) {
+          let p = 0;
+          m.put(
+            at + from,
+            long,
+            0.022 * c.loud,
+            (t) => {
+              p += (TAU * hz(n) * c.pitch * (1 + 0.012 * Math.min(1, t * 6) - 0.12 * Math.max(0, t - long + 0.25))) / RATE;
+              return Math.min(1, t * 14) * Math.min(1, (long - t) * 9) * (Math.sin(p) + 0.12 * m.noise());
+            },
+            c.pan,
+            0.7,
+          );
+        }
+    },
+  },
+  horn: {
+    long: 1.8,
+    says: 'the horn of a ship, low and long',
+    make: (m, at, c) => {
+      for (const [f, a] of [
+        [98, 1],
+        [123.5, 0.6],
+        [196, 0.35],
+      ] as const)
+        m.put(
+          at,
+          1.8,
+          0.075 * a * c.loud,
+          (t) => {
+            const k = Math.min(1, t * 5) * Math.min(1, (1.8 - t) * 3);
+            let v = 0;
+            for (let h = 1; h < 7; h++) v += Math.sin(TAU * f * h * c.pitch * t) / h ** (1.9 - 0.5 * k);
+            return v * k;
+          },
+          c.pan,
+          0.7,
+        );
+    },
+  },
+  chuff: {
+    long: 0.3,
+    says: 'one stroke of a steam engine',
+    make: (m, at, c) => {
+      let x = 0;
+      m.put(
+        at,
+        0.28,
+        0.1 * c.loud,
+        (t) => {
+          x += 0.22 * c.pitch * (m.noise() - x);
+          return x * 3 * Math.exp(-t * 13) * Math.min(1, t * 60);
+        },
+        c.pan,
+        0.35,
+      );
+    },
+  },
+  waves: {
+    long: 4,
+    says: 'the sea against a wall',
+    make: (m, at, c) => {
+      let x = 0,
+        y = 0;
+      m.put(
+        at,
+        c.long,
+        0.1 * c.loud,
+        (t) => {
+          const k = t / c.long;
+          x += (0.04 + 0.08 * Math.sin(Math.PI * ((t * 0.45) % 1)) ** 2) * (m.noise() - x);
+          y += 0.01 * (x - y);
+          return (x - y) * 3 * Math.min(1, k * 5, (1 - k) * 4) * (0.35 + 0.65 * Math.sin(Math.PI * ((t * 0.45) % 1)) ** 2);
+        },
+        c.pan,
+        0.35,
+      );
+    },
+  },
+  burst: {
+    long: 1.8,
+    says: 'a firework opens in the sky',
+    make: (m, at, c) => {
+      m.put(
+        at,
+        0.5,
+        0.24 * c.loud,
+        (t) => Math.exp(-t * 11) * Math.sin(TAU * 52 * t * (1 + 0.6 * Math.exp(-t * 30))) + 0.25 * m.noise() * Math.exp(-t * 60),
+        c.pan,
+        0.6,
+      );
+      let x = 0;
+      m.put(
+        at + 0.05,
+        1.6,
+        0.08 * c.loud,
+        (t) => {
+          x += 0.6 * (m.noise() - x);
+          return (m.noise() > 0.965 ? 1.7 : 0.12) * x * Math.exp(-t * 2.6);
+        },
+        c.pan,
+        0.8,
+      );
+    },
+  },
   wrong: {
     long: 0.5,
     says: 'it did not work; a low dull note',
@@ -667,11 +812,317 @@ export interface Part {
   play: string[];
   energy: 0 | 1 | 2 | 3;
   chords?: number[];
+  /** Only for the music "theme": it plays half a tone beside the others. */
+  off?: boolean;
 }
 export interface Score {
   chords: number[];
   scenes: Record<string, Part>;
 }
+/** Tunes of eight half bars for the music "theme": the step of the chord, and [beat, step of the scale, length in beats]. A long note is short-long, as in a dance. */
+const S = 2 / 3;
+export const THEMES: [number, [number, number, number][]][][] = [
+  [
+    [
+      1,
+      [
+        [0, 0, S],
+        [S, 2, 1 - S],
+        [1, 4, 1],
+      ],
+    ],
+    [
+      1,
+      [
+        [0, 7, S],
+        [S, 4, 1 - S],
+        [1, 2, 1],
+      ],
+    ],
+    [
+      4,
+      [
+        [0, 3, S],
+        [S, 5, 1 - S],
+        [1, 7, 1],
+      ],
+    ],
+    [
+      4,
+      [
+        [0, 8, S],
+        [S, 7, 1 - S],
+        [1, 5, 1],
+      ],
+    ],
+    [
+      1,
+      [
+        [0, 4, 1],
+        [1, 2, S],
+        [1 + S, 1, 1 - S],
+      ],
+    ],
+    [
+      6,
+      [
+        [0, 0, S],
+        [S, 2, 1 - S],
+        [1, 5, 1],
+      ],
+    ],
+    [
+      5,
+      [
+        [0, 4, S],
+        [S, 3, 1 - S],
+        [1, 1, 1],
+      ],
+    ],
+    [1, [[0, 0, 1.8]]],
+  ],
+  [
+    [
+      1,
+      [
+        [0, 4, 1],
+        [1, 4, S],
+        [1 + S, 5, 1 - S],
+      ],
+    ],
+    [
+      6,
+      [
+        [0, 7, 1],
+        [1, 5, 1],
+      ],
+    ],
+    [
+      4,
+      [
+        [0, 5, S],
+        [S, 3, 1 - S],
+        [1, 0, 1],
+      ],
+    ],
+    [5, [[0, 1, 1.8]]],
+    [
+      1,
+      [
+        [0, 2, 1],
+        [1, 2, S],
+        [1 + S, 3, 1 - S],
+      ],
+    ],
+    [
+      6,
+      [
+        [0, 5, 1],
+        [1, 4, 1],
+      ],
+    ],
+    [
+      2,
+      [
+        [0, 3, S],
+        [S, 1, 1 - S],
+        [1, 3, 1],
+      ],
+    ],
+    [
+      5,
+      [
+        [0, 4, 1],
+        [1, 1, 0.8],
+      ],
+    ],
+  ],
+  [
+    [
+      1,
+      [
+        [0, 7, 1.5],
+        [1.5, 6, 0.5],
+      ],
+    ],
+    [
+      3,
+      [
+        [0, 4, 1],
+        [1, 6, 1],
+      ],
+    ],
+    [
+      6,
+      [
+        [0, 5, 1.5],
+        [1.5, 4, 0.5],
+      ],
+    ],
+    [4, [[0, 3, 1.8]]],
+    [
+      2,
+      [
+        [0, 1, 0.5],
+        [0.5, 3, 0.5],
+        [1, 5, 1],
+      ],
+    ],
+    [
+      5,
+      [
+        [0, 4, 1.5],
+        [1.5, 3, 0.5],
+      ],
+    ],
+    [
+      1,
+      [
+        [0, 2, 0.5],
+        [0.5, 4, 0.5],
+        [1, 7, 1],
+      ],
+    ],
+    [
+      5,
+      [
+        [0, 6, 1],
+        [1, 4, 0.8],
+      ],
+    ],
+  ],
+  [
+    [
+      1,
+      [
+        [0, 0, 0.5],
+        [0.5, 0, 0.5],
+        [1, 2, 0.5],
+        [1.5, 4, 0.5],
+      ],
+    ],
+    [
+      1,
+      [
+        [0, 4, 1],
+        [1, 2, 1],
+      ],
+    ],
+    [
+      4,
+      [
+        [0, 3, 0.5],
+        [0.5, 3, 0.5],
+        [1, 5, 0.5],
+        [1.5, 7, 0.5],
+      ],
+    ],
+    [
+      1,
+      [
+        [0, 7, 1],
+        [1, 4, 1],
+      ],
+    ],
+    [
+      6,
+      [
+        [0, 9, 0.5],
+        [0.5, 7, 0.5],
+        [1, 5, 1],
+      ],
+    ],
+    [
+      4,
+      [
+        [0, 7, 0.5],
+        [0.5, 5, 0.5],
+        [1, 3, 1],
+      ],
+    ],
+    [
+      5,
+      [
+        [0, 4, 0.5],
+        [0.5, 3, 0.5],
+        [1, 1, 1],
+      ],
+    ],
+    [1, [[0, 0, 1.8]]],
+  ],
+  [
+    [
+      1,
+      [
+        [0, 2, S],
+        [S, 4, 1 - S],
+        [1, 7, S],
+        [1 + S, 6, 1 - S],
+      ],
+    ],
+    [
+      6,
+      [
+        [0, 5, 1],
+        [1, 2, 1],
+      ],
+    ],
+    [
+      2,
+      [
+        [0, 3, S],
+        [S, 5, 1 - S],
+        [1, 8, S],
+        [1 + S, 7, 1 - S],
+      ],
+    ],
+    [
+      5,
+      [
+        [0, 6, 1],
+        [1, 4, 1],
+      ],
+    ],
+    [
+      3,
+      [
+        [0, 4, S],
+        [S, 6, 1 - S],
+        [1, 9, 1],
+      ],
+    ],
+    [
+      6,
+      [
+        [0, 7, S],
+        [S, 5, 1 - S],
+        [1, 2, 1],
+      ],
+    ],
+    [
+      4,
+      [
+        [0, 3, S],
+        [S, 5, 1 - S],
+        [1, 3, 1],
+      ],
+    ],
+    [
+      5,
+      [
+        [0, 4, 1],
+        [1, 1, 0.8],
+      ],
+    ],
+  ],
+];
+const themeOf = (title: string) => {
+  let seed = 0;
+  for (const c of title) seed = (seed * 31 + c.charCodeAt(0)) >>> 0;
+  return THEMES[(Math.imul(seed, 2654435761) >>> 9) % THEMES.length]!;
+};
+/** Which half bar of the tune is heard: from the beginning of the scene on, and the last one always leads out of it. */
+const halfOf = (i: number, n: number) => (i === n - 1 && n > 2 ? 7 : i % 8);
 /** Which chord (its notes) is heard at a second. */
 export function harmony(film: Film, score: Score) {
   const look = film.look,
@@ -680,7 +1131,8 @@ export function harmony(film: Film, score: Score) {
     root = ROOTS.indexOf(look.key.root),
     scale = STEPS[look.key.mode] ?? STEPS.minor!,
     degree = (d: number, base = 48) => base + root - (root > 6 ? 12 : 0) + 12 * Math.floor(d / 7) + scale[((d % 7) + 7) % 7]!;
-  const scenes = film.scenes(script);
+  const scenes = film.scenes(script),
+    theme = wayOf(look.way).music === 'theme' ? themeOf(script.title) : null;
   return {
     beat,
     degree,
@@ -688,10 +1140,98 @@ export function harmony(film: Film, score: Score) {
       const s = scenes.findLast((x) => t >= x.start - 1e-6) ?? scenes[0]!,
         list = score.scenes[s.id]?.chords ?? score.chords,
         bar = Math.floor((t - s.start + 1e-6) / (beat * 4)),
-        d = (list[bar % list.length] ?? 1) - 1;
+        d = (theme ? theme[halfOf(Math.floor((t - s.start + 1e-6) / (beat * 2)), Math.round(s.beats / 2))]![0] : (list[bar % list.length] ?? 1)) - 1;
       return { d, bar, scene: s, notes: [0, 2, 4, 7].map((k) => degree(d + k)) };
     },
   };
+}
+/** One tune for the whole film. Every scene gives it to another instrument, and at the end all of them play it. */
+function themed(m: Mix, film: Film, score: Score, scenes: ReturnType<Film['scenes']>, h: ReturnType<typeof harmony>) {
+  const theme = themeOf(film.script.title),
+    { beat, degree } = h,
+    chop = (t: number, notes: number[], loud: number) => {
+      for (const [i, n] of notes.entries()) {
+        const f = hz(n);
+        m.put(
+          t + i * 0.004,
+          0.22,
+          loud,
+          (x) => Math.exp(-x * 17) * (Math.sin(TAU * f * x) + 0.45 * Math.sin(TAU * 2 * f * x) + 0.2 * Math.sin(TAU * 3 * f * x)),
+          -0.25 + i * 0.2,
+          0.2,
+        );
+      }
+    },
+    brush = (t: number, loud: number, long: number) => {
+      let y = 0;
+      m.put(
+        t,
+        long,
+        loud,
+        (x) => {
+          const v = m.noise();
+          y += 0.35 * (v - y);
+          return (v - y) * Math.exp((-x * 3.2) / long) * Math.min(1, x * 90);
+        },
+        0.25,
+        0.15,
+      );
+    },
+    near = (n: number, a: number, b: number) => {
+      while (n < a) n += 12;
+      while (n > b) n -= 12;
+      return n;
+    };
+  scenes.forEach((s, k) => {
+    const part = score.scenes[s.id] ?? { play: [], energy: 1 as const },
+      e = part.energy,
+      n = Math.max(1, Math.round(s.beats / 2)),
+      end = k === scenes.length - 1;
+    if (!e) return;
+    // The last picture stays; the music comes to rest under it instead of going on.
+    const stop = end ? Math.max(1, n - 3) : n;
+    for (let i = 0; i < stop; i++) {
+      const t = s.start + i * beat * 2,
+        [c, notes] = theme[halfOf(i, end ? stop : n)]!,
+        root = near(degree(c - 1, 36), 31, 43),
+        // The voices of the chord stay close together, whatever the chord is.
+        chord = [0, 2, 4].map((q) => near(degree(c - 1 + q, 48), 55, 66));
+      bass(m, t, root, beat * 0.9, 0.1 + 0.02 * e);
+      if (e > 1 || i % 2) bass(m, t + beat, near(degree(c + 3, 36), 31, 45), beat * 0.8, 0.07 + 0.02 * e);
+      if (e > 1) {
+        chop(t, chord, 0.018 * e * 0.5);
+        chop(t + beat, chord, 0.019 * e);
+      }
+      if (e > 1) brush(t + beat, 0.012 * e, 0.12);
+      if (e > 2) {
+        brush(t, 0.014, 0.28);
+        brush(t + beat * (1 + S), 0.016, 0.07);
+      }
+      part.play.forEach((name, j) => {
+        const ins = INSTRUMENTS[name];
+        if (!ins) return;
+        const pan = part.play.length === 1 ? 0.08 : -0.5 + j / (part.play.length - 1),
+          loud = 0.1 / part.play.length ** 0.6;
+        for (const [b, d, long] of notes) {
+          // The first plays the tune, the second a third below, the third an octave higher and only the long notes.
+          if (j === 2 && long < 0.9) continue;
+          const note = near(degree(j === 1 ? d - 2 : d, 60), Math.max(ins.range[0], j === 2 ? 72 : 57), Math.min(ins.range[1], 88)) + (part.off ? 1 : 0);
+          ins.play(m, t + b * beat + 0.004 + 0.004 * m.noise() + j * 0.006, note, long * beat * 0.94, loud * (j ? 0.7 : 1) * (b ? 0.85 : 1), pan);
+        }
+      });
+    }
+    if (end) {
+      const t = s.start + stop * beat * 2,
+        rest = s.start + s.seconds - t,
+        last = [0, 2, 4, 7].map((q) => near(degree(q, 60), 57, 84));
+      bass(m, t, near(degree(0, 36), 31, 43), Math.min(3, rest), 0.2);
+      pad(m, t, last.slice(0, 3), rest, 0.016);
+      last.forEach((q, i) => {
+        const I = INSTRUMENTS[part.play[i % Math.max(1, part.play.length)] ?? 'felt']!;
+        I.play(m, t + i * 0.07, near(q, ...I.range), Math.min(2.6, rest), 0.05, -0.3 + i * 0.2);
+      });
+    }
+  });
 }
 /** Writes the music and every noise of the film. `only: 'cues'` leaves the music out. */
 export function compose(film: Film, only?: 'cues' | 'music'): Buffer {
@@ -730,8 +1270,9 @@ export function compose(film: Film, only?: 'cues' | 'music'): Buffer {
     drift.set(name, v);
     return v + 0.006 + (i ? 0.007 : 0);
   };
+  if (only !== 'cues' && form === 'theme') themed(m, film, score, scenes, h);
   let step = 0;
-  if (only !== 'cues')
+  if (only !== 'cues' && form !== 'theme')
     for (const s of scenes) {
       const part = score.scenes[s.id] ?? { play: [], energy: 1 as const },
         bars = Math.max(1, Math.ceil(s.beats / 4 - 1e-6)),
@@ -807,7 +1348,7 @@ export function compose(film: Film, only?: 'cues' | 'music'): Buffer {
     const end = scenes.at(-1)!,
       last = long - Math.min(3.2, end.seconds * 0.4),
       own = score.scenes[end.id];
-    if (only !== 'cues' && own?.energy !== 0) {
+    if (only !== 'cues' && form !== 'theme' && own?.energy !== 0) {
       const lead = INSTRUMENTS[own?.play[0] ?? 'felt']!,
         say = (at: number, d: number, dur: number, loud: number, pan = 0) => {
           let n = degree(d, 60);

@@ -276,6 +276,7 @@ export interface Past {
   instruments: string[];
   materials: string[];
   way?: Partial<Way>;
+  poster?: { journey: string; palette: string; press: string };
 }
 export function checkConcepts(list: Concept[], facts: Facts, past: Past[]): Fault[] {
   const f: Fault[] = [],

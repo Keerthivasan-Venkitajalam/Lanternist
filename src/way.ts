@@ -34,6 +34,7 @@ export const WAYS = {
     canon: 'one tune, played again by the next one before the first has finished',
     answer: 'one asks, the other answers',
     machine: 'short patterns of different length that run against each other',
+    theme: 'one tune with a small band; every scene gives it to another instrument, and at the end all play it',
     drone: 'one low note that stays, and a tune that takes its time',
   },
   size: { real: 'things are as large as they are', miniature: 'blurred above and below, so that a real place looks like a model on a table' },

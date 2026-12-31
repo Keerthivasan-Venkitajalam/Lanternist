@@ -37,7 +37,7 @@ afterAll(() => {
 describe('the folder', () => {
   it('leaves a folder film/ alone that belongs to the project', () => {
     const d = place({ 'film/reel.txt': 'mine', 'film/.gitignore': 'mine' });
-    expect(start(d).text).toContain('lanternist-film');
+    expect(start(d, undefined, false, { form: 'pages' }).text).toContain('lanternist-film');
     expect(readFileSync(join(d, 'film/.gitignore'), 'utf8')).toBe('mine');
     expect(folderOf(d)).toBe('lanternist-film');
     expect(scout(d).files).toBe(3);
@@ -61,7 +61,7 @@ describe('the folder', () => {
 describe('files that were damaged', () => {
   it('state.json comes back from the last good one, with or without a mark at its beginning', () => {
     const d = place();
-    start(d);
+    start(d, undefined, false, { form: 'pages' });
     const f = new Film(d),
       good = readFileSync(f.path('state.json'), 'utf8');
     writeFileSync(f.path('state.json'), `\ufeff${good}`);
@@ -75,7 +75,7 @@ describe('files that were damaged', () => {
   });
   it('half a job is no job, and a job that stopped writing is dead', async () => {
     const d = place();
-    start(d);
+    start(d, undefined, false, { form: 'pages' });
     const f = new Film(d),
       j = f.path('build/job.json');
     writeFileSync(j, '{"state": "work');
@@ -90,7 +90,7 @@ describe('files that were damaged', () => {
   });
   it('a script without its lists is still read, an empty one is explained', () => {
     const d = place();
-    start(d);
+    start(d, undefined, false, { form: 'pages' });
     const f = new Film(d);
     writeFileSync(f.path('script.json'), '{}');
     expect(() => f.script).toThrow('script-last.json');
@@ -116,7 +116,7 @@ describe('what the judges said', () => {
   });
   it('an evidence that is too short is told how long it has to be, once', async () => {
     const d = place();
-    start(d);
+    start(d, undefined, false, { form: 'pages' });
     const t = await said(() => submit(d, { limits: [{ id: 'a', says: 'x', file: 'a.js', quote: 'a' }] }));
     expect(t).toContain('at least 3 letters');
     expect(new Set(t.split('\n').filter((x) => x.startsWith('✗'))).size).toBe(t.split('\n').filter((x) => x.startsWith('✗')).length);
@@ -130,7 +130,7 @@ describe('answers', () => {
   });
   it('that miss something are told where the film is and what arrived', async () => {
     const d = place();
-    start(d);
+    start(d, undefined, false, { form: 'pages' });
     const t = await said(() => submit(d, { aspect: '16:9' }));
     expect(t).toContain('at the step "facts"');
     expect(t).toContain('You sent: aspect');
