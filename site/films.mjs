@@ -1053,6 +1053,31 @@ export const FILMS = [
     ],
   },
   {
+    id: 'vaultlint-26',
+    engine: 26,
+    name: 'vaultlint, who is calling?',
+    about: 'Finds the line that lets money out of a vault. Printed posters by Claude Haiku, the smallest model, from one sentence',
+    day: '31 Dec',
+    verdict: 'lost',
+    paper: 'pink',
+    blind: 26,
+    lesson: '2 votes of 24. A thing that travels through a whole film has to be readable in the first picture.',
+    slides: [
+      [
+        2,
+        'A lock as tall as a house',
+        'Somebody asks a vault for money, and nothing asks who they are.',
+        'The one picture that worked at once. A small model chose it and typed four words.',
+      ],
+      [
+        48,
+        'Coins that belong to nobody',
+        'A coin sent straight into the vault moves its price. The magnet stands for that.',
+        'Four of four: a riddle without the voice. Now there is a wall of real lines, and what is missing in it runs out.',
+      ],
+    ],
+  },
+  {
     id: 'wicketgate-27',
     engine: 27,
     name: 'Wicketgate, the night road',

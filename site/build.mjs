@@ -22,6 +22,7 @@ cpSync('site/loops', `${OUT}/loops`, { recursive: true, filter: (f) => !f.endsWi
 if (existsSync('site/card.jpg')) cpSync('site/card.jpg', `${OUT}/card.jpg`);
 await build({ entryPoints: ['site/page.ts'], outfile: `${OUT}/page.js`, bundle: true, format: 'esm', target: 'es2022', minify: true, logLevel: 'warning' });
 
+const COUNT = ['no', 'one', 'two', 'three', 'four', 'five', 'six', 'seven', 'eight', 'nine', 'ten'];
 const films = FILMS.filter((f) => f.url || existsSync(`films/${f.id}/film.mp4`)),
   number = (id) => films.findIndex((f) => f.id === id) + 1,
   clock = (s) => `${Math.floor(s / 60)}:${String(Math.round(s % 60)).padStart(2, '0')}`;
@@ -106,7 +107,7 @@ writeFileSync(
 <div class="words"><h1>Point it at a project. Get a film.</h1><div><p>An MCP server for your coding agent. You say one sentence. It reads the code, finds the story, builds the set, films it and scores it.</p><p class="go"><a class="big" href="#use">Add it to your agent</a><a href="#films">Watch the films</a></p></div></div>
 <p class="desk"><span>On screen: <a class="now" href="#${reel[0].id}">${esc(reel[0].title)}</a></span><button type="button" class="stop">Pause the reel</button></p></div></div>
 <main>
-<section class="films" id="films" style="--tone:${tone(FIRST)}"><div class="intro"><h2>${films.length} films. Pull the strip.</h2><p>The first eight were made by hand, and their steps became the server. So was “The 00:00”, and it gave the engine its printing press. ${films.filter((f) => f.engine).length} came out of the engine, five rivals were made without it. Flops stay in, because they wrote most of the rules.</p></div>
+<section class="films" id="films" style="--tone:${tone(FIRST)}"><div class="intro"><h2>${films.length} films. Pull the strip.</h2><p>The first eight were made by hand, and their steps became the server. So was “The 00:00”, and it gave the engine its printing press. ${films.filter((f) => f.engine).length} came out of the engine, ${COUNT[films.filter((f) => f.verdict === 'rival').length]} rivals were made without it. Flops stay in, because they wrote most of the rules.</p></div>
 <div class="strip"><ol>${films
     .map((f, i) => {
       const { w, h } = SIZES[f.id];

@@ -17,6 +17,8 @@ const only = process.argv[2],
   X = (crf) => ['-an', '-c:v', 'libx264', '-preset', 'slow', '-crf', String(crf), '-pix_fmt', 'yuv420p', '-movflags', '+faststart'];
 // Where each film is best, in seconds.
 export const BEST = {
+  'vaultlint-26': 1,
+  'wicketgate-27': 5,
   'wicketgate-1': 0,
   wicketgate: 3,
   'vaultlint-1': 14,

@@ -88,18 +88,50 @@ If you ask for it, a film can also be a **studio** with solid things in real lig
 
 It is measured against the same model without lanternist: same project, same request. Judges who do not know which is which look at both films, in both orders.
 
-| Votes for lanternist, of four | Round 1 | 2 | 3 | 4 | 5 | 6 | 7 | 8 | 9 | 10 | 11 | 12 | 13 | 14 | 15 | 16 | 17 | 18 | 19 | 20 | 21 | 22 | 23 | 24 |
-|---|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|--:|
-| The more original idea | 4 | 4 | 4 | 4 | 0 | 0 | 0 | 0 | 0 | 2 | 2 | 0 | 4 | 4 | 2 | 4 | 1 | 4 | 4 | 4 | 4 | 4 | 4 | 4 |
-| Remembered tomorrow | 4 | 4 | 3 | 4 | 0 | 1 | 0 | 1 | 0 | 1 | 2 | 0 | 4 | 4 | 4 | 3 | 1 | 4 | 4 | 4 | 4 | 3 | 1 | 2 |
-| Understood with the sound off | 1 | 0 | 3 | 4 | 0 | 2 | 3 | 4 | 4 | 4 | 4 | 4 | 0 | 2 | 4 | 2 | 4 | 4 | 4 | 4 | 4 | 0 | 0 | 3 |
-| Tells more about the project | 0 | 0 | 1 | 0 | 0 | 1 | 0 | 1 | 0 | 0 | 4 | 3 | 4 | 0 | 0 | 0 | 4 | 0 | 0 | 1 | 1 | 0 | 0 | 0 |
-| Looks more finished | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 0 | 1 |
-| Would publish it | 0 | 0 | 1 | 1 | 0 | 0 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 0 | 1 | 0 | 0 | 0 | 1 | 3 | 0 | 0 | 1 |
+<!-- rounds: written by scripts/rounds.mjs -->
+| Round | A film about a | Made by | Votes for lanternist, of 24 | Would publish it, of 4 |
+|--:|---|---|--:|--:|
+| [27](docs/blind-27/README.md) | gate for crawlers | Sonnet | 6 | 0 |
+| [26](docs/blind-26/README.md) | checker for contracts | Haiku, against Sonnet | 2 | 0 |
+| [25](docs/blind-25/README.md) | design reviewer | Sonnet | 2 | 0 |
+| [24](docs/blind-24/README.md) | checker for contracts | Sonnet | 11 | 1 |
+| [23](docs/blind-23/README.md) | gate for crawlers | Sonnet | 5 | 0 |
+| [22](docs/blind-22/README.md) | chat exporter | Sonnet | 7 | 0 |
+| [21](docs/blind-21/README.md) | invoice checker | Sonnet | **16** | 3 |
 
-Rounds 1 to 4 and 9 to 21 are films about an invoice checker, 5 to 8 about a PDF tool, 22 about a chat exporter, 23 about a gate for crawlers, 24 about a checker for contracts. The early films built places, and their ideas were remembered. The late ones show pages, and they are understood without sound. Rounds 18 and 19 were the first to have both, twelve votes each, round 20 the first with more than half, fourteen of 24. Round 21 is the first win by the bar set in round 11: sixteen votes, and three of four judges would publish it. Round 22 was a project the engine had never seen, and there it lost again, 7 of 24. So did round 23, 5 of 24, and round 24, 11 of 24. In twenty-four rounds one judge out of 96 found one more finished than what the same model makes alone. The last eighteen were made from one sentence, with nobody in between.
+<details><summary>Rounds 1 to 20</summary>
 
-Every comparison is in the repository, the lost ones first: [1](docs/blind-1/README.md), [2](docs/blind-2/README.md), [3](docs/blind-3/README.md), [4](docs/blind-4/README.md), [5](docs/blind-5/README.md), [6](docs/blind-6/README.md), [7](docs/blind-7/README.md), [8](docs/blind-8/README.md), [9](docs/blind-9/README.md), [10](docs/blind-10/README.md), [11](docs/blind-11/README.md), [12](docs/blind-12/README.md), [13](docs/blind-13/README.md), [14](docs/blind-14/README.md), [15](docs/blind-15/README.md), [16](docs/blind-16/README.md), [17](docs/blind-17/README.md), [18](docs/blind-18/README.md), [19](docs/blind-19/README.md), [20](docs/blind-20/README.md), [21](docs/blind-21/README.md), [22](docs/blind-22/README.md), [23](docs/blind-23/README.md), [24](docs/blind-24/README.md). The judges are language models that see stills and read the words, which is weaker than people watching. [Every film that was made on the way, also the flops, is on the website](https://keerthivasan-venkitajalam.github.io/Lanternist/), step by step.
+| Round | A film about a | Made by | Votes for lanternist, of 24 | Would publish it, of 4 |
+|--:|---|---|--:|--:|
+| [20](docs/blind-20/README.md) | invoice checker |  | 14 | 1 |
+| [19](docs/blind-19/README.md) | invoice checker |  | 12 | 0 |
+| [18](docs/blind-18/README.md) | invoice checker |  | 12 | 0 |
+| [17](docs/blind-17/README.md) | invoice checker |  | 10 | 0 |
+| [16](docs/blind-16/README.md) | invoice checker |  | 10 | 1 |
+| [15](docs/blind-15/README.md) | invoice checker |  | 10 | 0 |
+| [14](docs/blind-14/README.md) | invoice checker |  | 10 | 0 |
+| [13](docs/blind-13/README.md) | invoice checker |  | 12 | 0 |
+| [12](docs/blind-12/README.md) | invoice checker |  | 7 | 0 |
+| [11](docs/blind-11/README.md) | invoice checker |  | 13 | 1 |
+| [10](docs/blind-10/README.md) | invoice checker |  | 7 | 0 |
+| [9](docs/blind-9/README.md) | invoice checker |  | 4 | 0 |
+| [8](docs/blind-8/README.md) | PDF tool |  | 6 | 0 |
+| [7](docs/blind-7/README.md) | PDF tool |  | 3 | 0 |
+| [6](docs/blind-6/README.md) | PDF tool |  | 4 | 0 |
+| [5](docs/blind-5/README.md) | PDF tool |  | 0 | 0 |
+| [4](docs/blind-4/README.md) | invoice checker |  | 13 | 1 |
+| [3](docs/blind-3/README.md) | invoice checker |  | 12 | 1 |
+| [2](docs/blind-2/README.md) | invoice checker |  | 8 | 0 |
+| [1](docs/blind-1/README.md) | invoice checker |  | 9 | 0 |
+
+</details>
+<!-- /rounds -->
+
+A win is more than 12 votes and at least three judges who would publish it. There is one so far, on the project the engine had been tuned on for 17 films.
+
+What repeats itself: films made with it have the more original idea and are remembered in most rounds up to 24, and they look less finished than what the same model makes alone. On projects it has never seen, one picture that is the problem itself beats a row of good comparisons. That is the lesson of rounds 25 to 27, and the last thing that was changed.
+
+The judges are language models that see stills and read the words, which is weaker than people watching. [Every film that was made on the way, also the flops, is on the website](https://keerthivasan-venkitajalam.github.io/Lanternist/), step by step.
 
 lanternist is how the films about [critwall, Wicketgate, vaultlint and hgc-jepa](https://keerthivasan-venkitajalam.github.io/Lanternist/#films) were made, turned into an MCP server. They came first, with the same steps and no server yet. [What was learned from them](docs/craft.md) is what it checks now.
 
@@ -117,8 +149,8 @@ lanternist film . final
 ## What it does not do
 
 - It does not make pictures with a generative model. No faces, no crowds, no filmed footage. Everything is built, drawn or taken from your project.
-- It is as good as the model that drives it. A small model gets a film that holds together, not a great one.
-- It takes a while. A film took between 16 minutes and more than an hour of an agent's work, and the tokens that go with it.
+- It is as good as the model that drives it. A small model gets a film that holds together, not a great one: Haiku finished one alone and got 2 votes of 24 against a larger model without lanternist.
+- It takes a while. The finished film alone needs about 8 minutes to be drawn. All in all a film took between 16 minutes and more than an hour of an agent's work, and the tokens that go with it.
 - Without a graphics card the processor draws. That takes many times as long, and it uses fewer light rays, so solid scenes are grainier.
 - The measurements find what is unreadable, empty, hidden or repeated. They cannot tell a good idea from a dull one.
 - A film is code your agent wrote. It runs in a browser that can reach the folder of the film and nothing else. [Details](SECURITY.md)
