@@ -488,7 +488,8 @@ const load: Make<{ things: { thing?: (typeof LOADS)[number]; name: string; value
       cart.add(o);
       return { o, y, at: q.at ?? (s.lines > n ? s.say(i + 2) : mix(s.say(Math.min(2, s.lines)), s.len - 1.6, n > 1 ? i / n : 0)) + 0.1 };
     }),
-    me = s.traveller(2.1);
+    // On a tall sheet there is no room beside the cart, so it stands small in front of it.
+    me = s.traveller(s.tall ? 0.92 : 2.1);
   cart.position.set(-0.1, 0, -0.6);
   g.add(lamp, cart, me);
   const first = items[0]!.at;
@@ -497,7 +498,7 @@ const load: Make<{ things: { thing?: (typeof LOADS)[number]; name: string; value
     place: (t) => {
       const q = ease(t, first - 0.9, first + 0.6),
         z = ease(t, 0, s.len);
-      me.position.set(mix(0.2, s.tall ? 2.05 : 3.7, q), 0.02, mix(1.35, 1.3, q));
+      me.position.set(mix(0.2, s.tall ? 0.75 : 3.7, q), 0.02, mix(1.35, s.tall ? 2.3 : 1.3, q));
       me.rotation.set(0, mix(0.03, -0.32, q), 0);
       for (const i of items) {
         i.o.position.y = i.y + (1 - fall(t, i.at, 0.4)) * 5;
@@ -1032,7 +1033,9 @@ const points: Make<{ ways: { name: string; line?: string }[]; code?: string; at?
     }),
     signs = ends.map((e) => {
       const q = s.t.sign(e.name, e.line, e.colour, s.tall ? (n > 5 ? 7.6 : 8) : n > 5 ? 9 : n > 4 ? 10.4 : 12.5);
-      q.position.set(e.x * 0.98, s.tall ? 5.4 : 5.8, e.z - 2.5);
+      // Where there are many, the near ones hang lower and the far ones higher, so that no line hides behind another.
+      const near = e.z > -40;
+      q.position.set(e.x * 0.98, (s.tall ? 5.4 : 5.8) + (n > 3 ? (near ? -1.6 : 1.9) : 0), e.z - 2.5);
       return q;
     }),
     small = s.journey === 'sea' ? 0.62 : s.journey === 'air' ? 0.8 : 1,
@@ -1199,7 +1202,8 @@ const queue: Make<{
       o.position.set(G, 0, z);
       if (name) {
         const q = s.t.sign(name, undefined, s.p.accent, s.tall ? 3.2 : 4);
-        q.position.set(0, z ? 5.4 : 4.9, z ? 0 : 0.3);
+        // The name of the side way hangs over the ones that wait there, not behind the other sign.
+        q.position.set(z ? (s.tall ? -5.6 : -6.2) : 0, z ? 4.1 : 4.75, 0.3);
         o.add(q);
       }
       g.add(o);
@@ -1207,40 +1211,62 @@ const queue: Make<{
     },
     lamp = door(0, d.door),
     second = d.state === 'sort' ? door(back, d.side) : undefined,
-    // One label for every kind, over the one that stands best in the picture.
-    wide = s.tall ? 3 : 3.9,
-    labels: { o: THREE.Object3D; x: number; car: number }[] = [],
-    label = (car: number, name: string, line: string | undefined, colour: string) => {
-      const o = s.t.sign(name, line, colour, wide),
-        x = row[car]!.x + G,
-        near = labels.filter((l) => Math.abs(l.x - x) < wide + 0.15).length;
-      o.position.set(x, high + 1.9 + near * (wide * 0.446 + 0.12), 0.2);
-      labels.push({ o, x, car });
+    // One label for every kind, over the one that stands best in the picture, and none in front of another.
+    wide = s.tall ? 2.9 : 3.7,
+    labels: { o: THREE.Object3D; x: number }[] = [],
+    label = (x: number, y: number, z: number, name: string, line: string | undefined, colour: string, w = wide) => {
+      const o = s.t.sign(name, line, colour, w);
+      o.position.set(x, y, z);
+      labels.push({ o, x });
       g.add(o);
+      return o;
     },
-    mine = row.findIndex((r) => r.kind < 0);
+    mine = row.findIndex((r) => r.kind < 0),
+    halo = glow('#ffe2a0', [4.6, 4.6], 0.9);
   g.add(...cars);
+  g.add(halo);
+  const span = s.tall ? 11.5 : 18.5,
+    fov = 38,
+    far = span / (2 * Math.tan((fov * Math.PI) / 360) * (s.W / 1080)),
+    mid = G - span / 2 + (s.tall ? 2.5 : 3.5),
+    left = mid - span / 2 + wide / 2 + (s.tall ? 0.75 : 0.5),
+    right = G - (s.tall ? 0.6 : 1.9) - wide / 2;
   if (d.state === 'read') {
-    things.forEach((q, k) => {
-      const free = row
-        .map((r, i) => ({ r, i }))
-        .filter(({ r }) => r.kind === k && r.x > (s.tall ? -9 : -15))
-        .sort((a, b) => {
-          const far = (x: number) => Math.min(9, ...labels.map((l) => Math.abs(l.x - G - x)), Math.abs(x - row[mine]!.x));
-          return far(b.r.x) - far(a.r.x);
-        })[0];
-      if (free) label(free.i, q.name, q.show ?? String(q.value), hues[k]!);
+    const used: number[] = [],
+      spots = things.map((q, k) => {
+        const best = row
+          .map((o) => ({ kind: o.kind, x: o.x + G }))
+          .filter((o) => o.kind === k && o.x > left - 1)
+          .sort((a, b) => Math.min(9, ...used.map((x) => Math.abs(x - b.x))) - Math.min(9, ...used.map((x) => Math.abs(x - a.x))))[0];
+        used.push(best?.x ?? mid);
+        return { k, q, x: best?.x ?? mid };
+      });
+    spots.sort((a, b) => a.x - b.x);
+    // They push each other aside until everybody has room. Where there is not enough, every other one hangs higher.
+    const two = spots.length * (wide + 0.2) > right - left + wide + 0.4,
+      gap = (wide + 0.2) / (two ? 2 : 1);
+    for (let n = 0; n < 60; n++) {
+      for (let i = 1; i < spots.length; i++) {
+        const a = spots[i - 1]!,
+          b = spots[i]!,
+          miss = (gap - (b.x - a.x)) / 2;
+        if (miss > 0) {
+          a.x -= miss;
+          b.x += miss;
+        }
+      }
+      for (const o of spots) o.x = clamp(o.x, left, right);
+    }
+    spots.forEach(({ q, k, x }, i) => {
+      label(x, high + 1.75 + (two && i % 2 ? wide * 0.446 + 0.15 : 0), -0.4, q.name, q.show ?? String(q.value), hues[k]!);
     });
-    label(mine, d.me?.name ?? '?', d.me?.show, s.p.accent);
-  } else if (d.state === 'jam' && d.wait) label(mine, d.wait, d.me?.name, s.p.accent);
+    // The traveller's own stands in front of it, on the road.
+    if (d.me) label(row[mine]!.x + G, s.tall ? 0.72 : 0.78, s.tall ? 4.8 : 3.9, d.me.name, d.me.show, s.p.accent, wide * 0.8);
+  } else if (d.state === 'jam' && d.wait) label(row[mine]!.x + G, high + 1.95, -0.3, d.wait, d.me?.name, s.p.accent, wide * 1.15);
   const beam = glow('#fff0b8', [1.5, 6], 0.8, 'cone');
   beam.position.set(0, 2.6, 1.2);
   if (d.state === 'read') g.add(beam);
   const mineX = row[mine]!.x + G,
-    span = s.tall ? 14.5 : 23,
-    fov = 38,
-    far = span / (2 * Math.tan((fov * Math.PI) / 360) * (s.W / 1080)),
-    mid = G - span / 2 + (s.tall ? 2.6 : 3.6),
     goes = (k: number) => (k < 0 ? 'through' : (things[k]!.goes ?? (things[k]!.value * 4 > Math.max(...things.map((x) => x.value)) ? 'waits' : 'through'))),
     held = row.map((r, i) => row.slice(0, i).filter((q) => goes(q.kind) === goes(r.kind)).length),
     // Who goes the same way closes up behind the one in front.
@@ -1272,13 +1298,14 @@ const queue: Make<{
           const way = goes(r.kind),
             a = at + 0.1 + held[i]! * 0.16,
             k = ease(t, a, a + 0.9),
-            on = Math.max(0, t - at - 1.1);
+            // Far enough that the traveller is through and stands in the open, and not further.
+            on = ease(t, at + 1.3, at + 4.2) * (G + (s.tall ? 3.4 : 5) - (closed[mine]! + G)) + Math.max(0, t - at - 4.2) * 0.25;
           if (way === 'through') {
-            x = mix(x, closed[i]! + G, ease(t, at + 0.7, at + 1.7)) + on * on * 0.5 * (on < 3 ? 1 : 0) + (on < 3 ? 0 : 4.5 + (on - 3) * 3);
-            run = Math.min(1, on);
+            x = mix(x, closed[i]! + G, ease(t, at + 0.7, at + 1.6)) + on;
+            run = t > at + 0.7 && t < at + 4.2 ? 1 : 0;
           } else if (way === 'waits') {
             z = back * k;
-            x = mix(x, closed[i]! + G - 0.4, ease(t, a + 0.2, a + 1.8)) + on * 0.42;
+            x = mix(x, closed[i]! + G - 0.4, ease(t, a + 0.2, a + 1.8)) + Math.max(0, t - at - 1.4) * 0.35;
             run = k < 1 ? 1 : 0.2;
           } else {
             z = 4.2 * k;
@@ -1290,27 +1317,30 @@ const queue: Make<{
         // It gets restless when nothing moves.
         o.rotation.z = r.kind < 0 && d.state !== 'sort' && !run ? 0.05 * Math.sin(t * 7) * Math.max(0, Math.sin(t * 1.3)) : 0;
       });
+      halo.position.set(me.position.x, 1.15, me.position.z - 0.9);
+      halo.k.value = 0.75 + 0.2 * Math.sin(t * 2.4);
       const pass = d.state === 'read' ? at + 0.1 : at,
         over = mix(G + 1, mid - span / 2, ramp(t, pass, pass + 2.6));
       beam.position.x = over;
       beam.k.value = d.state === 'read' ? 0.8 * ease(t, pass - 0.2, pass) * (1 - ease(t, pass + 2.4, pass + 2.8)) : 0;
       labels.forEach((l) => {
-        const a = d.state === 'read' ? pass + (2.6 * (G + 1 - l.x)) / (G + 1 - mid + span / 2) : Math.max(at, stop) + 0.35,
+        const a = d.state === 'read' ? pass + (2.6 * (G + 1 - l.x)) / (G + 1 - mid + span / 2) : Math.max(at, stop) + 0.2,
           k = fall(t, a, 0.32);
         l.o.visible = t > a;
         l.o.scale.setScalar(Math.max(0.001, k));
-        if (d.state === 'jam') l.o.position.x = l.x;
       });
       lamp.k.value = d.state === 'sort' ? 1 - 0.8 * ease(t, at, at + 0.3) : 0.75 + 0.25 * Math.sin(t * 5);
       if (second) second.k.value = 0.8;
       // The jam begins at the one that is stuck and shows how long the row is.
       const q = d.state === 'jam' ? ease(t, stop * 0.7, stop + 2.2) : 1,
         sky = s.sky(d.sky, d.state === 'jam' ? 'dusk' : d.state === 'read' ? 'night' : 'dawn', { disc: [0.5, 0.62, 0.08], halo: 0.6 }),
-        rise = d.state === 'sort' ? 0.34 : 0.2;
+        rise = d.state === 'sort' ? 0.3 : 0.17,
+        // Where it goes through, we go with it.
+        ahead = d.state === 'sort' ? ease(t, at + 1.8, at + 4.4) * (s.tall ? 4 : 5.2) : 0;
       return {
         cam: {
-          eye: [mix(mineX, mid, q), mix(2.3, far * rise + 1.4, q), mix(far * 0.42, far, q) - ease(t, 0, s.len) * 0.5],
-          look: [mix(mineX, mid, q), mix(1.3, d.state === 'sort' ? 1.5 : 2.3, q) - (d.name ? 1.1 * q : 0), d.state === 'sort' ? -2 : 0],
+          eye: [mix(mineX, mid, q) + ahead, mix(2.1, far * rise + 1.4, q), mix(far * 0.46, far, q) - ease(t, 0, s.len) * 0.5],
+          look: [mix(mineX, mid, q) + ahead, mix(1.6, d.state === 'sort' ? 1.7 : 2.5, q) - (d.name ? 0.5 : 0), d.state === 'sort' ? -2 : 0],
           fov,
         },
         sun: [-0.35, 0.7, 0.6],
@@ -1874,7 +1904,7 @@ const travel: Make<{ signs?: { name: string; line?: string; at?: number }[] }> =
   v.rotation.y = Math.PI;
   me.rotation.y = Math.PI;
   // On a ship or a plane it has its place. On a car or an engine it hangs at the back, where we see it.
-  const seat: V3 = s.journey === 'sea' || s.journey === 'air' ? v.seat : [0, 1, -v.long - 0.12];
+  const seat: V3 = s.journey === 'sea' || s.journey === 'air' ? v.seat : [0, 1, -v.long - 0.34];
   me.position.set(...seat);
   v.add(me);
   const land = g.children[0]!,
