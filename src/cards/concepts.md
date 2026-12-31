@@ -10,7 +10,7 @@ A WORLD. A place in which the rule of the product can be SEEN happening. Not a d
 
 Worlds that worked:
 - A cook who imagines a pie before it is baked, for a network that guesses what a program will give back. One of its real test programs shares apples among pies.
-- Banknotes under an ultraviolet lamp, for a tool that finds faults in contracts that look fine. In daylight nothing shows.
+- A carbon copy set in which one figure did not go through, for a tool that compares the printed invoice with the hidden one. Two sheets that should be the same really are what it checks.
 - A web page taken apart into its real layers in a dark studio, for four reviewers who each look at another layer.
 What failed: pages pinned on a wall and marked with pencils. Marking was the result, not the rule, and nothing surprising could happen.
 
