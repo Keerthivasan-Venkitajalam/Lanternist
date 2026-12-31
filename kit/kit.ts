@@ -186,7 +186,7 @@ export function makeKit(
         // A page or a window looks like itself in any light. With `paper` it is a print that lies in the light of the room.
         // In the real place of a page film it lies on the table like everything else: unlit it looked pasted on.
         lies = o.paper ?? (flat && o.lit === undefined),
-        m = lies || o.lit !== undefined ? materials.surface('paper', '#fff', { bump: 0.15 }) : materials.asItIs(t);
+        m = lies || o.lit !== undefined ? materials.printed(materials.surface('paper', '#fff', { bump: 0.15 })) : materials.asItIs(t);
       if (m instanceof THREE.MeshStandardMaterial) {
         m.map = m.emissiveMap = t;
         m.emissive.set('#fff');
@@ -195,7 +195,9 @@ export function makeKit(
       const f = new THREE.Mesh(new THREE.PlaneGeometry(w, h), m);
       f.userData.printed = true;
       // A window of 1440 pixels photographed with three pixels for one is 4320 wide.
-      f.userData.photo = { file, px: cw, w, dense: Math.max(1, Math.round(i.width / 1440)) };
+      // One part of it alone says in its name how many pixels it has for one: total@7x.png.
+      const many = Number(/@(\d+)x\.png$/.exec(file)?.[1] ?? Math.max(1, Math.round(i.width / 1440)));
+      f.userData.photo = { file, px: cw, w, dense: many };
       f.receiveShadow = true;
       f.userData.real = true;
       f.position.z = thick / 2 + 0.0006;

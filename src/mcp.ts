@@ -132,7 +132,7 @@ export function build(): McpServer {
     {
       title: 'Photograph the real program',
       description:
-        'Opens the project\'s own page (an html file in it, or http://localhost:<port> if you have started it), clicks and types what you say, and saves sharp pictures of it in film/assets. For the film: the program at work on the very case the film tells. An answer names everything on the page that can be clicked or filled in. Example: { "page": "dist/index.html", "pictures": [{ "name": "empty", "shows": "The empty form" }, { "name": "done", "shows": "The total, worked out", "steps": [{ "fill": "Price", "with": "950" }, { "click": "Check" }] }] }',
+        'Opens the project\'s own page (an html file in it, or http://localhost:<port> if you have started it), clicks and types what you say, and saves sharp pictures of it in film/assets. For the film: the program at work on the very case the film tells. An answer names everything on the page that can be clicked or filled in. Example: { "page": "dist/index.html", "pictures": [{ "name": "empty", "shows": "The empty form" }, { "name": "done", "shows": "The total, worked out", "steps": [{ "fill": "Price", "with": "950" }, { "click": "Check" }] }, { "name": "total", "shows": "The total alone, very large", "part": "#total" }] }. A `part` is one piece of the page alone, for the scene in which it fills the picture',
       inputSchema: { project, ...Asked.shape },
       annotations: { readOnlyHint: false, destructiveHint: false, openWorldHint: false },
     },

@@ -2,7 +2,7 @@
 import * as THREE from 'three';
 import { SVGLoader } from 'three/addons/loaders/SVGLoader.js';
 import { RoundedBoxGeometry } from 'three/addons/geometries/RoundedBoxGeometry.js';
-import { BOARDS, boards, asItIs, canvas, surface } from './materials.ts';
+import { BOARDS, boards, asItIs, canvas, surface, printed } from './materials.ts';
 
 type V3 = [number, number, number];
 type Mat = THREE.Material | THREE.Material[];
@@ -230,7 +230,7 @@ export function sheet(
   bend(body.geometry);
   o.add(body);
   if (draw) {
-    const front = surface(how.kind ?? 'paper', '#fff');
+    const front = printed(surface(how.kind ?? 'paper', '#fff'));
     front.map = picture(
       w,
       h,

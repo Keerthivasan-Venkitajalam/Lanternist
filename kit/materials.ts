@@ -166,7 +166,7 @@ export function surface(
     m.emissive.set(colour ?? k.colour);
     m.emissiveIntensity = how.glow;
   }
-  return m;
+  return kind === 'paper' ? printed(m) : m;
 }
 const woods = new Map<string, THREE.Texture>();
 function woodMap(colour: string, every: number) {
@@ -259,6 +259,25 @@ export function boards(m: THREE.MeshPhysicalMaterial, repeat = 1): THREE.MeshPhy
 export const light = (colour: string, power = 2) => new THREE.MeshBasicMaterial({ color: new THREE.Color(colour).multiplyScalar(power) });
 export { canvas };
 
+/**
+ * What is printed on white. The film curve turns white paper in good light into grey (#c5c5c3), and beside a real page every judge
+ * saw that first. So the curve is taken back from the sheet, and it still lies in the light: it has shadows, and the colour of the lamp.
+ */
+export const PRINT = 1.7;
+/** Only in the place of a page film. The stage switches it on before the world is built. */
+export const develops = { white: false };
+export function printed<T extends THREE.MeshStandardMaterial>(m: T): T {
+  if (!develops.white) return m;
+  m.onBeforeCompile = (p) => {
+    p.fragmentShader = p.fragmentShader.replace(
+      '#include <map_fragment>',
+      `#include <map_fragment>
+      { vec3 y=min(diffuseColor.rgb*.84,vec3(.9)),a=2.51-2.43*y,b=.03-.59*y;diffuseColor.rgb=(-b+sqrt(b*b+.56*a*y))/(2.*a)/.72*mix(1.,${PRINT.toFixed(2)},smoothstep(.1,.8,dot(y,vec3(.3,.6,.1)))); }`,
+    );
+  };
+  m.customProgramCacheKey = () => 'printed';
+  return m;
+}
 /** A real picture, a page or a window, as it is: the film curve is taken back beforehand, so that its white stays white and its greys keep their distance. */
 export function asItIs(map: THREE.Texture, power = 1) {
   const m = new THREE.MeshBasicMaterial({ map, color: new THREE.Color().setScalar(power) }),

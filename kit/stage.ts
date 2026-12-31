@@ -4,6 +4,7 @@ import { along, useWay, between, extent, full, type Full, type Path, type View }
 import { PRESSES } from './press.ts';
 import { Ink, type C2 } from './ink.ts';
 import { makeKit, type Kit } from './kit.ts';
+import { develops } from './materials.ts';
 import { Page, type Behind, type PageShot, type Rect, type Said } from './page.ts';
 import { ALONE, LIGHTS, Studio, type Finish, type Light, type Room } from './studio.ts';
 import { clamp, ease } from './time.ts';
@@ -185,6 +186,7 @@ async function load(f: Film) {
   const fonts = [look.inks.fonts.head, look.inks.fonts.body, look.inks.fonts.code];
   await Promise.all(fonts.flatMap((n) => ['400', '700'].map((w) => document.fonts.load(`${w} 64px "${n}"`))));
   for (const n of new Set(fonts)) if (!document.fonts.check(`64px "${n}"`)) throw new Error(`The font "${n}" did not load`);
+  develops.white = !!look.page;
   kit = makeKit(studio, look, f.W, f.base, look.page);
   // Now and then a computer that is busy does not get a file across the first time. A file with a mistake in it says something else, and is not asked for twice.
   const bring = async (p: string) => {
@@ -523,7 +525,7 @@ function around(path: Path | View, t: number, how: Behind, w: number, h: number)
   studio.glazed = true;
   studio.expose(v, light, n, w, h);
   studio.glazed = false;
-  studio.develop({ ...look.finish, film: true, grain: 0, vignette: 0.6, bloom: 0.3 }, light, 0, Math.round(t * 30), w, h);
+  studio.develop({ ...look.finish, film: true, grain: 0, vignette: 0.6, bloom: 0.3, cut: 2.6 }, light, 0, Math.round(t * 30), w, h);
   const c = document.createElement('canvas');
   c.width = w;
   c.height = h;

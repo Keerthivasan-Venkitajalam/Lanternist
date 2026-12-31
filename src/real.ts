@@ -27,6 +27,12 @@ export const Asked = z.object({
       z.object({
         name: z.string().regex(/^[a-z0-9][a-z0-9-]{0,40}$/, 'small letters, digits and -'),
         shows: z.string().min(12).describe('What a stranger sees on it'),
+        part: z
+          .string()
+          .optional()
+          .describe(
+            'One part of the page alone, by its words or a css selector: the total, the message, the formula. Sharp enough to fill the whole picture of the film',
+          ),
         steps: z.array(Step).max(20).default([]).describe('What is done before this picture. The pictures follow each other in the same window'),
       }),
     )
@@ -177,6 +183,32 @@ export async function photograph(film: Film, raw: Asked) {
       await page.waitForTimeout(250);
       small.push(await page.screenshot({ type: 'jpeg', quality: 80, scale: 'css' }));
       if (wrong) break;
+      if (x.part) {
+        try {
+          const e = await find(page, x.part);
+          await e.scrollIntoViewIfNeeded();
+          const b = await e.boundingBox();
+          if (!b || b.width < 8 || b.height < 8) throw new Error(`"${x.part}" has no size on the page`);
+          // A little air around it. 2400 pixels fill a picture of 1920 and leave the camera something to go on.
+          const air = Math.max(8, Math.min(b.width, b.height) * 0.12),
+            w = b.width + air * 2,
+            many = Math.max(3, Math.min(12, Math.ceil(2400 / w))),
+            to = await context.newCDPSession(page),
+            [left, top] = await page.evaluate(() => [scrollX, scrollY]),
+            { data } = await to.send('Page.captureScreenshot', {
+              format: 'png',
+              captureBeyondViewport: true,
+              clip: { x: Math.max(0, b.x + left! - air), y: Math.max(0, b.y + top! - air), width: w, height: b.height + air * 2, scale: many },
+            });
+          await to.detach();
+          writeFileSync(film.path('assets', `${x.name}@${many}x.png`), Buffer.from(data, 'base64'));
+          made.push({ file: `film/assets/${x.name}@${many}x.png`, shows: x.shows });
+          continue;
+        } catch (e) {
+          wrong = `"${x.name}": ${(e as Error).message.split('\n')[0]}`;
+          break;
+        }
+      }
       writeFileSync(film.path('assets', `${x.name}.png`), await page.screenshot({ type: 'png' }));
       made.push({ file: `film/assets/${x.name}.png`, shows: x.shows });
     }

@@ -441,7 +441,7 @@ const real = (film: Film) => (facts(film).pictures ?? []).map((x) => ({ name: ba
 const realCard = (film: Film) => {
   const r = real(film);
   return r.length
-    ? `\n## The real thing, ready in film/assets\n${r.map((x) => `${x.name}: ${x.shows}`).join('\n')}\nThey have to be in the film, large, in two scenes: once where the program solves the case, once where somebody works with it. \`await kit.tablet(['${r[0]!.name}', …], 1.6)\` is a tablet with the real program on it that lies in the place beside the thing; \`.show(1)\` in play changes to its second picture. Are they small, old, or do they show another case than the film? Take new ones with the tool \`photograph\`: it opens the program, clicks and types what you say, and gives pictures sharp enough to go close to, with the figures of your case. In a film of solid things \`await kit.photo('${r[0]!.name}', 1.2)\` is a printed sheet. This is what makes a viewer believe the rest.\n`
+    ? `\n## The real thing, ready in film/assets\n${r.map((x) => `${x.name}: ${x.shows}`).join('\n')}\nThey have to be in the film, large, in two scenes: once where the program solves the case, once where somebody works with it. And once ONE detail of it fills the whole picture, two seconds long: the total, the message, the formula (\`photograph\` with "part"). \`await kit.tablet(['${r[0]!.name}', …], 1.6)\` is a tablet with the real program on it that lies in the place beside the thing; \`.show(1)\` in play changes to its second picture. Are they small, old, or do they show another case than the film? Take new ones with the tool \`photograph\`: it opens the program, clicks and types what you say, and gives pictures sharp enough to go close to, with the figures of your case. In a film of solid things \`await kit.photo('${r[0]!.name}', 1.2)\` is a printed sheet. This is what makes a viewer believe the rest.\n`
     : '';
 };
 /** Whether a file of the film names one of these pictures. */
@@ -1247,6 +1247,19 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
           me.id,
           `The real program is seen large in ${seenIn.length ? `one scene only (${seenIn[0]})` : 'no scene'}`,
           `Two at least, five seconds each: once where it solves the case, and once where somebody works with it, from the empty field to the finished result. "A viewer cannot tell whether this is an app or a paper product": for that alone three films lost. kit.tablet(['${real(film)[0]!.name}', …], 1.6) lies beside the thing in the same light, .show(1) changes the picture, and the camera goes from the whole window to the part that matters`,
+        ),
+      );
+    // The other film showed one real formula as large as the screen, and was called the more finished one by four judges of four.
+    s.close = {
+      ...s.close,
+      [me.id]: Math.max(0, ...pages.flatMap((x) => x.info.photos ?? []).map((x) => ((x.wide ?? 0) >= 0.6 ? 14 * (x.near ?? x.sharp) : 0))),
+    };
+    if (thing && real(film).length && scenes.every((x) => s.close![x.id] !== undefined) && Math.max(...scenes.map((x) => s.close![x.id]!)) < 48)
+      f.push(
+        fault(
+          me.id,
+          `The camera never goes close to the real thing: at its nearest the letters are ${Math.round(Math.max(...scenes.map((x) => s.close![x.id]!)))} pixels high`,
+          'Once in the film ONE detail of the real result fills the picture from edge to edge, two seconds long, with no headline over it: the formula, the total, the message. `photograph` with { "part": "#total" } gives it sharp enough; kit.photo(\'total@7x.png\', 1.4) lies where the whole one lies, and the camera ends on it with { wide: 1.2, pitch: 86 }',
         ),
       );
     const over = pages.find((x) => x.info.over);

@@ -357,7 +357,7 @@ it('sees that a dark green and a dark red are two grounds, and two dark greens o
   expect(flow.sameGround([250, 248, 240], [240, 240, 238])).toBe(true);
 });
 it('lets a page have more letters than a room', () => {
-  const m = { busy: 0.4, flat: 0.6, whip: 0, span: 0.3, hues: 2, still: 0, stillAt: 0, empty: [], luma: 0.4 };
+  const m = { busy: 0.4, flat: 0.6, whip: 0, whipAt: 0, span: 0.3, hues: 2, still: 0, stillAt: 0, empty: [], luma: 0.4 };
   expect(judgeFilm(m).map((x) => x.says)).toEqual(['40 % of the usual picture is full of small detail']);
   expect(judgeFilm(m, true)).toEqual([]);
   expect(judgeFilm({ ...m, busy: 0.5 }, true)).toHaveLength(1);

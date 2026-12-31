@@ -347,6 +347,30 @@ it('stands every page in the place of the film, unless it says no: with the exam
   expect(await seen(850, 0)).toBe('Two words');
   expect(await seen(40, 0)).toBeUndefined();
   expect(await seen(850, 0.35)).toBeUndefined();
+  // White paper is white in the picture, black print on it black. What is put away is in nobody's way, and dark words on paper need no cloud.
+  writeFileSync(
+    world,
+    `export default (kit) => { const s = kit.sheet(1.6, 1, (c, W, H) => { c.fillStyle = '#fff'; c.fillRect(0, 0, W, H); c.fillStyle = '#111'; c.fillRect(0, 0, W / 2, H); }); kit.place(s, [0, 0.01, 0], [-90, 0, 0]); kit.set('s', s); return { s, place: { set: 's', thing: s, light: 'studio', room: { kind: 'table', colour: '#101820' } } }; };`,
+  );
+  // The look of the sample is a drawing with a pen. This one is photographed.
+  const look = join(dir, 'film', 'look.json');
+  writeFileSync(look, JSON.stringify({ ...LOOK, medium: 'page', way: { ...LOOK.way, picture: 'film' } }));
+  const sheet = async (hide: string) => {
+    writeFileSync(
+      shot,
+      `export default { page: { html: '<h2 class="title fixed" style="position:absolute;margin:0;left:700px;top:500px;width:600px;color:#fff">Two words</h2>', views: (w, kit) => kit.see([0, 0, 0], { wide: 1.2, yaw: 0, pitch: 86 }), play(t, p, w) { ${hide} } } };`,
+    );
+    await th.load();
+    return at(1);
+  };
+  const paper = await sheet('p.$("h2").remove()'),
+    { rgb, w, h } = await fromJpegs([paper.jpeg], 16 / 9),
+    tone = (x: number) => rgb[(Math.floor(h * 0.85) * w + Math.floor(w * x)) * 3]!;
+  expect(tone(0.7)).toBeGreaterThan(222);
+  expect(tone(0.3)).toBeLessThan(60);
+  expect((await sheet('')).info.laid).toBe('Two words');
+  expect((await sheet('w.s.visible = false')).info.laid).toBeUndefined();
+  writeFileSync(look, JSON.stringify(LOOK));
   writeFileSync(shot, "export default { page: { html: '<p>x</p>', place: false } };");
   await th.load();
   expect((await at(1)).info.did ?? []).not.toContain('room');

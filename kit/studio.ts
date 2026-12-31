@@ -18,6 +18,8 @@ export interface Finish {
   grain: number;
   vignette: number;
   bloom: number;
+  /** From which brightness on a thing glows. White paper does not, a lamp does. */
+  cut?: number;
   contrast: number;
   colour: number;
   shadows?: string;
@@ -536,7 +538,7 @@ export class Studio {
       b = this.blur.uniforms;
     b.t!.value = this.sum!.texture;
     b.n!.value = this.count / light.exposure;
-    b.cut!.value = f.film ? 1.25 : 9;
+    b.cut!.value = f.film ? (f.cut ?? 1.25) : 9;
     b.d!.value.set(2 / (w >> 2), 0);
     this.pass(this.blur, this.b1!);
     b.t!.value = this.b1!.texture;

@@ -6,6 +6,7 @@ import { basename, join } from 'node:path';
 import { afterAll, expect, it } from 'vitest';
 import { Film } from '../src/film.ts';
 import { photograph } from '../src/real.ts';
+import { dimensions } from '../src/scout.ts';
 
 const dir = mkdtempSync(join(tmpdir(), 'lanternist-real-')),
   asked: string[] = [],
@@ -44,6 +45,22 @@ it('types, clicks, and saves pictures with three pixels for one', async () => {
   expect(got.names).toEqual(['input "Price"', 'button "Check"']);
   expect(existsSync(film.path('assets', 'typed.png')) && existsSync(film.path('assets', 'checked.png'))).toBe(true);
   expect(asked).toEqual([]);
+}, 60000);
+it('takes one part alone, sharp enough to fill the picture of a film', async () => {
+  const got = await photograph(film, {
+    page: 'web/index.html',
+    width: 600,
+    height: 400,
+    pictures: [{ name: 'sum', shows: 'The sum alone, large', steps: [{ click: 'Check' }], part: 'button' }],
+  });
+  expect(got.wrong).toBeUndefined();
+  expect(got.made[0]!.file).toMatch(/^film\/assets\/sum@\d+x\.png$/);
+  const many = Number(/@(\d+)x/.exec(got.made[0]!.file)![1]),
+    [w, h] = dimensions(film.path('assets', got.made[0]!.file.split('/').at(-1)!))!;
+  expect(many).toBeGreaterThan(3);
+  expect(w / many).toBeGreaterThan(30);
+  expect(w / many).toBeLessThan(200);
+  expect(h).toBeLessThan(w);
 }, 60000);
 it('says what the page has when a name is wrong', async () => {
   const got = await photograph(film, { page: 'web/index.html', pictures: [{ name: 'a', shows: 'Something is sent', steps: [{ click: 'Send' }] }] });

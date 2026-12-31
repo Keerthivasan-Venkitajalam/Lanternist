@@ -4,6 +4,9 @@ import * as air from './air.ts';
 import { glass, type P3, type Part } from './glass.ts';
 import { arrive, chance, clamp, ease, mix, smooth } from './time.ts';
 
+const linear = (v: number) => (v <= 10 ? v / 3294.6 : ((v / 255 + 0.055) / 1.055) ** 2.4),
+  bright = (r: number, g: number, b: number) => 0.2126 * linear(r) + 0.7152 * linear(g) + 0.0722 * linear(b),
+  against = (a: number, b: number) => (Math.max(a, b) + 0.05) / (Math.min(a, b) + 0.05);
 export interface Rect {
   x: number;
   y: number;
@@ -996,21 +999,29 @@ export class Page {
     if (!place) return;
     const one = document.createElement('canvas'),
       k = place.width / this.W;
-    one.width = one.height = 1;
+    one.width = 12;
+    one.height = 4;
     const pen = one.getContext('2d', { willReadFrequently: true })!;
     for (const e of this.stage.querySelectorAll<HTMLElement>('[data-voice], h1, h2, h3, .title, .display, .line')) {
       const b = this.inked(e);
       if (!b || e.closest('.window, .sheet, .glass')) continue;
       // The colour that is there already, a little away from the ink: seen only by how well the words can be read.
-      pen.drawImage(place, Math.max(0, b.x * k), Math.max(0, b.y * k), Math.max(1, b.w * k), Math.max(1, b.h * k), 0, 0, 1, 1);
-      const [R, G, B] = pen.getImageData(0, 0, 1, 1).data,
+      pen.drawImage(place, Math.max(0, b.x * k), Math.max(0, b.y * k), Math.max(1, b.w * k), Math.max(1, b.h * k), 0, 0, 12, 4);
+      const all = pen.getImageData(0, 0, 12, 4).data,
+        mean = (c: number) => all.reduce((s, v, i) => s + (i % 4 === c ? v : 0), 0) / 48,
+        [R, G, B] = [mean(0), mean(1), mean(2)],
         [, r, g, l] = (/(\d+)[, ]+(\d+)[, ]+(\d+)/.exec(getComputedStyle(e).color) ?? [0, 0, 0, 0]).map(Number) as [number, number, number, number],
-        to = r * 0.3 + g * 0.59 + l * 0.11 > 128 ? 0 : 255,
+        ink = bright(r, g, l),
+        // As much as is needed. Where the words can be read anyway it was only a dark cloud on the table and on the paper beside it.
+        worst = Math.min(...Array.from({ length: 48 }, (_, i) => against(ink, bright(all[i * 4]!, all[i * 4 + 1]!, all[i * 4 + 2]!)))),
+        need = clamp((6.5 - worst) / 3);
+      if (!need) continue;
+      const to = r * 0.3 + g * 0.59 + l * 0.11 > 128 ? 0 : 255,
         rgb = [R!, G!, B!].map((v) => Math.round(v + (to - v) * 0.34)).join(' '),
         c = document.createElement('div'),
         a = 90 + b.h * 0.5;
       c.className = 'calm';
-      c.style.cssText = `position:absolute;left:${b.x - a * 1.6}px;top:${b.y - a}px;width:${b.w + a * 3.2}px;height:${b.h + a * 2}px;z-index:-1;pointer-events:none;opacity:${Number(getComputedStyle(e).opacity)};background:radial-gradient(closest-side, rgb(${rgb} / .74), rgb(${rgb} / .5) 50%, rgb(${rgb} / .16) 78%, transparent)`;
+      c.style.cssText = `position:absolute;left:${b.x - a * 1.6}px;top:${b.y - a}px;width:${b.w + a * 3.2}px;height:${b.h + a * 2}px;z-index:-1;pointer-events:none;opacity:${need * Number(getComputedStyle(e).opacity)};background:radial-gradient(closest-side, rgb(${rgb} / .74), rgb(${rgb} / .5) 50%, rgb(${rgb} / .16) 78%, transparent)`;
       place.after(c);
     }
   }
@@ -1128,7 +1139,10 @@ export class Page {
     this.seenFrom = s.view;
     this.shows = s.photos;
     this.did.add('room');
-    if (how.thing) {
+    let there = !!how.thing;
+    for (let q = how.thing as { visible: boolean; parent: unknown } | undefined; q; q = q.parent as typeof q) there &&= q.visible;
+    // A thing that is put away for this scene is in nobody's way.
+    if (there) {
       // Nothing to see: it says where the object is, for the measuring and for the words that must not lie on it.
       const b = s.box(how.thing as never),
         e = document.createElement('div');

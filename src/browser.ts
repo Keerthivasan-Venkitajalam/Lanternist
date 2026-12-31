@@ -216,7 +216,7 @@ export class Theatre {
   async open() {
     const dir = resolve(this.film.dir),
       dist = resolve(home);
-    this.server = createServer((q, r) => {
+    this.server = createServer(async (q, r) => {
       let p: string;
       try {
         p = decodeURIComponent((q.url ?? '/').split('?')[0]!);
@@ -225,12 +225,17 @@ export class Theatre {
         return r.end();
       }
       r.setHeader('content-security-policy', CLOSED);
-      const f = p.startsWith('/film/') ? inside(dir, p.slice(5)) : p === '/stage.js' || p.startsWith('/fonts/') ? inside(dist, p) : null;
+      let f = p.startsWith('/film/') ? inside(dir, p.slice(5)) : p === '/stage.js' || p.startsWith('/fonts/') ? inside(dist, p) : null;
       if (p === '/') {
         r.writeHead(200, { 'content-type': 'text/html' });
         return r.end(
           `<!doctype html><meta charset="utf-8"><title>stage</title><style>${css()}body{margin:0;background:#000}</style><script type="module" src="/stage.js"></script>`,
         );
+      }
+      // A file that was written a moment ago is sometimes still in the hands of the virus scanner, and then Windows says it is not there.
+      for (let i = 0; !f && i < 3 && p.startsWith('/film/'); i++) {
+        await new Promise((ok) => setTimeout(ok, 60));
+        f = inside(dir, p.slice(5));
       }
       if (!f) {
         r.writeHead(404);

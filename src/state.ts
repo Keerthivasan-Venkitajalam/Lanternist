@@ -29,6 +29,8 @@ export interface State {
   /** How each page is built: middle, inside or beside. */
   shapes?: Record<string, string>;
   /** From where the place is seen in each scene, and how large the real program is there. */
+  /** How high the letters of the real program are, scene by scene, where they are nearest. */
+  close?: Record<string, number>;
   product?: Record<string, number>;
   /** Scenes with a headline above, a thing in the middle and a sentence below. */
   plans?: Record<string, boolean>;

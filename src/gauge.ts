@@ -9,7 +9,7 @@ const waiting: (() => void)[] = [];
 let busy = 0;
 /** A start that fails because the computer is short of memory for a moment is tried again. */
 export const shaky = (e: unknown) =>
-  /spawn (UNKNOWN|EAGAIN|ENOMEM|EMFILE|EBUSY)|StartWithCreateProcess|Cannot allocate|get_buffer\(\) failed|3221225794|3221225495/i.test(
+  /spawn (UNKNOWN|EAGAIN|ENOMEM|EMFILE|EBUSY)|StartWithCreateProcess|Cannot allocate|get_buffer\(\) failed|received no packets|3221225794|3221225495/i.test(
     String((e as Error)?.message ?? e),
   );
 export async function again<T>(work: () => Promise<T>, tries = 3): Promise<T> {
@@ -197,6 +197,8 @@ export interface Film {
   full?: number[];
   flat: number;
   whip: number;
+  /** The second at which the picture changes fastest. */
+  whipAt: number;
   span: number;
   hues: number;
   still: number;
@@ -244,6 +246,7 @@ export function whole(f: Frames, fps: number): Film {
     full,
     flat: q('flat'),
     whip: quantile(change, 0.9) * (fps / 6),
+    whipAt: +(change.indexOf(Math.max(...change)) / fps).toFixed(1),
     // Without the fades at both ends.
     span: q('luma', 0.93) - q('luma', 0.07),
     hues: hist.filter((v) => v / all > 0.08).length,
@@ -268,7 +271,13 @@ export function judgeFilm(m: Film, page = false): Fault[] {
     );
   if (m.flat < 0.36) f.push(fault('film', `Only ${p(m.flat)} of the usual picture is calm`, 'At least 40 %. Take things away, or move closer'));
   if (m.whip > 0.08)
-    f.push(fault('film', 'The picture changes too fast: the camera whips', 'Longer moves, shorter ways. Let it arrive before the next one starts'));
+    f.push(
+      fault(
+        'film',
+        `The picture changes too fast: the camera whips, most of all at ${m.whipAt} s`,
+        'Longer moves, shorter ways. Let it arrive before the next one starts',
+      ),
+    );
   if (m.span < 0.12)
     f.push(
       fault(

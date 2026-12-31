@@ -26,3 +26,16 @@ What the judges said:
 The sentence about the tests was the engine's own fault. A rule demanded that every film says aloud what the project does not do. It is gone. A limit is said when it changes what the viewer can do with the project; what was never tested stands in `WHY.md` and is not a line for the voice.
 
 Two things were cleaned in the plain film's text before the judges saw it: marks for pauses, and "Chat 2 PDF" as it was spelled for the computer's voice.
+
+## Round 23, written down before it is made
+
+Wicketgate, a gate that makes crawlers wait their turn. The engine has never made a film about it. Its repository holds a film made by hand, and what was learnt from that film is in the engine; so the film, its website and every line about them are taken out of the copies both makers get.
+
+Two new films by Claude Sonnet, one with the engine from one sentence, one without. Four new judges, the same six questions, both orders. A win is more than half of the 24 votes and at least three judges who would publish it. Whatever comes out stands here next.
+
+What changed in the engine since this round, all of it learnt from the film that won:
+
+- White paper is white. The film curve had turned it into grey, `#c5c5c3` instead of `#eaebe9`.
+- No dark cloud behind words that can be read without one.
+- `photograph` takes one part of a page alone, up to twelve pixels for one, and one scene has to go that near.
+- Half of the headlines are large.
