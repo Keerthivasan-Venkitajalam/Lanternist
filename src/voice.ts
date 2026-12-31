@@ -206,6 +206,8 @@ export async function layVoice(film: Film, file?: string): Promise<VoiceResult> 
   }
   let end = 0;
   list.forEach((p, i) => {
+    // A breath too early is put right here. More than that is a matter for the script.
+    if (p.at < end + 0.06 && end - p.at < 0.35) p.at = end + 0.06;
     const x = parts[i]!,
       a = Math.round(p.at * RATE),
       d = x.length / RATE;
@@ -249,7 +251,7 @@ export function said(film: Film, id: string, start: number, seconds: number, say
       real = film.read('build/voice-times.json');
     } catch {}
   const lines = says.map((p) => {
-    const r = real?.phrases.find((q) => q.scene === id && q.text === p.text && Math.abs(q.at - start - p.at) < 0.1);
+    const r = real?.phrases.find((q) => q.scene === id && q.text === p.text && Math.abs(q.at - start - p.at) < 0.5);
     return { text: p.text, from: p.at, to: r ? r.end - start : p.at + speech(p.say ?? p.text) };
   });
   // A voice from before the script was changed is not this one.

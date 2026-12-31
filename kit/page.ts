@@ -774,6 +774,8 @@ export class Page {
       e.className = 'mood';
       e.style.background = `radial-gradient(ellipse 95% 100% at 50% 44%, rgba(${r * 0.62},${g * 0.62},${b * 0.62},.42), rgba(${r * 0.4},${g * 0.4},${b * 0.4},.2) 78%)`;
       e.style.opacity = String(o);
+      // In a real place the light falls into the dark. Laid over everything it made white paper pink.
+      if (this.printed) e.style.mixBlendMode = 'screen';
       this.world.before(e);
     }
     if (now[1] && k > 0.3) this.stage.style.setProperty('--accent', `rgb(${this.colour(now[1]).join(',')})`);
@@ -1137,6 +1139,7 @@ export class Page {
     // The room has its own light and its own dark edges.
     this.stage.classList.add('plain');
     this.printed = s.printed;
+    for (const e of this.stage.querySelectorAll<HTMLElement>('.mood')) e.style.mixBlendMode = 'screen';
     this.seenFrom = s.view;
     this.shows = s.photos;
     this.did.add('room');
@@ -1325,7 +1328,9 @@ export class Page {
         [x0, x1] = [Math.max(b.left, o.left), Math.min(b.right, o.right)],
         [y0, y1] = [Math.max(b.top, o.top), Math.min(b.bottom, o.bottom)];
       if (x1 <= x0 || y1 <= y0 || seen(e) < 0.5) continue;
-      const main = 'object' in e.dataset;
+      const main = 'object' in e.dataset,
+        // In a place the box around a thing is larger than the thing. What counts is whether something is really there.
+        bare = (q: { x: number; y: number; w: number; h: number }) => main && !!this.printed && this.printed(q, 'any') < 0.05;
       if (main) {
         this.did.add('object');
         this.stood = Math.max(this.stood, (y1 - y0) / o.height, ((x1 - x0) / o.height) * 0.6);
@@ -1336,6 +1341,7 @@ export class Page {
           q.head &&
           q.k > 0.5 &&
           !e.contains(q.from) &&
+          !bare(q) &&
           Math.min(q.x + q.w, r) - Math.max(q.x, l) > 20 &&
           Math.min(q.y + q.h, d) - Math.max(q.y, u) > q.h * 0.12 &&
           // On a sheet a headline may stand, but not across its edge.
@@ -1350,6 +1356,14 @@ export class Page {
         if (b && this.printed(b, 'printed') > 0.08) over ??= e.textContent!.trim().slice(0, 60);
         if (b && !e.dataset.voice && this.printed(b, 'high') > 0.05) across ??= e.textContent!.trim().slice(0, 60);
       }
+    // Half on the desk pad and half beside it: words stand on one ground, whichever it is.
+    let halved: string | undefined;
+    if (this.printed)
+      for (const q of texts) {
+        if (q.k < 0.6 || q.meant || q.size < 24 || (q.from as HTMLElement).closest?.('[data-voice], .sheet, .glass, .window, .panel, .paper')) continue;
+        const on = this.printed({ x: q.x, y: q.y + q.h * 0.15, w: q.w, h: q.h * 0.7 }, 'any');
+        if (on > 0.06 && on < 0.94) halved ??= q.text.slice(0, 60);
+      }
     // An empty table with a sentence under it. A hundred looks, a little away from the edges, find anything that is there.
     const bare =
       !!this.printed &&
@@ -1359,6 +1373,8 @@ export class Page {
         const b = e.getBoundingClientRect();
         return b.width > 40 && b.height > 40 && seen(e) > 0.5;
       });
+    // How much of the picture the things take. Six small cards in a large dark room look unfinished.
+    const taken = this.printed ? this.printed({ x: 0, y: 0, w: this.W, h: 1080 }, 'any') : undefined;
     const h = this.stage.querySelector('[data-hero]')?.getBoundingClientRect(),
       hero = h && {
         w: Math.max(0, Math.min(h.right, o.right) - Math.max(h.left, o.left)) / o.width,
@@ -1391,6 +1407,8 @@ export class Page {
       laid,
       over,
       across,
+      halved,
+      taken,
       bare,
       boxed: this.boxed(o),
       view: this.seenFrom,

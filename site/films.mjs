@@ -1099,7 +1099,7 @@ export const FILMS = [
         'Two judges called it the strongest picture in either film.',
       ],
       [
-        45,
+        51.5,
         'Words on words',
         '“Point it at your repository”, printed across code that can still be read.',
         'All four named it as a fault. Three of four would still rather publish this film.',

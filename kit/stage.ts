@@ -406,6 +406,10 @@ export interface Info {
   laid?: string;
   /** A headline across a thing that stands up. */
   across?: string;
+  /** Words that lie half on a thing and half beside it. */
+  halved?: string;
+  /** The share of the picture that things take. */
+  taken?: number;
   /** Nothing is there but the table. */
   bare?: boolean;
   /** Words that lie on something printed. */
@@ -696,6 +700,8 @@ function lay(ask: Ask, words: boolean): { url: ''; dom: { w: number; h: number }
     if (r.covered) info.covered = r.covered;
     if (r.over) info.over = r.over;
     if (r.across) info.across = r.across;
+    if (r.halved) info.halved = r.halved;
+    if (r.taken !== undefined) info.taken = r.taken;
     if (r.bare) info.bare = true;
     if (r.boxed) info.boxed = r.boxed;
     if (r.pasted) info.pasted = r.pasted;

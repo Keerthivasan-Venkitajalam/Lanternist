@@ -13,3 +13,10 @@ Write `film/shots/<id>.mjs`, then submit. Look at the pictures you get, and only
 - Headlines are not captions. In half of the scenes the words are "display", 150 pixels, two or three short lines beside the thing, as large as the thing itself. One small line at the top left in every scene looks like a slide.
 - The way of the look (lens, clock, words) is done by the engine. With a clock of poses, let things jump from place to place instead of gliding.
 - Work from `t` only. No Math.random, no Date, no state between pictures.
+
+## What looked unfinished
+Nobody has ever called a film of ours the more finished one. What the judges named, and what is measured now:
+- Things that take less than a seventh of the picture. In the film that won they take a third. Go near, or make them large. Five small cards on a dark table are not a scene: show one of them, as large as the picture, then the next.
+- Words half on a mat and half beside it. A headline stands on one ground. Let the mat reach past every edge of the picture, or have none.
+- An empty table while the voice speaks.
+- The second half thinner than the first. The scenes after the solution are the ones people remember last: the same thing again, near, with something happening to it.

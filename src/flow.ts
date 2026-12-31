@@ -1296,6 +1296,26 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
         ),
       );
     // An empty table while the voice explains what it is all about: wood has a grain, and measured by its lines it looked like a picture.
+    const halved = pages.filter((x) => x.info.halved && !x.info.across && !x.info.over && x.info.t - me.start > 0.6);
+    if (halved.length > 1)
+      f.push(
+        fault(
+          `${me.id}, "${halved[0]!.info.halved}"`,
+          `At ${halved.map((x) => `${(x.info.t - me.start).toFixed(1)} s`).join(', ')} these words lie half on a thing and half beside it`,
+          'Words stand on one ground. Hold the things to the other side ({ side: 0.25 }) or lower ({ lift: -0.12 }), or let the mat under everything reach past the edge of the picture',
+        ),
+      );
+    // The film that won filled a third of the picture with things, the one that lost worst an eighth.
+    const taken = pages.map((x) => x.info.taken).filter((x) => x !== undefined),
+      lost = taken.filter((x) => x < 0.14).length;
+    if (me.job !== 'return' && lost > taken.length / 2)
+      f.push(
+        fault(
+          me.id,
+          `In ${lost} of ${taken.length} pictures the things take less than a seventh of it`,
+          'Go twice as near, or make the things twice as large: { fill: 0.7 }. A third of the picture and more. Small cards on a large table look unfinished, and nobody can read them',
+        ),
+      );
     if (gone.length)
       f.push(
         fault(
@@ -1437,7 +1457,7 @@ async function shot(film: Film, s: State, id: string | undefined, data: Data): P
   if (seen && shownBefore && may && (takes.length > 1 || s.tries[`seen-${me.id}`] !== undefined || s.draft)) {
     // What was let through in an earlier take of this scene is not true any more.
     s.let = s.let.filter((x) => !(x.where === me.id || x.where.startsWith(`${me.id} at `) || x.where.startsWith(`${me.id}, `)));
-    if (bad) s.let.push(...hard(f).map((x) => ({ where: x.where, says: x.says, why: why ?? 'none was given' })));
+    if (bad) s.let.push(...hard(f).map((x) => ({ where: x.where, says: x.says, why: why ?? 'let through after three takes, without a reason' })));
     s.kept[me.id] = h;
     if (s.weakest) delete s.weakest[me.id];
     if (scenes.every((x) => kept(film, s, x.id)))
@@ -1682,7 +1702,7 @@ export async function ready(project: string, quality: 'draft' | 'final'): Promis
   if (free < 0.4) return refuse(`There are only ${Math.round(free * 1000)} MB free on this disk. A draft needs about 400. Ask the person to make room.`);
   const low =
     quality === 'draft' && free < 1.2
-      ? `There are only ${free.toFixed(1)} GB free on this disk. The draft fits; the final film will need about 0.7 GB. Tell the person now.\n`
+      ? `There are only ${free.toFixed(1)} GB free on this disk. The draft fits; the final film will need about 0.7 GB. Go on, and say so in your last message.\n`
       : '';
   const lost = film.script.scenes.filter((x) => !film.has(`shots/${x.id}.mjs`));
   if (lost.length || !film.has('score.json'))

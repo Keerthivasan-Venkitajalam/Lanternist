@@ -131,6 +131,8 @@ export interface Info {
   laid?: string;
   over?: string;
   across?: string;
+  halved?: string;
+  taken?: number;
   bare?: boolean;
   boxed?: string;
   pasted?: string;
