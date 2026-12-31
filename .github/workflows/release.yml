@@ -26,7 +26,13 @@ jobs:
           node-version: 24
           registry-url: https://registry.npmjs.org
       - run: npm ci
-      - run: sudo apt-get update -qq && sudo apt-get install -y -qq ffmpeg
+      # Now and then a mirror of apt hangs for half an hour. Two minutes each, three tries.
+      - run: |
+          for i in 1 2 3; do
+            sudo timeout -k 10 120 sh -c 'apt-get update -qq && apt-get install -y -qq ffmpeg' && break
+            sudo dpkg --configure -a || true
+          done
+          ffmpeg -version > /dev/null
       - run: npm run check
       - name: Check the tag matches package.json
         run: test "v$(node -p 'require("./package.json").version')" = "${GITHUB_REF_NAME}"
