@@ -1053,6 +1053,54 @@ export const FILMS = [
     ],
   },
   {
+    id: 'atss-30',
+    engine: 30,
+    name: 'A table as a road',
+    about: 'ATSS, a robot that cleans canteen tables. Printed posters by Claude Sonnet, one sentence and 89 seconds',
+    day: '1 Jan',
+    verdict: 'lost',
+    paper: 'green',
+    blind: 30,
+    lesson: '6 votes of 24. It has a real robot and a real table, and tells them as lorries on a road.',
+    slides: [
+      [
+        1,
+        'A photo on a white square',
+        'The robot is a real one. Its background is real too, and stays on in almost every picture.',
+        'The worst fault, four of four. A thing now stands there without its background.',
+      ],
+      [
+        24,
+        'Crumbs, as lorries',
+        'The plate and the tissues stand in the way, and each gets a name. Crumbs is written there as well, cream on cream.',
+        'Letters on light wagons are dark now.',
+      ],
+      [
+        36,
+        'The real table',
+        'The project’s own simulation, and early enough this time. What the camera found stands in a red ring.',
+        'The rule of round 29 was kept. It was not enough.',
+      ],
+    ],
+  },
+  {
+    id: 'plain-atss',
+    name: 'ATSS, without the engine',
+    about: 'The same model, the same project, no lanternist',
+    day: '1 Jan',
+    verdict: 'rival',
+    paper: 'red',
+    lesson: 'It never leaves the table. To a small robot that is a whole world.',
+    slides: [
+      [
+        13,
+        'A cliff on every side',
+        'The edge of the table glows, and turns red when another robot goes over it. The robot is the real model, driven by its real code.',
+        '18 votes of 24.',
+      ],
+    ],
+  },
+  {
     id: 'chat2pdf-29',
     engine: 29,
     name: 'The first line is missing',
@@ -1336,12 +1384,12 @@ export const STEPS = [
 ];
 // How four judges voted, engine to plain film. From docs/blind-*.
 export const VOTES = [
-  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4, 4, 0, 0, 3, 2, 0, 0, 4, 0]],
-  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4, 4, 4, 4, 4, 0, 1, 1, 0, 4]],
-  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0]],
-  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4, 4, 3, 1, 2, 0, 0, 1, 0, 4]],
-  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1, 1, 0, 0, 0, 0, 0, 4, 4, 0]],
-  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0, 1, 0, 0, 0, 1, 0]],
+  ['Understood with the sound off', [1, 0, 3, 4, 0, 2, 3, 4, 4, 4, 4, 4, 0, 2, 4, 2, 4, 4, 4, 4, 4, 0, 0, 3, 2, 0, 0, 4, 0, 0]],
+  ['The more original idea', [4, 4, 4, 4, 0, 0, 0, 0, 0, 2, 2, 0, 4, 4, 2, 4, 1, 4, 4, 4, 4, 4, 4, 4, 0, 1, 1, 0, 4, 4]],
+  ['Looks more finished', [0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 0, 1, 0, 1, 0, 0, 0, 0]],
+  ['Remembered tomorrow', [4, 4, 3, 4, 0, 1, 0, 1, 0, 1, 2, 0, 4, 4, 4, 3, 1, 4, 4, 4, 4, 3, 1, 2, 0, 0, 1, 0, 4, 2]],
+  ['Tells more about the project', [0, 0, 1, 0, 0, 1, 0, 1, 0, 0, 4, 3, 4, 0, 0, 0, 4, 0, 0, 1, 1, 0, 0, 0, 0, 0, 4, 4, 0, 0]],
+  ['Would publish it', [0, 0, 1, 1, 0, 0, 0, 0, 0, 0, 1, 0, 0, 0, 0, 1, 0, 0, 0, 1, 3, 0, 0, 1, 0, 0, 0, 1, 0, 0]],
 ];
 // The pictures that went with the films and the posts: file, repository, what is on it.
 export const STILLS = [
@@ -1383,6 +1431,7 @@ export const ROUNDS = [
   'Wicketgate 2',
   'hgc-jepa 1',
   'Chat2PDF 2',
+  'ATSS 1',
 ];
 // The film that stands in the gate first.
 export const FIRST = 'invoice-21';
@@ -1398,5 +1447,5 @@ export const JURY = {
   round: 21,
   said: 'Three of four judges would publish the one made with lanternist. All four found the other one more finished.',
   after:
-    'These two are from round 21, the first the engine won, after 17 films about this one project. Then came five other projects in eight rounds, and it lost them all. The closest was 11 votes to 13, the worst 2 to 22.',
+    'These two are from round 21, the first the engine won, after 17 films about this one project. Then came six other projects in nine rounds, and it lost them all. The closest was 11 votes to 13, the worst 2 to 22.',
 };

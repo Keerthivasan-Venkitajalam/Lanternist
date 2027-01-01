@@ -579,11 +579,13 @@ Limits that also appear in part B come from measured values. The others here (ar
 
 What was not taken: its story, its words, its thirteen countries. Films from the ready pictures are cousins of that film, and look like it. That is why a strong model is asked to draw at least three pictures of its own.
 
-### Two rules from rounds 28 and 29
+### Three rules from rounds 28 to 30
 
 **One picture stays.** The best film of the engine lost [round 28](blind-28/README.md) with a second half of new comparisons. Three scenes and 40 % of a film now happen in the same place.
 
 **The thing itself comes early.** In [round 29](blind-29/README.md) the picture stayed, all four judges remembered it, and none would publish it: what the program looks like came after more than half. A comparison makes people remember, the real thing makes them understand. A film needs both, and in the first half.
+
+**A comparison is for what cannot be seen.** Code, rules and waiting have no look, so they need one. A robot has one. [Round 30](blind-30/README.md) told a canteen table as a road, and the film without the engine, which never left the table, beat it 18 to 6.
 
 ### Two pictures from rivals
 

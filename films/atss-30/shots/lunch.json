@@ -1,0 +1,21 @@
+{
+  "picture": "load",
+  "things": [
+    {
+      "thing": "case",
+      "name": "A PLATE",
+      "value": "left"
+    },
+    {
+      "thing": "books",
+      "name": "TISSUES",
+      "value": "left"
+    },
+    {
+      "thing": "sack",
+      "name": "CRUMBS",
+      "value": "everywhere"
+    }
+  ],
+  "sky": "dawn"
+}

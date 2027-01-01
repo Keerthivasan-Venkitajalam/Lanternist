@@ -1,5 +1,15 @@
 # Changelog
 
+## Not released yet
+
+What [round 30](docs/blind-30/README.md) was lost by.
+
+- The traveller can be a `thing`: a machine or a product from its picture, without the background.
+- The guide for the route says that a thing that can be shown at its real work is shown there, and not as something else.
+- Letters on a light wagon are dark.
+- A `queue` in which everything is equally long is sent back.
+- A start line that does not fit on the last page is refused in the first step.
+
 ## 0.2.0
 
 - A new kind of film, and the usual one from now on: a journey through printed travel posters. It was learnt from a film made by hand, [The 00:00](https://github.com/Keerthivasan-Venkitajalam/eu-einvoice/tree/main/promo/film).

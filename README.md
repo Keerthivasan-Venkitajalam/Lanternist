@@ -91,6 +91,7 @@ It is measured against the same model without lanternist: same project, same req
 <!-- rounds: written by scripts/rounds.mjs -->
 | Round | A film about a | Made by | Votes for lanternist, of 24 | Would publish it, of 4 |
 |--:|---|---|--:|--:|
+| [30](docs/blind-30/README.md) | cleaning robot | Sonnet | 6 | 0 |
 | [29](docs/blind-29/README.md) | chat exporter | Sonnet | 8 | 0 |
 | [28](docs/blind-28/README.md) | research project | Opus, against Opus | 9 | 1 |
 | [27](docs/blind-27/README.md) | gate for crawlers | Sonnet | 6 | 0 |
@@ -129,9 +130,9 @@ It is measured against the same model without lanternist: same project, same req
 </details>
 <!-- /rounds -->
 
-A win is more than 12 votes and at least three judges who would publish it. There is one so far, on the project the engine had been tuned on for 17 films. The eight rounds after it are lost, on five other projects.
+A win is more than 12 votes and at least three judges who would publish it. There is one so far, on the project the engine had been tuned on for 17 films. The nine rounds after it are lost, on six other projects.
 
-What repeats itself: films made with it have the more original idea and are remembered in most rounds up to 24, and they look less finished than what the same model makes alone. On projects it has never seen, one picture that is the problem itself beats a row of good comparisons. That is the lesson of rounds 25 to 28, and until then the engine itself had asked for many pictures. Round 29 was the first with one that stays. All four judges called that film the more original one, and would publish the other, because ours showed the program too late. Now it has to be seen in the first half. No film has tested that yet.
+What repeats itself: films made with it have the more original idea and are remembered in most rounds up to 24, and they look less finished than what the same model makes alone. On projects it has never seen, one picture that is the problem itself beats a row of good comparisons. That is the lesson of rounds 25 to 28, and until then the engine itself had asked for many pictures. Round 29 was the first with one that stays. All four judges called that film the more original one, and would publish the other, because ours showed the program too late. Round 30 kept the next rule, the program in the first half, and lost too: it told a real robot on a real table as lorries on a road. What can be shown at its real work should be shown there. The guide says so now, and no film has tested it.
 
 The judges are language models that see stills and read the words, which is weaker than people watching. [Every film that was made on the way, also the flops, is on the website](https://keerthivasan-venkitajalam.github.io/Lanternist/), step by step.
 

@@ -1,0 +1,30 @@
+{
+  "does": "A robot wipes a canteen table around the plate and tissues left on it, and lists them for a phone.",
+  "does_not": "It does not lift the things itself, and it has not been measured on real hardware.",
+  "remember": "The simulated table with red rings round the thali plate and the tissues.",
+  "bored": {
+    "scene": "end",
+    "why": "The road runs empty for some seconds before the name appears."
+  },
+  "advert": "The parts, the code and the drawings are all open.",
+  "untrue": "none",
+  "weakest": [
+    {
+      "scene": "end",
+      "why": "The road is empty for several seconds before the name fades in",
+      "change": "an earlier name"
+    },
+    {
+      "scene": "lunch",
+      "why": "The table is shown as a luggage cart",
+      "change": "a table picture with real things"
+    },
+    {
+      "scene": "around",
+      "why": "The white lettering on the cream crumb wagon cannot be read",
+      "change": "darker lettering on light wagons"
+    }
+  ],
+  "by": "myself",
+  "good_enough": "Nothing on screen is untrue, the simulation is said to be a simulation, and the three weak points are limits of the ready pictures or of a line that can no longer be changed."
+}

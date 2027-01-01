@@ -1,0 +1,146 @@
+{
+  "film": "real30",
+  "seed": 374081900,
+  "step": "done",
+  "tries": {
+    "facts": 1,
+    "script": 6,
+    "look": 0,
+    "review": 2,
+    "seen-end": 0,
+    "seen-lunch": 0,
+    "seen-around": 0
+  },
+  "takes": {
+    "lunch": [
+      {
+        "n": 1,
+        "hash": "110a0fd3f143-18rkxjg",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "bump": [
+      {
+        "n": 1,
+        "hash": "110a0fd3f143-1ns3jkr",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "110a0fd3f143-ymlnqj",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "110a0fd3f143-1ywshy3",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "name": [
+      {
+        "n": 1,
+        "hash": "110a0fd3f143-1kt0t3t",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "110a0fd3f143-8s922x",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "110a0fd3f143-1vefn15",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "real": [
+      {
+        "n": 1,
+        "hash": "110a0fd3f143-1r5pz7o",
+        "hard": 1,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "110a0fd3f143-1yelo0t",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 3,
+        "hash": "110a0fd3f143-1rc4qju",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "around": [
+      {
+        "n": 1,
+        "hash": "110a0fd3f143-16reu0a",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "stain": [
+      {
+        "n": 1,
+        "hash": "110a0fd3f143-z3fjgs",
+        "hard": 0,
+        "soft": 0
+      },
+      {
+        "n": 2,
+        "hash": "110a0fd3f143-136414y",
+        "hard": 0,
+        "soft": 0
+      }
+    ],
+    "end": [
+      {
+        "n": 1,
+        "hash": "110a0fd3f143-1srxbda",
+        "hard": 0,
+        "soft": 0
+      }
+    ]
+  },
+  "kept": {
+    "bump": "110a0fd3f143-1ywshy3",
+    "name": "110a0fd3f143-1vefn15",
+    "real": "110a0fd3f143-1rc4qju",
+    "stain": "110a0fd3f143-136414y",
+    "lunch": "110a0fd3f143-18rkxjg",
+    "around": "110a0fd3f143-16reu0a",
+    "end": "110a0fd3f143-1srxbda"
+  },
+  "results": [],
+  "let": [
+    {
+      "where": "end, on screen: \"Open keerthivasan-venkitajalam.github.io/ATSS and watch it clean a table\"",
+      "says": "12 words on screen",
+      "why": "The start line was fixed at the first step, which can no longer be changed; it is the address of the project website followed by what to do there."
+    }
+  ],
+  "wish": "Make a film about this project with lanternist.",
+  "kind": "poster",
+  "concept": "road",
+  "draft": "ff202c5b49ce",
+  "weakest": {
+    "end": "The start line is long and small on the last poster → shorten it; the first step cannot be reopened",
+    "lunch": "A giant cup stands for the table; no plate is seen → a table or plate picture",
+    "around": "The robot is small and the wagons do not look like a plate or crumbs → a table picture with real things"
+  },
+  "reviewed": "ff202c5b49ce",
+  "known": [
+    "end: The road is empty for several seconds before the name fades in",
+    "lunch: The table is shown as a luggage cart",
+    "around: The white lettering on the cream crumb wagon cannot be read"
+  ]
+}

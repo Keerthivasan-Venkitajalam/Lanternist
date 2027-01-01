@@ -1,0 +1,58 @@
+{
+  "aspect": "16:9",
+  "fps": 30,
+  "medium": "poster",
+  "poster": {
+    "journey": "road",
+    "palette": "riviera",
+    "press": "cut",
+    "traveller": {
+      "kind": "paper",
+      "file": "robot.png"
+    }
+  },
+  "colours": {
+    "iron": "#1d5a63",
+    "brass": "#eda94c",
+    "red": "#ee6a3c",
+    "wood": "#a8602f",
+    "body": "#1d7f86",
+    "gold": "#ffcf7a"
+  },
+  "ink": "#07404e",
+  "quiet": "#1d5a63",
+  "accent": "#ee6a3c",
+  "ground": "#f7ecd4",
+  "fonts": {
+    "head": "Caprasimo",
+    "body": "Jost",
+    "code": "JetBrains Mono"
+  },
+  "light": "studio",
+  "room": {
+    "kind": "none",
+    "colour": "#f7ecd4"
+  },
+  "materials": [
+    "printing ink",
+    "paper"
+  ],
+  "hero": "The robot itself, as drawn from its own CAD, with its lid off, on its way",
+  "rule": "A road that ends in a sheer drop, with a barrier before it, and the robot stopped short",
+  "instruments": [
+    "pluck",
+    "rhodes",
+    "marimba",
+    "reed",
+    "kalimba",
+    "organ",
+    "flute"
+  ],
+  "key": {
+    "root": "D",
+    "mode": "major"
+  },
+  "way": {
+    "music": "theme"
+  }
+}

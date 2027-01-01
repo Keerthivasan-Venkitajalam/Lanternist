@@ -1,0 +1,39 @@
+{
+  "picture": "queue",
+  "state": "jam",
+  "things": [
+    {
+      "name": "PLATE",
+      "value": 30,
+      "show": "STAYS",
+      "goes": "back"
+    },
+    {
+      "name": "CRUMBS",
+      "value": 30,
+      "show": "WIPE",
+      "goes": "through"
+    },
+    {
+      "name": "TISSUE",
+      "value": 30,
+      "show": "STAYS",
+      "goes": "back"
+    },
+    {
+      "name": "TISSUE",
+      "value": 30,
+      "show": "STAYS",
+      "goes": "back"
+    }
+  ],
+  "me": {
+    "name": "THE ROBOT",
+    "show": "ATSS"
+  },
+  "wait": "8 HITS",
+  "door": "CLEAN TABLE",
+  "side": "ON YOUR PHONE",
+  "at": 3.5,
+  "sky": "night"
+}

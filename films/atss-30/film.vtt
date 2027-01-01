@@ -1,0 +1,67 @@
+WEBVTT
+
+00:00:00.900 --> 00:00:04.600
+Lunch is over, and the canteen table is not quite free.
+
+00:00:04.680 --> 00:00:08.990
+A plate and some tissues are still on it, with crumbs in between.
+
+00:00:10.190 --> 00:00:13.260
+A bump-and-turn robot just drives into things.
+
+00:00:13.340 --> 00:00:18.750
+In simulation it runs into eight things on a table, and sometimes off the edge.
+
+00:00:19.530 --> 00:00:24.870
+ATSS is an open robot that looks at a table and wipes around whatever stands there.
+
+00:00:24.950 --> 00:00:30.700
+A small network tells crumbs from plates and tissues, and no picture leaves the robot.
+
+00:00:31.830 --> 00:00:34.800
+Here it is at work in the project's own simulation.
+
+00:00:34.880 --> 00:00:38.150
+The robot wipes with a plate and tissues still on the table.
+
+00:00:38.230 --> 00:00:40.510
+Red rings mark what it will not touch.
+
+00:00:40.590 --> 00:00:43.070
+The same things go on a list for your phone.
+
+00:00:43.150 --> 00:00:46.470
+Each one has its place, so you can find it.
+
+00:00:47.560 --> 00:00:51.690
+So it wipes the table, and drives around the plate and the tissues.
+
+00:00:51.770 --> 00:00:54.830
+Those stay where they are, for a person to lift.
+
+00:00:54.910 --> 00:00:58.950
+Once they are gone, it comes back and wipes where they stood.
+
+00:00:59.860 --> 00:01:02.890
+But a stain can look like a cup from one spot.
+
+00:01:03.010 --> 00:01:05.870
+A real cup keeps turning up in the next pictures.
+
+00:01:05.950 --> 00:01:09.620
+Seen in fewer than four of ten pictures, it is a stain.
+
+00:01:09.700 --> 00:01:11.360
+So it gets wiped.
+
+00:01:12.150 --> 00:01:15.070
+With every sensor working, it never fell.
+
+00:01:15.150 --> 00:01:18.780
+That is thirteen thousand runs, all of them simulated.
+
+00:01:18.860 --> 00:01:21.300
+Nothing has been measured on hardware yet.
+
+00:01:21.380 --> 00:01:24.860
+The parts, the code and the drawings are all open.

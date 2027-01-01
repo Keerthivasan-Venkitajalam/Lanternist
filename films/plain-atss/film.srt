@@ -1,0 +1,60 @@
+1
+00:00:01,350 --> 00:00:02,200
+Lunch is over.
+
+2
+00:00:03,400 --> 00:00:06,558
+Rice. Dal. A ring of chai.
+
+3
+00:00:08,400 --> 00:00:11,302
+To a small robot, this table is a whole world.
+
+4
+00:00:11,800 --> 00:00:13,217
+With a cliff on every side.
+
+5
+00:00:15,300 --> 00:00:16,530
+This is ATSS.
+
+6
+00:00:18,400 --> 00:00:24,933
+Before it wipes a single grain, it finds two edges, turns once, and tests all six edge sensors.
+
+7
+00:00:26,200 --> 00:00:28,501
+Then it goes to work, row by row.
+
+8
+00:00:31,000 --> 00:00:37,061
+A camera and a small network map crumbs, spills and cups. No picture leaves the robot.
+
+9
+00:00:39,000 --> 00:00:42,383
+It drives around your things, and lists them on your phone.
+
+10
+00:00:44,600 --> 00:00:47,538
+A robot that just bumps and turns can find the floor.
+
+11
+00:00:51,000 --> 00:00:56,346
+In thirteen thousand simulated runs, with every sensor working, this one never did.
+
+12
+00:00:58,400 --> 00:01:03,449
+Finished, it backs onto its own crumb box, empties itself, and beeps.
+
+13
+00:01:06,200 --> 00:01:10,512
+It is all open. The body, the circuit board, the code.
+
+14
+00:01:11,200 --> 00:01:15,421
+If a part could go and nothing broke, it went. Even the arm.
+
+15
+00:01:17,600 --> 00:01:20,587
+ATSS. Small robot. Clean table.
+

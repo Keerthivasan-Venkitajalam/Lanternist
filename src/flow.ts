@@ -1828,7 +1828,7 @@ export async function render(project: string, which?: 'draft' | 'final'): Promis
       .reduce((a, x) => Math.max(a, x.start + x.seconds), 0)
       .toFixed(
         0,
-      )} s of film.${again} Ask status. ${quality === 'draft' ? 'A draft takes a minute or two on a computer with a graphics card.' : 'The final film can take from ten minutes to an hour, and status tells how long. It goes on by itself, also when this conversation ends.'}`,
+      )} s of film.${again} Ask status. ${quality === 'draft' ? 'A draft takes a minute or two on a quick computer with a graphics card, and up to ten on a busy one.' : 'The final film can take from ten minutes to an hour, and status tells how long. It goes on by itself, also when this conversation ends.'}`,
   );
 }
 /** The work itself, in its own process. */

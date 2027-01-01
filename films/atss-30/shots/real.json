@@ -1,0 +1,14 @@
+{
+  "picture": "counter",
+  "sign": "THE SIMULATION",
+  "screens": [
+    {
+      "file": "table.png"
+    },
+    {
+      "file": "found@7x.png",
+      "at": 9.11
+    }
+  ],
+  "sky": "noon"
+}

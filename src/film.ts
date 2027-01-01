@@ -50,7 +50,7 @@ export interface LookFile {
     journey: 'rail' | 'sea' | 'road' | 'air';
     palette: string | Record<string, unknown>;
     press?: 'spray' | 'stone' | 'cut';
-    traveller: { kind: 'paper' | 'parcel' | 'letter' | 'card' | 'person' | 'own'; file?: string; text?: string };
+    traveller: { kind: 'paper' | 'thing' | 'parcel' | 'letter' | 'card' | 'person' | 'own'; file?: string; text?: string };
   };
   colours: Record<string, string>;
   ink: string;

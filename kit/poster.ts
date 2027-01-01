@@ -14,7 +14,7 @@ import type { Box, Inks } from './type.ts';
 import type { Scene } from './stage.ts';
 
 export interface Traveller {
-  kind: 'paper' | 'parcel' | 'letter' | 'card' | 'person' | 'own';
+  kind: 'paper' | 'thing' | 'parcel' | 'letter' | 'card' | 'person' | 'own';
   /** What it carries: a picture of the real thing, from film/assets. */
   file?: string;
   /** Or real text that is printed on it. */
@@ -50,6 +50,63 @@ const halton = (i: number, b: number) => {
   }
   return r;
 };
+/** A picture of a thing on a plain ground, without the ground. */
+export function cutOut(im: HTMLImageElement): HTMLCanvasElement {
+  const k = Math.min(1, 1400 / Math.max(im.width, im.height)),
+    W = Math.max(2, Math.round(im.width * k)),
+    H = Math.max(2, Math.round(im.height * k)),
+    a = document.createElement('canvas'),
+    c = a.getContext('2d', { willReadFrequently: true })!;
+  a.width = W;
+  a.height = H;
+  c.drawImage(im, 0, 0, W, H);
+  const d = c.getImageData(0, 0, W, H),
+    q = d.data,
+    rim: number[] = [];
+  for (let x = 0; x < W; x++) rim.push(x, (H - 1) * W + x);
+  for (let y = 1; y < H - 1; y++) rim.push(y * W, y * W + W - 1);
+  const solid = rim.filter((i) => q[i * 4 + 3]! > 20),
+    // The ground is what most of the rim is made of. The thing itself may touch the rim.
+    mid = [0, 1, 2].map((j) => solid.map((i) => q[i * 4 + j]!).sort((u, v) => u - v)[solid.length >> 1] ?? 0),
+    far = (i: number) => Math.max(...mid.map((m, j) => Math.abs(q[i * 4 + j]! - m)));
+  if (solid.length > rim.length * 0.3) {
+    if (solid.filter((i) => far(i) < 24).length < solid.length * 0.7)
+      throw new Error(
+        'The traveller is a "thing", but its picture has no plain ground that could be cut away. Photograph it on one colour, or take the kind "paper"',
+      );
+    const seen = new Uint8Array(W * H),
+      todo = rim.filter((i) => far(i) < 24);
+    for (const i of todo) seen[i] = 1;
+    while (todo.length) {
+      const i = todo.pop()!,
+        v = far(i);
+      q[i * 4 + 3] = v < 12 ? 0 : Math.round(((v - 12) / 32) * 255);
+      const x = i % W;
+      for (const n of [x > 0 ? i - 1 : -1, x < W - 1 ? i + 1 : -1, i - W, i + W])
+        if (n >= 0 && n < W * H && !seen[n] && far(n) < 44) {
+          seen[n] = 1;
+          todo.push(n);
+        }
+    }
+    c.putImageData(d, 0, 0);
+  }
+  let [x0, y0, x1, y1] = [W, H, 0, 0];
+  for (let i = 0; i < W * H; i++)
+    if (q[i * 4 + 3]! > 60) {
+      const x = i % W,
+        y = (i / W) | 0;
+      x0 = Math.min(x0, x);
+      x1 = Math.max(x1, x);
+      y0 = Math.min(y0, y);
+      y1 = Math.max(y1, y);
+    }
+  if (x1 <= x0 || y1 <= y0) throw new Error('The picture of the traveller is empty when its ground is cut away');
+  const o = document.createElement('canvas');
+  o.width = x1 - x0 + 1;
+  o.height = y1 - y0 + 1;
+  o.getContext('2d')!.drawImage(a, -x0, -y0);
+  return o;
+}
 export const paletteOf = (p: PosterLook['palette']): Palette => {
   const from = typeof p === 'string' ? p : (p.from ?? 'midnight'),
     base = PALETTES[from];
@@ -137,6 +194,7 @@ export class Posters {
     }
     const tex = file ? await this.asset(kit, file) : undefined,
       im = tex?.image as HTMLImageElement | undefined,
+      whole = kind === 'thing' && im ? cutOut(im) : undefined,
       lines = (c: C, w: number, h: number, size: number, colour: string, x = w * 0.08, y0 = h * 0.12) => {
         // Real lines are often very long. They go on in the next line, and the letters are as large as the sheet lets them be, or nobody can read them.
         const from = (words ?? '').split('\n'),
@@ -163,6 +221,18 @@ export class Posters {
       const g = new THREE.Group();
       if (kind === 'person') {
         g.add(t.person(1, { high: 1.4 }));
+      } else if (whole) {
+        // The thing itself, as it is: no sheet behind it, and no case.
+        const h = 1.4,
+          w = (h * whole.width) / whole.height;
+        g.add(
+          card(
+            w,
+            h,
+            printed(whole.width, whole.height, (c) => c.drawImage(whole, 0, 0)),
+            { cut: 0.3, even: 0.85, spray: 0.3, clear: true },
+          ).translateY(h / 2),
+        );
       } else if (kind === 'parcel') {
         const w = 1.15,
           h = 0.9;

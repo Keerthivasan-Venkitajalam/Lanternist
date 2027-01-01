@@ -12,6 +12,8 @@ You choose; the engine draws, moves, times and plays. No code is needed.
    - press: `spray` (airbrush grain, 1930s), `stone` (chalk on stone, 1900s), `cut` (clean cut paper, 1950s).
    - letters: one of the list below.
    - aspect: `16:9` for a website, a README or YouTube, `4:5` for a feed on a phone.
-4. The traveller has to be recognised in one second and carry something real: `paper` (a page: a picture of it, or its lines), `letter` (an envelope), `parcel` (a box with a label), `card` (a dark card with code or a ticket), `person`. Best is a picture of the real thing from film/assets.
+4. The traveller has to be recognised in one second and carry something real: `paper` (a page: a picture of it, or its lines), `letter` (an envelope), `parcel` (a box with a label), `card` (a dark card with code or a ticket), `person`. If the project is or makes something that can be seen (a machine, a product, a figure), the traveller is `thing`: a picture of it on a plain ground, photographed from the project's own model, page or docs. The ground is cut away. Never put such a picture on `paper`: it stays a photo on a white square in every scene.
+
+And then it does not travel through comparisons. Whoever can show the thing at its real work, in its real place, shows that: the table, not a road; the crumbs, not wagons. The stops are places of its own work.
 
 Submit: { "ideas": [ { "id", "sentence", "best": "the picture that is remembered" }, … ], "pick": "id", "why": "…", "stops": [ { "picture": "the barrier", "means": "the rule that refuses it today" }, … 3 to 7 ], "breaks": "where the comparison stops being true", "aspect", "journey", "palette", "press", "letters", "traveller": { "kind": "paper", "file": "page.png" or "text": "real line 1\nreal line 2", "is": "what it really is" } }

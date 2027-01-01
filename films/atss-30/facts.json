@@ -1,0 +1,163 @@
+{
+  "product": "ATSS",
+  "address": "github.com/Keerthivasan-Venkitajalam/ATSS",
+  "mechanism": {
+    "input": "A camera picture of the 40 cm of table ahead, sorted into 12 x 12 cells",
+    "decision": "What is seen in fewer than 4 of 10 pictures of its place is a stain and gets wiped; what is there nearly every time is a cup and is driven around",
+    "at": "core/src/atss/perception.hpp:36",
+    "output": "A wiped table, and a list on the phone of the things it left alone, with their places",
+    "usual": "A bump-and-turn robot drives until it hits something",
+    "surprise": "It does not just avoid things: it remembers where they stood and wipes there once they are lifted",
+    "verb": "wipes around"
+  },
+  "whole": {
+    "now": "Canteen tables are rarely empty: cups and plates stay standing while the crumbs need wiping",
+    "does": "An open table-cleaning robot that wipes around what is standing on the table, without falling off",
+    "main": "does",
+    "trust": "falls",
+    "start": "Open keerthivasan-venkitajalam.github.io/ATSS and watch it clean a table",
+    "can": [
+      "does",
+      "list",
+      "edge",
+      "private",
+      "two",
+      "open",
+      "dirt"
+    ]
+  },
+  "facts": [
+    {
+      "id": "does",
+      "says": "It wipes or vacuums a canteen table, stops at the edges, drives around cups and plates and parks on its crumb container",
+      "file": "README.md",
+      "quote": "It wipes or vacuums a table, stops at the edges, drives around cups and plates, and parks on its own crumb container."
+    },
+    {
+      "id": "list",
+      "says": "The phone lists what stood in the way; once it is gone the robot cleans there too",
+      "file": "README.md",
+      "quote": "The phone lists what stood in the way. Once that is gone, it cleans there too."
+    },
+    {
+      "id": "rule",
+      "says": "A thing that shows up in fewer than 4 of 10 pictures of its place is a pattern or a stain, not a cup",
+      "number": "4 of 10",
+      "file": "CHANGELOG.md",
+      "quote": "In fewer than 4 of 10, it is a pattern or a stain and not a cup."
+    },
+    {
+      "id": "dirt",
+      "says": "The wiper takes 81% of the dirt by itself and 95% after the cups are lifted, on simulated tables",
+      "number": "95%",
+      "file": "README.md",
+      "quote": "| Wiper | 0 | 0.1 | 81% | 95% | 0.5 | 96% |"
+    },
+    {
+      "id": "cups",
+      "says": "With the camera it touches cups 0.1 times per table instead of 2.1",
+      "number": "0.1",
+      "file": "README.md",
+      "quote": "fewer collisions, 0.1 per table instead of 2.1, and a list of what stood in the way."
+    },
+    {
+      "id": "falls",
+      "says": "0 falls in 13,000 simulated runs with all sensors working",
+      "number": "13,000",
+      "file": "README.md",
+      "quote": "**Falls:** 0 in 13,000 runs with all sensors working."
+    },
+    {
+      "id": "bump",
+      "says": "A bump-and-turn robot with the same body runs into 8 things per table, falls off and does not know what it missed",
+      "number": "8",
+      "file": "README.md",
+      "quote": "But it runs into 8 things per table, falls off tables, and does not know what it missed."
+    },
+    {
+      "id": "edge",
+      "says": "A task of its own brakes at an edge within milliseconds and the edge sensors are tested before and during every run",
+      "file": "README.md",
+      "quote": "A task of its own brakes at an edge within milliseconds, and the robot tests its edge sensors before and during every run"
+    },
+    {
+      "id": "private",
+      "says": "A camera and a small network of 112,102 parameters; no picture leaves the robot",
+      "number": "112,102",
+      "file": "README.md",
+      "quote": "a network of 112,102 parameters, trained for this robot. No picture leaves it"
+    },
+    {
+      "id": "open",
+      "says": "33 files to print and 38 screws, a circuit board with factory files, CAD and code: all open",
+      "number": "33",
+      "file": "README.md",
+      "quote": "| Body | 33 files to print and 38 screws, as STEP and STL |"
+    },
+    {
+      "id": "two",
+      "says": "Two versions share everything but the tool: a wiper for crumbs and spills, a vacuum for crumbs",
+      "file": "README.md",
+      "quote": "The vacuum is the same code compiled with `-DATSS_VACUUM`."
+    },
+    {
+      "id": "prize",
+      "says": "Second place in the Canteen Table Cleaning Robot Challenge, July 2026",
+      "file": "README.md",
+      "quote": "**Second place, Canteen Table Cleaning Robot Challenge, July 2026.**"
+    },
+    {
+      "id": "checks",
+      "says": "The controller tests: 880 checks, 0 failed, run for this film",
+      "number": "880",
+      "file": "film/research/test_core.txt",
+      "quote": "880 checks, 0 failed"
+    },
+    {
+      "id": "thali",
+      "says": "The biggest thing it allows for is a 30 cm thali",
+      "number": "30",
+      "file": "core/src/atss/perception.hpp",
+      "quote": "static constexpr float kMaxR = 0.155f;  // a 30 cm thali"
+    }
+  ],
+  "pictures": [
+    {
+      "file": "film/assets/mid.png",
+      "shows": "The simulated canteen table from above: the robot wiping, red rings round a plate and two tissues, the camera map beside it"
+    },
+    {
+      "file": "film/assets/found@7x.png",
+      "shows": "The list \"Found so far\": a cup, bowl or plate and two tissues, each with its place on the table"
+    },
+    {
+      "file": "film/assets/plate.png",
+      "shows": "The robot seen close, with its clear lid and camera on a stalk, on the wooden table"
+    },
+    {
+      "file": "docs/img/exploded.png",
+      "shows": "The robot taken apart, part by part"
+    }
+  ],
+  "limits": [
+    {
+      "id": "sim",
+      "says": "All numbers come from the simulator; nothing has been measured on hardware",
+      "file": "README.md",
+      "quote": "**The numbers come from the simulator.** Print tolerances, motor noise, heat, WiFi and the grip of the clamp show only on hardware."
+    },
+    {
+      "id": "sugar",
+      "says": "It sees only 33% of sugar and salt in drawn tests",
+      "file": "README.md",
+      "quote": "but only 33% of sugar and salt and 47% of mustard seeds and curry leaves."
+    },
+    {
+      "id": "wet",
+      "says": "The vacuum version is not safe from liquid",
+      "file": "README.md",
+      "quote": "**The vacuum is not safe from liquid.**"
+    }
+  ],
+  "scene": "A canteen table after lunch: a thali plate and two paper tissues are still on it among crumbs. Somebody presses start on their phone. The robot wipes around all three, lists them with their places, and when they are lifted wipes where they stood."
+}

@@ -10,6 +10,7 @@ const projects = {
     vaultlint: 'checker for contracts',
     critwall: 'design reviewer',
     'hgc-jepa': 'research project',
+    ATSS: 'cleaning robot',
   },
   makers = { 26: 'Haiku, against Sonnet', 28: 'Opus, against Opus' },
   publish = VOTES.find(([q]) => q === 'Would publish it')[1],

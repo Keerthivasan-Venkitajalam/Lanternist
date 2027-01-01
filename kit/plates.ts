@@ -1291,6 +1291,11 @@ const planks: Make<{
 };
 
 const KINDS = 4;
+/** Is light writing lost on it? */
+const bright = (c: string) => {
+  const q = new THREE.Color(c).convertLinearToSRGB();
+  return 0.3 * q.r + 0.59 * q.g + 0.11 * q.b > 0.6;
+};
 /** The row of a queue, from the front to the back: every thing as long as its number, and the traveller among them. */
 export const rowOf = (values: number[], tall: boolean) => {
   const most = Math.max(...values, 1e-9),
@@ -1359,7 +1364,12 @@ const queue: Make<{
             w,
             0.86,
             printed(Math.round(w * 200), 172, (c, W, H) => {
-              text(c, things[r.kind]!.name, W / 2, H * 0.74, 128, { font: s.fonts.head, weight: 700, colour: '#fff3d6', max: W - 20 });
+              text(c, things[r.kind]!.name, W / 2, H * 0.74, 128, {
+                font: s.fonts.head,
+                weight: 700,
+                colour: bright(hues[r.kind]!) ? '#14202c' : '#fff3d6',
+                max: W - 20,
+              });
             }),
             { cut: 0, even: 1, clear: true },
           );

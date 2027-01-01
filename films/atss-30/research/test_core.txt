@@ -1,0 +1,3 @@
+$ g++ -std=c++17 -O2 -Icore/src tests/test_core.cpp -o test_core && ./test_core
+880 checks, 0 failed
+exit 0

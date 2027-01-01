@@ -127,7 +127,17 @@ export const figured = (s: string) => {
 const CATEGORY = /\b(tool|platform|framework|library|app|application|service|engine|system|solution|software|server|proxy|plugin|extension|sdk|api|cli)\b/i;
 export function checkFacts(project: string, f: Facts): Fault[] {
   const out: Fault[] = [],
-    ids = new Set<string>();
+    ids = new Set<string>(),
+    begin = f.whole.start?.trim() ?? '';
+  // It stands on the last page as it is, and there it can no longer be changed.
+  if (begin && (begin.split(/\s+/).length > 11 || begin.length > 52))
+    out.push(
+      fault(
+        'whole.start',
+        `${begin.split(/\s+/).length} words, ${begin.length} letters`,
+        'At most 11 words and 52 letters: only what is typed or pressed. The address stands under it anyway',
+      ),
+    );
   for (const x of [...f.facts, ...f.limits]) {
     if (ids.has(x.id)) out.push(fault(x.id, 'Two facts have this id', 'Give each its own'));
     ids.add(x.id);

@@ -1,0 +1,3 @@
+$ sum up film/research/sim-labels-mess.txt and sim-bounce-mess.txt (50 tables each, my own run)
+ATSS, perfect camera: 50 tables, 0 falls, 0.00 touches per table, back on container 48 of 50, 97% of dirt gone
+bump and turn: 50 tables, 1 fall, 9.36 touches per table, back on container 0 of 50, 76% of dirt gone

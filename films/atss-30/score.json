@@ -1,0 +1,58 @@
+{
+  "chords": [
+    1,
+    1,
+    4,
+    5,
+    6,
+    4,
+    2,
+    5
+  ],
+  "scenes": {
+    "lunch": {
+      "play": [
+        "pluck"
+      ],
+      "energy": 1
+    },
+    "bump": {
+      "play": [
+        "rhodes"
+      ],
+      "energy": 1
+    },
+    "name": {
+      "play": [
+        "marimba"
+      ],
+      "energy": 2
+    },
+    "real": {
+      "play": [
+        "reed"
+      ],
+      "energy": 2
+    },
+    "around": {
+      "play": [
+        "kalimba"
+      ],
+      "energy": 2
+    },
+    "stain": {
+      "play": [
+        "organ"
+      ],
+      "energy": 2
+    },
+    "end": {
+      "play": [
+        "pluck",
+        "rhodes",
+        "marimba"
+      ],
+      "energy": 3
+    }
+  }
+}

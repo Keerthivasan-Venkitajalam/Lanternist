@@ -1,0 +1,51 @@
+{
+  "concepts": [
+    {
+      "id": "road",
+      "sentence": "The robot drives a canteen table as a road: a drop, a thali that must not be pushed, a stain posing as a cup, and the spot under a plate once it is lifted, until it parks over its crumb box.",
+      "maps": [
+        {
+          "picture": "The road stops at a cliff: the table ends",
+          "means": "A robot that does not look down drives off the edge"
+        },
+        {
+          "picture": "A great thali plate stands across the road",
+          "means": "A bump-and-turn robot runs into what is standing there"
+        },
+        {
+          "picture": "A coffee ring painted on the road, dressed up as a cup",
+          "means": "A stain taken for a cup would be driven around and left dirty"
+        },
+        {
+          "picture": "A round patch left where a plate stood",
+          "means": "What stood on a spot hid the dirt under it; the robot must remember to come back"
+        }
+      ],
+      "rule": "One thing travels through every picture. What stops it is what goes wrong today, and what lets it pass is what the program does.",
+      "breaks": "A table is not a road: the robot cleans it in rows and goes back and forth. And all of it has so far been simulated.",
+      "turn": "A road that ends in a sheer drop, with a barrier before it, and the robot stopped short",
+      "wonder": "A road that ends in a sheer drop, with a barrier before it, and the robot stopped short",
+      "medium": "poster"
+    },
+    {
+      "id": "list",
+      "sentence": "The list of things left behind travels from the table to the phone of the person who can lift them.",
+      "maps": [],
+      "rule": "One thing travels through every picture. What stops it is what goes wrong today, and what lets it pass is what the program does.",
+      "breaks": "",
+      "turn": "A card naming a plate and two tissues with their places",
+      "wonder": "A card naming a plate and two tissues with their places",
+      "medium": "poster"
+    },
+    {
+      "id": "crumb",
+      "sentence": "One crumb travels from a lunch table into the box, past everything that stands between it and the roller.",
+      "maps": [],
+      "rule": "One thing travels through every picture. What stops it is what goes wrong today, and what lets it pass is what the program does.",
+      "breaks": "",
+      "turn": "A crumb as big as a boulder between a cup and the table edge",
+      "wonder": "A crumb as big as a boulder between a cup and the table edge",
+      "medium": "poster"
+    }
+  ]
+}

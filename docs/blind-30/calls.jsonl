@@ -1,0 +1,130 @@
+{"name":"start","ms":2461,"error":false,"letters":6219,"first":"A new film, in <project>\\film\nThe person can follow it in a browser: <home>\\AppData"}
+{"name":"photograph","ms":91056,"error":false,"letters":757,"first":"Saved: film/assets/start.png (3840 x 2700), film/assets/later.png (3840 x 2700), film/assets/table.png (3840 x 2700). Name them in \"pictures\" when you hand in t"}
+{"name":"photograph","ms":160419,"error":false,"letters":830,"first":"Saved: film/assets/mid.png (3840 x 2700), film/assets/late.png (3840 x 2700), film/assets/done.png (3840 x 2700), film/assets/map@7x.png (2768 x 1716), film/ass"}
+{"name":"photograph","ms":82684,"error":false,"letters":762,"first":"Saved: film/assets/found@7x.png (2650 x 1107), film/assets/seen@7x.png (2768 x 1716), film/assets/plate.png (3840 x 3300). Name them in \"pictures\" when you hand"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":676,"error":true,"letters":325,"first":"[error]\nNot yet. 2 things to change:\n✗ dirt: It says 200, and the quotation does not. → Say only what the quotation says, or quote the place where the number st"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":609,"error":false,"letters":4597,"first":"Every quotation was found. 13 facts, 3 limits.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanter"}
+{"name":"submit","step":["ideas","pick","why","stops"],"ms":263,"error":false,"letters":18232,"first":"The route is set.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 3 of 6. The film"}
+{"name":"submit","step":["title","silent","scenes"],"ms":131,"error":true,"letters":402,"first":"[error]\nNot yet. The data of these pictures:\n✗ trust, checks: names.0.line: at most 18 letters fit there, this has 21. → \"with\" of checks: { \"names\": [{ \"name\":"}
+{"name":"submit","step":["title","silent","scenes"],"ms":1000,"error":true,"letters":3632,"first":"[error]\nNot yet. 24 things to change:\n✗ bump: \"30\": 30 stands in no quotation. → Use a number from your facts, or add the fact: submit { \"more_facts\": [ … ] } f"}
+{"name":"submit","step":["title","silent","scenes"],"ms":70,"error":true,"letters":4818,"first":"[error]\nNot yet. The data of these pictures:\n✗ bump, queue: things.0.value: Invalid input: expected number, received NaN. → \"with\" of queue: { \"state\": \"jam|rea"}
+{"name":"submit","step":["more_facts"],"ms":503,"error":false,"letters":60,"first":"1 more fact, every quotation was found. Go on with \"script\"."}
+{"name":"submit","step":["title","silent","scenes"],"ms":336,"error":true,"letters":578,"first":"[error]\nNot yet. 1 thing to change:\n✗ end, on screen: \"Open keerthivasan-venkitajalam.github.io/ATSS and watch it clean a table\": 12 words on screen. → At most "}
+{"name":"submit","step":["back"],"ms":42,"error":true,"letters":46,"first":"[error]\nFrom \"script\" you can go back to: look"}
+{"name":"submit","step":["back"],"ms":209,"error":false,"letters":4577,"first":"Back to \"look\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 2 of 6. The route\n"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":94,"error":true,"letters":995,"first":"[error]\n✗ ideas: Invalid input: expected array, received undefined\n✗ pick: Invalid input: expected string, received undefined\n✗ why: Invalid input: expected str"}
+{"name":"submit","step":["ideas","pick","why","stops"],"ms":217,"error":false,"letters":18348,"first":"The route is set.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 3 of 6. The film"}
+{"name":"submit","step":["title","silent","scenes"],"ms":320,"error":true,"letters":527,"first":"[error]\nNot yet. 1 thing to change:\n✗ end, on screen: \"Open keerthivasan-venkitajalam.github.io/ATSS and watch it clean a table\": 12 words on screen. → At most "}
+{"name":"submit","step":["back"],"ms":98,"error":false,"letters":4577,"first":"Back to \"look\".\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 2 of 6. The route\n"}
+{"name":"submit","step":["product","address","mechanism","whole"],"ms":39,"error":true,"letters":995,"first":"[error]\n✗ ideas: Invalid input: expected array, received undefined\n✗ pick: Invalid input: expected string, received undefined\n✗ why: Invalid input: expected str"}
+{"name":"next","ms":43,"error":false,"letters":4560,"first":"\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 2 of 6. The route\n\nThis film is a j"}
+{"name":"submit","step":["back"],"ms":33,"error":true,"letters":85,"first":"[error]\n\"look\" is the first step that can be changed. There is nothing to go back to."}
+{"name":"submit","step":["ideas","pick","why","stops"],"ms":214,"error":false,"letters":18348,"first":"The route is set.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film about this project with lanternist.\n# Step 3 of 6. The film"}
+{"name":"submit","step":["title","silent","scenes"],"ms":309,"error":true,"letters":379,"first":"[error]\nNot yet. 1 thing to change:\n✗ end, on screen: \"Open keerthivasan-venkitajalam.github.io/ATSS and watch it clean a table\": 12 words on screen. → At most "}
+{"name":"submit","step":["title","silent","scenes","because"],"ms":48346,"error":false,"letters":2676,"first":"NOT YET. The story holds: seconds 77.2, scenes 7, words 206, wordsPerSecond 2.67, talking 73 %, medianSentence 10, longPauses 6.\n✗ end, on screen: \"Open keerthi"}
+{"name":"submit","step":["change"],"ms":10261,"error":false,"letters":1973,"first":"Changed: real, lunch. seconds 77.2, scenes 7, words 206, wordsPerSecond 2.67, talking 73 %, medianSentence 10, longPauses 6\nlunch, real: three moments each, one"}
+{"name":"submit","step":["seen"],"ms":121054,"error":false,"letters":1057,"first":"Every scene is kept. The voice is the voice of this computer. It is heard in the finished film unless a recording is handed in. All pictures follow it, and the "}
+{"name":"status","ms":30653,"error":false,"letters":48,"first":"filming lunch, 6 %, about 480 s left. Ask again."}
+{"name":"status","ms":30689,"error":false,"letters":48,"first":"filming name, 22 %, about 231 s left. Ask again."}
+{"name":"status","ms":30754,"error":false,"letters":48,"first":"filming real, 38 %, about 162 s left. Ask again."}
+{"name":"status","ms":30691,"error":false,"letters":50,"first":"filming around, 56 %, about 101 s left. Ask again."}
+{"name":"status","ms":30826,"error":false,"letters":48,"first":"filming stain, 71 %, about 66 s left. Ask again."}
+{"name":"status","ms":31089,"error":false,"letters":46,"first":"filming end, 82 %, about 44 s left. Ask again."}
+{"name":"status","ms":30673,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":29855,"error":false,"letters":2093,"first":"The draft: <project>\\film\\build\\draft.mp4\nlongest standstill 1.7 s, -15 LUFS, peak -1.5 dB."}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":223,"error":true,"letters":327,"first":"[error]\nSomething untrue must go before anything else: The end says it never fell in thirteen thousand runs without saying that all sensors were working.\nCorrec"}
+{"name":"submit","step":["change"],"ms":503,"error":true,"letters":385,"first":"[error]\nNot yet. 1 thing to change:\n✗ script: The real thing is on screen for 12 % of the film. → At least 20 %: show it in one more scene, with \"counter\", \"und"}
+{"name":"submit","step":["change"],"ms":36620,"error":false,"letters":2239,"first":"Changed: bump, stain, end, real. seconds 84.6, scenes 7, words 234, wordsPerSecond 2.77, talking 76 %, medianSentence 10, longPauses 6\nbump, name, real, around,"}
+{"name":"submit","step":["change"],"ms":11238,"error":false,"letters":1967,"first":"Changed: bump. seconds 84.6, scenes 7, words 234, wordsPerSecond 2.77, talking 76 %, medianSentence 10, longPauses 6\nbump, name, around: three moments each, one"}
+{"name":"submit","step":["seen"],"ms":126918,"error":false,"letters":1057,"first":"Every scene is kept. The voice is the voice of this computer. It is heard in the finished film unless a recording is handed in. All pictures follow it, and the "}
+{"name":"status","ms":30550,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":31050,"error":false,"letters":2113,"first":"The draft: <project>\\film\\build\\draft.mp4\nlongest standstill 1.8 s, -15 LUFS, peak -1.4 dB."}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":299,"error":false,"letters":1949,"first":"Three scenes go back to the bench. \"good_enough\" does not count in the first review: its three weakest scenes are always made better once.\n\n\nThe person asked fo"}
+{"name":"submit","step":["change"],"ms":23277,"error":false,"letters":2282,"first":"Changed: lunch, around. seconds 84.6, scenes 7, words 234, wordsPerSecond 2.77, talking 76 %, medianSentence 10, longPauses 6\nlunch, around, end: three moments "}
+{"name":"submit","step":["seen"],"ms":115023,"error":false,"letters":1057,"first":"Every scene is kept. The voice is the voice of this computer. It is heard in the finished film unless a recording is handed in. All pictures follow it, and the "}
+{"name":"status","ms":30540,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":33202,"error":false,"letters":2113,"first":"The draft: <project>\\film\\build\\draft.mp4\nlongest standstill 1.8 s, -15 LUFS, peak -1.7 dB."}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":216,"error":true,"letters":141,"first":"[error]\n\"end\" is called weak for the same reason, word for word, as in the last review. Look at the new draft and say what is weak in it now."}
+{"name":"submit","step":["does","does_not","remember","bored"],"ms":779,"error":false,"letters":818,"first":"This is the film. The weak places that are left will stand in film/WHY.md.\n\n\nThe person asked for this, and it comes before anything on the card: Make a film ab"}
+{"name":"status","ms":30642,"error":false,"letters":49,"first":"filming lunch, 1 %, about 3263 s left. Ask again."}
+{"name":"status","ms":30654,"error":false,"letters":49,"first":"filming lunch, 6 %, about 2062 s left. Ask again."}
+{"name":"status","ms":30746,"error":false,"letters":50,"first":"filming lunch, 10 %, about 1967 s left. Ask again."}
+{"name":"status","ms":30893,"error":false,"letters":49,"first":"filming bump, 14 %, about 1919 s left. Ask again."}
+{"name":"status","ms":30892,"error":false,"letters":49,"first":"filming bump, 19 %, about 1758 s left. Ask again."}
+{"name":"status","ms":30693,"error":false,"letters":49,"first":"filming bump, 19 %, about 1757 s left. Ask again."}
+{"name":"status","ms":30738,"error":false,"letters":49,"first":"filming name, 23 %, about 1702 s left. Ask again."}
+{"name":"status","ms":30754,"error":false,"letters":49,"first":"filming name, 27 %, about 1565 s left. Ask again."}
+{"name":"status","ms":30803,"error":false,"letters":49,"first":"filming name, 32 %, about 1462 s left. Ask again."}
+{"name":"status","ms":30818,"error":false,"letters":49,"first":"filming real, 36 %, about 1389 s left. Ask again."}
+{"name":"status","ms":30637,"error":false,"letters":49,"first":"filming real, 40 %, about 1284 s left. Ask again."}
+{"name":"status","ms":30778,"error":false,"letters":49,"first":"filming real, 45 %, about 1182 s left. Ask again."}
+{"name":"status","ms":30684,"error":false,"letters":51,"first":"filming around, 49 %, about 1101 s left. Ask again."}
+{"name":"status","ms":30704,"error":false,"letters":50,"first":"filming around, 54 %, about 988 s left. Ask again."}
+{"name":"status","ms":30790,"error":false,"letters":50,"first":"filming around, 54 %, about 983 s left. Ask again."}
+{"name":"status","ms":30783,"error":false,"letters":50,"first":"filming around, 55 %, about 952 s left. Ask again."}
+{"name":"status","ms":30658,"error":false,"letters":50,"first":"filming around, 57 %, about 915 s left. Ask again."}
+{"name":"status","ms":30635,"error":false,"letters":50,"first":"filming around, 58 %, about 874 s left. Ask again."}
+{"name":"status","ms":30667,"error":false,"letters":50,"first":"filming around, 59 %, about 871 s left. Ask again."}
+{"name":"status","ms":30709,"error":false,"letters":50,"first":"filming around, 60 %, about 839 s left. Ask again."}
+{"name":"status","ms":30615,"error":false,"letters":49,"first":"filming stain, 61 %, about 819 s left. Ask again."}
+{"name":"status","ms":30735,"error":false,"letters":49,"first":"filming stain, 63 %, about 783 s left. Ask again."}
+{"name":"status","ms":30648,"error":false,"letters":49,"first":"filming stain, 63 %, about 780 s left. Ask again."}
+{"name":"status","ms":30796,"error":false,"letters":49,"first":"filming stain, 65 %, about 743 s left. Ask again."}
+{"name":"status","ms":30649,"error":false,"letters":49,"first":"filming stain, 66 %, about 709 s left. Ask again."}
+{"name":"status","ms":30787,"error":false,"letters":49,"first":"filming stain, 68 %, about 680 s left. Ask again."}
+{"name":"status","ms":30744,"error":false,"letters":49,"first":"filming stain, 68 %, about 673 s left. Ask again."}
+{"name":"status","ms":30700,"error":false,"letters":49,"first":"filming stain, 70 %, about 625 s left. Ask again."}
+{"name":"status","ms":30778,"error":false,"letters":49,"first":"filming stain, 72 %, about 593 s left. Ask again."}
+{"name":"status","ms":30681,"error":false,"letters":49,"first":"filming stain, 72 %, about 587 s left. Ask again."}
+{"name":"status","ms":30674,"error":false,"letters":49,"first":"filming stain, 73 %, about 568 s left. Ask again."}
+{"name":"status","ms":30684,"error":false,"letters":47,"first":"filming end, 74 %, about 539 s left. Ask again."}
+{"name":"status","ms":30760,"error":false,"letters":47,"first":"filming end, 76 %, about 512 s left. Ask again."}
+{"name":"status","ms":30850,"error":false,"letters":47,"first":"filming end, 76 %, about 512 s left. Ask again."}
+{"name":"status","ms":30710,"error":false,"letters":47,"first":"filming end, 77 %, about 480 s left. Ask again."}
+{"name":"status","ms":30778,"error":false,"letters":47,"first":"filming end, 79 %, about 453 s left. Ask again."}
+{"name":"status","ms":30801,"error":false,"letters":47,"first":"filming end, 80 %, about 429 s left. Ask again."}
+{"name":"status","ms":30867,"error":false,"letters":47,"first":"filming end, 80 %, about 425 s left. Ask again."}
+{"name":"status","ms":30731,"error":false,"letters":47,"first":"filming end, 81 %, about 393 s left. Ask again."}
+{"name":"status","ms":30715,"error":false,"letters":47,"first":"filming end, 83 %, about 365 s left. Ask again."}
+{"name":"status","ms":30698,"error":false,"letters":47,"first":"filming end, 84 %, about 340 s left. Ask again."}
+{"name":"status","ms":30890,"error":false,"letters":47,"first":"filming end, 84 %, about 333 s left. Ask again."}
+{"name":"status","ms":30823,"error":false,"letters":47,"first":"filming end, 86 %, about 300 s left. Ask again."}
+{"name":"status","ms":30900,"error":false,"letters":47,"first":"filming end, 87 %, about 272 s left. Ask again."}
+{"name":"status","ms":30759,"error":false,"letters":47,"first":"filming end, 88 %, about 258 s left. Ask again."}
+{"name":"status","ms":30856,"error":false,"letters":47,"first":"filming end, 89 %, about 244 s left. Ask again."}
+{"name":"status","ms":30592,"error":false,"letters":47,"first":"filming end, 90 %, about 214 s left. Ask again."}
+{"name":"status","ms":30626,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":30541,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":30551,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":30551,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":30563,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":30512,"error":false,"letters":34,"first":"mixing the sound, 95 %. Ask again."}
+{"name":"status","ms":30788,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30729,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30917,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30920,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30740,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30923,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30856,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30968,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30958,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30837,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30913,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30749,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30795,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30788,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30822,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30849,"error":false,"letters":43,"first":"writing the finished file, 95 %. Ask again."}
+{"name":"status","ms":30784,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":30636,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":30681,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":30704,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":30726,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":30736,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":30790,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":30753,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":30845,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":30896,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":30738,"error":false,"letters":67,"first":"writing the small one, for places that take 10 MB, 95 %. Ask again."}
+{"name":"status","ms":80329,"error":false,"letters":1923,"first":"Finished:\n<project>\\film\\out\\real30.mp4\n<home>\\AppData\\Local\\Temp\\claude\\s\\09815577"}
+{"name":"status","ms":56729,"error":false,"letters":1923,"first":"Finished:\n<project>\\film\\out\\real30.mp4\n<home>\\AppData\\Local\\Temp\\claude\\s\\09815577"}

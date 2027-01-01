@@ -62,7 +62,7 @@ export const RouteSchema = z.object({
   press: z.enum(['spray', 'stone', 'cut']),
   letters: z.enum(Object.keys(HEADS) as [string, ...string[]]),
   traveller: z.object({
-    kind: z.enum(['paper', 'parcel', 'letter', 'card', 'person', 'own']),
+    kind: z.enum(['paper', 'thing', 'parcel', 'letter', 'card', 'person', 'own']),
     file: maybe(z.string()),
     text: maybe(z.string().max(420)),
     is: z.string().min(12).describe('What it really is in the project'),
@@ -96,6 +96,8 @@ export function checkRoute(
         '"file": a picture from film/assets, or "text": real lines of what the program works on, with \\n between them',
       ),
     );
+  if (t.kind === 'thing' && !t.file)
+    f.push(fault('traveller', 'A thing needs its picture', '"file": one picture of the whole thing on a plain ground. The ground is cut away'));
   if (t.file && !has(film, t.file)) f.push(fault('traveller.file', `${t.file} is not in film/assets`, `There are: ${assets(film)}`));
   if (t.file && /\.(json|xml|txt|md|csv|ya?ml|log)$/i.test(t.file))
     f.push(fault('traveller.file', 'That is text, not a picture', 'Give its most telling lines as "text"'));
@@ -1079,6 +1081,14 @@ export function checkStory(film: Film, s: Story, facts: Facts, free: boolean): F
       );
     if (x.picture === 'queue') {
       const v = list(d, 'things').map((q) => Number(q.value));
+      if (v.length > 1 && new Set(v).size === 1)
+        f.push(
+          fault(
+            x.id,
+            `Everything in the row has the same number, ${v[0]}, so its length says nothing`,
+            'The real number of each thing. If they have none, this is not a queue: take another picture that stays',
+          ),
+        );
       if (Math.max(...v) > 16 * Math.min(...v) && v.length > 1 && Math.min(...v) > 0 && !list(d, 'things').some((q) => q.show))
         f.push(
           fault(x.id, 'The shortest is too short to be drawn in its true length', 'Give every thing a "show" with its number, so that nobody has to measure'),

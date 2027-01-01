@@ -1,0 +1,50 @@
+{
+  "ideas": [
+    {
+      "id": "road",
+      "sentence": "The robot drives a canteen table as a road: a drop, a thali that must not be pushed, a stain posing as a cup, and the spot under a plate once it is lifted, until it parks over its crumb box.",
+      "best": "A road that ends in a sheer drop, with a barrier before it, and the robot stopped short"
+    },
+    {
+      "id": "list",
+      "sentence": "The list of things left behind travels from the table to the phone of the person who can lift them.",
+      "best": "A card naming a plate and two tissues with their places"
+    },
+    {
+      "id": "crumb",
+      "sentence": "One crumb travels from a lunch table into the box, past everything that stands between it and the roller.",
+      "best": "A crumb as big as a boulder between a cup and the table edge"
+    }
+  ],
+  "pick": "road",
+  "why": "It is what the project does: drive over a table without falling, without pushing things, and come back for the gaps. The real robot is the thing on the road, so the viewer sees it the whole time.",
+  "stops": [
+    {
+      "picture": "The road stops at a cliff: the table ends",
+      "means": "A robot that does not look down drives off the edge"
+    },
+    {
+      "picture": "A great thali plate stands across the road",
+      "means": "A bump-and-turn robot runs into what is standing there"
+    },
+    {
+      "picture": "A coffee ring painted on the road, dressed up as a cup",
+      "means": "A stain taken for a cup would be driven around and left dirty"
+    },
+    {
+      "picture": "A round patch left where a plate stood",
+      "means": "What stood on a spot hid the dirt under it; the robot must remember to come back"
+    }
+  ],
+  "breaks": "A table is not a road: the robot cleans it in rows and goes back and forth. And all of it has so far been simulated.",
+  "aspect": "16:9",
+  "journey": "road",
+  "palette": "riviera",
+  "press": "cut",
+  "letters": "Caprasimo",
+  "traveller": {
+    "kind": "paper",
+    "file": "robot.png",
+    "is": "The robot itself, as drawn from its own CAD, with its lid off"
+  }
+}
