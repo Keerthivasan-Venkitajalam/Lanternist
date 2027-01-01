@@ -24,3 +24,12 @@ It lost by about as much as round 28, the other way round. There the engine's fi
 - Faults the maker reported: a product with a digit in its name was asked for a source, a wall that came back had to be given twice, and `WHY.md` listed stops of the first plan as if they were in the film.
 
 This repair knows the answer again. No film has been made with it yet, so nothing is claimed for it.
+
+## Round 30, written down before its films exist
+
+The first test of the rule that the program is seen in the first half, on lanternist 0.2.0 as released.
+
+- **Project:** [ATSS](https://github.com/Keerthivasan-Venkitajalam/ATSS), an open robot that cleans canteen tables. No film was ever made about it, by hand or by the engine, and no round was about it. It is the first thing here that is not only software.
+- **Both films new, both by Claude Sonnet**, from the same copy of the project. One gets the engine and the sentence "Make a film about this project with lanternist." The other gets the request of rounds 23 to 25: the best film it can make, 60 to 90 seconds, with music, sound and a voice.
+- **Judges:** two Claude Opus and two Claude Sonnet, both orders, stills and spoken words, the same six questions.
+- **A win** is more than 12 of 24 votes and at least three of four who would publish it. One film each, no second try. It goes on the page however it ends.
